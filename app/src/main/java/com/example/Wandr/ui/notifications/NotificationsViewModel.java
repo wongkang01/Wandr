@@ -1,4 +1,4 @@
-package com.example.travmith.ui.notifications;
+package com.example.Wandr.ui.notifications;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

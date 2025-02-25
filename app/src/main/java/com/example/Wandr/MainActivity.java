@@ -1,4 +1,4 @@
-package com.example.travmith;
+package com.example.Wandr;
 
 import android.os.Bundle;
 
@@ -10,7 +10,7 @@ import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import com.example.travmith.databinding.ActivityMainBinding;
+import com.example.Wandr.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 

@@ -1,4 +1,4 @@
-package com.example.travmith;
+package com.example.Wandr;
 
 import org.junit.Test;
 

@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.travmith"
+    namespace = "com.example.Wandr"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.travmith"
+        applicationId = "com.example.Wandr"
         minSdk = 29
         targetSdk = 35
         versionCode = 1

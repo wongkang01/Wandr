@@ -1,4 +1,4 @@
-package com.example.travmith.ui.Add;
+package com.example.Wandr.ui.Add;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
