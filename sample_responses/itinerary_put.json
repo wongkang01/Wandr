@@ -1,0 +1,21 @@
+{
+    "user": {
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "id": "itinerary_123",
+    "timeline": [
+        {
+            "day": 3,
+            "activities": [
+                {
+                    "id": "activity_1",
+                    "title": "Visit the Eiffel Tower"
+                },
+                {
+                    "id": "activity_2",
+                    "title": "Louvre Museum"
+                }
+            ]
+        }
+    ]
+}

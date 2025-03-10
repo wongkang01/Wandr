@@ -1,0 +1,36 @@
+{
+    "data": [
+        {
+            "id": "itinerary_123",
+            "title": "Trip to Paris",
+            "user": {
+                "username": "traveler123",
+                "uuid": "550e8400-e29b-41d4-a716-446655440000"
+            },
+            "tags": [
+                "paris",
+                "france",
+                "europe"
+            ],
+            "description": "Explore the beauty of Paris over 5 days...",
+            "rating": 4.5,
+            "price_rage": "$$$"
+        },
+        {
+            "id": "itinerary_456",
+            "title": "Weekend in Rome",
+            "user": {
+                "username": "traveler456",
+                "uuid": "550e8400-e29b-41d4-a716-446655440001"
+            },
+            "tags": [
+                "rome",
+                "italy",
+                "europe"
+            ],
+            "description": "Discover the ancient city of Rome in 3 days...",
+            "rating": 4.8,
+            "price_rage": "$$"
+        }
+    ]
+}

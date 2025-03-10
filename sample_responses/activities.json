@@ -1,0 +1,49 @@
+{
+    "data": [
+        {
+            "id": "activity_1",
+            "title": "Visit the Eiffel Tower",
+            "tags": [
+                "paris",
+                "france",
+                "europe"
+            ],
+            "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+            "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+            "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+            "rating": 4.8,
+            "price": 25.0,
+            "cover_photo": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+            "id": "activity_2",
+            "title": "Louvre Museum",
+            "tags": [
+                "paris",
+                "france",
+                "europe"
+            ],
+            "description": "The Louvre, or the Louvre Museum, is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the 1st arrondissement.",
+            "location": "Rue de Rivoli, 75001 Paris, France",
+            "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+            "rating": 4.7,
+            "price": 20.0,
+            "cover_photo": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+        },
+        {
+            "id": "activity_3",
+            "title": "Notre-Dame Cathedral",
+            "tags": [
+                "paris",
+                "france",
+                "europe"
+            ],
+            "description": "Notre-Dame de Paris, referred to simply as Notre-Dame, is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris.",
+            "location": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, France",
+            "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+            "rating": 4.6,
+            "price": 15.0,
+            "cover_photo": "https://cdn.travelapp.com"
+        }
+    ]
+}

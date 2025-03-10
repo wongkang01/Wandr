@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "50248336546",
+    "project_id": "travmith-309c4",
+    "storage_bucket": "travmith-309c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50248336546:android:0ef5c10ee1929e7d0dc3fb",
+        "android_client_info": {
+          "package_name": "com.example.Wandr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2nyIKorQtoNhH10-T1c3Bd_d32BbmBOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,15 @@
+{
+    "data": {
+        "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+        },
+        "tags": [
+            "paris",
+            "france",
+            "europe"
+        ],
+        "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+        "rating": 4.5
+    }
+}
