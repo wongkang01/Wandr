@@ -7,6 +7,7 @@
                 "username": "traveler123",
                 "uuid": "550e8400-e29b-41d4-a716-446655440000"
             },
+            "cover_photo": "https://cdn.travelapp.com/media/paris_cover.jpg",
             "tags": [
                 "paris",
                 "france",
@@ -23,6 +24,7 @@
                 "username": "traveler456",
                 "uuid": "550e8400-e29b-41d4-a716-446655440001"
             },
+            "cover_photo": "https://cdn.travelapp.com/media/rome_cover.jpg",
             "tags": [
                 "rome",
                 "italy",
