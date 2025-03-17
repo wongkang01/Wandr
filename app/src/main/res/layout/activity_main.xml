@@ -20,7 +20,7 @@
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigationView"
-        android:background="@color/PrimaryText"
+        android:background="@color/Black"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:labelVisibilityMode="unlabeled"

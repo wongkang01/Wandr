@@ -2,19 +2,19 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
 
-    <item android:title="HomePage"
+    <item android:title="@string/homepage"
         android:id="@+id/homePage"
         android:icon="@drawable/home_48px"/>
-    <item android:title="ActivityPage"
+    <item android:title="@string/activitypage"
         android:id="@+id/activityPage"
         android:icon="@drawable/search_48px"/>
-    <item android:title="UploadPage"
+    <item android:title="@string/uploadpage"
         android:id="@+id/uploadPage"
         android:icon="@drawable/add_48px"/>
-    <item android:title="ShopPage"
+    <item android:title="@string/shoppage"
         android:id="@+id/shopPage"
         android:icon="@drawable/shopping_cart_48px"/>
-    <item android:title="ProfilePage"
+    <item android:title="@string/profilepage"
         android:id="@+id/profilePage"
         android:icon="@drawable/person_48px"/>
 </menu>

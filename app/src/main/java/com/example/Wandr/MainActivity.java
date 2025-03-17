@@ -1,19 +1,27 @@
 package com.example.Wandr;
 
 import android.annotation.SuppressLint;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
+import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.Wandr.databinding.ActivityMainBinding;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
@@ -22,6 +30,25 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
 
     private int currentFragmentIndex = 0;
     private boolean isOnUsersPage = false;
+    private boolean doubleBackToExitPressedOnce = false;
+    private final Runnable resetDoubleBackToExit = () -> doubleBackToExitPressedOnce = false;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    private final Map<Integer, Integer> selectedIcons = new HashMap<Integer, Integer>() {{
+        put(R.id.homePage, R.drawable.home_48px_filled);
+        put(R.id.activityPage, R.drawable.search_48px_filled);
+        put(R.id.uploadPage, R.drawable.add_48px_filled);
+        put(R.id.shopPage, R.drawable.shopping_cart_48px_filled);
+        put(R.id.profilePage, R.drawable.person_48px_filled);
+    }};
+
+    private final Map<Integer, Integer> unselectedIcons = new HashMap<Integer, Integer>() {{
+        put(R.id.homePage, R.drawable.home_48px);
+        put(R.id.activityPage, R.drawable.search_48px);
+        put(R.id.uploadPage, R.drawable.add_48px);
+        put(R.id.shopPage, R.drawable.shopping_cart_48px);
+        put(R.id.profilePage, R.drawable.person_48px);
+    }};
 
     private final Fragment[] fragments = {
             new HomePageFragment(),
@@ -43,17 +70,25 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         setupTouchListener();
 
         showFragment(fragments[currentFragmentIndex], false);
+        updateBottomNavigationIcon(currentFragmentIndex);
+
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (isOnUsersPage) {
+                if(isOnUsersPage) {
                     showHomeFragment();
-                } else {
-                    // Normal back behavior
-                    setEnabled(false);
-                    getOnBackPressedDispatcher().onBackPressed();
+                    return;
                 }
+                if (doubleBackToExitPressedOnce) {
+                    finish();
+                    return;
+                }
+
+                doubleBackToExitPressedOnce = true;
+                Toast.makeText(MainActivity.this, "Press again to exit", Toast.LENGTH_SHORT).show();
+
+                handler.postDelayed(resetDoubleBackToExit, 2000);
             }
         });
 
@@ -75,6 +110,7 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
                 currentFragmentIndex = 4;
             }
 
+            updateBottomNavigationIcon(currentFragmentIndex);
             showFragment(fragments[currentFragmentIndex], false);
             return true;
         });
@@ -88,6 +124,20 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             }
             return gestureDetector.onTouchEvent(event);
         });
+    }
+
+    private void updateBottomNavigationIcon(int fragmentIndex) {
+        int[] itemIds = {R.id.homePage, R.id.activityPage, R.id.uploadPage, R.id.shopPage, R.id.profilePage};
+        for (int i = 0; i < itemIds.length; i++) {
+            int itemId = itemIds[i];
+            Drawable icon;
+            if (i == fragmentIndex) {
+                icon = AppCompatResources.getDrawable(this, selectedIcons.get(itemId));
+            } else {
+                icon = AppCompatResources.getDrawable(this, unselectedIcons.get(itemId));
+            }
+            binding.bottomNavigationView.getMenu().findItem(itemId).setIcon(icon);
+        }
     }
 
     /**
