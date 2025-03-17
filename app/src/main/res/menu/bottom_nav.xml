@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <item android:title="HomePage"
+        android:id="@+id/homePage"
+        android:icon="@drawable/home_48px"/>
+    <item android:title="ActivityPage"
+        android:id="@+id/activityPage"
+        android:icon="@drawable/search_48px"/>
+    <item android:title="UploadPage"
+        android:id="@+id/uploadPage"
+        android:icon="@drawable/add_48px"/>
+    <item android:title="ShopPage"
+        android:id="@+id/shopPage"
+        android:icon="@drawable/shopping_cart_48px"/>
+    <item android:title="ProfilePage"
+        android:id="@+id/profilePage"
+        android:icon="@drawable/person_48px"/>
+</menu>

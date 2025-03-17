@@ -91,7 +91,7 @@
                 android:id="@+id/favouriteButton"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
-                android:src="@drawable/ic_favorite"
+                android:src="@drawable/ic_bookmark"
                 android:layout_gravity="end"
                 android:gravity="end"
                 android:padding="2dp"
