@@ -3,9 +3,27 @@ package com.example.Wandr;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 
+/**
+ * Simple swipe gesture detector that follows the Instagram/TikTok style
+ * where swiping left/right navigates between screens
+ */
 public class SwipeGestureListener extends GestureDetector.SimpleOnGestureListener {
     private static final int SWIPE_THRESHOLD = 100;
     private static final int SWIPE_VELOCITY_THRESHOLD = 100;
+
+    private SwipeCallback callback;
+
+    /**
+     * Simple callback interface for swipe actions
+     */
+    public interface SwipeCallback {
+        void onSwipeLeft();
+        void onSwipeRight();
+    }
+
+    public SwipeGestureListener(SwipeCallback callback) {
+        this.callback = callback;
+    }
 
     @Override
     public boolean onDown(MotionEvent e) {
@@ -14,38 +32,29 @@ public class SwipeGestureListener extends GestureDetector.SimpleOnGestureListene
 
     @Override
     public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-        boolean result = false;
-        try {
-            float diffY = e2.getY() - e1.getY();
-            float diffX = e2.getX() - e1.getX();
-            if (Math.abs(diffX) > Math.abs(diffY)) {
-                if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
-                    if (diffX > 0) {
-                        onSwipeRight();
-                    } else {
-                        onSwipeLeft();
+        if (e1 == null || e2 == null) return false;
+
+        float diffX = e2.getX() - e1.getX();
+        float diffY = e2.getY() - e1.getY();
+
+        // Only detect horizontal swipes (ignore mostly vertical swipes)
+        if (Math.abs(diffX) > Math.abs(diffY)) {
+            if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
+                if (diffX > 0) {
+                    // Right swipe
+                    if (callback != null) {
+                        callback.onSwipeRight();
                     }
-                    result = true;
-                }
-            } else if (Math.abs(diffY) > SWIPE_THRESHOLD && Math.abs(velocityY) > SWIPE_VELOCITY_THRESHOLD) {
-                if (diffY > 0) {
-                    onSwipeBottom();
                 } else {
-                    onSwipeTop();
+                    // Left swipe
+                    if (callback != null) {
+                        callback.onSwipeLeft();
+                    }
                 }
-                result = true;
+                return true;
             }
-        } catch (Exception exception) {
-            exception.printStackTrace();
         }
-        return result;
+
+        return false;
     }
-
-    public void onSwipeRight() {}
-
-    public void onSwipeLeft() {}
-
-    public void onSwipeTop() {}
-
-    public void onSwipeBottom() {}
 }

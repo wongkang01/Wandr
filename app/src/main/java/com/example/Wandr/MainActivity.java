@@ -1,23 +1,27 @@
 package com.example.Wandr;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.example.Wandr.databinding.ActivityMainBinding;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
     ActivityMainBinding binding;
     private GestureDetector gestureDetector;
 
     private int currentFragmentIndex = 0;
+    private boolean isOnUsersPage = false;
 
     private final Fragment[] fragments = {
             new HomePageFragment(),
@@ -27,105 +31,135 @@ public class MainActivity extends AppCompatActivity {
             new ProfilePageFragment()
     };
 
+    private final Fragment usersPageFragment = new UsersPageFragment();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        replaceFragment(fragments[currentFragmentIndex], false, false);
 
+        gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
+        setupTouchListener();
+
+        showFragment(fragments[currentFragmentIndex], false);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (isOnUsersPage) {
+                    showHomeFragment();
+                } else {
+                    // Normal back behavior
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
+            }
+        });
+
+        // Bottom navigation setup
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
+            if (isOnUsersPage) {
+                showHomeFragment();
+            }
+
             if (item.getItemId() == R.id.homePage) {
                 currentFragmentIndex = 0;
-                replaceFragment(fragments[currentFragmentIndex], false, false);
             } else if (item.getItemId() == R.id.activityPage) {
                 currentFragmentIndex = 1;
-                replaceFragment(fragments[currentFragmentIndex], false, false);
             } else if (item.getItemId() == R.id.uploadPage) {
                 currentFragmentIndex = 2;
-                replaceFragment(fragments[currentFragmentIndex], false, false);
             } else if (item.getItemId() == R.id.shopPage) {
                 currentFragmentIndex = 3;
-                replaceFragment(fragments[currentFragmentIndex], false, false);
             } else if (item.getItemId() == R.id.profilePage) {
                 currentFragmentIndex = 4;
-                replaceFragment(fragments[currentFragmentIndex], false, false);
             }
+
+            showFragment(fragments[currentFragmentIndex], false);
             return true;
         });
+    }
 
-        // implements SwipeGestureListener
-        gestureDetector = new GestureDetector(this, new SwipeGestureListener() {
-            @Override
-            public void onSwipeLeft() {
-                if (currentFragmentIndex < fragments.length - 1) {
-                    currentFragmentIndex++;
-                    replaceFragment(fragments[currentFragmentIndex], true, true);  // Use animation for swipe
-                    // Update the icon at navbar
-                    updateBottomNavigation();
-                }
+    @SuppressLint("ClickableViewAccessibility")
+    private void setupTouchListener() {
+        binding.frameLayout.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                v.performClick();
             }
-
-            @Override
-            public void onSwipeRight() {
-                if (currentFragmentIndex > 0) {
-                    currentFragmentIndex--;
-                    replaceFragment(fragments[currentFragmentIndex], false, true);  // Use animation for swipe
-
-                    updateBottomNavigation();
-                }
-            }
-        });
-
-        // Set up touch listener for the frame layout to detect swipes
-        binding.frameLayout.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                // Only consume the event if the gesture detector handles it
-                boolean handled = gestureDetector.onTouchEvent(event);
-                return handled;
-            }
+            return gestureDetector.onTouchEvent(event);
         });
     }
 
-    private void updateBottomNavigation() {
-        int[] menuItems = {
-                R.id.homePage,
-                R.id.activityPage,
-                R.id.uploadPage,
-                R.id.shopPage,
-                R.id.profilePage
-        };
-
-        if (currentFragmentIndex >= 0 && currentFragmentIndex < menuItems.length) {
-            binding.bottomNavigationView.setSelectedItemId(menuItems[currentFragmentIndex]);
-        }
-    }
-
-    @Override
-    public boolean onTouchEvent(MotionEvent event) {
-        return gestureDetector.onTouchEvent(event) || super.onTouchEvent(event);
-    }
-
-    private void replaceFragment(Fragment fragment, boolean swipeRight, boolean animate) {
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+    /**
+     * Show a fragment with optional slide animation
+     */
+    private void showFragment(Fragment fragment, boolean animate) {
+        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
         if (animate) {
-            if (swipeRight) {
-                fragmentTransaction.setCustomAnimations(
+            if (isOnUsersPage) {
+                // Animation for returning from users page
+                transaction.setCustomAnimations(
                         R.anim.slide_in_right,
                         R.anim.slide_out_left
                 );
             } else {
-                fragmentTransaction.setCustomAnimations(
+                // Animation for going to users page
+                transaction.setCustomAnimations(
                         R.anim.slide_in_left,
                         R.anim.slide_out_right
                 );
             }
         }
 
-        fragmentTransaction.replace(R.id.frameLayout, fragment);
-        fragmentTransaction.commit();
+        transaction.replace(R.id.frameLayout, fragment);
+        transaction.commit();
+    }
+
+    /**
+     * Navigate to the users page
+     */
+    private void showUsersPage() {
+        if (!isOnUsersPage && currentFragmentIndex == 0) {
+            // Hide bottom navigation
+            binding.bottomNavigationView.setVisibility(View.GONE);
+            isOnUsersPage = true;
+
+            // Show users fragment with animation
+            showFragment(usersPageFragment, true);
+        }
+    }
+
+    /**
+     * Navigate back to the home fragment
+     */
+    private void showHomeFragment() {
+        if (isOnUsersPage) {
+            // Show bottom navigation
+            binding.bottomNavigationView.setVisibility(View.VISIBLE);
+            isOnUsersPage = false;
+            currentFragmentIndex = 0;
+
+            // Show home fragment with animation
+            showFragment(fragments[0], true);
+            binding.bottomNavigationView.setSelectedItemId(R.id.homePage);
+        }
+    }
+
+    // SwipeGestureListener.SwipeCallback implementation
+    @Override
+    public void onSwipeRight() {
+        // If on home page, show users page
+        if (isOnUsersPage) {
+            showHomeFragment();
+        }
+    }
+
+    @Override
+    public void onSwipeLeft() {
+        // If on users page, go back to home
+        if (currentFragmentIndex == 0 && !isOnUsersPage) {
+            showUsersPage();
+        }
     }
 }
