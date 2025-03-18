@@ -1,64 +1,33 @@
 package com.example.Wandr;
 
 import android.annotation.SuppressLint;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
 import android.widget.Toast;
-
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-
+import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.databinding.ActivityMainBinding;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
     ActivityMainBinding binding;
+    MainActivityBuilder builder = new MainActivityBuilder();
     private GestureDetector gestureDetector;
-
-    private int currentFragmentIndex = 0;
-    private boolean isOnUsersPage = false;
-    private boolean doubleBackToExitPressedOnce = false;
-    private final Runnable resetDoubleBackToExit = () -> doubleBackToExitPressedOnce = false;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-
-    private final Map<Integer, Integer> selectedIcons = new HashMap<Integer, Integer>() {{
-        put(R.id.homePage, R.drawable.home_48px_filled);
-        put(R.id.activityPage, R.drawable.search_48px_filled);
-        put(R.id.uploadPage, R.drawable.add_48px_filled);
-        put(R.id.shopPage, R.drawable.shopping_cart_48px_filled);
-        put(R.id.profilePage, R.drawable.person_48px_filled);
-    }};
-
-    private final Map<Integer, Integer> unselectedIcons = new HashMap<Integer, Integer>() {{
-        put(R.id.homePage, R.drawable.home_48px);
-        put(R.id.activityPage, R.drawable.search_48px);
-        put(R.id.uploadPage, R.drawable.add_48px);
-        put(R.id.shopPage, R.drawable.shopping_cart_48px);
-        put(R.id.profilePage, R.drawable.person_48px);
-    }};
-
-    private final Fragment[] fragments = {
-            new HomePageFragment(),
-            new ActivityPageFragment(),
-            new UploadPageFragment(),
-            new ShopPageFragment(),
-            new ProfilePageFragment()
-    };
-
-    private final Fragment usersPageFragment = new UsersPageFragment();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,56 +38,62 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
         setupTouchListener();
 
-        showFragment(fragments[currentFragmentIndex], false);
-        updateBottomNavigationIcon(currentFragmentIndex);
+
+
+        showFragment(builder.getFragments()[builder.getCurrentFragmentIndex()], false);
+        updateBottomNavigationIcon(builder.getCurrentFragmentIndex());
 
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if(isOnUsersPage) {
+                if(builder.isOnUsersPage()) {
                     showHomeFragment();
                     return;
                 }
-                if (doubleBackToExitPressedOnce) {
+                if (builder.isDoubleBackToExitPressedOnce()) {
                     finish();
                     return;
                 }
 
-                doubleBackToExitPressedOnce = true;
+                builder.setDoubleBackToExitPressedOnce(true);
                 Toast.makeText(MainActivity.this, "Press again to exit", Toast.LENGTH_SHORT).show();
 
-                handler.postDelayed(resetDoubleBackToExit, 2000);
+                builder.getHandler().postDelayed(builder.getResetDoubleBackToExit(), 2000);
             }
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0); // Only apply top padding
+            return insets;
         });
 
         // Bottom navigation setup
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
-            if (isOnUsersPage) {
+            if (builder.isOnUsersPage()) {
                 showHomeFragment();
             }
 
             if (item.getItemId() == R.id.homePage) {
-                currentFragmentIndex = 0;
+                builder.setCurrentFragmentIndex(0);
             } else if (item.getItemId() == R.id.activityPage) {
-                currentFragmentIndex = 1;
+                builder.setCurrentFragmentIndex(1);
             } else if (item.getItemId() == R.id.uploadPage) {
-                currentFragmentIndex = 2;
+                builder.setCurrentFragmentIndex(2);
             } else if (item.getItemId() == R.id.shopPage) {
-                currentFragmentIndex = 3;
+                builder.setCurrentFragmentIndex(3);
             } else if (item.getItemId() == R.id.profilePage) {
-                currentFragmentIndex = 4;
+                builder.setCurrentFragmentIndex(4);
             }
 
-            updateBottomNavigationIcon(currentFragmentIndex);
-            showFragment(fragments[currentFragmentIndex], false);
+            updateBottomNavigationIcon(builder.getCurrentFragmentIndex());
+            showFragment(builder.getFragments()[builder.getCurrentFragmentIndex()], false);
             return true;
         });
     }
 
-    @SuppressLint("ClickableViewAccessibility")
     private void setupTouchListener() {
-        binding.frameLayout.setOnTouchListener((v, event) -> {
+        binding.frameLayout.getRootView().setOnTouchListener((v, event) -> {
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 v.performClick();
             }
@@ -132,9 +107,9 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             int itemId = itemIds[i];
             Drawable icon;
             if (i == fragmentIndex) {
-                icon = AppCompatResources.getDrawable(this, selectedIcons.get(itemId));
+                icon = AppCompatResources.getDrawable(this, builder.getSelectedIcons().get(itemId));
             } else {
-                icon = AppCompatResources.getDrawable(this, unselectedIcons.get(itemId));
+                icon = AppCompatResources.getDrawable(this, builder.getUnselectedIcons().get(itemId));
             }
             binding.bottomNavigationView.getMenu().findItem(itemId).setIcon(icon);
         }
@@ -147,7 +122,7 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
         if (animate) {
-            if (isOnUsersPage) {
+            if (builder.isOnUsersPage()) {
                 // Animation for returning from users page
                 transaction.setCustomAnimations(
                         R.anim.slide_in_right,
@@ -170,13 +145,13 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      * Navigate to the users page
      */
     private void showUsersPage() {
-        if (!isOnUsersPage && currentFragmentIndex == 0) {
+        if (!builder.isOnUsersPage() && builder.getCurrentFragmentIndex() == 0) {
             // Hide bottom navigation
             binding.bottomNavigationView.setVisibility(View.GONE);
-            isOnUsersPage = true;
+            builder.setOnUsersPage(true);
 
             // Show users fragment with animation
-            showFragment(usersPageFragment, true);
+            showFragment(builder.getUsersPageFragment(), true);
         }
     }
 
@@ -184,14 +159,14 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      * Navigate back to the home fragment
      */
     private void showHomeFragment() {
-        if (isOnUsersPage) {
+        if (builder.isOnUsersPage()) {
             // Show bottom navigation
             binding.bottomNavigationView.setVisibility(View.VISIBLE);
-            isOnUsersPage = false;
-            currentFragmentIndex = 0;
+            builder.setOnUsersPage(false);
+            builder.setCurrentFragmentIndex(0);
 
             // Show home fragment with animation
-            showFragment(fragments[0], true);
+            showFragment(builder.getFragments()[0], true);
             binding.bottomNavigationView.setSelectedItemId(R.id.homePage);
         }
     }
@@ -200,7 +175,7 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     @Override
     public void onSwipeRight() {
         // If on home page, show users page
-        if (isOnUsersPage) {
+        if (builder.isOnUsersPage()) {
             showHomeFragment();
         }
     }
@@ -208,8 +183,16 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     @Override
     public void onSwipeLeft() {
         // If on users page, go back to home
-        if (currentFragmentIndex == 0 && !isOnUsersPage) {
+        if (builder.getCurrentFragmentIndex() == 0 && !builder.isOnUsersPage()) {
             showUsersPage();
         }
+    }
+
+
+    private boolean onTouch(View v, MotionEvent event) {
+        if (event.getAction() == MotionEvent.ACTION_UP) {
+            v.performClick();
+        }
+        return gestureDetector.onTouchEvent(event);
     }
 }
