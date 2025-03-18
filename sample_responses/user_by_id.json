@@ -1,0 +1,40 @@
+{
+    "data": [
+        {
+            "uuid": "550e8400-e29b-41d4-a716-446655440000",
+            "name": "John Doe",
+            "email": "johndoe@hotmail.com",
+            "stats": {
+                "followers": 100,
+                "following": 50,
+                "post": 20
+            },
+            "profile_picture": "https://cdn.travelapp.com/media/johndoe.jpg",
+            "bio": "Travel enthusiast, food lover, and adventure seeker.",
+            "activities": [
+                {
+                    "id": "activity_1",
+                    "title": "Visit the Eiffel Tower",
+                    "cover_photo": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+                },
+                {
+                    "id": "activity_2",
+                    "title": "Louvre Museum",
+                    "cover_photo": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+                }
+            ],
+            "itineraries": [
+                {
+                    "id": "itinerary_123",
+                    "title": "Trip to Paris",
+                    "cover_photo": "https://cdn.travelapp.com/media/paris_cover.jpg"
+                }
+            ],
+            "my_trip": {
+                "id": "itinerary_123",
+                "title": "Trip to Paris",
+                "cover_photo": "https://cdn.travelapp.com/media/paris_cover.jpg"
+            }
+        }
+    ]
+}
