@@ -1,15 +1,11 @@
-package com.example.Wandr.utils;
+package com.example.Wandr.Utils;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
-
-import com.example.Wandr.R;
 
 public class ActivityPageUIHelper {
 

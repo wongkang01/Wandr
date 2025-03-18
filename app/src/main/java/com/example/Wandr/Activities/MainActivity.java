@@ -1,11 +1,11 @@
-package com.example.Wandr;
+package com.example.Wandr.Activities;
 
-import android.annotation.SuppressLint;
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.GestureDetector;
@@ -13,14 +13,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
+import com.example.Wandr.R;
+import com.example.Wandr.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
@@ -153,6 +151,11 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             // Show users fragment with animation
             showFragment(builder.getUsersPageFragment(), true);
         }
+    }
+
+    private void showActivityPage() {
+        Intent intent = new Intent(this, ActActivity.class);
+        startActivity(intent);
     }
 
     /**

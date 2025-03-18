@@ -1,4 +1,4 @@
-package com.example.Wandr.model;
+package com.example.Wandr.Models;
 
 public class VideoModel {
     String title = "";

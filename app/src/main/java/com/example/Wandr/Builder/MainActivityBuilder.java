@@ -6,13 +6,13 @@ import android.view.GestureDetector;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.Wandr.ActivityPageFragment;
-import com.example.Wandr.HomePageFragment;
-import com.example.Wandr.ProfilePageFragment;
+import com.example.Wandr.Fragments.ActivityPageFragment;
+import com.example.Wandr.Fragments.HomePageFragment;
+import com.example.Wandr.Fragments.ProfilePageFragment;
 import com.example.Wandr.R;
-import com.example.Wandr.ShopPageFragment;
-import com.example.Wandr.UploadPageFragment;
-import com.example.Wandr.UsersPageFragment;
+import com.example.Wandr.Fragments.ShopPageFragment;
+import com.example.Wandr.Fragments.UploadPageFragment;
+import com.example.Wandr.Fragments.UsersPageFragment;
 
 import java.util.HashMap;
 import java.util.Map;

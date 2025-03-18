@@ -1,8 +1,8 @@
-package com.example.Wandr.model;
+package com.example.Wandr.Models;
 
 import java.util.List;
 
-public class ActivityModel {
+public class ActivityModel implements ItemInterface {
     private String id;
     private String title;
     private List<String> tags;
@@ -38,10 +38,6 @@ public class ActivityModel {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getTitle() {
         return title;
     }
@@ -70,6 +66,11 @@ public class ActivityModel {
         return location;
     }
 
+    @Override
+    public String getLocationLink() {
+        return "";
+    }
+
     public void setLocation(String location) {
         this.location = location;
     }
@@ -92,6 +93,11 @@ public class ActivityModel {
 
     public double getPrice() {
         return price;
+    }
+
+    @Override
+    public String getCoverPhoto() {
+        return "";
     }
 
     public void setPrice(double price) {
