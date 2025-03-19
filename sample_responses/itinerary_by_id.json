@@ -1,38 +1,72 @@
 {
-    "data": [
+  "_comment": "This is sample response for itinerary page. It contains details of a single itinerary.",
+  "data": [
+    {
+      "itinerary_id": "itinerary_123",
+      "title": "Trip to Paris",
+      "user": {
+        "username": "traveler123",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "thumbnail": "https://cdn.travelapp.com/media/paris_cover.jpg",
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "Explore the beauty of Paris over 5 days...",
+      "rating": 4.5,
+      "price_rage": "$$$",
+      "likes": 100,
+      "duration": 2,
+      "timeline": [
         {
-            "id": "itinerary_123",
-            "title": "Trip to Paris",
-            "user": {
-                "username": "traveler123",
-                "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_123",
+              "title": "Visit the Eiffel Tower",
+              "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
             },
-            "cover_photo": "https://cdn.travelapp.com/media/paris_cover.jpg",
-            "tags": [
-                "paris",
-                "france",
-                "europe"
-            ],
-            "description": "Explore the beauty of Paris over 5 days...",
-            "rating": 4.5,
-            "price_rage": "$$$",
-            "likes": 100,
-            "comments": [
-                {
-                    "user": {
-                        "username":"traveler345",
-                        "uuid":"550e8400-e29b-41d4-a716-446655440002"
-                    },
-                    "comment": "Great itinerary! I loved the Eiffel Tower."
-                },
-                {
-                    "user": {
-                        "username":"traveler678",
-                        "uuid":"550e8400-e29b-41d4-a716-446655440003"
-                    },
-                    "comment": "I would add a visit to the Palace of Versailles."
-                }
-            ]
+            {
+              "activity_id": "activity_456",
+              "title": "Louvre Museum",
+              "thumbnail": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_789",
+              "title": "Notre-Dame Cathedral",
+              "thumbnail": "https://cdn.travelapp.com/media/notre_dame.jpg"
+            },
+            {
+              "activity_id": "activity_012",
+              "title": "Montmartre",
+              "thumbnail": "https://cdn.travelapp.com/media/montmartre.jpg"
+            }
+          ]
         }
-    ]
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great itinerary! I loved the Eiffel Tower."
+        },
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "comment": "I would add a visit to the Palace of Versailles."
+        }
+      ]
+    }
+  ]
 }

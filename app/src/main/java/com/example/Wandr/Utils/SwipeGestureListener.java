@@ -11,7 +11,7 @@ public class SwipeGestureListener extends GestureDetector.SimpleOnGestureListene
     private static final int SWIPE_THRESHOLD = 100;
     private static final int SWIPE_VELOCITY_THRESHOLD = 100;
 
-    private SwipeCallback callback;
+    private final SwipeCallback callback;
 
     /**
      * Simple callback interface for swipe actions

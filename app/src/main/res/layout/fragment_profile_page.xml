@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/PrimaryPurple"
-    tools:context=".ProfilePageFragment">
+    tools:context=".Fragments.ProfilePageFragment">
 
     <!-- TODO: Update blank fragment layout -->
     <TextView
