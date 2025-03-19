@@ -3,9 +3,7 @@ package com.example.Wandr.Builder;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.GestureDetector;
-
 import androidx.fragment.app.Fragment;
-
 import com.example.Wandr.Fragments.ActivityPageFragment;
 import com.example.Wandr.Fragments.HomePageFragment;
 import com.example.Wandr.Fragments.ProfilePageFragment;
@@ -13,13 +11,11 @@ import com.example.Wandr.R;
 import com.example.Wandr.Fragments.ShopPageFragment;
 import com.example.Wandr.Fragments.UploadPageFragment;
 import com.example.Wandr.Fragments.UsersPageFragment;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class MainActivityBuilder {
     private int currentFragmentIndex;
-    private GestureDetector gestureDetector;
     private boolean isOnUsersPage;
     private boolean doubleBackToExitPressedOnce;
     private Runnable resetDoubleBackToExit;
@@ -101,10 +97,6 @@ public class MainActivityBuilder {
 
     public void setCurrentFragmentIndex(int currentFragmentIndex) {
         this.currentFragmentIndex = currentFragmentIndex;
-    }
-
-    public void setGestureDetector(GestureDetector gestureDetector) {
-        this.gestureDetector = gestureDetector;
     }
 
     public void setOnUsersPage(boolean onUsersPage) {

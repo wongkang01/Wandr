@@ -24,6 +24,8 @@ import com.example.Wandr.databinding.ActivityMainBinding;
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
     ActivityMainBinding binding;
+
+    // Builder Design Pattern
     MainActivityBuilder builder = new MainActivityBuilder();
     private GestureDetector gestureDetector;
 
@@ -36,19 +38,13 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
         setupTouchListener();
 
-
-
         showFragment(builder.getFragments()[builder.getCurrentFragmentIndex()], false);
         updateBottomNavigationIcon(builder.getCurrentFragmentIndex());
 
-
+        // Anonymous class for handling back button press using callback
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if(builder.isOnUsersPage()) {
-                    showHomeFragment();
-                    return;
-                }
                 if (builder.isDoubleBackToExitPressedOnce()) {
                     finish();
                     return;
@@ -60,18 +56,15 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
                 builder.getHandler().postDelayed(builder.getResetDoubleBackToExit(), 2000);
             }
         });
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0); // Only apply top padding
             return insets;
         });
 
-        // Bottom navigation setup
+        /* Set up bottom navigation */
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
-            if (builder.isOnUsersPage()) {
-                showHomeFragment();
-            }
-
             if (item.getItemId() == R.id.homePage) {
                 builder.setCurrentFragmentIndex(0);
             } else if (item.getItemId() == R.id.activityPage) {
@@ -90,6 +83,10 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         });
     }
 
+    /**
+     * Inner Class
+     * Setup touch listener
+     */
     private void setupTouchListener() {
         binding.frameLayout.getRootView().setOnTouchListener((v, event) -> {
             if (event.getAction() == MotionEvent.ACTION_UP) {
@@ -99,6 +96,11 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         });
     }
 
+    /**
+     * Inner Class
+     * Update the bottom navigation icon
+     * @param fragmentIndex
+     */
     private void updateBottomNavigationIcon(int fragmentIndex) {
         int[] itemIds = {R.id.homePage, R.id.activityPage, R.id.uploadPage, R.id.shopPage, R.id.profilePage};
         for (int i = 0; i < itemIds.length; i++) {
@@ -114,7 +116,10 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     }
 
     /**
-     * Show a fragment with optional slide animation
+     * Inner Class
+     * Show the fragment
+     * @param fragment
+     * @param animate
      */
     private void showFragment(Fragment fragment, boolean animate) {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
@@ -140,62 +145,24 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     }
 
     /**
-     * Navigate to the users page
+     * Inner Class
+     * Navigate to the activity page
      */
-    private void showUsersPage() {
-        if (!builder.isOnUsersPage() && builder.getCurrentFragmentIndex() == 0) {
-            // Hide bottom navigation
-            binding.bottomNavigationView.setVisibility(View.GONE);
-            builder.setOnUsersPage(true);
-
-            // Show users fragment with animation
-            showFragment(builder.getUsersPageFragment(), true);
-        }
-    }
-
     private void showActivityPage() {
         Intent intent = new Intent(this, ActActivity.class);
         startActivity(intent);
     }
 
-    /**
-     * Navigate back to the home fragment
-     */
-    private void showHomeFragment() {
-        if (builder.isOnUsersPage()) {
-            // Show bottom navigation
-            binding.bottomNavigationView.setVisibility(View.VISIBLE);
-            builder.setOnUsersPage(false);
-            builder.setCurrentFragmentIndex(0);
-
-            // Show home fragment with animation
-            showFragment(builder.getFragments()[0], true);
-            binding.bottomNavigationView.setSelectedItemId(R.id.homePage);
-        }
-    }
-
-    // SwipeGestureListener.SwipeCallback implementation
-    @Override
-    public void onSwipeRight() {
-        // If on home page, show users page
-        if (builder.isOnUsersPage()) {
-            showHomeFragment();
-        }
-    }
-
     @Override
     public void onSwipeLeft() {
         // If on users page, go back to home
-        if (builder.getCurrentFragmentIndex() == 0 && !builder.isOnUsersPage()) {
-            showUsersPage();
+        if (builder.getCurrentFragmentIndex() == 0) {
+            showActivityPage();
         }
     }
 
+    @Override
+    public void onSwipeRight() {
 
-    private boolean onTouch(View v, MotionEvent event) {
-        if (event.getAction() == MotionEvent.ACTION_UP) {
-            v.performClick();
-        }
-        return gestureDetector.onTouchEvent(event);
     }
 }

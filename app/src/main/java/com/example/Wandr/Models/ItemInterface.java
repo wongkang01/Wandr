@@ -1,20 +1,30 @@
 package com.example.Wandr.Models;
 
-import java.util.List;
+import java.util.ArrayList;
 
 interface ItemInterface {
     String getId();
+
     String getTitle();
 
-    void setTitle(String title);
-    List<String> getTags();
-    void setTags(List<String> tags);
-
     String getDescription();
-    String getLocation();
-    String getLocationLink();
-    double getRating();
+
+    ArrayList<String> getTags();
+
+    String getThumbnail();
+
     double getPrice();
-    String getCoverPhoto();
+
+    double getRating();
+
+    User getOwner();
+
+    class User {
+        public String username, uuid;
+        User(String username, String uuid) {
+            this.username = username;
+            this.uuid = uuid;
+        }
+    }
 
 }
