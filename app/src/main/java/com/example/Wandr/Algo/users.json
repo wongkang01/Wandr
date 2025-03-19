@@ -1,0 +1,37 @@
+{
+  "users": [
+    {
+      "user_id": "user1",
+      "username": "John Doe",
+      "total_points": 2500,
+      "tier_id": 2,
+      "last_login_date": "2024-03-20T15:30:00",
+      "last_points_decay_date": "2024-03-13T00:00:00",
+      "current_login_streak": 7,
+      "followers_count": 150,
+      "following_count": 120
+    },
+    {
+      "user_id": "user2",
+      "username": "Jane Smith",
+      "total_points": 7500,
+      "tier_id": 3,
+      "last_login_date": "2024-03-20T16:45:00",
+      "last_points_decay_date": "2024-03-13T00:00:00",
+      "current_login_streak": 15,
+      "followers_count": 300,
+      "following_count": 200
+    },
+    {
+      "user_id": "user3",
+      "username": "Mike Johnson",
+      "total_points": 25000,
+      "tier_id": 4,
+      "last_login_date": "2024-03-20T14:20:00",
+      "last_points_decay_date": "2024-03-13T00:00:00",
+      "current_login_streak": 45,
+      "followers_count": 1000,
+      "following_count": 500
+    }
+  ]
+} 

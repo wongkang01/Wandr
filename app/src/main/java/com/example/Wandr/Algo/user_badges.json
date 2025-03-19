@@ -1,0 +1,39 @@
+{
+  "user_badges": [
+    {
+      "user_id": "user1",
+      "badge_id": 1,
+      "earned_at": "2024-03-15T10:30:00"
+    },
+    {
+      "user_id": "user1",
+      "badge_id": 4,
+      "earned_at": "2024-03-18T15:45:00"
+    },
+    {
+      "user_id": "user2",
+      "badge_id": 1,
+      "earned_at": "2024-03-10T09:15:00"
+    },
+    {
+      "user_id": "user2",
+      "badge_id": 2,
+      "earned_at": "2024-03-19T16:20:00"
+    },
+    {
+      "user_id": "user3",
+      "badge_id": 1,
+      "earned_at": "2024-02-28T11:00:00"
+    },
+    {
+      "user_id": "user3",
+      "badge_id": 2,
+      "earned_at": "2024-03-15T14:30:00"
+    },
+    {
+      "user_id": "user3",
+      "badge_id": 3,
+      "earned_at": "2024-03-20T13:45:00"
+    }
+  ]
+} 
