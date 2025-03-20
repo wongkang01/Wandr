@@ -9,11 +9,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.Wandr.R;
 
-public class ActActivity extends AppCompatActivity {
+public class ActPageActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_act);
+        setContentView(R.layout.activity_act_page);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());

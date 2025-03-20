@@ -10,7 +10,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -149,7 +148,7 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      * Navigate to the activity page
      */
     private void showActivityPage() {
-        Intent intent = new Intent(this, ActActivity.class);
+        Intent intent = new Intent(this, ActPageActivity.class);
         startActivity(intent);
     }
 
