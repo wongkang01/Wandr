@@ -11,10 +11,10 @@ import com.example.Wandr.R;
 
 /**
  * A simple {@link Fragment} subclass.
- * Use the {@link ActivityPageFragment#newInstance} factory method to
+ * Use the {@link ExplorePageFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class ActivityPageFragment extends Fragment {
+public class ExplorePageFragment extends Fragment {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -25,7 +25,7 @@ public class ActivityPageFragment extends Fragment {
     private String mParam1;
     private String mParam2;
 
-    public ActivityPageFragment() {
+    public ExplorePageFragment() {
         // Required empty public constructor
     }
 
@@ -38,8 +38,8 @@ public class ActivityPageFragment extends Fragment {
      * @return A new instance of fragment ActivityFragment.
      */
     // TODO: Rename and change types and number of parameters
-    public static ActivityPageFragment newInstance(String param1, String param2) {
-        ActivityPageFragment fragment = new ActivityPageFragment();
+    public static ExplorePageFragment newInstance(String param1, String param2) {
+        ExplorePageFragment fragment = new ExplorePageFragment();
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
@@ -60,6 +60,6 @@ public class ActivityPageFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_activity_page, container, false);
+        return inflater.inflate(R.layout.fragment_explore_page, container, false);
     }
 }

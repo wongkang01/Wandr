@@ -2,9 +2,9 @@ package com.example.Wandr.Builder;
 
 import android.os.Handler;
 import android.os.Looper;
-import android.view.GestureDetector;
+
 import androidx.fragment.app.Fragment;
-import com.example.Wandr.Fragments.ActivityPageFragment;
+import com.example.Wandr.Fragments.ExplorePageFragment;
 import com.example.Wandr.Fragments.HomePageFragment;
 import com.example.Wandr.Fragments.ProfilePageFragment;
 import com.example.Wandr.R;
@@ -51,7 +51,7 @@ public class MainActivityBuilder {
         }};
         this.fragments = new Fragment[]{
                 new HomePageFragment(),
-                new ActivityPageFragment(),
+                new ExplorePageFragment(),
                 new UploadPageFragment(),
                 new ShopPageFragment(),
                 new ProfilePageFragment()
