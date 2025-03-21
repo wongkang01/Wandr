@@ -4,7 +4,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import android.widget.TextView;
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 
@@ -33,7 +36,11 @@ public class ExplorePageRV {
         @Override
         public MyHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
             View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.explore_rv_item, parent, false);
+=======
+            View view = LayoutInflater.from(ActivityHorizontalRV.this).inflate(R.layout.explore_rv_item, parent, false);
+>>>>>>> Stashed changes
 =======
             View view = LayoutInflater.from(ActivityHorizontalRV.this).inflate(R.layout.explore_rv_item, parent, false);
 >>>>>>> Stashed changes
