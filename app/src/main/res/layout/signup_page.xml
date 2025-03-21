@@ -134,7 +134,7 @@
             android:layout_height="wrap_content"
             android:text="CREATE ACCOUNT"
             android:textColor="@android:color/white"
-            android:background="@drawable/rounded_button_bg"
+            android:backgroundTint="@color/PrimaryBlue"
             android:layout_marginTop="8dp"
             android:padding="16dp"/>
 

@@ -52,7 +52,7 @@
         android:layout_height="wrap_content"
         android:text="LOG IN"
         android:textColor="@android:color/white"
-        android:background="@drawable/rounded_button_bg"
+        android:backgroundTint="@color/PrimaryBlue"
         android:layout_marginTop="40dp"
         android:padding="16dp"/>
 

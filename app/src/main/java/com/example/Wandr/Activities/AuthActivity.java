@@ -1,4 +1,4 @@
-package com.example.Wandr;
+package com.example.Wandr.Activities;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -7,6 +7,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.Wandr.R;
 
 public class AuthActivity extends AppCompatActivity {
 
@@ -30,7 +32,7 @@ public class AuthActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // Navigate back to LandingActivity
-                Intent intent = new Intent(AuthActivity.this, LandingActivity.class);
+                Intent intent = new Intent(AuthActivity.this, SignupActivity.class);
                 startActivity(intent);
                 finish(); // Close the AuthActivity
             }
@@ -43,7 +45,7 @@ public class AuthActivity extends AppCompatActivity {
                 String password = passwordField.getText().toString().trim();
 
                 if (!email.isEmpty() && !password.isEmpty()) {
-                    AuthManager.getInstance().login(email, password);
+//                    AuthManager.getInstance().login(email, password);
                     // Navigate to MainActivity
                     Intent intent = new Intent(AuthActivity.this, MainActivity.class);
                     startActivity(intent);

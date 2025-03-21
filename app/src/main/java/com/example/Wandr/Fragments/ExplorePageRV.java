@@ -1,5 +1,18 @@
 package com.example.Wandr.Fragments;
 
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.Wandr.R;
+
+import java.util.ArrayList;
+
 public class ExplorePageRV {
     RecyclerView rv;
     ArrayList<String> dataSource;
@@ -16,7 +29,7 @@ public class ExplorePageRV {
         @NonNull
         @Override
         public MyHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View view = LayoutInflater.from(ActivityHorizontalRV.this).inflate(R.layout.rv_item, parent, false);
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.explore_rv_item, parent, false);
             return new MyHolder(view);
         }
 

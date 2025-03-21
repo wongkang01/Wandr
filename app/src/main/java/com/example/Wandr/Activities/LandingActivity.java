@@ -1,12 +1,15 @@
-package com.example.Wandr;
+package com.example.Wandr.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.cardview.widget.CardView;
+
+import com.example.Wandr.R;
 
 public class LandingActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -57,7 +60,7 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
             startActivity(intent);
             overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.d("Error", "Error opening auth screen: " + e.getMessage());
             Toast.makeText(this, "Error opening auth screen: " + e.getMessage(),
                     Toast.LENGTH_LONG).show();
         }
