@@ -4,40 +4,35 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.R;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link ExplorePageFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import java.util.ArrayList;
+
 public class ExplorePageFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
 
-    // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+
+    // Add these fields
+    private RecyclerView recyclerView;
+    private ArrayList<String> dataSource;
+    private LinearLayoutManager linearLayoutManager;
+    private MyRvAdapter myRvAdapter;
 
     public ExplorePageFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment ActivityFragment.
-     */
-    // TODO: Rename and change types and number of parameters
     public static ExplorePageFragment newInstance(String param1, String param2) {
         ExplorePageFragment fragment = new ExplorePageFragment();
         Bundle args = new Bundle();
@@ -54,12 +49,66 @@ public class ExplorePageFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
+        // Initialize your data source
+        dataSource = new ArrayList<>();
+        dataSource.add("Paris");
+        dataSource.add("London");
+        dataSource.add("New York");
+        dataSource.add("Tokyo");
+        // Add more items as needed
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_explore_page, container, false);
+        View view = inflater.inflate(R.layout.explore_horizontal_rv, container, false);
+
+        // Initialize RecyclerView
+        recyclerView = view.findViewById(R.id.horizontalRv);
+        linearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
+        recyclerView.setLayoutManager(linearLayoutManager);
+
+        // Set up adapter
+        myRvAdapter = new MyRvAdapter(dataSource);
+        recyclerView.setAdapter(myRvAdapter);
+
+        return view;
+    }
+
+    // Implement the adapter class
+    class MyRvAdapter extends RecyclerView.Adapter<MyRvAdapter.MyHolder> {
+        ArrayList<String> data;
+
+        public MyRvAdapter(ArrayList<String> data) {
+            this.data = data;
+        }
+
+        @NonNull
+        @Override
+        public MyHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(getContext()).inflate(R.layout.explore_rv_item, parent, false);
+            return new MyHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull MyHolder holder, int position) {
+            holder.tvTitle.setText(data.get(position));
+        }
+
+        @Override
+        public int getItemCount() {
+            return data.size();
+        }
+
+        class MyHolder extends RecyclerView.ViewHolder {
+            TextView tvTitle;
+
+            public MyHolder(@NonNull View itemView) {
+                super(itemView);
+                tvTitle = itemView.findViewById(R.id.tvTitle);
+            }
+        }
     }
 }
