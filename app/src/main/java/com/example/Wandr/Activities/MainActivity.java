@@ -17,7 +17,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
-import com.example.Wandr.SwipeGestureListener;
+import com.example.Wandr.utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
@@ -149,6 +149,7 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      */
     private void showActivityPage() {
         Intent intent = new Intent(this, ActPageActivity.class);
+        intent.putExtra("activity_id", "activity_1"); // Add a default activity ID
         startActivity(intent);
     }
 
