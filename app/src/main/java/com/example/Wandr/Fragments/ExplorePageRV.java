@@ -3,7 +3,10 @@ package com.example.Wandr.Fragments;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+<<<<<<< Updated upstream
 import android.widget.TextView;
+=======
+>>>>>>> Stashed changes
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -29,7 +32,11 @@ public class ExplorePageRV {
         @NonNull
         @Override
         public MyHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+<<<<<<< Updated upstream
             View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.explore_rv_item, parent, false);
+=======
+            View view = LayoutInflater.from(ActivityHorizontalRV.this).inflate(R.layout.explore_rv_item, parent, false);
+>>>>>>> Stashed changes
             return new MyHolder(view);
         }
 
