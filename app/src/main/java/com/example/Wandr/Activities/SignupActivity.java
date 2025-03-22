@@ -2,16 +2,22 @@ package com.example.Wandr.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.example.Wandr.R;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 public class SignupActivity extends AppCompatActivity {
+
+    SharedPreferences mPreferences;
 
     private EditText firstNameField;
     private EditText lastNameField;
@@ -21,10 +27,15 @@ public class SignupActivity extends AppCompatActivity {
     private Button signUpButton;
     private TextView existingAccountTextView;
 
+    private FirebaseAuth mAuth;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.signup_page);
+
+        // Initialize Firebase Auth
+        mAuth = FirebaseAuth.getInstance();
 
         // Initialize views
         firstNameField = findViewById(R.id.firstNameField);
@@ -50,7 +61,6 @@ public class SignupActivity extends AppCompatActivity {
             public void onClick(View v) {
                 // Navigate to AuthActivity for login
                 Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
-                intent.putExtra("MODE", "LOGIN");
                 startActivity(intent);
                 finish();
             }
@@ -97,24 +107,38 @@ public class SignupActivity extends AppCompatActivity {
     }
 
     private void createAccount() {
+        String email = emailField.getText().toString().trim();
+        String password = passwordField.getText().toString().trim();
+
+        mAuth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        // Sign in success, update UI with the signed-in user's information
+                        FirebaseUser user = mAuth.getCurrentUser();
+
+                        SharedPreferences.Editor preferencesEditor = mPreferences.edit();
+                        preferencesEditor.putString("firstName", firstNameField.getText().toString());
+                        preferencesEditor.putString("lastName", lastNameField.getText().toString());
+                        preferencesEditor.putString("email", user.getEmail());
+                        preferencesEditor.putString("uid", user.getUid());
+                        preferencesEditor.apply();
+                        Toast.makeText(SignupActivity.this, "Account created successfully!", Toast.LENGTH_LONG).show();
+                    } else {
+                        // If sign in fails, display a message to the user.
+                        Toast.makeText(SignupActivity.this, "Authentication failed.",
+                                Toast.LENGTH_SHORT).show();
+
+                        Log.e("SignupActivity", "createUserWithEmail:failure", task.getException());
+
+                    }
+                });
+
         // Display success message
-        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_LONG).show();
 
         // Navigate to login screen
         Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
-        intent.putExtra("MODE", "LOGIN");
         startActivity(intent);
         finish();
-    }
-
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-        // Add slide animation if you have the animations defined
-        try {
-            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-        } catch (Exception e) {
-            // Fallback if animations aren't defined
-        }
     }
 }
