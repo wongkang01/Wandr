@@ -6,8 +6,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
@@ -20,6 +22,7 @@ import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
 import com.example.Wandr.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
@@ -32,6 +35,16 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        String mSharedPrefFile = "com.example.Wandr";
+        SharedPreferences mSharedPreferences = getSharedPreferences(mSharedPrefFile, MODE_PRIVATE);
+        Log.d("MainActivity", mAuth.getUid() + "");
+        if(mAuth.getUid() == null) {
+            Intent intent = new Intent(this, LandingActivity.class);
+            startActivity(intent);
+            finish();
+        }
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
