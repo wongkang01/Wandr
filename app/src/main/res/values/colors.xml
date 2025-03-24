@@ -5,6 +5,7 @@
     <color name="SecondaryBlue">#B7DAFF</color>
     <color name="PrimaryYellow">#FEDE02</color>
     <color name="PrimaryPurple">#8B60FE</color>
+    <color name="PrimaryPurpleDark">#6B4CCE</color>
     <color name="PrimaryRed">#F06462</color>
     <color name="PrimaryGreen">#37B564</color>
     <color name="PrimaryText">#2A2B2F</color>
