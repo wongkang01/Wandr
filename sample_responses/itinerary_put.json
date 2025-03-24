@@ -1,21 +1,30 @@
 {
+    "_comment": "This is sample request body for updating an itinerary.",
     "user": {
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
     },
     "id": "itinerary_123",
-    "timeline": [
+    "title (optional)": "Trip to Paris",
+    "description (optional)": "Explore the beauty of Paris over 5 days...",
+    "tags (optional)": [
+        "paris",
+        "france",
+        "europe"
+    ],
+
+    "timeline (optional)": [
         {
-            "day": 3,
+            "day": 2,
             "activities": [
                 {
-                    "id": "activity_1",
-                    "title": "Visit the Eiffel Tower"
+                    "id": "activity_1"
                 },
                 {
-                    "id": "activity_2",
-                    "title": "Louvre Museum"
+                    "id": "activity_2"
                 }
             ]
         }
-    ]
+    ],
+    "status (optional)": 2,
+    "cover_photo (optional)": "https://cdn.travelapp.com/media/paris_cover.jpg"
 }

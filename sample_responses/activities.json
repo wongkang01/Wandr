@@ -1,8 +1,13 @@
 {
+    "_comment": "This is sample response for explore page. It contains list of activities.",
     "data": [
         {
-            "id": "activity_1",
+            "activity_id": "activity_1",
             "title": "Visit the Eiffel Tower",
+            "user": {
+                "username": "traveler123",
+                "uuid": "550e8400-e29b-41d4-a716-446655440000"
+            },
             "tags": [
                 "paris",
                 "france",
@@ -13,11 +18,15 @@
             "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
             "rating": 4.8,
             "price": 25.0,
-            "cover_photo": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+            "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
         },
         {
-            "id": "activity_2",
+            "activity_id": "activity_2",
             "title": "Louvre Museum",
+            "user": {
+                "username": "traveler234",
+                "uuid": "550e8400-e29b-41d4-a716-446655440001"
+            },
             "tags": [
                 "paris",
                 "france",
@@ -28,11 +37,15 @@
             "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
             "rating": 4.7,
             "price": 20.0,
-            "cover_photo": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+            "thumbnail": "https://cdn.travelapp.com/media/louvre_museum.jpg"
         },
         {
-            "id": "activity_3",
+            "activity_id": "activity_3",
             "title": "Notre-Dame Cathedral",
+            "user": {
+                "username": "traveler345",
+                "uuid": "550e8400-e29b-41d4-a716-446655440002"
+            },
             "tags": [
                 "paris",
                 "france",
@@ -43,7 +56,7 @@
             "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
             "rating": 4.6,
             "price": 15.0,
-            "cover_photo": "https://cdn.travelapp.com"
+            "thumbnail": "https://cdn.travelapp.com"
         }
     ]
 }

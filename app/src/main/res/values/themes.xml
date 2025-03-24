@@ -36,6 +36,14 @@
         <item name="android:textColor">@color/White</item>
     </style>
 
+    <style name="PopupMenuStyle" parent="Widget.MaterialComponents.PopupMenu">
+        <item name="android:textColor">@color/PrimaryBlue</item>
+        <item name="android:itemBackground">?attr/selectableItemBackground</item>
+        <item name="android:popupBackground">@color/White</item>
+        <item name="android:divider">@color/SecondaryBlue</item>
+        <item name="android:dividerHeight">1dp</item>
+    </style>
+
     <style name="ThemeOverlay.Wandr.FullscreenContainer" parent="">
         <item name="fullscreenBackgroundColor">@color/light_blue_600</item>
         <item name="fullscreenTextColor">@color/light_blue_A200</item>
