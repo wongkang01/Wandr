@@ -2,11 +2,15 @@ package com.example.Wandr.Builder;
 
 import android.os.Handler;
 import android.os.Looper;
-
+import android.view.GestureDetector;
 import androidx.fragment.app.Fragment;
+import com.example.Wandr.Fragments.ActivityPageFragment;
+import com.example.Wandr.Fragments.HomePageFragment;
 import com.example.Wandr.Fragments.ProfilePageFragment;
 import com.example.Wandr.R;
-import com.example.Wandr.Fragments.*;
+import com.example.Wandr.Fragments.ShopPageFragment;
+import com.example.Wandr.Fragments.UploadPageFragment;
+import com.example.Wandr.Fragments.UsersPageFragment;
 import java.util.HashMap;
 import java.util.Map;
 
