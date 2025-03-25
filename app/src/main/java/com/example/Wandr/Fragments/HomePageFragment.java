@@ -2,6 +2,7 @@ package com.example.Wandr.Fragments;
 
 import static android.content.Context.MODE_PRIVATE;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
@@ -13,6 +14,7 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.Wandr.Activities.LandingActivity;
 import com.example.Wandr.R;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -91,6 +93,9 @@ public class HomePageFragment extends Fragment {
                 SharedPreferences.Editor editor = mSharedPref.edit();
                 editor.clear();
                 editor.apply();
+                Intent i = new Intent(getActivity(), LandingActivity.class);
+                startActivity(i);
+                getActivity().finish();
                 Log.d("HomePageFragment", "User has logged out");
             }
         });

@@ -43,10 +43,12 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
             // Open SignUpActivity for Google signup
             Intent intent = new Intent(LandingActivity.this, SignupActivity.class);
             startActivity(intent);
+            finish();
         } else if (viewId == R.id.signupButton) {
             // Email sign up
             Intent intent = new Intent(LandingActivity.this, SignupActivity.class);
             startActivity(intent);
+            finish();
         } else if (viewId == R.id.loginTextButton) {
             // Login
             openAuthScreen("LOGIN");
@@ -58,6 +60,7 @@ public class LandingActivity extends AppCompatActivity implements View.OnClickLi
             Intent intent = new Intent(LandingActivity.this, AuthActivity.class);
             intent.putExtra("MODE", mode);
             startActivity(intent);
+            finish();
             overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         } catch (Exception e) {
             Log.d("Error", "Error opening auth screen: " + e.getMessage());
