@@ -1,0 +1,28 @@
+{
+    "user": {
+        "uuid": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "traveler123"
+    },
+    "title": "Trip to Paris",
+    "tags (optional)": [
+        "paris",
+        "france",
+        "europe"
+    ],
+    "description": "Explore the beauty of Paris over 5 days...",
+    "timeline (optional)": [
+        {
+            "day": 1,
+            "activities": [
+                {
+                    "activity_id": "activity_123"
+                },
+                {
+                    "activity_id": "activity_456"
+                }
+            ]
+        }
+    ],
+    "status": 1,
+    "cover_photo (optional)": "https://cdn.travelapp.com/media/paris_cover.jpg"
+}

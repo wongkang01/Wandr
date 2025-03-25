@@ -12,7 +12,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -20,7 +19,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
-import com.example.Wandr.SwipeGestureListener;
+import com.example.Wandr.utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -162,7 +161,8 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      * Navigate to the activity page
      */
     private void showActivityPage() {
-        Intent intent = new Intent(this, ActActivity.class);
+        Intent intent = new Intent(this, ActPageActivity.class);
+        intent.putExtra("activity_id", "activity_1"); // Add a default activity ID
         startActivity(intent);
     }
 

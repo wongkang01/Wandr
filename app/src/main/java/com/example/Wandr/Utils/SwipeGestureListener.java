@@ -1,4 +1,4 @@
-package com.example.Wandr;
+package com.example.Wandr.utils;
 
 import android.view.GestureDetector;
 import android.view.MotionEvent;
