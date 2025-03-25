@@ -69,7 +69,7 @@ public class ActPageActivity extends AppCompatActivity {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
             return insets;
         });
 
@@ -93,6 +93,7 @@ public class ActPageActivity extends AppCompatActivity {
     private void initViews() {
         activityImage = findViewById(R.id.activity_image);
         userAvatar = findViewById(R.id.user_avatar);
+        userAvatar.setImageResource(R.drawable.person_48px);
         tvLocation = findViewById(R.id.tv_location);
         tagsContainer = findViewById(R.id.tags_container);
         //for ratings bar
