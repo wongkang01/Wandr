@@ -7,6 +7,7 @@ public class Product implements Serializable {
     private String name;
     private String description;
     private double price;
+    private String currency;
     private String imageUrl;
     private String category;
     private boolean isFeatured;
@@ -16,11 +17,12 @@ public class Product implements Serializable {
         // Required empty constructor for Firebase
     }
 
-    public Product(String id, String name, String description, double price, String imageUrl, String category, boolean isFeatured, double rating) {
+    public Product(String id, String name, String description, double price, String currency, String imageUrl, String category, boolean isFeatured, double rating) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.price = price;
+        this.currency = currency;
         this.imageUrl = imageUrl;
         this.category = category;
         this.isFeatured = isFeatured;
@@ -60,6 +62,14 @@ public class Product implements Serializable {
         this.price = price;
     }
 
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
     public String getImageUrl() {
         return imageUrl;
     }
@@ -90,5 +100,12 @@ public class Product implements Serializable {
 
     public void setRating(double rating) {
         this.rating = rating;
+    }
+
+    public double getPriceInCurrency(String targetCurrency) {
+        if (currency == null || currency.equals(targetCurrency)) {
+            return price;
+        }
+        return com.example.Wandr.Utils.CurrencyConverter.convert(price, currency, targetCurrency);
     }
 } 

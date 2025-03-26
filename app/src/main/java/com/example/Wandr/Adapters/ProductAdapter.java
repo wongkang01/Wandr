@@ -19,6 +19,7 @@ import java.util.List;
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
     private List<Product> products;
     private OnProductClickListener listener;
+    private String selectedCurrency = "USD";
 
     public interface OnProductClickListener {
         void onProductClick(Product product);
@@ -53,6 +54,10 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         notifyDataSetChanged();
     }
 
+    public void setSelectedCurrency(String currency) {
+        this.selectedCurrency = currency;
+    }
+
     class ProductViewHolder extends RecyclerView.ViewHolder {
         private ImageView productImage;
         private TextView productName;
@@ -69,7 +74,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
 
         public void bind(Product product) {
             productName.setText(product.getName());
-            productPrice.setText(String.format("$%.2f", product.getPrice()));
+            
+            // Convert and display price in selected currency
+            double convertedPrice = product.getPriceInCurrency(selectedCurrency);
+            String currencySymbol = getCurrencySymbol(selectedCurrency);
+            productPrice.setText(String.format("%s%.2f", currencySymbol, convertedPrice));
+            
             productRating.setText(String.format("%.1f/5", product.getRating()));
 
             Glide.with(itemView.getContext())
@@ -83,6 +93,21 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
                     listener.onProductClick(product);
                 }
             });
+        }
+
+        private String getCurrencySymbol(String currency) {
+            switch (currency) {
+                case "USD": return "$";
+                case "EUR": return "€";
+                case "GBP": return "£";
+                case "JPY": return "¥";
+                case "AUD": return "A$";
+                case "CAD": return "C$";
+                case "CHF": return "Fr";
+                case "CNY": return "¥";
+                case "INR": return "₹";
+                default: return currency + " ";
+            }
         }
     }
 } 
