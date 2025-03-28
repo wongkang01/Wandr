@@ -1,114 +1,128 @@
 package com.example.Wandr.Fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.Adapters.CountrySectionsAdapter;
+import com.example.Wandr.Adapters.DestinationsAdapter;
+import com.example.Wandr.Models.CountrySection;
+import com.example.Wandr.Models.Destination;
 import com.example.Wandr.R;
 
 import java.util.ArrayList;
+import java.util.List;
 
-public class ExplorePageFragment extends Fragment {
-
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    private String mParam1;
-    private String mParam2;
-
-    // Add these fields
-    private RecyclerView recyclerView;
-    private ArrayList<String> dataSource;
-    private LinearLayoutManager linearLayoutManager;
-    private MyRvAdapter myRvAdapter;
+public class ExplorePageFragment extends Fragment implements DestinationsAdapter.OnDestinationClickListener {
+    private RecyclerView rvCountrySections;
+    private CountrySectionsAdapter countrySectionsAdapter;
+    private List<CountrySection> countrySections;
 
     public ExplorePageFragment() {
         // Required empty public constructor
     }
 
-    public static ExplorePageFragment newInstance(String param1, String param2) {
-        ExplorePageFragment fragment = new ExplorePageFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-
-        // Initialize your data source
-        dataSource = new ArrayList<>();
-        dataSource.add("Paris");
-        dataSource.add("London");
-        dataSource.add("New York");
-        dataSource.add("Tokyo");
-        // Add more items as needed
+        initializeData();
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.explore_horizontal_rv, container, false);
-
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+                           Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
+        
         // Initialize RecyclerView
-        recyclerView = view.findViewById(R.id.horizontalRv);
-        linearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
-        recyclerView.setLayoutManager(linearLayoutManager);
-
+        rvCountrySections = view.findViewById(R.id.rvCountrySections);
+        rvCountrySections.setLayoutManager(new LinearLayoutManager(getContext()));
+        
         // Set up adapter
-        myRvAdapter = new MyRvAdapter(dataSource);
-        recyclerView.setAdapter(myRvAdapter);
+        countrySectionsAdapter = new CountrySectionsAdapter(getContext(), countrySections, this);
+        rvCountrySections.setAdapter(countrySectionsAdapter);
 
         return view;
     }
 
-    // Implement the adapter class
-    class MyRvAdapter extends RecyclerView.Adapter<MyRvAdapter.MyHolder> {
-        ArrayList<String> data;
+    private void initializeData() {
+        countrySections = new ArrayList<>();
 
-        public MyRvAdapter(ArrayList<String> data) {
-            this.data = data;
-        }
+        // Thailand section
+        CountrySection thailand = new CountrySection("Thailand");
+        thailand.addDestination(new Destination(
+            "Suanphung Highland",
+            "Beautiful highland area with scenic views",
+            4.7,
+            3,
+            "",
+            "Joshua"
+        ));
+        thailand.addDestination(new Destination(
+            "Hin Khao Ngu Park",
+            "Natural park with stunning rock formations",
+            4.7,
+            3,
+            "",
+            "Joshua"
+        ));
+        countrySections.add(thailand);
 
-        @NonNull
-        @Override
-        public MyHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View view = LayoutInflater.from(getContext()).inflate(R.layout.explore_rv_item, parent, false);
-            return new MyHolder(view);
-        }
+        // Italy section
+        CountrySection italy = new CountrySection("Italy");
+        italy.addDestination(new Destination(
+            "Colosseum",
+            "Ancient amphitheater in Rome",
+            4.7,
+            3,
+            "",
+            "Joshua"
+        ));
+        italy.addDestination(new Destination(
+            "Savoca Church",
+            "Historic church with beautiful architecture",
+            4.7,
+            3,
+            "",
+            "Joshua"
+        ));
+        italy.addDestination(new Destination(
+            "Taormina",
+            "Scenic coastal town in Sicily",
+            4.7,
+            3,
+            "",
+            "Joshua"
+        ));
+        countrySections.add(italy);
 
-        @Override
-        public void onBindViewHolder(@NonNull MyHolder holder, int position) {
-            holder.tvTitle.setText(data.get(position));
-        }
+        // Japan section
+        CountrySection japan = new CountrySection("Japan");
+        japan.addDestination(new Destination(
+            "Mount Fuji",
+            "Iconic mountain and cultural symbol",
+            4.8,
+            2,
+            "",
+            "Joshua"
+        ));
+        countrySections.add(japan);
+    }
 
-        @Override
-        public int getItemCount() {
-            return data.size();
-        }
-
-        class MyHolder extends RecyclerView.ViewHolder {
-            TextView tvTitle;
-
-            public MyHolder(@NonNull View itemView) {
-                super(itemView);
-                tvTitle = itemView.findViewById(R.id.tvTitle);
-            }
-        }
+    @Override
+    public void onDestinationClick(Destination destination) {
+        Intent intent = new Intent(getContext(), Destination.class);
+        intent.putExtra("destination_name", destination.getName());
+        intent.putExtra("destination_description", destination.getDescription());
+        intent.putExtra("destination_rating", destination.getRating());
+        intent.putExtra("destination_price_level", destination.getPriceLevel());
+        intent.putExtra("destination_author", destination.getAuthorName());
+        startActivity(intent);
     }
 }
