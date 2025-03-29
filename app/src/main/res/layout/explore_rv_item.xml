@@ -54,6 +54,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawableStart="@android:drawable/btn_star"
+                    android:drawableTint="@color/PrimaryYellow"
                     android:drawablePadding="4dp"
                     android:gravity="center_vertical"
                     android:textSize="14sp" />
@@ -64,6 +65,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:textSize="14sp"
+                    android:textColor="@color/PrimaryGreen"
                     android:textStyle="bold" />
 
                 <Space
