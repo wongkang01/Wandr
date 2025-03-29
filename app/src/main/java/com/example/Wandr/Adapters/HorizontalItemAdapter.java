@@ -1,6 +1,7 @@
 package com.example.Wandr.Adapters;
 
 import android.content.Context;
+import android.os.AsyncTask;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,75 +11,38 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
 
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.List;
 
-public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAdapter.ItemViewHolder> {
+public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAdapter.DestinationViewHolder> {
 
-    private List<ActivityItem> items;
     private Context context;
-    private OnItemClickListener listener;
+    private List<ActivityItem> items;
+    private OnItemClickListener itemClickListener;
 
-    public interface OnItemClickListener {
-        void onItemClick(ActivityItem item);
-    }
-
-    public HorizontalItemAdapter(Context context, List<ActivityItem> items, OnItemClickListener listener) {
+    public HorizontalItemAdapter(Context context, List<ActivityItem> items, OnItemClickListener itemClickListener) {
         this.context = context;
         this.items = items;
-        this.listener = listener;
+        this.itemClickListener = itemClickListener;
     }
 
     @NonNull
     @Override
-    public ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public DestinationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.explore_rv_item, parent, false);
-        return new ItemViewHolder(view);
+        return new DestinationViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ItemViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull DestinationViewHolder holder, int position) {
         ActivityItem item = items.get(position);
-        
-        // Set title
-        holder.tvTitle.setText(item.getTitle());
-        
-        // Set description
-        holder.tvDescription.setText(item.getDescription());
-        
-        // Set rating
-        holder.tvRating.setText(String.format("%.1f", item.getRating()));
-        
-        // Set price
-        String priceText = getPriceString(item.getPrice());
-        holder.tvPrice.setText(priceText);
-        
-        // Set author
-        holder.tvAuthor.setText("By " + item.getUsername());
-        
-        // Set image placeholder
-        // In a real app, use an image loading library like Glide or Picasso:
-        // Glide.with(context).load(item.getThumbnail()).placeholder(R.drawable.placeholder).into(holder.ivDestination);
-        holder.ivDestination.setImageResource(R.drawable.ic_launcher_background); // Use placeholder
-        
-        // Set click listener
-        holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onItemClick(item);
-            }
-        });
-    }
-
-    private String getPriceString(double price) {
-        if (price < 20) {
-            return "$";
-        } else if (price < 50) {
-            return "$$";
-        } else {
-            return "$$$";
-        }
+        holder.bind(item);
     }
 
     @Override
@@ -86,7 +50,7 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
         return items.size();
     }
 
-    static class ItemViewHolder extends RecyclerView.ViewHolder {
+    class DestinationViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
         TextView tvRating;
@@ -94,7 +58,7 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
         TextView tvAuthor;
         ImageView ivDestination;
 
-        public ItemViewHolder(@NonNull View itemView) {
+        public DestinationViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
@@ -103,5 +67,56 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
             ivDestination = itemView.findViewById(R.id.ivDestination);
         }
+
+        void bind(ActivityItem item) {
+            tvTitle.setText(item.getTitle());
+            tvDescription.setText(item.getDescription());
+            tvRating.setText(String.format("%.1f", item.getRating()));
+            tvPrice.setText(String.format("$%.2f", item.getPrice()));
+            tvAuthor.setText(item.getUsername());
+
+            // Check if the URL is valid and points to an image
+            new CheckImageUrlTask(ivDestination).execute(item.getThumbnail());
+        }
+    }
+
+    private static class CheckImageUrlTask extends AsyncTask<String, Void, Boolean> {
+        private ImageView imageView;
+        private String imageUrl;
+
+        public CheckImageUrlTask(ImageView imageView) {
+            this.imageView = imageView;
+        }
+
+        @Override
+        protected Boolean doInBackground(String... urls) {
+            imageUrl = urls[0];
+            try {
+                HttpURLConnection connection = (HttpURLConnection) new URL(imageUrl).openConnection();
+                connection.setRequestMethod("HEAD");
+                connection.connect();
+                String contentType = connection.getContentType();
+                return contentType.startsWith("image/");
+            } catch (IOException e) {
+                return false;
+            }
+        }
+
+        @Override
+        protected void onPostExecute(Boolean isValidImage) {
+            if (isValidImage) {
+                // Load image using Glide
+                Glide.with(imageView.getContext())
+                        .load(imageUrl)
+                        .into(imageView);
+            } else {
+                // Handle the case where the URL is not a valid image
+                imageView.setImageDrawable(null); // or any default image
+            }
+        }
+    }
+
+    public interface OnItemClickListener {
+        void onItemClick(ActivityItem item);
     }
 }
