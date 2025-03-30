@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -19,6 +20,8 @@ import com.example.Wandr.Adapters.HorizontalItemAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.R;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.ChipGroup;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -29,8 +32,10 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener {
     private RecyclerView rvSections;
@@ -38,6 +43,8 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     private List<ExploreSection> sections;
     private List<ExploreSection> allSections;
     private EditText searchEditText;
+    private ChipGroup chipGroup;
+    private MaterialButton selectedButton;
 
     public ExplorePageFragment() {
         // Required empty public constructor
@@ -79,10 +86,59 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             }
         });
 
+        // Initialize ChipGroup for filter tags
+        chipGroup = view.findViewById(R.id.chipGroup);
+
         // Load data from JSON
         loadDataFromJson();
 
+        // Dynamically add buttons based on tags
+        LinearLayout tagsLinearLayout = view.findViewById(R.id.tagsLinearLayout);
+        addTagButtons(tagsLinearLayout);
+
         return view;
+    }
+
+    private void addTagButtons(LinearLayout tagsLinearLayout) {
+        Set<String> tags = getAllTags(); // Method to get all unique tags
+        for (String tag : tags) {
+            MaterialButton button = new MaterialButton(getContext());
+            button.setText(tag);
+            button.setCornerRadius(32); // Make the buttons rounder
+            button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+            button.setLayoutParams(new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            ));
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) button.getLayoutParams();
+            params.setMargins(8, 0, 8, 0); // Add margin between the buttons
+            button.setLayoutParams(params);
+            button.setPadding(16, 8, 16, 8); // Make the buttons shorter
+            button.setOnClickListener(v -> {
+                if (selectedButton != null) {
+                    selectedButton.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                }
+                if (selectedButton == button) {
+                    selectedButton = null;
+                    filterByTag("");
+                } else {
+                    button.setBackgroundColor(getResources().getColor(R.color.PrimaryBlue));
+                    selectedButton = button;
+                    filterByTag(tag);
+                }
+            });
+            tagsLinearLayout.addView(button);
+        }
+    }
+
+    private Set<String> getAllTags() {
+        Set<String> tags = new HashSet<>();
+        for (ExploreSection section : allSections) {
+            for (ActivityItem item : section.getItems()) {
+                tags.addAll(item.getTags());
+            }
+        }
+        return tags;
     }
 
     private void loadDataFromJson() {
@@ -101,11 +157,11 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             is.read(buffer);
             is.close();
             json = new String(buffer, StandardCharsets.UTF_8);
-            return json;
         } catch (IOException ex) {
             ex.printStackTrace();
             return null;
         }
+        return json;
     }
 
     private void parseJSON(String jsonString) {
@@ -116,75 +172,30 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             // Store all activity items
             List<ActivityItem> allActivities = new ArrayList<>();
 
-            // Create a map for continent-based sections
-            Map<String, List<ActivityItem>> continentMap = new HashMap<>();
-
             // Process each activity
             for (int i = 0; i < dataArray.length(); i++) {
-                JSONObject activityObj = dataArray.getJSONObject(i);
-
-                // Create ActivityItem
-                String id = activityObj.getString("activity_id");
-                String title = activityObj.getString("title");
-                String description = activityObj.getString("description");
-                double rating = activityObj.getDouble("rating");
-                double price = activityObj.getDouble("price");
-                String location = activityObj.getString("location");
-                String thumbnail = activityObj.optString("thumbnail", "");
-
-                // Get username
-                String username = "Unknown";
-                if (activityObj.has("user")) {
-                    JSONObject userObj = activityObj.getJSONObject("user");
-                    username = userObj.getString("username");
+                JSONObject activityObject = dataArray.getJSONObject(i);
+                String id = activityObject.getString("activity_id");
+                String title = activityObject.getString("title");
+                String description = activityObject.getString("description");
+                double rating = activityObject.getDouble("rating");
+                double price = activityObject.getDouble("price");
+                String username = activityObject.getJSONObject("user").getString("username");
+                String thumbnail = activityObject.getString("thumbnail");
+                String location = activityObject.getString("location");
+                List<String> tags = new ArrayList<>();
+                JSONArray tagsArray = activityObject.getJSONArray("tags");
+                for (int j = 0; j < tagsArray.length(); j++) {
+                    tags.add(tagsArray.getString(j));
                 }
 
-                ActivityItem item = new ActivityItem(id, title, description, rating,
-                        price, username, thumbnail, location);
-                allActivities.add(item);
-
-                // Group by continent tags
-                if (activityObj.has("tags")) {
-                    JSONArray tags = activityObj.getJSONArray("tags");
-
-                    for (int j = 0; j < tags.length(); j++) {
-                        String tag = tags.getString(j);
-
-                        // Only consider continental tags
-                        if (tag.equalsIgnoreCase("europe") ||
-                                tag.equalsIgnoreCase("asia") ||
-                                tag.equalsIgnoreCase("africa") ||
-                                tag.equalsIgnoreCase("north america") ||
-                                tag.equalsIgnoreCase("south america") ||
-                                tag.equalsIgnoreCase("australia") ||
-                                tag.equalsIgnoreCase("antarctica")) {
-
-                            // Capitalize tag for display
-                            String formattedTag = tag.substring(0, 1).toUpperCase() + tag.substring(1);
-
-                            // Create section list if it doesn't exist
-                            if (!continentMap.containsKey(formattedTag)) {
-                                continentMap.put(formattedTag, new ArrayList<>());
-                            }
-
-                            // Add the item to this continent's list
-                            continentMap.get(formattedTag).add(item);
-                        }
-                    }
-                }
+                ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, tags);
+                allActivities.add(activityItem);
             }
 
-            // Create sections from continents
-            for (String continent : new String[]{"Asia", "Australia", "Europe", "North America", "South America", "Africa", "Antarctica"}) {
-                if (continentMap.containsKey(continent)) {
-                    ExploreSection section = new ExploreSection("Explore " + continent, continentMap.get(continent));
-                    sections.add(section);
-                    allSections.add(section);
-                }
-            }
-
-            // Add other sections based on price and rating
+            // Create sections from activities
             createPriceSections(allActivities);
+            createContinentSections(allActivities);
             createTopRatedSection(allActivities);
 
             // Notify adapter of data changes
@@ -192,6 +203,36 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         } catch (JSONException e) {
             e.printStackTrace();
+        }
+    }
+
+    private void createContinentSections(List<ActivityItem> allActivities) {
+        Map<String, List<ActivityItem>> continentMap = new HashMap<>();
+
+        for (ActivityItem activity : allActivities) {
+            for (String tag : activity.getTags()) {
+                switch (tag.toLowerCase()) {
+                    case "asia":
+                    case "europe":
+                    case "north america":
+                    case "south america":
+                    case "africa":
+                    case "oceania":
+                        if (!continentMap.containsKey(tag)) {
+                            continentMap.put(tag, new ArrayList<>());
+                        }
+                        continentMap.get(tag).add(activity);
+                        break;
+                }
+            }
+        }
+
+        for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
+            if (!entry.getValue().isEmpty()) {
+                ExploreSection section = new ExploreSection(entry.getKey(), entry.getValue());
+                sections.add(section);
+                allSections.add(section);
+            }
         }
     }
 
@@ -247,6 +288,26 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         }
     }
 
+    private void filterByTag(String tag) {
+        sections.clear();
+        if (tag.isEmpty()) {
+            sections.addAll(allSections);
+        } else {
+            for (ExploreSection section : allSections) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+                for (ActivityItem item : section.getItems()) {
+                    if (item.getTags().contains(tag.toLowerCase())) {
+                        filteredItems.add(item);
+                    }
+                }
+                if (!filteredItems.isEmpty()) {
+                    sections.add(new ExploreSection(section.getTitle(), filteredItems));
+                }
+            }
+        }
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
     private void filterSections(String query) {
         sections.clear();
         if (query.isEmpty()) {
@@ -255,8 +316,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             for (ExploreSection section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
                 for (ActivityItem item : section.getItems()) {
-                    if (item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
-                            item.getDescription().toLowerCase().contains(query.toLowerCase())) {
+                    if (item.getTitle().toLowerCase().contains(query.toLowerCase())) {
                         filteredItems.add(item);
                     }
                 }
@@ -272,15 +332,5 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     public void onItemClick(ActivityItem item) {
         // Handle item click
         Toast.makeText(getContext(), "Selected: " + item.getTitle(), Toast.LENGTH_SHORT).show();
-
-        // In a real app, you'd launch a details activity:
-        // Intent intent = new Intent(getContext(), ActivityDetailActivity.class);
-        // intent.putExtra("activity_id", item.getId());
-        // intent.putExtra("activity_title", item.getTitle());
-        // intent.putExtra("activity_description", item.getDescription());
-        // intent.putExtra("activity_rating", item.getRating());
-        // intent.putExtra("activity_price", item.getPrice());
-        // intent.putExtra("activity_thumbnail", item.getThumbnail());
-        // startActivity(intent);
     }
 }

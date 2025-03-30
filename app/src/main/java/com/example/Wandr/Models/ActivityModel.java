@@ -1,19 +1,22 @@
 package com.example.Wandr.Models;
 
-import java.util.ArrayList;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 
 public class ActivityModel implements ItemInterface {
     private String activity_id, title, description, location, location_link, thumbnail;
     private User owner;
-    private ArrayList<String> tags;
+    private List<String> tags;
     private double rating, price;
 
     // Constructor
-    public ActivityModel(User owner, String activity_id, String title, ArrayList<String> tags,
-                         String description, String location,
-                         String location_link, double rating,
-                         double price, String thumbnail) {
+    public ActivityModel(@NonNull User owner, @NonNull String activity_id, @NonNull String title, @NonNull List<String> tags,
+                         @NonNull String description, @NonNull String location,
+                         @Nullable String location_link, double rating,
+                         double price, @Nullable String thumbnail) {
         this.activity_id = activity_id;
         this.title = title;
         this.owner = owner;
@@ -48,7 +51,7 @@ public class ActivityModel implements ItemInterface {
 
     @Override
     public ArrayList<String> getTags() {
-        return tags;
+        return (ArrayList<String>) tags;
     }
 
     @Override

@@ -12,7 +12,7 @@
         <item name="colorOnSecondary">@color/PrimaryText</item>
 
         <!-- Background & Surface -->
-        <item name="android:windowBackground">@color/SecondaryBlue</item>
+        <item name="android:windowBackground">@color/White</item>
         <item name="colorSurface">@color/White</item>
 
         <!-- Text Colors -->

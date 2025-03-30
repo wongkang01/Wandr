@@ -1,7 +1,6 @@
 package com.example.Wandr.Adapters;
 
 import android.content.Context;
-import android.os.AsyncTask;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,13 +10,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
+import com.example.Wandr.Utils.ImageLoader;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.List;
 
 public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAdapter.DestinationViewHolder> {
@@ -75,44 +71,8 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
             tvPrice.setText(String.format("$%.2f", item.getPrice()));
             tvAuthor.setText(item.getUsername());
 
-            // Check if the URL is valid and points to an image
-            new CheckImageUrlTask(ivDestination).execute(item.getThumbnail());
-        }
-    }
-
-    private static class CheckImageUrlTask extends AsyncTask<String, Void, Boolean> {
-        private ImageView imageView;
-        private String imageUrl;
-
-        public CheckImageUrlTask(ImageView imageView) {
-            this.imageView = imageView;
-        }
-
-        @Override
-        protected Boolean doInBackground(String... urls) {
-            imageUrl = urls[0];
-            try {
-                HttpURLConnection connection = (HttpURLConnection) new URL(imageUrl).openConnection();
-                connection.setRequestMethod("HEAD");
-                connection.connect();
-                String contentType = connection.getContentType();
-                return contentType.startsWith("image/");
-            } catch (IOException e) {
-                return false;
-            }
-        }
-
-        @Override
-        protected void onPostExecute(Boolean isValidImage) {
-            if (isValidImage) {
-                // Load image using Glide
-                Glide.with(imageView.getContext())
-                        .load(imageUrl)
-                        .into(imageView);
-            } else {
-                // Handle the case where the URL is not a valid image
-                imageView.setImageDrawable(null); // or any default image
-            }
+            // Load image using ImageLoader utility
+            ImageLoader.loadImage(context, item.getThumbnail(), ivDestination);
         }
     }
 

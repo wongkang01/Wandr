@@ -1,5 +1,7 @@
 package com.example.Wandr.Models;
 
+import java.util.List;
+
 public class ActivityItem {
     private String id;
     private String title;
@@ -9,9 +11,10 @@ public class ActivityItem {
     private String username;
     private String thumbnail;
     private String location;
+    private List<String> tags;
 
-    public ActivityItem(String id, String title, String description, double rating, 
-                        double price, String username, String thumbnail, String location) {
+    public ActivityItem(String id, String title, String description, double rating,
+                        double price, String username, String thumbnail, String location, List<String> tags) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -20,6 +23,7 @@ public class ActivityItem {
         this.username = username;
         this.thumbnail = thumbnail;
         this.location = location;
+        this.tags = tags;
     }
 
     public String getId() {
@@ -52,5 +56,9 @@ public class ActivityItem {
 
     public String getLocation() {
         return location;
+    }
+
+    public List<String> getTags() {
+        return tags;
     }
 }
