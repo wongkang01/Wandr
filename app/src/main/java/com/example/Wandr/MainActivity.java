@@ -21,6 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
