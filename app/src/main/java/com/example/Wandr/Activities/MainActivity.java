@@ -152,7 +152,9 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             }
         }
 
-        transaction.replace(R.id.frameLayout, fragment);
+        // Use add instead of replace to maintain the back stack
+        transaction.add(R.id.frameLayout, fragment);
+        transaction.addToBackStack(null);
         transaction.commit();
     }
 
