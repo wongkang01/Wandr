@@ -4,13 +4,9 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.fragment.app.Fragment;
-import com.example.Wandr.Fragments.ExplorePageFragment;
-import com.example.Wandr.Fragments.HomePageFragment;
 import com.example.Wandr.Fragments.ProfilePageFragment;
 import com.example.Wandr.R;
-import com.example.Wandr.Fragments.ShopPageFragment;
-import com.example.Wandr.Fragments.UploadPageFragment;
-import com.example.Wandr.Fragments.UsersPageFragment;
+import com.example.Wandr.Fragments.*;
 import java.util.HashMap;
 import java.util.Map;
 
