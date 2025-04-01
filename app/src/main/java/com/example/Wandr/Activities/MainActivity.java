@@ -6,11 +6,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.View;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.content.res.AppCompatResources;
@@ -18,8 +19,9 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
-import com.example.Wandr.SwipeGestureListener;
+import com.example.Wandr.utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
 
@@ -32,6 +34,16 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        String mSharedPrefFile = "com.example.Wandr";
+        SharedPreferences mSharedPreferences = getSharedPreferences(mSharedPrefFile, MODE_PRIVATE);
+        Log.d("MainActivity", mAuth.getUid() + "");
+        if(mAuth.getUid() == null) {
+            Intent intent = new Intent(this, LandingActivity.class);
+            startActivity(intent);
+            finish();
+        }
+
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -149,7 +161,8 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
      * Navigate to the activity page
      */
     private void showActivityPage() {
-        Intent intent = new Intent(this, ActActivity.class);
+        Intent intent = new Intent(this, ActPageActivity.class);
+        intent.putExtra("activity_id", "activity_1"); // Add a default activity ID
         startActivity(intent);
     }
 

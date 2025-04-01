@@ -1,13 +1,24 @@
 package com.example.Wandr.Fragments;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.example.Wandr.Activities.LandingActivity;
 import com.example.Wandr.R;
+import com.google.firebase.auth.FirebaseAuth;
+
+import org.w3c.dom.Text;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -24,6 +35,7 @@ public class HomePageFragment extends Fragment {
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+    private FirebaseAuth mAuth;
 
     public HomePageFragment() {
         // Required empty public constructor
@@ -50,16 +62,44 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
+        //Initialize Firebase Auth
+        mAuth = FirebaseAuth.getInstance();
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home_page, container, false);
+        View view = inflater.inflate(R.layout.fragment_home_page, container, false);
+        TextView textView = view.findViewById(R.id.displayName);
+        String mSharedPrefFile = "com.example.Wandr";
+        SharedPreferences mSharedPref = getActivity().getSharedPreferences(mSharedPrefFile, MODE_PRIVATE);
+        String email = mSharedPref.getString("email", "No User is Logged In");
+
+        textView.setText(email);
+
+        Button logoutButton = view.findViewById(R.id.logoutButton);
+
+        logoutButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mAuth.signOut();
+                SharedPreferences.Editor editor = mSharedPref.edit();
+                editor.clear();
+                editor.apply();
+                Intent i = new Intent(getActivity(), LandingActivity.class);
+                startActivity(i);
+                getActivity().finish();
+                Log.d("HomePageFragment", "User has logged out");
+            }
+        });
+
+        return view;
     }
 }
