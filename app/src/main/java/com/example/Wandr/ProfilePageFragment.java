@@ -1,4 +1,4 @@
-package com.example.Wandr;
+package com.example.wandr;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

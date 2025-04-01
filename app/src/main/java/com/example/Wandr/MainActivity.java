@@ -6,6 +6,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.GestureDetector;
@@ -13,14 +15,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
+import com.example.Wandr.R;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
@@ -137,7 +137,9 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             }
         }
 
-        transaction.replace(R.id.frameLayout, fragment);
+        // Use add instead of replace to maintain the back stack
+        transaction.add(R.id.frameLayout, fragment);
+        transaction.addToBackStack(null);
         transaction.commit();
     }
 
