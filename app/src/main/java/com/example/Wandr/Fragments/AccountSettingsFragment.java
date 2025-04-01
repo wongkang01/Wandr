@@ -63,7 +63,7 @@ public class AccountSettingsFragment extends Fragment {
         // Set up back button click listener
         backButton.setOnClickListener(v -> {
             if (getActivity() != null) {
-                getActivity().onBackPressed();
+                getActivity().getSupportFragmentManager().popBackStack();
             }
         });
     }
@@ -85,13 +85,18 @@ public class AccountSettingsFragment extends Fragment {
             
             // Navigate back to profile page
             if (getActivity() != null) {
-                getActivity().onBackPressed();
+                getActivity().getSupportFragmentManager().popBackStack();
             }
         });
 
         changePasswordButton.setOnClickListener(v -> {
-            // TODO: Implement change password functionality
-            Toast.makeText(getContext(), "Change password clicked", Toast.LENGTH_SHORT).show();
+            if (getActivity() != null) {
+                getActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .add(R.id.frameLayout, new ChangePasswordFragment())
+                        .addToBackStack("change_password")
+                        .commit();
+            }
         });
 
         notificationSettingsButton.setOnClickListener(v -> {

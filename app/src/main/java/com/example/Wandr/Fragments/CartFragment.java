@@ -71,8 +71,8 @@ public class CartFragment extends Fragment implements CartManager.OnCartChangeLi
                 Toast.makeText(getContext(), "Your cart is empty", Toast.LENGTH_SHORT).show();
                 return;
             }
-            // TODO: Implement checkout functionality
-            Toast.makeText(getContext(), "Checkout functionality coming soon!", Toast.LENGTH_SHORT).show();
+            PaymentBottomSheetFragment paymentBottomSheet = new PaymentBottomSheetFragment();
+            paymentBottomSheet.show(getParentFragmentManager(), "payment_bottom_sheet");
         });
 
         // Update UI

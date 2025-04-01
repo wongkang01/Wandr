@@ -15,7 +15,7 @@ public class UsersPageFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.activity_act_page, container, false);
+        View view = inflater.inflate(R.layout.fragment_users_page, container, false);
 
         // Set up your UsersPage UI components here
 

@@ -20,5 +20,6 @@
     <color name="light_purple">#EFEAFD</color>
     <color name="textbox_color">#F3F7FF</color>
     <color name="black_overlay">#66000000</color>
+    <color name="LightBlue">#E3F2FD</color>
 
 </resources>

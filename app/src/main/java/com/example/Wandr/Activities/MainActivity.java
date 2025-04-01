@@ -19,7 +19,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.SwipeGestureListener;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 
