@@ -1,4 +1,3 @@
-<<<<<<<< HEAD:app/src/main/java/com/example/Wandr/Utils/SwipeGestureListener.java
 package com.example.Wandr.Utils;
 
 import android.view.GestureDetector;
@@ -59,6 +58,3 @@ public class SwipeGestureListener extends GestureDetector.SimpleOnGestureListene
         return false;
     }
 }
-========
- 
->>>>>>>> 60c8c3aeddd6979a9fc8ebd5976b5853df2b024f:app/src/main/java/com/example/Wandr/SwipeGestureListener.java
