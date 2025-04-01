@@ -1,4 +1,4 @@
-package com.example.Wandr;
+package com.example.wandr;
 
 public class ShopItem {
     private String title;
