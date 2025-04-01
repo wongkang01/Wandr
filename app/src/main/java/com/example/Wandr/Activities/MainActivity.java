@@ -17,7 +17,10 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.Builder.MainActivityBuilder;
+<<<<<<<< HEAD:app/src/main/java/com/example/Wandr/Activities/MainActivity.java
 import com.example.Wandr.R;
+========
+>>>>>>>> 60c8c3aeddd6979a9fc8ebd5976b5853df2b024f:app/src/main/java/com/example/Wandr/MainActivity.java
 import com.example.Wandr.Utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 
@@ -140,7 +143,9 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
             }
         }
 
-        transaction.replace(R.id.frameLayout, fragment);
+        // Use add instead of replace to maintain the back stack
+        transaction.add(R.id.frameLayout, fragment);
+        transaction.addToBackStack(null);
         transaction.commit();
     }
 
