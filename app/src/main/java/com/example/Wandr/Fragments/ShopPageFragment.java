@@ -387,39 +387,19 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
 
         // All products - grid layout with snap behavior
         allProductsAdapter = new ProductAdapter(this);
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(), 2);
-        allProductsRecyclerView.setLayoutManager(gridLayoutManager);
+
+        // Set up featured products RecyclerView
+        featuredProductsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
+        featuredProductsRecyclerView.setAdapter(featuredAdapter);
+        new PagerSnapHelper().attachToRecyclerView(featuredProductsRecyclerView);
+
+        // Set up all products RecyclerView
+        allProductsRecyclerView.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         allProductsRecyclerView.setAdapter(allProductsAdapter);
 
-        // Attach PagerSnapHelper for snapping behavior
-        PagerSnapHelper snapHelper = new PagerSnapHelper();
-        snapHelper.attachToRecyclerView(allProductsRecyclerView);
-
-        // Set the height of each item to match the screen height
-        allProductsRecyclerView.post(() -> {
-            int screenHeight = allProductsRecyclerView.getHeight();
-            ViewGroup.LayoutParams params = allProductsRecyclerView.getLayoutParams();
-            params.height = screenHeight;
-            allProductsRecyclerView.setLayoutParams(params);
-        });
-    }
-
-    private void setupFeaturedProductsRecyclerView() {
-        featuredProductsRecyclerView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
-        featuredAdapter = new ProductAdapter(this);
-        featuredProductsRecyclerView.setAdapter(featuredAdapter);
-
-        // Attach PagerSnapHelper for snapping behavior
-        PagerSnapHelper snapHelper = new PagerSnapHelper();
-        snapHelper.attachToRecyclerView(featuredProductsRecyclerView);
-
-        // Set the width of each item to match the screen width
-        featuredProductsRecyclerView.post(() -> {
-            int screenWidth = featuredProductsRecyclerView.getWidth();
-            ViewGroup.LayoutParams params = featuredProductsRecyclerView.getLayoutParams();
-            params.width = screenWidth;
-            featuredProductsRecyclerView.setLayoutParams(params);
-        });
+        // Set initial currency
+        featuredAdapter.setSelectedCurrency(selectedCurrency);
+        allProductsAdapter.setSelectedCurrency(selectedCurrency);
     }
 
     private void setupSearchBar() {
@@ -442,48 +422,48 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
         allProducts = new ArrayList<>();
         
         // Featured Products
-        allProducts.add(new Product("1", "Premium Wireless Headphones", "High-quality wireless headphones with noise cancellation", 199.99, "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=60", "Electronics", true, 4.8));
-        allProducts.add(new Product("2", "Smart Watch Pro", "Advanced smartwatch with health tracking", 299.99, "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&auto=format&fit=crop&q=60", "Electronics", true, 4.6));
-        allProducts.add(new Product("3", "Running Shoes", "Comfortable running shoes for professional athletes", 129.99, "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=60", "Sports", true, 4.7));
+        allProducts.add(new Product("1", "Premium Wireless Headphones", "High-quality wireless headphones with noise cancellation", 199.99, "USD", "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=60", "Electronics", true, 4.8));
+        allProducts.add(new Product("2", "Smart Watch Pro", "Advanced smartwatch with health tracking", 299.99, "USD", "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&auto=format&fit=crop&q=60", "Electronics", true, 4.6));
+        allProducts.add(new Product("3", "Running Shoes", "Comfortable running shoes for professional athletes", 129.99, "USD", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=60", "Sports", true, 4.7));
         
         // Regular Products
-        allProducts.add(new Product("4", "Classic T-Shirt", "Comfortable cotton t-shirt", 24.99, "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&auto=format&fit=crop&q=60", "Clothing", false, 4.2));
-        allProducts.add(new Product("5", "Programming Guide", "Comprehensive programming book", 49.99, "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&auto=format&fit=crop&q=60", "Books", false, 4.5));
-        allProducts.add(new Product("6", "Yoga Mat", "Premium non-slip yoga mat", 39.99, "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&auto=format&fit=crop&q=60", "Sports", false, 4.3));
-        allProducts.add(new Product("7", "Wireless Mouse", "Ergonomic wireless mouse", 29.99, "https://images.unsplash.com/photo-1527814050087-3793815479db?w=800&auto=format&fit=crop&q=60", "Electronics", false, 4.4));
-        allProducts.add(new Product("8", "Denim Jeans", "Classic fit denim jeans", 59.99, "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&auto=format&fit=crop&q=60", "Clothing", false, 4.1));
-        allProducts.add(new Product("9", "Novel Collection", "Best-selling novel series", 79.99, "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&auto=format&fit=crop&q=60", "Books", false, 4.6));
-        allProducts.add(new Product("10", "Basketball", "Professional basketball", 29.99, "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=800&auto=format&fit=crop&q=60", "Sports", false, 4.2));
+        allProducts.add(new Product("4", "Classic T-Shirt", "Comfortable cotton t-shirt", 24.99, "USD", "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&auto=format&fit=crop&q=60", "Clothing", false, 4.2));
+        allProducts.add(new Product("5", "Programming Guide", "Comprehensive programming book", 49.99, "USD", "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&auto=format&fit=crop&q=60", "Books", false, 4.5));
+        allProducts.add(new Product("6", "Yoga Mat", "Premium non-slip yoga mat", 39.99, "USD", "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&auto=format&fit=crop&q=60", "Sports", false, 4.3));
+        allProducts.add(new Product("7", "Wireless Mouse", "Ergonomic wireless mouse", 29.99, "USD", "https://images.unsplash.com/photo-1527814050087-3793815479db?w=800&auto=format&fit=crop&q=60", "Electronics", false, 4.4));
+        allProducts.add(new Product("8", "Denim Jeans", "Classic fit denim jeans", 59.99, "USD", "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&auto=format&fit=crop&q=60", "Clothing", false, 4.1));
+        allProducts.add(new Product("9", "Novel Collection", "Best-selling novel series", 79.99, "USD", "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&auto=format&fit=crop&q=60", "Books", false, 4.6));
+        allProducts.add(new Product("10", "Basketball", "Professional basketball", 29.99, "USD", "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=800&auto=format&fit=crop&q=60", "Sports", false, 4.2));
 
         // Adapters
-        allProducts.add(new Product("11", "Universal Power Adapter", "Compatible with multiple countries", 29.99, "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&auto=format&fit=crop&q=60", "Adapters", true, 4.7));
-        allProducts.add(new Product("12", "USB-C Fast Charger", "Quick charging adapter for modern devices", 39.99, "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.5));
-        allProducts.add(new Product("13", "Multi-Port Travel Adapter", "Multiple ports for simultaneous charging", 49.99, "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.6));
-        allProducts.add(new Product("14", "Compact Power Adapter", "Space-saving design for travel", 34.99, "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.4));
+        allProducts.add(new Product("11", "Universal Power Adapter", "Compatible with multiple countries", 29.99, "USD", "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&auto=format&fit=crop&q=60", "Adapters", true, 4.7));
+        allProducts.add(new Product("12", "USB-C Fast Charger", "Quick charging adapter for modern devices", 39.99, "USD", "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.5));
+        allProducts.add(new Product("13", "Multi-Port Travel Adapter", "Multiple ports for simultaneous charging", 49.99, "USD", "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.6));
+        allProducts.add(new Product("14", "Compact Power Adapter", "Space-saving design for travel", 34.99, "USD", "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&auto=format&fit=crop&q=60", "Adapters", false, 4.4));
 
         // eSIMs
-        allProducts.add(new Product("15", "Global eSIM 7 Days", "Unlimited data for 7 days", 29.99, "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", true, 4.8));
-        allProducts.add(new Product("16", "Europe eSIM 14 Days", "Unlimited data across Europe", 49.99, "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.7));
-        allProducts.add(new Product("17", "Asia eSIM 10 Days", "Unlimited data in major Asian countries", 39.99, "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.6));
-        allProducts.add(new Product("18", "Worldwide eSIM 30 Days", "Unlimited data for 30 days", 99.99, "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.9));
+        allProducts.add(new Product("15", "Global eSIM 7 Days", "Unlimited data for 7 days", 29.99, "USD", "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", true, 4.8));
+        allProducts.add(new Product("16", "Europe eSIM 14 Days", "Unlimited data across Europe", 49.99, "USD", "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.7));
+        allProducts.add(new Product("17", "Asia eSIM 10 Days", "Unlimited data in major Asian countries", 39.99, "USD", "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.6));
+        allProducts.add(new Product("18", "Worldwide eSIM 30 Days", "Unlimited data for 30 days", 99.99, "USD", "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=60", "eSIMs", false, 4.9));
 
         // Travel Insurance
-        allProducts.add(new Product("19", "Basic Travel Insurance", "Essential coverage for your trip", 29.99, "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", true, 4.6));
-        allProducts.add(new Product("20", "Premium Travel Insurance", "Comprehensive coverage with medical benefits", 59.99, "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.7));
-        allProducts.add(new Product("21", "Family Travel Insurance", "Coverage for the whole family", 89.99, "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.8));
-        allProducts.add(new Product("22", "Adventure Travel Insurance", "Coverage for extreme sports and activities", 79.99, "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.5));
+        allProducts.add(new Product("19", "Basic Travel Insurance", "Essential coverage for your trip", 29.99, "USD", "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", true, 4.6));
+        allProducts.add(new Product("20", "Premium Travel Insurance", "Comprehensive coverage with medical benefits", 59.99, "USD", "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.7));
+        allProducts.add(new Product("21", "Family Travel Insurance", "Coverage for the whole family", 89.99, "USD", "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.8));
+        allProducts.add(new Product("22", "Adventure Travel Insurance", "Coverage for extreme sports and activities", 79.99, "USD", "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=60", "Insurance", false, 4.5));
 
         // Hotel Bookings
-        allProducts.add(new Product("23", "Luxury Hotel Package", "5-star accommodation with breakfast", 299.99, "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop&q=60", "Hotels", true, 4.9));
-        allProducts.add(new Product("24", "Boutique Hotel Stay", "Unique boutique hotel experience", 199.99, "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.7));
-        allProducts.add(new Product("25", "Resort Package", "All-inclusive resort stay", 399.99, "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.8));
-        allProducts.add(new Product("26", "City Center Hotel", "Conveniently located city hotel", 149.99, "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.6));
+        allProducts.add(new Product("23", "Luxury Hotel Package", "5-star accommodation with breakfast", 299.99, "USD", "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&auto=format&fit=crop&q=60", "Hotels", true, 4.9));
+        allProducts.add(new Product("24", "Boutique Hotel Stay", "Unique boutique hotel experience", 199.99, "USD", "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.7));
+        allProducts.add(new Product("25", "Resort Package", "All-inclusive resort stay", 399.99, "USD", "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.8));
+        allProducts.add(new Product("26", "City Center Hotel", "Conveniently located city hotel", 149.99, "USD", "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&auto=format&fit=crop&q=60", "Hotels", false, 4.6));
 
         // Transport Bookings
-        allProducts.add(new Product("27", "Airport Transfer Service", "Private airport transfer", 49.99, "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", true, 4.7));
-        allProducts.add(new Product("28", "City Tour Package", "Guided city tour with transport", 79.99, "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.6));
-        allProducts.add(new Product("29", "Intercity Transfer", "Comfortable intercity travel", 89.99, "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.5));
-        allProducts.add(new Product("30", "Luxury Car Service", "Premium car with professional driver", 129.99, "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.8));
+        allProducts.add(new Product("27", "Airport Transfer Service", "Private airport transfer", 49.99, "USD", "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", true, 4.7));
+        allProducts.add(new Product("28", "City Tour Package", "Guided city tour with transport", 79.99, "USD", "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.6));
+        allProducts.add(new Product("29", "Intercity Transfer", "Comfortable intercity travel", 89.99, "USD", "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.5));
+        allProducts.add(new Product("30", "Luxury Car Service", "Premium car with professional driver", 129.99, "USD", "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&auto=format&fit=crop&q=60", "Transport", false, 4.8));
 
         // Update adapters with initial data
         updateProductLists();
