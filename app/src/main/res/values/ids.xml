@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Price Range IDs -->
+    <item name="priceUnder50" type="id"/>
+    <item name="price50to100" type="id"/>
+    <item name="price100to200" type="id"/>
+    <item name="priceOver200" type="id"/>
+    <item name="priceAny" type="id"/>
+
+    <!-- Rating IDs -->
+    <item name="rating4Plus" type="id"/>
+    <item name="rating3Plus" type="id"/>
+    <item name="rating2Plus" type="id"/>
+    <item name="ratingAny" type="id"/>
+
+    <!-- Sort Option IDs -->
+    <item name="sortPriceLowHigh" type="id"/>
+    <item name="sortPriceHighLow" type="id"/>
+    <item name="sortRatingHighLow" type="id"/>
+    <item name="sortRatingLowHigh" type="id"/>
+    <item name="sortNone" type="id"/>
+</resources> 

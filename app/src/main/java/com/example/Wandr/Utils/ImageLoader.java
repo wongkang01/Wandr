@@ -8,10 +8,21 @@ import com.example.Wandr.R;
 
 public class ImageLoader {
 
-    public static void loadImage(Context context, String imageUrl, ImageView imageView) {
+    public static void loadImage(Context context, String url, ImageView imageView) {
         Glide.with(context)
-                .load(imageUrl)
+                .load(url)
                 .placeholder(R.drawable.placeholder_image)
+                .error(R.drawable.error_image)
+                .centerCrop()
+                .into(imageView);
+    }
+
+    public static void loadImageWithThumbnail(Context context, String url, ImageView imageView) {
+        Glide.with(context)
+                .load(url)
+                .thumbnail(0.1f)
+                .placeholder(R.drawable.placeholder_image)
+                .error(R.drawable.error_image)
                 .centerCrop()
                 .into(imageView);
     }
