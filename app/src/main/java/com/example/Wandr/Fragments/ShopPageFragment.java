@@ -1,5 +1,6 @@
 package com.example.Wandr.Fragments;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,6 +18,7 @@ import android.widget.Toast;
 import android.widget.Spinner;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -45,6 +47,35 @@ import java.util.Arrays;
  * Use the {@link ShopPageFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
+class CurrencyAdapter extends ArrayAdapter<String> {
+    private int selectedPosition = 0;
+    private Context context;
+
+    public CurrencyAdapter(Context context, List<String> currencies) {
+        super(context, android.R.layout.simple_spinner_item, currencies);
+        setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        this.context = context;
+    }
+
+    public void setSelectedPosition(int position) {
+        this.selectedPosition = position;
+        notifyDataSetChanged();
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        View view = super.getView(position, convertView, parent);
+        TextView textView = (TextView) view;
+        // Set text color to blue and increase size
+        textView.setTextColor(context.getResources().getColor(R.color.PrimaryBlue));
+        textView.setTextSize(16);
+        textView.setTypeface(textView.getTypeface(), android.graphics.Typeface.BOLD);
+        // Remove the background highlight
+        view.setBackgroundResource(0);
+        return view;
+    }
+}
+
 public class ShopPageFragment extends Fragment implements ProductAdapter.OnProductClickListener, CartManager.OnCartChangeListener {
 
     // TODO: Rename parameter arguments, choose names that match
@@ -74,6 +105,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     private static final List<String> SUPPORTED_CURRENCIES = Arrays.asList(
         "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "INR"
     );
+    private CurrencyAdapter currencyAdapter;
 
     public ShopPageFragment() {
         // Required empty public constructor
@@ -523,24 +555,24 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     }
 
     private void setupCurrencySpinner() {
-        CurrencySpinnerAdapter adapter = new CurrencySpinnerAdapter(requireContext(), SUPPORTED_CURRENCIES);
-        currencySpinner.setAdapter(adapter);
-
-        // Set initial selection
+        currencyAdapter = new CurrencyAdapter(requireContext(), SUPPORTED_CURRENCIES);
+        currencySpinner.setAdapter(currencyAdapter);
+        
         int initialPosition = SUPPORTED_CURRENCIES.indexOf(selectedCurrency);
         if (initialPosition >= 0) {
             currencySpinner.setSelection(initialPosition);
+            currencyAdapter.setSelectedPosition(initialPosition);
         }
 
         currencySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String newCurrency = SUPPORTED_CURRENCIES.get(position);
-                if (!newCurrency.equals(selectedCurrency)) {
-                    selectedCurrency = newCurrency;
-                    CurrencyConverter.setBaseCurrency(selectedCurrency);
-                    updateProductLists();
+                String selectedCurrency = parent.getItemAtPosition(position).toString();
+                ShopPageFragment.this.selectedCurrency = selectedCurrency;
+                if (currencyAdapter != null) {
+                    currencyAdapter.setSelectedPosition(position);
                 }
+                updateProductLists();
             }
 
             @Override
