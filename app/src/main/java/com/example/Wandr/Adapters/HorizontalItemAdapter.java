@@ -10,9 +10,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
-import com.example.Wandr.Utils.ImageLoader;
 
 import java.util.List;
 
@@ -71,8 +71,10 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
             tvPrice.setText(String.format("$%.2f", item.getPrice()));
             tvAuthor.setText(item.getUsername());
 
-            // Load image using ImageLoader utility
-            ImageLoader.loadImage(context, item.getThumbnail(), ivDestination);
+            // Load image using Glide directly
+            Glide.with(context)
+                    .load(item.getThumbnail())
+                    .into(ivDestination);
         }
     }
 
