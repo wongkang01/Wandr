@@ -1,5 +1,6 @@
 package com.example.Wandr.Fragments;
 
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -8,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -21,6 +23,7 @@ import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -83,6 +86,9 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                 // No action needed
             }
         });
+
+        // Set up toggle button
+        setupToggleButton(view);
 
         // Load data from JSON
         loadDataFromJson();
@@ -327,6 +333,33 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             }
         }
         sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void setupToggleButton(View view) {
+        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
+        
+        toggleButton.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(requireContext(), v);
+            popup.getMenu().add("Activities");
+            popup.getMenu().add("Itineraries");
+            
+            popup.setOnMenuItemClickListener(item -> {
+                String selected = item.getTitle().toString();
+                toggleButton.setText(selected);
+                if (selected.equals("Itineraries")) {
+                    // Switch to ItineraryExplorePageFragment
+                    ItineraryExplorePageFragment itineraryFragment = new ItineraryExplorePageFragment();
+                    requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.frameLayout, itineraryFragment)
+                        .addToBackStack(null)
+                        .commit();
+                }
+                return true;
+            });
+            
+            popup.show();
+        });
     }
 
     @Override
