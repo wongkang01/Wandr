@@ -97,7 +97,6 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
                 navigationManager.navigate(createFragment(newItem.getIndex()), false);
                 navigationManager.updateBottomNavigationIcon(newItem.getIndex());
             }
-        startActivity(intent);
             return true;
         });
     }
