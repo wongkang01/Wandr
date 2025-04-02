@@ -21,7 +21,8 @@
 
         <!-- Status Bar & Navigation Bar -->
         <item name="android:statusBarColor">@color/White</item>
-        <item name="android:navigationBarColor">@color/White</item>
+        <item name="android:navigationBarColor">@color/PrimaryText</item>
+        <item name="android:windowLightNavigationBar">false</item>
 
         <!-- Error Color -->
         <item name="colorError">@color/PrimaryRed</item>

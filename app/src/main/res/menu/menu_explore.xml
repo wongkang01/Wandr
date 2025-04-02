@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/sort_group">
+        <item
+            android:id="@+id/sort_section"
+            android:title="Sort By">
+            <menu>
+                <item
+                    android:id="@+id/sort_rating_high"
+                    android:title="Rating: High to Low"/>
+                <item
+                    android:id="@+id/sort_rating_low"
+                    android:title="Rating: Low to High"/>
+                <item
+                    android:id="@+id/sort_price_high"
+                    android:title="Price: High to Low"/>
+                <item
+                    android:id="@+id/sort_price_low"
+                    android:title="Price: Low to High"/>
+            </menu>
+        </item>
+    </group>
+
+    <group android:id="@+id/filter_group">
+        <item
+            android:id="@+id/filter_section"
+            android:title="Filter By">
+            <menu>
+                <group android:id="@+id/price_filters">
+                    <item
+                        android:id="@+id/filter_price_budget"
+                        android:checkable="true"
+                        android:title="Budget ($0 - $50)"/>
+                    <item
+                        android:id="@+id/filter_price_mid"
+                        android:checkable="true"
+                        android:title="Mid-Range ($51 - $150)"/>
+                    <item
+                        android:id="@+id/filter_price_luxury"
+                        android:checkable="true"
+                        android:title="Luxury ($151+)"/>
+                </group>
+                <group android:id="@+id/rating_filters">
+                    <item
+                        android:id="@+id/filter_rating_high"
+                        android:checkable="true"
+                        android:title="High Rating (4.5+)"/>
+                    <item
+                        android:id="@+id/filter_rating_mid"
+                        android:checkable="true"
+                        android:title="Mid Rating (3.5-4.4)"/>
+                    <item
+                        android:id="@+id/filter_rating_low"
+                        android:checkable="true"
+                        android:title="Low Rating (&lt;3.5)"/>
+                </group>
+            </menu>
+        </item>
+    </group>
+
+    <item
+        android:id="@+id/clear_filters"
+        android:title="Clear All Filters"/>
+</menu> 

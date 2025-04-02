@@ -5,14 +5,17 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -46,6 +49,11 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     private List<ExploreSection> allSections;
     private EditText searchEditText;
     private MaterialButton selectedButton;
+    private Set<Integer> selectedFilters = new HashSet<>();
+    private PopupMenu currentPopupMenu;
+    private Set<String> selectedPriceFilters = new HashSet<>();
+    private Set<String> selectedRatingFilters = new HashSet<>();
+    private AlertDialog filterDialog;
 
     public ExplorePageFragment() {
         // Required empty public constructor
@@ -89,6 +97,9 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         // Set up toggle button
         setupToggleButton(view);
+
+        // Set up filter/sort button
+        setupFilterSortButton(view);
 
         // Load data from JSON
         loadDataFromJson();
@@ -360,6 +371,180 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             
             popup.show();
         });
+    }
+
+    private void setupFilterSortButton(View view) {
+        MaterialButton filterSortButton = view.findViewById(R.id.filterSortButton);
+        
+        filterSortButton.setOnClickListener(v -> {
+            PopupMenu popup = new PopupMenu(requireContext(), v);
+            popup.getMenuInflater().inflate(R.menu.menu_explore, popup.getMenu());
+            
+            // Set checked state for filter items based on current filters
+            for (String filter : selectedPriceFilters) {
+                MenuItem item = null;
+                switch (filter) {
+                    case "budget":
+                        item = popup.getMenu().findItem(R.id.filter_price_budget);
+                        break;
+                    case "mid":
+                        item = popup.getMenu().findItem(R.id.filter_price_mid);
+                        break;
+                    case "luxury":
+                        item = popup.getMenu().findItem(R.id.filter_price_luxury);
+                        break;
+                }
+                if (item != null) {
+                    item.setChecked(true);
+                }
+            }
+            
+            for (String filter : selectedRatingFilters) {
+                MenuItem item = null;
+                switch (filter) {
+                    case "high":
+                        item = popup.getMenu().findItem(R.id.filter_rating_high);
+                        break;
+                    case "mid":
+                        item = popup.getMenu().findItem(R.id.filter_rating_mid);
+                        break;
+                    case "low":
+                        item = popup.getMenu().findItem(R.id.filter_rating_low);
+                        break;
+                }
+                if (item != null) {
+                    item.setChecked(true);
+                }
+            }
+            
+            popup.setOnMenuItemClickListener(item -> {
+                int itemId = item.getItemId();
+                
+                if (itemId == R.id.sort_rating_high) {
+                    sortByRating(true);
+                } else if (itemId == R.id.sort_rating_low) {
+                    sortByRating(false);
+                } else if (itemId == R.id.sort_price_high) {
+                    sortByPrice(true);
+                } else if (itemId == R.id.sort_price_low) {
+                    sortByPrice(false);
+                } else if (itemId == R.id.filter_price_budget) {
+                    toggleFilter("budget", selectedPriceFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.filter_price_mid) {
+                    toggleFilter("mid", selectedPriceFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.filter_price_luxury) {
+                    toggleFilter("luxury", selectedPriceFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.filter_rating_high) {
+                    toggleFilter("high", selectedRatingFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.filter_rating_mid) {
+                    toggleFilter("mid", selectedRatingFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.filter_rating_low) {
+                    toggleFilter("low", selectedRatingFilters, item);
+                    applyFilters();
+                } else if (itemId == R.id.clear_filters) {
+                    clearAllFilters();
+                }
+                return true;
+            });
+            
+            popup.show();
+        });
+    }
+
+    private void toggleFilter(String filter, Set<String> filterSet, MenuItem item) {
+        if (item.isChecked()) {
+            filterSet.remove(filter);
+            item.setChecked(false);
+        } else {
+            filterSet.add(filter);
+            item.setChecked(true);
+        }
+    }
+
+    private void applyFilters() {
+        sections.clear();
+        for (ExploreSection section : allSections) {
+            List<ActivityItem> filteredItems = new ArrayList<>();
+            for (ActivityItem item : section.getItems()) {
+                boolean matchesPrice = selectedPriceFilters.isEmpty();
+                boolean matchesRating = selectedRatingFilters.isEmpty();
+
+                // Check price filters
+                if (!selectedPriceFilters.isEmpty()) {
+                    if (selectedPriceFilters.contains("budget") && item.getPrice() <= 50) {
+                        matchesPrice = true;
+                    }
+                    if (selectedPriceFilters.contains("mid") && item.getPrice() > 50 && item.getPrice() <= 150) {
+                        matchesPrice = true;
+                    }
+                    if (selectedPriceFilters.contains("luxury") && item.getPrice() > 150) {
+                        matchesPrice = true;
+                    }
+                }
+
+                // Check rating filters
+                if (!selectedRatingFilters.isEmpty()) {
+                    if (selectedRatingFilters.contains("high") && item.getRating() >= 4.5) {
+                        matchesRating = true;
+                    }
+                    if (selectedRatingFilters.contains("mid") && item.getRating() >= 3.5 && item.getRating() < 4.5) {
+                        matchesRating = true;
+                    }
+                    if (selectedRatingFilters.contains("low") && item.getRating() < 3.5) {
+                        matchesRating = true;
+                    }
+                }
+
+                if (matchesPrice && matchesRating) {
+                    filteredItems.add(item);
+                }
+            }
+            if (!filteredItems.isEmpty()) {
+                sections.add(new ExploreSection(section.getTitle(), filteredItems));
+            }
+        }
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void clearAllFilters() {
+        selectedPriceFilters.clear();
+        selectedRatingFilters.clear();
+        sections.clear();
+        sections.addAll(allSections);
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void sortByRating(boolean highToLow) {
+        for (ExploreSection section : sections) {
+            List<ActivityItem> items = section.getItems();
+            items.sort((a, b) -> {
+                if (highToLow) {
+                    return Double.compare(b.getRating(), a.getRating());
+                } else {
+                    return Double.compare(a.getRating(), b.getRating());
+                }
+            });
+        }
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void sortByPrice(boolean highToLow) {
+        for (ExploreSection section : sections) {
+            List<ActivityItem> items = section.getItems();
+            items.sort((a, b) -> {
+                if (highToLow) {
+                    return Double.compare(b.getPrice(), a.getPrice());
+                } else {
+                    return Double.compare(a.getPrice(), b.getPrice());
+                }
+            });
+        }
+        sectionsAdapter.notifyDataSetChanged();
     }
 
     @Override
