@@ -17,28 +17,22 @@
         app:boxCornerRadiusBottomEnd="16dp"
         app:boxStrokeColor="@color/PrimaryBlue"
         app:boxStrokeWidth="1dp"
-        app:boxBackgroundColor="@color/White">
+        app:boxBackgroundColor="@color/White"
+        app:startIconDrawable="@drawable/search_24px"
+        app:startIconTint="@color/SecondaryText"
+        app:endIconMode="clear_text">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/searchEditText"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:drawableStart="@drawable/search_48px"
-            android:drawablePadding="8dp"
             android:hint="Search activities"
             android:padding="12dp"
             android:textColor="@color/PrimaryText"
-            android:textColorHint="@color/SecondaryText" />
+            android:textColorHint="@color/SecondaryText"
+            android:inputType="text"
+            android:maxLines="1" />
     </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroup"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        app:singleSelection="true"
-        app:chipSpacing="8dp" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"

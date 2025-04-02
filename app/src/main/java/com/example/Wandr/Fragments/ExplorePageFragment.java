@@ -21,7 +21,6 @@ import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.ChipGroup;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -43,7 +42,6 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     private List<ExploreSection> sections;
     private List<ExploreSection> allSections;
     private EditText searchEditText;
-    private ChipGroup chipGroup;
     private MaterialButton selectedButton;
 
     public ExplorePageFragment() {
@@ -86,9 +84,6 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             }
         });
 
-        // Initialize ChipGroup for filter tags
-        chipGroup = view.findViewById(R.id.chipGroup);
-
         // Load data from JSON
         loadDataFromJson();
 
@@ -100,34 +95,40 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     }
 
     private void addTagButtons(LinearLayout tagsLinearLayout) {
-        Set<String> tags = getAllTags(); // Method to get all unique tags
+        Set<String> tags = getAllTags();
         for (String tag : tags) {
-            MaterialButton button = new MaterialButton(getContext());
+            // Inflate the custom layout
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, tagsLinearLayout, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+            
+            // Set the text
             button.setText(tag);
-            button.setCornerRadius(32); // Make the buttons rounder
-            button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-            button.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            ));
-            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) button.getLayoutParams();
-            params.setMargins(8, 0, 8, 0); // Add margin between the buttons
-            button.setLayoutParams(params);
-            button.setPadding(16, 8, 16, 8); // Make the buttons shorter
+            
+            // Set the click listener
             button.setOnClickListener(v -> {
                 if (selectedButton != null) {
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    // Reset the previously selected button
+                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
+                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
                 }
+                
                 if (selectedButton == button) {
+                    // Deselect the button
                     selectedButton = null;
                     filterByTag("");
                 } else {
-                    button.setBackgroundColor(getResources().getColor(R.color.PrimaryBlue));
+                    // Select the button
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
                     selectedButton = button;
                     filterByTag(tag);
                 }
             });
-            tagsLinearLayout.addView(button);
+            
+            // Add the button to the layout
+            tagsLinearLayout.addView(buttonView);
         }
     }
 
