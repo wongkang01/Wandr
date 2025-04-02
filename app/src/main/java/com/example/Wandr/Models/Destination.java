@@ -1,35 +1,79 @@
 package com.example.Wandr.Models;
 
+import java.util.List;
+
 public class Destination {
     private String name;
     private String description;
+    private String imageUrl;
+    private List<ActivityItem> activities;
     private double rating;
     private int priceLevel;
-    private String imageUrl;
-    private String authorName;
+    private User owner;
 
-    public Destination(String name, String description, double rating, int priceLevel, String imageUrl, String authorName) {
+    public Destination(String name, String description, String imageUrl, List<ActivityItem> activities, double rating, int priceLevel, User owner) {
         this.name = name;
         this.description = description;
+        this.imageUrl = imageUrl;
+        this.activities = activities;
         this.rating = rating;
         this.priceLevel = priceLevel;
-        this.imageUrl = imageUrl;
-        this.authorName = authorName;
+        this.owner = owner;
     }
 
-    // Getters
-    public String getName() { return name; }
-    public String getDescription() { return description; }
-    public double getRating() { return rating; }
-    public int getPriceLevel() { return priceLevel; }
-    public String getImageUrl() { return imageUrl; }
-    public String getAuthorName() { return authorName; }
+    public String getName() {
+        return name;
+    }
 
-    // Setters
-    public void setName(String name) { this.name = name; }
-    public void setDescription(String description) { this.description = description; }
-    public void setRating(double rating) { this.rating = rating; }
-    public void setPriceLevel(int priceLevel) { this.priceLevel = priceLevel; }
-    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
-    public void setAuthorName(String authorName) { this.authorName = authorName; }
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public List<ActivityItem> getActivities() {
+        return activities;
+    }
+
+    public void setActivities(List<ActivityItem> activities) {
+        this.activities = activities;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+
+    public void setRating(double rating) {
+        this.rating = rating;
+    }
+
+    public int getPriceLevel() {
+        return priceLevel;
+    }
+
+    public void setPriceLevel(int priceLevel) {
+        this.priceLevel = priceLevel;
+    }
+
+    public User getOwner() {
+        return owner;
+    }
+
+    public void setOwner(User owner) {
+        this.owner = owner;
+    }
 } 

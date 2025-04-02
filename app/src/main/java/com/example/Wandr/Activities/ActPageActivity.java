@@ -1,33 +1,39 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.Paint;
 import android.os.Bundle;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.Wandr.Adapters.CommentAdapter;
-import com.example.Wandr.Models.Comment;
-import java.util.ArrayList;
-import java.util.List;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
+import com.example.Wandr.Adapters.CommentAdapter;
+import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
+import com.example.Wandr.utils.SwipeGestureListener;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -36,112 +42,147 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
-public class ActPageActivity extends AppCompatActivity {
-
-    private ImageView activityImage;
-    private ImageView userAvatar;
+public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
+    private ImageView ivActivity;
+    private ImageView ivUserAvatar;
     private TextView tvLocation;
     private String locationLink;
-    private LinearLayout tagsContainer;
-    private RatingBar ratingBar;
+    private ChipGroup llTagsContainer;
     private ImageView[] stars = new ImageView[5];
-
-    private ImageView priceIcon1;
-    private ImageView priceIcon2;
-    private ImageView priceIcon3;
+    private ImageView[] priceIcons = new ImageView[3];
     private TextView tvDescription;
-    private ImageButton btnLike;
-    private ImageButton btnShare;
     private ImageButton btnBack;
+    private MaterialButton btnLikeBottom;
+    private MaterialButton btnShareBottom;
+    private View contentContainer;
 
-    private RecyclerView commentsRecyclerView;
+    private RecyclerView rvComments;
     private List<Comment> commentList = new ArrayList<>();
     private CommentAdapter commentAdapter;
     private String activityId;
 
     private boolean isLiked = false;
+    private GestureDetector gestureDetector;
+    private GestureDetector doubleTapDetector;
+    private static final int DOUBLE_TAP_TIMEOUT = 300;
+    private long lastTapTime = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_act_page);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
             v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        // Get activity ID from intent
         activityId = getIntent().getStringExtra("activity_id");
         if (activityId == null) {
-            // Fallback to activity_1 for testing
-            activityId = "activity_1";
+            Toast.makeText(this, "Invalid activity", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
 
-        // Initialize views
         initViews();
-
-        // Set up click listeners
         setupListeners();
-
-        // Load activity data
+        contentContainer.setVisibility(View.GONE);
         loadActivityData();
+
+        gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
+        View rootView = findViewById(R.id.clMain);
+        rootView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                v.performClick();
+            }
+            return gestureDetector.onTouchEvent(event);
+        });
+
+        doubleTapDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDoubleTap(MotionEvent e) {
+                toggleLike();
+                return true;
+            }
+        });
+
+        ivActivity.setOnTouchListener((v, event) -> {
+            doubleTapDetector.onTouchEvent(event);
+            return false;
+        });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+                overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+            }
+        });
+    }
+
+    @Override
+    public void onSwipeLeft() {
+        // Not needed for this implementation
+    }
+
+    @Override
+    public void onSwipeRight() {
+        finish();
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
     }
 
     private void initViews() {
-        activityImage = findViewById(R.id.activity_image);
-        userAvatar = findViewById(R.id.user_avatar);
-        userAvatar.setImageResource(R.drawable.person_48px);
-        tvLocation = findViewById(R.id.tv_location);
-        tagsContainer = findViewById(R.id.tags_container);
-        //for ratings bar
+        ivActivity = findViewById(R.id.ivActivity);
+        ivUserAvatar = findViewById(R.id.ivUserAvatar);
+        tvLocation = findViewById(R.id.tvLocation);
+        llTagsContainer = findViewById(R.id.llTagsContainer);
+        contentContainer = findViewById(R.id.contentContainer);
+        
         stars[0] = findViewById(R.id.star_1);
         stars[1] = findViewById(R.id.star_2);
         stars[2] = findViewById(R.id.star_3);
         stars[3] = findViewById(R.id.star_4);
         stars[4] = findViewById(R.id.star_5);
-        // for price bar
-        priceIcon1 = findViewById(R.id.price_icon_1);
-        priceIcon2 = findViewById(R.id.price_icon_2);
-        priceIcon3 = findViewById(R.id.price_icon_3);
 
-        tvDescription = findViewById(R.id.tv_description);
-        btnLike = findViewById(R.id.btn_like);
-        btnShare = findViewById(R.id.btn_share);
-        btnBack = findViewById(R.id.btn_back);
-        tvLocation = findViewById(R.id.tv_location);
+        priceIcons[0] = findViewById(R.id.price_icon_1);
+        priceIcons[1] = findViewById(R.id.price_icon_2);
+        priceIcons[2] = findViewById(R.id.price_icon_3);
 
-        commentsRecyclerView = findViewById(R.id.comments_recycler_view);
-        commentsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        commentsRecyclerView.setNestedScrollingEnabled(false);
+        tvDescription = findViewById(R.id.tvDescription);
+        btnBack = findViewById(R.id.btnBack);
+        btnLikeBottom = findViewById(R.id.btnLikeBottom);
+        btnShareBottom = findViewById(R.id.btnShareBottom);
+
+        rvComments = findViewById(R.id.rvComments);
+        rvComments.setLayoutManager(new LinearLayoutManager(this));
+        rvComments.setNestedScrollingEnabled(false);
         commentAdapter = new CommentAdapter(commentList);
-        commentsRecyclerView.setAdapter(commentAdapter);
+        rvComments.setAdapter(commentAdapter);
     }
 
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
 
-        btnLike.setOnClickListener(v -> {
-            isLiked = !isLiked;
-            btnLike.setImageResource(isLiked ?
-                    R.drawable.favorite_filled_24px : R.drawable.favoritel_24px);
-            // TODO: Send like status to server
-        });
+        View.OnClickListener likeClickListener = v -> toggleLike();
+        btnLikeBottom.setOnClickListener(likeClickListener);
 
-        btnShare.setOnClickListener(v -> {
+        View.OnClickListener shareClickListener = v -> {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this activity!");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, "I found this amazing activity on Wandr: " +
-                    tvLocation.getText());
+            String shareText = String.format("I found this amazing activity on Wandr: %s\n%s", 
+                tvLocation.getText(),
+                tvDescription.getText());
+            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
             startActivity(Intent.createChooser(shareIntent, "Share via"));
-        });
+        };
 
-        btnBack.setOnClickListener(v -> finish());
+        btnShareBottom.setOnClickListener(shareClickListener);
 
-        // Add location click listener
         tvLocation.setOnClickListener(v -> {
             if (locationLink != null && !locationLink.isEmpty()) {
                 try {
@@ -157,25 +198,28 @@ public class ActPageActivity extends AppCompatActivity {
 
     private void loadActivityData() {
         try {
-            // Load JSON data from assets (in a real app, this would come from an API)
             JSONObject activityData = loadActivityFromJson();
-
             if (activityData != null) {
                 displayActivityData(activityData);
+                contentContainer.setVisibility(View.VISIBLE);
             } else {
-                Toast.makeText(this, "Activity not found", Toast.LENGTH_SHORT).show();
-                finish();
+                showError("Activity not found");
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(this, "Error loading activity data", Toast.LENGTH_SHORT).show();
+            showError("Error loading activity data");
+        }
+    }
+
+    private void showError(String message) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        if (message.equals("Activity not found") || message.equals("Error loading activity data")) {
             finish();
         }
     }
 
     private JSONObject loadActivityFromJson() {
         try {
-            // In a real app, this would be an API call
             String jsonData = loadJSONFromAsset("sample_responses/activity_by_id.json");
             if (jsonData != null) {
                 JSONObject json = new JSONObject(jsonData);
@@ -212,156 +256,127 @@ public class ActPageActivity extends AppCompatActivity {
 
     private void displayActivityData(JSONObject activityData) {
         try {
-            // Set title
             String title = activityData.getString("title");
             setTitle(title);
 
-            // Set location
             String location = activityData.getString("location");
             tvLocation.setText(location);
-
-            // Store location link for click handler
             locationLink = activityData.getString("location_link");
 
-            // Make location text look clickable
-            tvLocation.setTextColor(ContextCompat.getColor(this, R.color.PrimaryText));
-//            tvLocation.setPaintFlags(tvLocation.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-
-
-            // Set description
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            // Set rating
             float rating = (float) activityData.getDouble("rating");
             displayRating(rating);
 
-            // Set price
             double price = activityData.getDouble("price");
             displayPrice(price);
 
-            // Load image from URL
             String thumbnail = activityData.getString("thumbnail");
-            loadImage(thumbnail, activityImage);
+            Glide.with(this)
+                .load(thumbnail)
+                .centerCrop()
+                .error(R.drawable.placeholder_image)
+                .listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        Toast.makeText(ActPageActivity.this, "Could not load image", Toast.LENGTH_SHORT).show();
+                        return false;
+                    }
 
-//            activityImage.setImageResource(R.drawable.eiffel_tower); for testing
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        return false;
+                    }
+                })
+                .into(ivActivity);
 
-
-            // Load user avatar
             JSONObject user = activityData.getJSONObject("user");
             String username = user.getString("username");
-            // Set avatar - in a real app, you'd load from URL
-            // For now just set a placeholder
-            setCircularBackground(userAvatar);
+            String userAvatar = user.optString("avatar", "");
+            if (!userAvatar.isEmpty()) {
+                Glide.with(this)
+                    .load(userAvatar)
+                    .circleCrop()
+                    .error(R.drawable.person_48px)
+                    .into(ivUserAvatar);
+            } else {
+                ivUserAvatar.setImageResource(R.drawable.person_48px);
+            }
+            setCircularBackground(ivUserAvatar);
 
-            // Set tags
             JSONArray tags = activityData.getJSONArray("tags");
             displayTags(tags);
 
-            // Load comments
             if (activityData.has("comments")) {
                 JSONArray commentsArray = activityData.getJSONArray("comments");
                 displayComments(commentsArray);
             }
 
+            contentContainer.setVisibility(View.VISIBLE);
+
         } catch (JSONException e) {
             e.printStackTrace();
-            Toast.makeText(this, "Error parsing activity data", Toast.LENGTH_SHORT).show();
+            showError("Error parsing activity data");
         }
-
     }
 
     private void displayRating(float rating) {
         for (int i = 0; i < 5; i++) {
             if (rating >= i + 1) {
-                // Full star
                 stars[i].setImageResource(R.drawable.star_filled_24px);
             } else if (rating > i && rating < i + 1) {
-                // Half star
                 stars[i].setImageResource(R.drawable.star_half_24px);
             } else {
-                // Empty star
                 stars[i].setImageResource(R.drawable.star_24px);
             }
         }
     }
 
     private void displayPrice(double price) {
-        // Set color based on price range
         int activeColor = ContextCompat.getColor(this, R.color.PrimaryGreen);
         int inactiveColor = ContextCompat.getColor(this, R.color.PrimaryText);
 
         // Default all to inactive
-        priceIcon1.setColorFilter(inactiveColor);
-        priceIcon2.setColorFilter(inactiveColor);
-        priceIcon3.setColorFilter(inactiveColor);
+        for (ImageView icon : priceIcons) {
+            icon.setColorFilter(inactiveColor);
+        }
 
         // Activate based on price
         if (price > 0) {
-            priceIcon1.setColorFilter(activeColor);
+            priceIcons[0].setColorFilter(activeColor);
         }
-
         if (price > 20) {
-            priceIcon2.setColorFilter(activeColor);
+            priceIcons[1].setColorFilter(activeColor);
         }
-
         if (price > 60) {
-            priceIcon3.setColorFilter(activeColor);
+            priceIcons[2].setColorFilter(activeColor);
         }
     }
 
     private void displayTags(JSONArray tags) throws JSONException {
-        tagsContainer.removeAllViews();
-
+        llTagsContainer.removeAllViews();
         for (int i = 0; i < tags.length(); i++) {
             String tag = tags.getString(i);
-            TextView tagView = new TextView(this);
-
-            // Set tag styling
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            params.setMargins(0, 0, 16, 0);
-            tagView.setLayoutParams(params);
-
-            tagView.setText(tag.substring(0, 1).toUpperCase() + tag.substring(1));
-            tagView.setTextColor(ContextCompat.getColor(this, R.color.PrimaryText));
-            tagView.setPadding(24, 8, 24, 8);
-
-//            // Create a background shape for the tag
-//            GradientDrawable shape = new GradientDrawable();
-//            shape.setCornerRadius(20);
-//            shape.setColor(ContextCompat.getColor(this, R.color.PrimaryPurple));
-//            tagView.setBackground(shape);
-            tagView.setBackground(ContextCompat.getDrawable(this, R.drawable.tag_background));
-
-
-            tagsContainer.addView(tagView);
+            Chip chip = new Chip(this);
+            chip.setText(tag);
+            chip.setClickable(false);
+            chip.setFocusable(false);
+            llTagsContainer.addView(chip);
         }
     }
 
     private void displayComments(JSONArray commentsArray) throws JSONException {
         commentList.clear();
-
         for (int i = 0; i < commentsArray.length(); i++) {
             JSONObject commentObj = commentsArray.getJSONObject(i);
             JSONObject userObj = commentObj.getJSONObject("user");
-
             String username = userObj.getString("username");
             String commentText = commentObj.getString("comment");
-
             Comment comment = new Comment(username, commentText);
             commentList.add(comment);
         }
-
         commentAdapter.notifyDataSetChanged();
-    }
-
-    private void loadImage(String imageUrl, ImageView imageView) {
-        Glide.with(this)
-                .load(imageUrl)
-                .centerCrop()
-                .into(imageView);
     }
 
     private void setCircularBackground(ImageView imageView) {
@@ -370,5 +385,25 @@ public class ActPageActivity extends AppCompatActivity {
         shape.setColor(ContextCompat.getColor(this, R.color.White));
         imageView.setBackground(shape);
         imageView.setClipToOutline(true);
+    }
+
+    private void toggleLike() {
+        isLiked = !isLiked;
+        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favoritel_24px;
+        btnLikeBottom.setIconResource(iconRes);
+        
+        // Add animation for like action
+        btnLikeBottom.animate()
+            .scaleX(1.2f)
+            .scaleY(1.2f)
+            .setDuration(100)
+            .withEndAction(() -> {
+                btnLikeBottom.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(100)
+                    .start();
+            })
+            .start();
     }
 }

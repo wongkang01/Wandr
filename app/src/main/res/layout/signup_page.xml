@@ -1,142 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:background="@android:color/white">
 
     <LinearLayout
-        android:id="@+id/signupLayout"
+        android:id="@+id/llSignup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="@dimen/layout_padding_large">
 
         <TextView
-            android:id="@+id/signupHeader"
+            android:id="@+id/tvSignupHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Create Account"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/PrimaryText"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="24dp"/>
+            style="@style/Text.H1"
+            android:layout_marginTop="@dimen/layout_margin_medium"
+            android:layout_marginBottom="@dimen/layout_margin_large"/>
 
         <!-- First Name Field -->
         <TextView
+            android:id="@+id/tvFirstNameLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="First Name"
-            android:textSize="14sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="4dp"/>
+            style="@style/InputLabel"/>
 
         <EditText
-            android:id="@+id/firstNameField"
+            android:id="@+id/etFirstName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edit_text_bg"
             android:hint="Enter your first name"
             android:inputType="textPersonName"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp"/>
+            style="@style/InputField"/>
 
         <!-- Last Name Field -->
         <TextView
+            android:id="@+id/tvLastNameLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Last Name"
-            android:textSize="14sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="4dp"/>
+            style="@style/InputLabel"/>
 
         <EditText
-            android:id="@+id/lastNameField"
+            android:id="@+id/etLastName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edit_text_bg"
             android:hint="Enter your last name"
             android:inputType="textPersonName"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp"/>
+            style="@style/InputField"/>
 
         <!-- Phone Number Field -->
         <TextView
+            android:id="@+id/tvPhoneLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Phone Number"
-            android:textSize="14sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="4dp"/>
+            style="@style/InputLabel"/>
 
         <EditText
-            android:id="@+id/phoneField"
+            android:id="@+id/etPhone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edit_text_bg"
             android:hint="Enter your phone number"
             android:inputType="phone"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp"/>
+            style="@style/InputField"/>
 
         <!-- Email Field -->
         <TextView
+            android:id="@+id/tvEmailLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Email"
-            android:textSize="14sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="4dp"/>
+            style="@style/InputLabel"/>
 
         <EditText
-            android:id="@+id/emailField"
+            android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edit_text_bg"
             android:hint="Enter your email"
             android:inputType="textEmailAddress"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp"/>
+            style="@style/InputField"/>
 
         <!-- Password Field -->
         <TextView
+            android:id="@+id/tvPasswordLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Password"
-            android:textSize="14sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="4dp"/>
+            style="@style/InputLabel"/>
 
         <EditText
-            android:id="@+id/passwordField"
+            android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/rounded_edit_text_bg"
-            android:hint="Create a password"
+            android:hint="Enter your password"
             android:inputType="textPassword"
-            android:padding="16dp"
-            android:layout_marginBottom="8dp"/>
-
-        <!-- Password Requirements -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Password must be at least 8 characters"
-            android:textSize="12sp"
-            android:textColor="@color/SecondaryText"
-            android:layout_marginBottom="24dp"/>
+            style="@style/InputField"/>
 
         <!-- Sign Up Button -->
-        <Button
-            android:id="@+id/signUpButton"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSignUp"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="CREATE ACCOUNT"
-            android:textColor="@android:color/white"
-            android:backgroundTint="@color/PrimaryBlue"
-            android:layout_marginTop="8dp"
-            android:padding="16dp"/>
+            android:layout_height="@dimen/input_height"
+            android:layout_marginTop="@dimen/layout_margin_large"
+            android:text="Sign Up"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold"
+            app:cornerRadius="28dp"/>
 
         <!-- Already have an account text -->
         <TextView
