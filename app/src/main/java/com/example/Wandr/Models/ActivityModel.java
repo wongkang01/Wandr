@@ -5,80 +5,76 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class ActivityModel implements ItemInterface {
-    private String activity_id, title, description, location, location_link, thumbnail;
-    private User owner;
-    private List<String> tags;
-    private double rating, price;
+public class ActivityModel extends BaseItemModel {
+    private String location;
+    private String locationLink;
 
     // Constructor
     public ActivityModel(@NonNull User owner, @NonNull String activity_id, @NonNull String title, @NonNull List<String> tags,
                          @NonNull String description, @NonNull String location,
                          @Nullable String location_link, double rating,
                          double price, @Nullable String thumbnail) {
-        this.activity_id = activity_id;
-        this.title = title;
-        this.owner = owner;
-        this.tags = tags;
-        this.description = description;
-        this.location = location;
-        this.location_link = location_link;
-        this.rating = rating;
-        this.price = price;
-        this.thumbnail = thumbnail;
+        validateOwner(owner);
+        validateId(activity_id);
+        validateTitle(title);
+        validateDescription(description);
+        validateRating(rating);
+        validatePrice(price);
+        
+        this.location = location != null ? location.trim() : null;
+        this.locationLink = location_link != null ? location_link.trim() : null;
+        this.thumbnail = thumbnail != null ? thumbnail.trim() : null;
+        setTags(new ArrayList<>(tags));
     }
 
     // Empty constructor for serialization
     public ActivityModel() {
-    }
-
-    // Open-Close Principle
-    @Override
-    public String getId() {
-        return activity_id;
-    }
-
-    @Override
-    public String getTitle() {
-        return title;
-    }
-
-    @Override
-    public User getOwner() {
-        return owner;
-    }
-
-    @Override
-    public ArrayList<String> getTags() {
-        return (ArrayList<String>) tags;
-    }
-
-    @Override
-    public String getDescription() {
-        return description;
-    }
-
-    @Override
-    public double getRating() {
-        return rating;
-    }
-
-    @Override
-    public double getPrice() {
-        return price;
-    }
-
-    @Override
-    public String getThumbnail() {
-        return thumbnail;
+        super();
     }
 
     public String getLocation() {
         return location;
     }
 
+    public void setLocation(String location) {
+        this.location = location != null ? location.trim() : null;
+    }
+
     public String getLocationLink() {
-        return location_link;
+        return locationLink;
+    }
+
+    public void setLocationLink(String locationLink) {
+        this.locationLink = locationLink != null ? locationLink.trim() : null;
+    }
+
+    @Override
+    public String toString() {
+        return "ActivityModel{" +
+                "id='" + id + '\'' +
+                ", title='" + title + '\'' +
+                ", location='" + location + '\'' +
+                ", locationLink='" + locationLink + '\'' +
+                ", rating=" + rating +
+                ", price=" + price +
+                ", tags=" + tags +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        ActivityModel that = (ActivityModel) o;
+        return Objects.equals(location, that.location) &&
+               Objects.equals(locationLink, that.locationLink);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), location, locationLink);
     }
 }

@@ -1,6 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base text style -->
+    <style name="Text">
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
 
-    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="">
+    <!-- Secondary text style -->
+    <style name="Text.Secondary">
+        <item name="android:textColor">@color/SecondaryText</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Base card style -->
+    <style name="BaseCard" parent="Widget.MaterialComponents.CardView">
+        <item name="android:layout_width">@dimen/item_width</item>
+        <item name="android:layout_height">@dimen/item_height</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:padding">1dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Typography styles -->
+    <style name="Text.H1" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h1</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.H2" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h2</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.H3" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Body" parent="Text">
+        <item name="android:textSize">@dimen/text_size_body</item>
+    </style>
+
+    <style name="Text.Caption" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <style name="Text.Small" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_small</item>
+    </style>
+
+    <!-- Base text styles -->
+    <style name="BaseTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">@dimen/text_margin</item>
+    </style>
+
+    <style name="BaseDescription" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">@dimen/text_margin_small</item>
+    </style>
+
+    <!-- Base image style -->
+    <style name="BaseImage">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+
+    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="Widget.MaterialComponents.Button.TextButton">
         <item name="android:background">@color/black_overlay</item>
         <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
     </style>
@@ -8,5 +82,93 @@
     <style name="ToolbarTitleBold" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">20sp</item>
+    </style>
+  
+    <!-- Input field styles -->
+    <style name="InputField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/input_height</item>
+        <item name="android:padding">@dimen/input_padding</item>
+        <item name="android:layout_marginBottom">@dimen/input_margin_bottom</item>
+    </style>
+
+    <style name="InputLabel" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+        <item name="android:layout_marginBottom">@dimen/layout_margin_tiny</item>
+    </style>
+
+    <!-- Section styles -->
+    <style name="SectionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:layout_marginTop">@dimen/layout_margin_large</item>
+        <item name="android:layout_marginBottom">@dimen/layout_margin_small</item>
+    </style>
+
+    <!-- Card variations -->
+    <style name="Card.Standard" parent="BaseCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Card.Explore" parent="BaseCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Card.Horizontal" parent="BaseCard">
+        <item name="android:layout_width">@dimen/item_width</item>
+        <item name="android:layout_height">@dimen/item_height</item>
+        <item name="android:layout_margin">@dimen/item_spacing</item>
+        <item name="android:padding">0dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Explore page text styles -->
+    <style name="ExploreTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h1</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+    </style>
+
+    <style name="ExploreItemTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="ExploreItemDescription" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="ExploreItemMetadata" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="ExploreItemPrice" parent="Text">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/PrimaryGreen</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ExploreSearchHint" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="ExploreChipText" parent="Text">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/PrimaryText</item>
     </style>
 </resources>

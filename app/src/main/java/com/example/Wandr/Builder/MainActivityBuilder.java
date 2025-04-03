@@ -2,15 +2,10 @@ package com.example.Wandr.Builder;
 
 import android.os.Handler;
 import android.os.Looper;
-
 import androidx.fragment.app.Fragment;
-import com.example.Wandr.Fragments.ExplorePageFragment;
-import com.example.Wandr.Fragments.HomePageFragment;
-import com.example.Wandr.Fragments.ProfilePageFragment;
+import com.example.Wandr.Fragments.*;
 import com.example.Wandr.R;
-import com.example.Wandr.Fragments.ShopPageFragment;
-import com.example.Wandr.Fragments.UploadPageFragment;
-import com.example.Wandr.Fragments.UsersPageFragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,14 +15,11 @@ public class MainActivityBuilder {
     private boolean doubleBackToExitPressedOnce;
     private Runnable resetDoubleBackToExit;
     private Handler handler;
-
     private Map<Integer, Integer> selectedIcons;
-
-    private  Map<Integer, Integer> unselectedIcons;
-
+    private Map<Integer, Integer> unselectedIcons;
     private Fragment[] fragments;
-
-    private final Fragment usersPageFragment = new UsersPageFragment();
+    private final Fragment usersPageFragment;
+    private BottomNavigationView bottomNavigationView;
 
     public MainActivityBuilder() {
         this.currentFragmentIndex = 0;
@@ -35,33 +27,54 @@ public class MainActivityBuilder {
         this.doubleBackToExitPressedOnce = false;
         this.resetDoubleBackToExit = () -> doubleBackToExitPressedOnce = false;
         this.handler = new Handler(Looper.getMainLooper());
-        this.selectedIcons = new HashMap<Integer, Integer>() {{
-            put(R.id.homePage, R.drawable.home_48px_filled);
-            put(R.id.activityPage, R.drawable.search_48px_filled);
-            put(R.id.uploadPage, R.drawable.add_48px_filled);
-            put(R.id.shopPage, R.drawable.shopping_cart_48px_filled);
-            put(R.id.profilePage, R.drawable.person_48px_filled);
-        }};
-        this.unselectedIcons = new HashMap<Integer, Integer>() {{
-            put(R.id.homePage, R.drawable.home_48px);
-            put(R.id.activityPage, R.drawable.search_48px);
-            put(R.id.uploadPage, R.drawable.add_48px);
-            put(R.id.shopPage, R.drawable.shopping_cart_48px);
-            put(R.id.profilePage, R.drawable.person_48px);
-        }};
-        this.fragments = new Fragment[]{
-                new HomePageFragment(),
-                new ExplorePageFragment(),
-                new UploadPageFragment(),
-                new ShopPageFragment(),
-                new ProfilePageFragment()
+        this.selectedIcons = initializeSelectedIcons();
+        this.unselectedIcons = initializeUnselectedIcons();
+        this.fragments = initializeFragments();
+        this.usersPageFragment = new UsersPageFragment();
+    }
+
+    private Map<Integer, Integer> initializeSelectedIcons() {
+        Map<Integer, Integer> icons = new HashMap<>();
+        icons.put(R.id.homePage, R.drawable.home_48px_filled);
+        icons.put(R.id.activityPage, R.drawable.search_48px_filled);
+        icons.put(R.id.uploadPage, R.drawable.add_48px_filled);
+        icons.put(R.id.shopPage, R.drawable.shopping_cart_48px_filled);
+        icons.put(R.id.profilePage, R.drawable.person_48px_filled);
+        return icons;
+    }
+
+    private Map<Integer, Integer> initializeUnselectedIcons() {
+        Map<Integer, Integer> icons = new HashMap<>();
+        icons.put(R.id.homePage, R.drawable.home_48px);
+        icons.put(R.id.activityPage, R.drawable.search_48px);
+        icons.put(R.id.uploadPage, R.drawable.add_48px);
+        icons.put(R.id.shopPage, R.drawable.shopping_cart_48px);
+        icons.put(R.id.profilePage, R.drawable.person_48px);
+        return icons;
+    }
+
+    private Fragment[] initializeFragments() {
+        return new Fragment[]{
+            new HomePageFragment(),
+            new ExplorePageFragment(),
+            new UploadPageFragment(),
+            new ShopPageFragment(),
+            new ProfilePageFragment()
         };
+    }
+
+    public MainActivityBuilder setBottomNavigationView(BottomNavigationView view) {
+        this.bottomNavigationView = view;
+        return this;
+    }
+
+    public BottomNavigationView getBottomNavigationView() {
+        return bottomNavigationView;
     }
 
     public int getCurrentFragmentIndex() {
         return currentFragmentIndex;
     }
-
 
     public boolean isOnUsersPage() {
         return isOnUsersPage;
@@ -95,35 +108,18 @@ public class MainActivityBuilder {
         return usersPageFragment;
     }
 
-    public void setCurrentFragmentIndex(int currentFragmentIndex) {
-        this.currentFragmentIndex = currentFragmentIndex;
+    public MainActivityBuilder setCurrentFragmentIndex(int index) {
+        this.currentFragmentIndex = index;
+        return this;
     }
 
-    public void setOnUsersPage(boolean onUsersPage) {
-        isOnUsersPage = onUsersPage;
+    public MainActivityBuilder setOnUsersPage(boolean onUsersPage) {
+        this.isOnUsersPage = onUsersPage;
+        return this;
     }
 
-    public void setDoubleBackToExitPressedOnce(boolean doubleBackToExitPressedOnce) {
-        this.doubleBackToExitPressedOnce = doubleBackToExitPressedOnce;
-    }
-
-    public void setResetDoubleBackToExit(Runnable resetDoubleBackToExit) {
-        this.resetDoubleBackToExit = resetDoubleBackToExit;
-    }
-
-    public void setHandler(Handler handler) {
-        this.handler = handler;
-    }
-
-    public void setSelectedIcons(Map<Integer, Integer> selectedIcons) {
-        this.selectedIcons = selectedIcons;
-    }
-
-    public void setUnselectedIcons(Map<Integer, Integer> unselectedIcons) {
-        this.unselectedIcons = unselectedIcons;
-    }
-
-    public void setFragments(Fragment[] fragments) {
-        this.fragments = fragments;
+    public MainActivityBuilder setDoubleBackToExitPressedOnce(boolean pressed) {
+        this.doubleBackToExitPressedOnce = pressed;
+        return this;
     }
 }
