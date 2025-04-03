@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:background="@color/White">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -29,28 +29,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/layout_padding_medium">
+            android:padding="@dimen/layout_margin_medium">
 
-            <!-- Price Section -->
+            <!-- Price Range Section -->
             <TextView
                 style="@style/Text.H3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/layout_margin_small"
-                android:text="Price" />
+                android:text="Price Range" />
 
             <com.google.android.material.slider.RangeSlider
                 android:id="@+id/priceRangeSlider"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_small"
+                android:layout_marginBottom="@dimen/layout_margin_medium"
                 android:valueFrom="0"
                 android:valueTo="1000"
-                app:labelBehavior="withinBounds"
-                app:thumbColor="@color/PrimaryBlue"
-                app:trackColorActive="@color/PrimaryBlue"
-                app:trackColorInactive="@color/SecondaryBlue"
-                app:values="@array/initial_price_range" />
+                android:stepSize="10"
+                app:labelBehavior="floating" />
 
             <TextView
                 android:id="@+id/priceRangeText"
@@ -58,7 +55,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/layout_margin_medium"
-                android:gravity="center"
                 android:text="$0 - $1000" />
 
             <!-- Rating Section -->
@@ -82,22 +78,33 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/ratingAny"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:text="Any" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/rating35"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:text="3.5 ★" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/rating40"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:text="4.0 ★" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/rating45"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:text="4.5 ★" />
 
                 </LinearLayout>
@@ -124,17 +131,25 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/hoursAny"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:text="Any" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/hoursOpenNow"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
                         android:text="Open now" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/hoursCustom"
-                        style="@style/Widget.Wandr.TagButton"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:text="Custom" />
 
                 </LinearLayout>
@@ -146,6 +161,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/applyButton"
+        style="@style/Widget.Material3.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"

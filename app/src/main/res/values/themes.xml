@@ -46,7 +46,7 @@
     </style>
 
     <!-- Currency Button Style -->
-    <style name="CurrencyButtonStyle" parent="Widget.MaterialComponents.Button.TextButton">
+    <style name="CurrencyButtonStyle" parent="Widget.Material3.Button.TextButton">
         <item name="android:textAllCaps">false</item>
         <item name="android:textAlignment">center</item>
         <item name="android:background">@android:color/transparent</item>

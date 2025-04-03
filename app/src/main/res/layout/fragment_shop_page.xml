@@ -179,7 +179,7 @@
                     app:iconTint="@color/PrimaryBlue"
                     app:strokeColor="@color/PrimaryBlue"
                     app:strokeWidth="1dp"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     app:cornerRadius="8dp" />
 
             </LinearLayout>

@@ -74,7 +74,7 @@
         <item name="android:scaleType">centerCrop</item>
     </style>
 
-    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="Widget.MaterialComponents.Button.TextButton">
+    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="Widget.Material3.Button.TextButton">
         <item name="android:background">@color/black_overlay</item>
         <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
     </style>
@@ -85,14 +85,14 @@
     </style>
   
     <!-- Input field styles -->
-    <style name="InputField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+    <style name="InputField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">@dimen/input_height</item>
         <item name="android:padding">@dimen/input_padding</item>
         <item name="android:layout_marginBottom">@dimen/input_margin_bottom</item>
     </style>
 
-    <style name="InputLabel" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+    <style name="InputLabel" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">@dimen/text_size_body</item>
@@ -173,7 +173,7 @@
     </style>
 
     <!-- Tag button style -->
-    <style name="Widget.Wandr.TagButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <style name="Widget.Wandr.TagButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textSize">12sp</item>
         <item name="android:padding">12dp</item>
         <item name="android:textAllCaps">false</item>
@@ -190,7 +190,7 @@
     </style>
 
     <!-- Filter chip style -->
-    <style name="Widget.Wandr.FilterChip" parent="Widget.MaterialComponents.Button">
+    <style name="Widget.Wandr.FilterChip" parent="Widget.Material3.Chip.Filter">
         <item name="android:textSize">12sp</item>
         <item name="android:padding">16dp</item>
         <item name="android:textAllCaps">false</item>
@@ -205,7 +205,7 @@
     </style>
 
     <!-- Toggle button style -->
-    <style name="Widget.Wandr.ToggleButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+    <style name="Widget.Wandr.ToggleButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:textSize">12sp</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:minHeight">36dp</item>

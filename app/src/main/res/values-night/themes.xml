@@ -32,7 +32,7 @@
     </style>
 
     <!-- Custom Button Style -->
-    <style name="CustomButtonStyle" parent="Widget.MaterialComponents.Button">
+    <style name="CustomButtonStyle" parent="Widget.Material3.Button">
         <item name="android:backgroundTint">@color/PrimaryBlue</item>
         <item name="android:textColor">@color/White</item>
     </style>

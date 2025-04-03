@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.MenuItem;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,13 +15,14 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 
 import com.example.Wandr.R;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.concurrent.Executor;
 
 public class SettingsActivity extends AppCompatActivity {
     private static final String PREFS_NAME = "WandrPrefs";
     private static final String KEY_BIOMETRIC_ENABLED = "biometric_enabled";
-    private Switch biometricSwitch;
+    private SwitchMaterial biometricSwitch;
     private SharedPreferences prefs;
 
     @Override

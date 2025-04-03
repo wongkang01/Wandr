@@ -270,7 +270,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLikeBottom"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                    style="@style/Widget.Material3.Button.OutlinedButton.Icon"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginStart="8dp"
@@ -287,7 +287,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnShareBottom"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
+                    style="@style/Widget.Material3.Button.OutlinedButton.Icon"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:layout_marginStart="4dp"

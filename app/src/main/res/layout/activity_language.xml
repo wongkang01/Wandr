@@ -12,7 +12,7 @@
         android:background="@color/White"
         app:elevation="0dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -20,7 +20,7 @@
             app:navigationIcon="@drawable/ic_back"
             app:title="@string/language"
             app:titleTextColor="@color/PrimaryText"
-            app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -51,82 +51,74 @@
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
-                <RadioGroup
-                    android:id="@+id/language_radio_group"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <RadioButton
-                        android:id="@+id/english_radio"
+                    <RadioGroup
+                        android:id="@+id/languageRadioGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="@string/english"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
+                        android:orientation="vertical">
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
+                        <RadioButton
+                            android:id="@+id/englishRadio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="16dp"
+                            android:text="English"
+                            android:textColor="@color/PrimaryText"
+                            android:textSize="16sp" />
 
-                    <RadioButton
-                        android:id="@+id/spanish_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="@string/spanish"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/Divider" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
+                        <RadioButton
+                            android:id="@+id/spanishRadio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="16dp"
+                            android:text="Español"
+                            android:textColor="@color/PrimaryText"
+                            android:textSize="16sp" />
 
-                    <RadioButton
-                        android:id="@+id/french_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="@string/french"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/Divider" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
+                        <RadioButton
+                            android:id="@+id/frenchRadio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="16dp"
+                            android:text="Français"
+                            android:textColor="@color/PrimaryText"
+                            android:textSize="16sp" />
 
-                    <RadioButton
-                        android:id="@+id/german_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="@string/german"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/Divider" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
+                        <RadioButton
+                            android:id="@+id/germanRadio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="?attr/selectableItemBackground"
+                            android:padding="16dp"
+                            android:text="Deutsch"
+                            android:textColor="@color/PrimaryText"
+                            android:textSize="16sp" />
 
-                    <RadioButton
-                        android:id="@+id/italian_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="@string/italian"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
-                </RadioGroup>
+                    </RadioGroup>
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>
