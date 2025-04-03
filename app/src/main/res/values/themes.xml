@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Light Theme -->
-    <style name="Theme.Wandr" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.Wandr" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Primary Colors -->
         <item name="colorPrimary">@color/PrimaryBlue</item>
         <item name="colorPrimaryVariant">@color/PrimaryPurple</item>
