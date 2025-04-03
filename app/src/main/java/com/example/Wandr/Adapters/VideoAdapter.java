@@ -21,10 +21,10 @@
 //
 //    public void MyViewHolder(@NonNull View itemView) {
 //        super(itemView);
-//        videoView = itemView.findViewById(R.id.singleVideoView);
-//        title = itemView.findViewById(R.id.textVideoTitle);
-//        desc = itemView.findViewById(R.id.textVideoDescription);
-//        pbar = itemView.findViewById(R.id.singleVideoProgressBar);
-//        fav = itemView.findViewById(R.id.bookmarkButton);
+//        //videoView = itemView.findViewById(R.id.vvVideo);
+//        //title = itemView.findViewById(R.id.tvTitle);
+//        //desc = itemView.findViewById(R.id.tvDescription);
+//        //pbar = itemView.findViewById(R.id.pbVideo);
+//        //fav = itemView.findViewById(R.id.ivBookmark);
 //    }
 //}

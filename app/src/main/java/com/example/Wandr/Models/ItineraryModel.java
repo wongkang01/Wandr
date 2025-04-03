@@ -1,69 +1,69 @@
 package com.example.Wandr.Models;
 
-import com.google.type.DateTime;
-
 import java.util.ArrayList;
+import java.util.Objects;
 
-public class ItineraryModel implements ItemInterface {
-    private String itinerary_id, title, description, thumbnail;
-    private User owner;
-
-    private ArrayList<String> tags;
-    private double rating, price_range;
+public class ItineraryModel extends BaseItemModel {
+    private int duration;
 
     // Constructor
-    public ItineraryModel(User owner, String itinerary_id, String title, String description, double rating, double price, int duration, String thumbnail) {
-        this.itinerary_id = itinerary_id;
-        this.owner = owner;
-        this.title = title;
-        this.description = description;
-        this.rating = rating;
-        this.price_range = price;
-        this.thumbnail = thumbnail;
+    public ItineraryModel(User owner, String itinerary_id, String title, String description, 
+                         double rating, double price, int duration, String thumbnail) {
+        validateOwner(owner);
+        validateId(itinerary_id);
+        validateTitle(title);
+        validateDescription(description);
+        validateRating(rating);
+        validatePrice(price);
+        
+        if (duration < 0) {
+            throw new IllegalArgumentException("Duration cannot be negative");
+        }
+        
+        this.duration = duration;
+        this.thumbnail = thumbnail != null ? thumbnail.trim() : null;
+        this.tags = new ArrayList<>();
     }
 
     // Empty constructor for serialization
     public ItineraryModel() {
+        super();
     }
 
-    // Open-Close Principle
-    @Override
-    public String getId() {
-        return itinerary_id;
+    public int getDuration() {
+        return duration;
     }
 
-    @Override
-    public String getTitle() {
-        return title;
-    }
-
-    @Override
-    public User getOwner() {
-        return owner;
+    public void setDuration(int duration) {
+        if (duration < 0) {
+            throw new IllegalArgumentException("Duration cannot be negative");
+        }
+        this.duration = duration;
     }
 
     @Override
-    public ArrayList<String> getTags() {
-        return tags;
+    public String toString() {
+        return "ItineraryModel{" +
+                "id='" + id + '\'' +
+                ", title='" + title + '\'' +
+                ", duration=" + duration +
+                ", rating=" + rating +
+                ", price=" + price +
+                ", tags=" + tags +
+                '}';
     }
 
     @Override
-    public String getDescription() {
-        return description;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        ItineraryModel that = (ItineraryModel) o;
+        return duration == that.duration;
     }
 
     @Override
-    public double getRating() {
-        return rating;
-    }
-
-    @Override
-    public double getPrice() {
-        return price_range;
-    }
-
-    @Override
-    public String getThumbnail() {
-        return thumbnail;
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), duration);
     }
 }

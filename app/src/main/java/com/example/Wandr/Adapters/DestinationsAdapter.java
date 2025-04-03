@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.RatingBar;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -50,7 +51,7 @@ public class DestinationsAdapter extends RecyclerView.Adapter<DestinationsAdapte
     class DestinationViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
-        TextView tvRating;
+        RatingBar ratingBar;
         TextView tvPrice;
         TextView tvAuthor;
 
@@ -58,7 +59,7 @@ public class DestinationsAdapter extends RecyclerView.Adapter<DestinationsAdapte
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
-            tvRating = itemView.findViewById(R.id.tvRating);
+            ratingBar = itemView.findViewById(R.id.ratingBar);
             tvPrice = itemView.findViewById(R.id.tvPrice);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
 
@@ -73,9 +74,9 @@ public class DestinationsAdapter extends RecyclerView.Adapter<DestinationsAdapte
         void bind(Destination destination) {
             tvTitle.setText(destination.getName());
             tvDescription.setText(destination.getDescription());
-            tvRating.setText(String.format("%.1f", destination.getRating()));
+            ratingBar.setRating((float) destination.getRating());
             tvPrice.setText("$".repeat(destination.getPriceLevel()));
-            tvAuthor.setText(destination.getAuthorName());
+            tvAuthor.setText(destination.getOwner().getUsername());
         }
     }
 } 

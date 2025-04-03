@@ -38,12 +38,12 @@ public class SignupActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         // Initialize views
-        firstNameField = findViewById(R.id.firstNameField);
-        lastNameField = findViewById(R.id.lastNameField);
-        phoneField = findViewById(R.id.phoneField);
-        emailField = findViewById(R.id.emailField);
-        passwordField = findViewById(R.id.passwordField);
-        signUpButton = findViewById(R.id.signUpButton);
+        firstNameField = findViewById(R.id.etFirstName);
+        lastNameField = findViewById(R.id.etLastName);
+        phoneField = findViewById(R.id.etPhone);
+        emailField = findViewById(R.id.etEmail);
+        passwordField = findViewById(R.id.etPassword);
+        signUpButton = findViewById(R.id.btnSignUp);
         existingAccountTextView = findViewById(R.id.existingAccountTextView);
 
         // Set up click listeners

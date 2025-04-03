@@ -46,6 +46,20 @@ public class ExploreSectionsAdapter extends RecyclerView.Adapter<ExploreSections
         holder.itemsRecyclerView.setLayoutManager(layoutManager);
         holder.itemsRecyclerView.setHasFixedSize(true);
 
+        // Remove any existing item decorations
+        while (holder.itemsRecyclerView.getItemDecorationCount() > 0) {
+            holder.itemsRecyclerView.removeItemDecorationAt(0);
+        }
+
+        // Add minimal spacing between items
+        holder.itemsRecyclerView.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(android.graphics.Rect outRect, android.view.View view,
+                                     RecyclerView parent, RecyclerView.State state) {
+                outRect.right = 1; // Minimal spacing between items
+            }
+        });
+
         // Set adapter
         HorizontalItemAdapter adapter = new HorizontalItemAdapter(
                 context, section.getItems(), itemClickListener);

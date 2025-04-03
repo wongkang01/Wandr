@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,26 +13,30 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.User;
 import com.example.Wandr.R;
 
 import java.util.List;
 
 public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAdapter.DestinationViewHolder> {
-
     private Context context;
     private List<ActivityItem> items;
-    private OnItemClickListener itemClickListener;
+    private OnItemClickListener listener;
 
-    public HorizontalItemAdapter(Context context, List<ActivityItem> items, OnItemClickListener itemClickListener) {
+    public interface OnItemClickListener {
+        void onItemClick(ActivityItem item);
+    }
+
+    public HorizontalItemAdapter(Context context, List<ActivityItem> items, OnItemClickListener listener) {
         this.context = context;
         this.items = items;
-        this.itemClickListener = itemClickListener;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
     public DestinationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.explore_rv_item, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.base_card_item, parent, false);
         return new DestinationViewHolder(view);
     }
 
@@ -49,6 +54,7 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
     class DestinationViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
+        RatingBar ratingBar;
         TextView tvRating;
         TextView tvPrice;
         TextView tvAuthor;
@@ -58,18 +64,27 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
+            ratingBar = itemView.findViewById(R.id.ratingBar);
             tvRating = itemView.findViewById(R.id.tvRating);
             tvPrice = itemView.findViewById(R.id.tvPrice);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
             ivDestination = itemView.findViewById(R.id.ivDestination);
+
+            itemView.setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION && listener != null) {
+                    listener.onItemClick(items.get(position));
+                }
+            });
         }
 
         void bind(ActivityItem item) {
             tvTitle.setText(item.getTitle());
             tvDescription.setText(item.getDescription());
+            ratingBar.setRating((float) item.getRating());
             tvRating.setText(String.format("%.1f", item.getRating()));
             tvPrice.setText(String.format("$%.2f", item.getPrice()));
-            tvAuthor.setText(item.getUsername());
+            tvAuthor.setText(item.getOwner().getUsername());
 
             // Load image using Glide directly
             Glide.with(context)
@@ -77,8 +92,4 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
                     .into(ivDestination);
         }
     }
-
-    public interface OnItemClickListener {
-        void onItemClick(ActivityItem item);
-    }
-}
+} 

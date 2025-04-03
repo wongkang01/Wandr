@@ -1,105 +1,77 @@
 package com.example.Wandr.Activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
-import com.example.Wandr.Builder.MainActivityBuilder;
 import com.example.Wandr.R;
+import com.example.Wandr.config.AppConfig;
+import com.example.Wandr.core.BaseActivity;
+import com.example.Wandr.Fragments.*;
+import com.example.Wandr.navigation.MainNavigationManager;
+import com.example.Wandr.navigation.NavigationItem;
+import com.example.Wandr.navigation.NavigationListener;
+import com.example.Wandr.navigation.NavigationManager;
 import com.example.Wandr.utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class MainActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
-
-    ActivityMainBinding binding;
-
-    // Builder Design Pattern
-    MainActivityBuilder builder = new MainActivityBuilder();
+public class MainActivity extends BaseActivity implements SwipeGestureListener.SwipeCallback, NavigationListener {
+    private ActivityMainBinding binding;
+    private NavigationManager navigationManager;
     private GestureDetector gestureDetector;
+    private NavigationItem currentItem;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        FirebaseAuth mAuth = FirebaseAuth.getInstance();
-        String mSharedPrefFile = "com.example.Wandr";
-        SharedPreferences mSharedPreferences = getSharedPreferences(mSharedPrefFile, MODE_PRIVATE);
-        Log.d("MainActivity", mAuth.getUid() + "");
-        if(mAuth.getUid() == null) {
-            Intent intent = new Intent(this, LandingActivity.class);
-            startActivity(intent);
-            finish();
+    protected void initializeViews() {
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        rootView = binding.getRoot();
+        setContentView(rootView);
+
+        if (!isUserAuthenticated()) {
+            navigateToLanding();
+            return;
         }
 
-        binding = ActivityMainBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-
-        gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
-        setupTouchListener();
-
-        showFragment(builder.getFragments()[builder.getCurrentFragmentIndex()], false);
-        updateBottomNavigationIcon(builder.getCurrentFragmentIndex());
-
-        // Anonymous class for handling back button press using callback
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (builder.isDoubleBackToExitPressedOnce()) {
-                    finish();
-                    return;
-                }
-
-                builder.setDoubleBackToExitPressedOnce(true);
-                Toast.makeText(MainActivity.this, "Press again to exit", Toast.LENGTH_SHORT).show();
-
-                builder.getHandler().postDelayed(builder.getResetDoubleBackToExit(), 2000);
-            }
-        });
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0); // Only apply top padding
-            return insets;
-        });
-
-        /* Set up bottom navigation */
-        binding.bottomNavigationView.setOnItemSelectedListener(item -> {
-            if (item.getItemId() == R.id.homePage) {
-                builder.setCurrentFragmentIndex(0);
-            } else if (item.getItemId() == R.id.activityPage) {
-                builder.setCurrentFragmentIndex(1);
-            } else if (item.getItemId() == R.id.uploadPage) {
-                builder.setCurrentFragmentIndex(2);
-            } else if (item.getItemId() == R.id.shopPage) {
-                builder.setCurrentFragmentIndex(3);
-            } else if (item.getItemId() == R.id.profilePage) {
-                builder.setCurrentFragmentIndex(4);
-            }
-
-            updateBottomNavigationIcon(builder.getCurrentFragmentIndex());
-            showFragment(builder.getFragments()[builder.getCurrentFragmentIndex()], false);
-            return true;
-        });
+        setupNavigation();
+        setupGestureDetector();
+        setupBackButtonHandler();
+        setupBottomNavigation();
     }
 
-    /**
-     * Inner Class
-     * Setup touch listener
-     */
-    private void setupTouchListener() {
+    @Override
+    protected void setupWindowInsets() {
+        setupSystemBars(rootView);
+    }
+
+    private boolean isUserAuthenticated() {
+        FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        return mAuth.getUid() != null;
+    }
+
+    private void navigateToLanding() {
+        Intent intent = new Intent(this, LandingActivity.class);
+        startActivity(intent);
+        finish();
+    }
+
+    private void setupNavigation() {
+        navigationManager = new MainNavigationManager(
+            this,
+            binding.bottomNavigationView,
+            AppConfig.getSelectedIcons(),
+            AppConfig.getUnselectedIcons()
+        );
+        navigationManager.setOnNavigationListener(this);
+        currentItem = NavigationItem.HOME;
+        navigationManager.navigate(createFragment(currentItem.getIndex()), false);
+        navigationManager.updateBottomNavigationIcon(currentItem.getIndex());
+    }
+
+    private void setupGestureDetector() {
+        gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
         binding.frameLayout.getRootView().setOnTouchListener((v, event) -> {
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 v.performClick();
@@ -108,74 +80,67 @@ public class MainActivity extends AppCompatActivity implements SwipeGestureListe
         });
     }
 
-    /**
-     * Inner Class
-     * Update the bottom navigation icon
-     * @param fragmentIndex
-     */
-    private void updateBottomNavigationIcon(int fragmentIndex) {
-        int[] itemIds = {R.id.homePage, R.id.activityPage, R.id.uploadPage, R.id.shopPage, R.id.profilePage};
-        for (int i = 0; i < itemIds.length; i++) {
-            int itemId = itemIds[i];
-            Drawable icon;
-            if (i == fragmentIndex) {
-                icon = AppCompatResources.getDrawable(this, builder.getSelectedIcons().get(itemId));
-            } else {
-                icon = AppCompatResources.getDrawable(this, builder.getUnselectedIcons().get(itemId));
+    private void setupBackButtonHandler() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                navigationManager.handleBackPress();
             }
-            binding.bottomNavigationView.getMenu().findItem(itemId).setIcon(icon);
-        }
+        });
     }
 
-    /**
-     * Inner Class
-     * Show the fragment
-     * @param fragment
-     * @param animate
-     */
-    private void showFragment(Fragment fragment, boolean animate) {
-        FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-
-        if (animate) {
-            if (builder.isOnUsersPage()) {
-                // Animation for returning from users page
-                transaction.setCustomAnimations(
-                        R.anim.slide_in_right,
-                        R.anim.slide_out_left
-                );
-            } else {
-                // Animation for going to users page
-                transaction.setCustomAnimations(
-                        R.anim.slide_in_left,
-                        R.anim.slide_out_right
-                );
+    private void setupBottomNavigation() {
+        binding.bottomNavigationView.setOnItemSelectedListener(item -> {
+            NavigationItem newItem = NavigationItem.fromMenuItemId(item.getItemId());
+            if (newItem != currentItem) {
+                currentItem = newItem;
+                navigationManager.navigate(createFragment(newItem.getIndex()), false);
+                navigationManager.updateBottomNavigationIcon(newItem.getIndex());
             }
-        }
-
-        transaction.replace(R.id.frameLayout, fragment);
-        transaction.commit();
-    }
-
-    /**
-     * Inner Class
-     * Navigate to the activity page
-     */
-    private void showActivityPage() {
-        Intent intent = new Intent(this, ActPageActivity.class);
-        intent.putExtra("activity_id", "activity_1"); // Add a default activity ID
-        startActivity(intent);
+            return true;
+        });
     }
 
     @Override
     public void onSwipeLeft() {
-        // If on users page, go back to home
-        if (builder.getCurrentFragmentIndex() == 0) {
-            showActivityPage();
+        if (currentItem != NavigationItem.HOME) {
+            NavigationItem nextItem = NavigationItem.fromIndex(currentItem.getIndex() + 1);
+            if (nextItem != currentItem) {
+                currentItem = nextItem;
+                navigationManager.navigate(createFragment(nextItem.getIndex()), true);
+                navigationManager.updateBottomNavigationIcon(nextItem.getIndex());
+            }
         }
     }
 
     @Override
     public void onSwipeRight() {
+        NavigationItem prevItem = NavigationItem.fromIndex(currentItem.getIndex() - 1);
+        if (prevItem != currentItem) {
+            currentItem = prevItem;
+            navigationManager.navigate(createFragment(prevItem.getIndex()), true);
+            navigationManager.updateBottomNavigationIcon(prevItem.getIndex());
+        }
+    }
 
+    @Override
+    public void onFragmentChanged(int newFragmentIndex) {
+        currentItem = NavigationItem.fromIndex(newFragmentIndex);
+    }
+
+    /**
+     * Creates a fragment based on the provided index
+     * @param index The index of the fragment to create
+     * @return The created fragment
+     */
+    private Fragment createFragment(int index) {
+        switch (index) {
+            case 0: return new HomePageFragment();
+            case 1: return new ExplorePageFragment();
+            case 2: return new UploadPageFragment();
+            case 3: return new ShopPageFragment();
+            case 4: return new ProfilePageFragment();
+            default: return new HomePageFragment();
+        }
     }
 }

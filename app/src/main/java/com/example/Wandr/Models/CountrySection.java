@@ -1,15 +1,16 @@
 package com.example.Wandr.Models;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class CountrySection {
     private String countryName;
+    private String description;
     private List<Destination> destinations;
 
-    public CountrySection(String countryName) {
+    public CountrySection(String countryName, String description, List<Destination> destinations) {
         this.countryName = countryName;
-        this.destinations = new ArrayList<>();
+        this.description = description;
+        this.destinations = destinations;
     }
 
     public String getCountryName() {
@@ -20,15 +21,19 @@ public class CountrySection {
         this.countryName = countryName;
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public List<Destination> getDestinations() {
         return destinations;
     }
 
     public void setDestinations(List<Destination> destinations) {
         this.destinations = destinations;
-    }
-
-    public void addDestination(Destination destination) {
-        this.destinations.add(destination);
     }
 } 
