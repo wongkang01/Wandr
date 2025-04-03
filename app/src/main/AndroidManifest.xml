@@ -13,6 +13,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Wandr"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:enableOnBackInvokedCallback="true"
         tools:targetApi="31">
         <activity
@@ -68,6 +69,31 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".Activities.CartActivity"
+            android:label="Shopping Cart"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.ProductDetailActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.SettingsActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.EditProfileActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.ChangePasswordActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.PrivacyActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity android:name=".Activities.NotificationsActivity" />
+        <activity android:name=".Activities.LanguageActivity" />
+        <activity android:name=".Activities.ThemeActivity" />
+        <activity android:name=".Activities.HelpActivity" />
+        <activity android:name=".Activities.TermsActivity" />
+        <activity android:name=".Activities.AboutActivity" />
     </application>
 
 </manifest>

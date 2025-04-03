@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Dark Theme -->
-    <style name="Theme.Wandr" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary Colors -->
+    <!-- Base application theme. -->
+    <style name="Theme.Wandr" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
         <item name="colorPrimary">@color/PrimaryBlue</item>
         <item name="colorPrimaryVariant">@color/PrimaryPurple</item>
         <item name="colorOnPrimary">@color/White</item>
