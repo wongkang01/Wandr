@@ -9,6 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
@@ -32,8 +33,6 @@ import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
 import com.example.Wandr.utils.SwipeGestureListener;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -50,7 +49,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
     private ImageView ivUserAvatar;
     private TextView tvLocation;
     private String locationLink;
-    private ChipGroup llTagsContainer;
+    private LinearLayout llTagsContainer;
     private ImageView[] stars = new ImageView[5];
     private ImageView[] priceIcons = new ImageView[3];
     private TextView tvDescription;
@@ -358,11 +357,36 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         llTagsContainer.removeAllViews();
         for (int i = 0; i < tags.length(); i++) {
             String tag = tags.getString(i);
-            Chip chip = new Chip(this);
-            chip.setText(tag);
-            chip.setClickable(false);
-            chip.setFocusable(false);
-            llTagsContainer.addView(chip);
+            
+            // Create a MaterialButton instead of a Chip
+            MaterialButton button = new MaterialButton(this);
+            button.setText(tag);
+            button.setClickable(true);
+            button.setFocusable(true);
+            
+            // Set initial appearance
+            button.setBackgroundColor(getResources().getColor(R.color.White));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setTextColor(getResources().getColor(R.color.SecondaryText));
+            
+            // Add click listener
+            button.setOnClickListener(v -> {
+                if (button.isSelected()) {
+                    // Deselect the button
+                    button.setBackgroundColor(getResources().getColor(R.color.White));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    button.setSelected(false);
+                } else {
+                    // Select the button
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    button.setSelected(true);
+                }
+            });
+            
+            llTagsContainer.addView(button);
         }
     }
 

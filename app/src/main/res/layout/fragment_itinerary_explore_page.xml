@@ -15,30 +15,31 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/toggleButton"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:text="Itineraries"
             android:textColor="@color/PrimaryText"
+            android:textSize="16sp"
+            android:textAllCaps="false"
             app:icon="@drawable/arrow_down_24px"
             app:iconGravity="end"
             app:iconTint="@color/PrimaryText"
-            app:strokeColor="@color/textbox_color"
             app:cornerRadius="16dp" />
 
         <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            app:boxBackgroundMode="outline"
+            android:hint="Search itineraries"
             app:boxCornerRadiusTopStart="16dp"
             app:boxCornerRadiusTopEnd="16dp"
             app:boxCornerRadiusBottomStart="16dp"
             app:boxCornerRadiusBottomEnd="16dp"
             app:boxStrokeColor="@color/PrimaryBlue"
             app:boxStrokeWidth="1dp"
-            app:boxBackgroundColor="@color/White"
             app:startIconDrawable="@drawable/search_24px"
             app:startIconTint="@color/SecondaryText"
             app:endIconMode="clear_text">
@@ -47,13 +48,24 @@
                 android:id="@+id/searchEditText"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="Search itineraries"
                 android:padding="12dp"
                 android:textColor="@color/PrimaryText"
                 android:textColorHint="@color/SecondaryText"
                 android:inputType="text"
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/filterButton"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            app:icon="@drawable/sort_24px"
+            app:iconTint="@color/PrimaryText"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="24dp" />
 
     </LinearLayout>
 
