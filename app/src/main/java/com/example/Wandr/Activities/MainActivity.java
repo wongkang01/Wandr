@@ -136,7 +136,7 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
     private Fragment createFragment(int index) {
         switch (index) {
             case 0: return new HomePageFragment();
-            case 1: return new ExplorePageFragment();
+            case 1: return new ExploreContainerFragment();
             case 2: return new UploadPageFragment();
             case 3: return new ShopPageFragment();
             case 4: return new ProfilePageFragment();

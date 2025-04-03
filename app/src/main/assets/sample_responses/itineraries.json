@@ -1,39 +1,517 @@
+
 {
-    "_comment": "This is sample response for explore page. It contains list of itineraries.",
-    "data": [
-        {
-            "itinerary_id": "itinerary_123",
-            "title": "Trip to Paris",
-            "user": {
-                "username": "traveler123",
-                "uuid": "550e8400-e29b-41d4-a716-446655440000"
-            },
-            "tags": [
-                "paris",
-                "france",
-                "europe"
-            ],
-            "description": "Explore the beauty of Paris over 5 days...",
-            "rating": 4.5,
-            "price_rage": "$$$",
-            "thumbnail": "https://cdn.travelapp.com/media/paris_cover.jpg"
-        },
-        {
-            "itinerary_id": "itinerary_456",
-            "title": "Weekend in Rome",
-            "user": {
-                "username": "traveler456",
-                "uuid": "550e8400-e29b-41d4-a716-446655440001"
-            },
-            "tags": [
-                "rome",
-                "italy",
-                "europe"
-            ],
-            "description": "Discover the ancient city of Rome in 3 days...",
-            "rating": 4.8,
-            "price_rage": "$$",
-            "thumbnail": "https://cdn.travelapp.com/media/rome_cover.jpg"
-        }
-    ]
+"_comment": "This is sample response for explore page. It contains list of itineraries.",
+"data": [
+{
+"itinerary_id": "itinerary_123",
+"title": "Trip to Paris",
+"user": {
+"username": "traveler123",
+"uuid": "550e8400-e29b-41d4-a716-446655440000"
+},
+"tags": [
+"paris",
+"france",
+"europe"
+],
+"description": "Explore the beauty of Paris over 5 days...",
+"rating": 4.5,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_456",
+"title": "Weekend in Rome",
+"user": {
+"username": "traveler456",
+"uuid": "550e8400-e29b-41d4-a716-446655440001"
+},
+"tags": [
+"rome",
+"italy",
+"europe"
+],
+"description": "Discover the ancient city of Rome in 3 days...",
+"rating": 4.8,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_124",
+"title": "Tokyo Adventure",
+"user": {
+"username": "asiafan22",
+"uuid": "550e8400-e29b-41d4-a716-446655440010"
+},
+"tags": [
+"tokyo",
+"japan",
+"asia"
+],
+"description": "Experience the blend of traditional and modern Japan in Tokyo.",
+"rating": 4.8,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_125",
+"title": "New York City Weekend",
+"user": {
+"username": "urbanExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440030"
+},
+"tags": [
+"nyc",
+"usa",
+"city"
+],
+"description": "Make the most of a weekend in the Big Apple.",
+"rating": 4.3,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_127",
+"title": "Bali Relaxation",
+"user": {
+"username": "beachLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440040"
+},
+"tags": [
+"bali",
+"indonesia",
+"beach"
+],
+"description": "Unwind on the Island of the Gods with this peaceful itinerary.",
+"rating": 4.9,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_128",
+"title": "Barcelona City Break",
+"user": {
+"username": "tapasLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440050"
+},
+"tags": [
+"barcelona",
+"spain",
+"europe"
+],
+"description": "Experience Gaudí's masterpieces and delicious Catalan cuisine.",
+"rating": 4.6,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_129",
+"title": "Kyoto Cultural Experience",
+"user": {
+"username": "cultureBuff",
+"uuid": "550e8400-e29b-41d4-a716-446655440060"
+},
+"tags": [
+"kyoto",
+"japan",
+"culture"
+],
+"description": "Immerse yourself in the traditional culture of Japan's ancient capital.",
+"rating": 4.8,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_130",
+"title": "Amsterdam Canal Tour",
+"user": {
+"username": "cyclingFan",
+"uuid": "550e8400-e29b-41d4-a716-446655440070"
+},
+"tags": [
+"amsterdam",
+"netherlands",
+"canals"
+],
+"description": "Explore the Venice of the North by bike and boat.",
+"rating": 4.5,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_131",
+"title": "Greek Island Hopping",
+"user": {
+"username": "islandExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440080"
+},
+"tags": [
+"greece",
+"islands",
+"santorini"
+],
+"description": "Island-hop through the stunning Cyclades.",
+"rating": 4.9,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_132",
+"title": "Iceland Ring Road Adventure",
+"user": {
+"username": "northernLights",
+"uuid": "550e8400-e29b-41d4-a716-446655440090"
+},
+"tags": [
+"iceland",
+"roadtrip",
+"nature"
+],
+"description": "Drive Iceland's famous Ring Road to see waterfalls, glaciers, and volcanoes.",
+"rating": 4.7,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1492158244976-29b84ba93025?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_133",
+"title": "Safari in Tanzania",
+"user": {
+"username": "wildLifeLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440100"
+},
+"tags": [
+"tanzania",
+"safari",
+"wildlife"
+],
+"description": "Witness the Great Migration and spot the Big Five in the Serengeti.",
+"rating": 4.9,
+"price_rage": "$$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_134",
+"title": "Vietnam North to South",
+"user": {
+"username": "phoLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440110"
+},
+"tags": [
+"vietnam",
+"asia",
+"culture"
+],
+"description": "Journey through Vietnam from Hanoi to Ho Chi Minh City.",
+"rating": 4.6,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_135",
+"title": "Cape Town Exploration",
+"user": {
+"username": "africaFan",
+"uuid": "550e8400-e29b-41d4-a716-446655440120"
+},
+"tags": [
+"cape town",
+"south africa",
+"nature"
+],
+"description": "Discover the stunning landscapes and vibrant culture of Cape Town.",
+"rating": 4.7,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_136",
+"title": "Machu Picchu Trek",
+"user": {
+"username": "hikerPro",
+"uuid": "550e8400-e29b-41d4-a716-446655440130"
+},
+"tags": [
+"peru",
+"inca trail",
+"hiking"
+],
+"description": "Hike the legendary Inca Trail to Machu Picchu.",
+"rating": 4.8,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_137",
+"title": "Dubai Luxury Experience",
+"user": {
+"username": "luxuryTraveler",
+"uuid": "550e8400-e29b-41d4-a716-446655440140"
+},
+"tags": [
+"dubai",
+"uae",
+"luxury"
+],
+"description": "Experience the ultimate luxury in the city of superlatives.",
+"rating": 4.6,
+"price_rage": "$$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_138",
+"title": "Scottish Highlands Road Trip",
+"user": {
+"username": "scotchLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440150"
+},
+"tags": [
+"scotland",
+"highlands",
+"castles"
+],
+"description": "Drive through the dramatic landscapes of the Scottish Highlands.",
+"rating": 4.7,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1556530679-87101b224955?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_139",
+"title": "Budapest Thermal Spa Tour",
+"user": {
+"username": "spaEnthusiast",
+"uuid": "550e8400-e29b-41d4-a716-446655440160"
+},
+"tags": [
+"budapest",
+"hungary",
+"thermal"
+],
+"description": "Relax in Budapest's famous thermal baths and explore the historic city.",
+"rating": 4.5,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1551845728-6820a30c64e2?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_140",
+"title": "Morocco Desert Adventure",
+"user": {
+"username": "desertExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440170"
+},
+"tags": [
+"morocco",
+"desert",
+"culture"
+],
+"description": "Journey from Marrakech to the Sahara Desert for an unforgettable experience.",
+"rating": 4.8,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1489493887464-892be6d1daae?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_141",
+"title": "Northern Lights in Finland",
+"user": {
+"username": "arcticExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440180"
+},
+"tags": [
+"finland",
+"northern lights",
+"winter"
+],
+"description": "Chase the Northern Lights in Finnish Lapland.",
+"rating": 4.9,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_142",
+"title": "Hawaii Island Hopping",
+"user": {
+"username": "surferDude",
+"uuid": "550e8400-e29b-41d4-a716-446655440190"
+},
+"tags": [
+"hawaii",
+"beach",
+"volcanoes"
+],
+"description": "Experience the diverse landscapes of Hawaii's beautiful islands.",
+"rating": 4.8,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1505852679233-d9fd70aff56d?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_143",
+"title": "Brazilian Carnival Experience",
+"user": {
+"username": "sambaFan",
+"uuid": "550e8400-e29b-41d4-a716-446655440200"
+},
+"tags": [
+"brazil",
+"rio",
+"carnival"
+],
+"description": "Experience the world's biggest party in Rio de Janeiro.",
+"rating": 4.7,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1551272884-02e209d3d367?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_144",
+"title": "South Korea Cultural Tour",
+"user": {
+"username": "kpopFan",
+"uuid": "550e8400-e29b-41d4-a716-446655440210"
+},
+"tags": [
+"south korea",
+"seoul",
+"culture"
+],
+"description": "Discover the perfect blend of tradition and modernity in South Korea.",
+"rating": 4.6,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1538485399081-7c9fd739187e?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_145",
+"title": "Canadian Rockies Tour",
+"user": {
+"username": "mountaineerPro",
+"uuid": "550e8400-e29b-41d4-a716-446655440220"
+},
+"tags": [
+"canada",
+"mountains",
+"nature"
+],
+"description": "Explore the majestic mountains and turquoise lakes of the Canadian Rockies.",
+"rating": 4.8,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_146",
+"title": "Australian Outback Adventure",
+"user": {
+"username": "aussieExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440230"
+},
+"tags": [
+"australia",
+"outback",
+"adventure"
+],
+"description": "Discover the unique landscapes and wildlife of the Australian Outback.",
+"rating": 4.6,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1529108190281-9d3fb3e7a4e8?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_147",
+"title": "Costa Rica Eco Tour",
+"user": {
+"username": "natureGuide",
+"uuid": "550e8400-e29b-41d4-a716-446655440240"
+},
+"tags": [
+"costa rica",
+"wildlife",
+"rainforest"
+],
+"description": "Experience the incredible biodiversity of Costa Rica's rainforests.",
+"rating": 4.7,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1518259102261-b40117eabbc9?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_148",
+"title": "Portugal Wine Tour",
+"user": {
+"username": "wineConnoisseur",
+"uuid": "550e8400-e29b-41d4-a716-446655440250"
+},
+"tags": [
+"portugal",
+"wine",
+"douro valley"
+],
+"description": "Taste the famous wines of Portugal's beautiful Douro Valley.",
+"rating": 4.6,
+"price_rage": "$$$",
+"thumbnail": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_149",
+"title": "Sri Lanka Tea Trails",
+"user": {
+"username": "teaLover",
+"uuid": "550e8400-e29b-41d4-a716-446655440260"
+},
+"tags": [
+"sri lanka",
+"tea",
+"hiking"
+],
+"description": "Trek through the lush tea plantations of Sri Lanka's hill country.",
+"rating": 4.5,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1545579133-99bb5ab189bd?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_150",
+"title": "Mexico City Culinary Tour",
+"user": {
+"username": "tacoConnoisseur",
+"uuid": "550e8400-e29b-41d4-a716-446655440270"
+},
+"tags": [
+"mexico",
+"food",
+"culture"
+],
+"description": "Sample the incredible flavors of Mexican cuisine in the capital.",
+"rating": 4.7,
+"price_rage": "$$",
+"thumbnail": "https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_151",
+"title": "Norway Fjord Cruise",
+"user": {
+"username": "fjordExplorer",
+"uuid": "550e8400-e29b-41d4-a716-446655440280"
+},
+"tags": [
+"norway",
+"fjords",
+"cruise"
+],
+"description": "Sail through Norway's spectacular fjords for breathtaking views.",
+"rating": 4.9,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1000&auto=format&fit=crop"
+},
+{
+"itinerary_id": "itinerary_152",
+"title": "Egypt Pyramids & Nile Cruise",
+"user": {
+"username": "historyBuff",
+"uuid": "550e8400-e29b-41d4-a716-446655440290"
+},
+"tags": [
+"egypt",
+"pyramids",
+"history"
+],
+"description": "Discover the ancient wonders of Egypt from Cairo to Luxor.",
+"rating": 4.8,
+"price_rage": "$$$$",
+"thumbnail": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?q=80&w=1000&auto=format&fit=crop"
 }
+]
+}
+

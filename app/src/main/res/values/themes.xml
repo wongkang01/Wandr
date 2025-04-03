@@ -21,17 +21,26 @@
 
         <!-- Status Bar & Navigation Bar -->
         <item name="android:statusBarColor">@color/White</item>
-        <item name="android:navigationBarColor">@color/White</item>
+        <item name="android:navigationBarColor">@color/PrimaryText</item>
+        <item name="android:windowLightNavigationBar">false</item>
 
         <!-- Error Color -->
         <item name="colorError">@color/PrimaryRed</item>
+
+        <!-- Text Appearance -->
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Material3.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Material3.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Material3.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Material3.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Material3.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Material3.LabelSmall</item>
 
         <!-- Custom Button Styles -->
         <item name="buttonStyle">@style/CustomButtonStyle</item>
     </style>
 
     <!-- Custom Button Style -->
-    <style name="CustomButtonStyle" parent="Widget.MaterialComponents.Button">
+    <style name="CustomButtonStyle" parent="Widget.Material3.Button">
         <item name="android:backgroundTint">@color/PrimaryBlue</item>
         <item name="android:textColor">@color/White</item>
     </style>

@@ -1,5 +1,5 @@
 {
-  "_comment": "This is sample response for itinerary page. It contains details of a single itinerary.",
+  "_comment": "This is sample response for itinerary page. It contains details of multiple itineraries.",
   "data": [
     {
       "itinerary_id": "itinerary_123",
@@ -8,17 +8,13 @@
         "username": "traveler123",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
-      "thumbnail": "https://cdn.travelapp.com/media/paris_cover.jpg",
-      "tags": [
-        "paris",
-        "france",
-        "europe"
-      ],
+      "thumbnail": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["paris", "france", "europe"],
       "description": "Explore the beauty of Paris over 5 days...",
       "rating": 4.5,
       "price_rage": "$$$",
       "likes": 100,
-      "duration": 2,
+      "duration": 5,
       "timeline": [
         {
           "day": 1,
@@ -26,12 +22,12 @@
             {
               "activity_id": "activity_123",
               "title": "Visit the Eiffel Tower",
-              "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+              "thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop"
             },
             {
               "activity_id": "activity_456",
               "title": "Louvre Museum",
-              "thumbnail": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+              "thumbnail": "https://images.unsplash.com/photo-1564426375078-76fbfe70a903?q=80&w=1000&auto=format&fit=crop"
             }
           ]
         },
@@ -41,12 +37,12 @@
             {
               "activity_id": "activity_789",
               "title": "Notre-Dame Cathedral",
-              "thumbnail": "https://cdn.travelapp.com/media/notre_dame.jpg"
+              "thumbnail": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop"
             },
             {
               "activity_id": "activity_012",
               "title": "Montmartre",
-              "thumbnail": "https://cdn.travelapp.com/media/montmartre.jpg"
+              "thumbnail": "https://images.unsplash.com/photo-1550340499-a6c60f151cac?q=80&w=1000&auto=format&fit=crop"
             }
           ]
         }
@@ -67,6 +63,630 @@
           "comment": "I would add a visit to the Palace of Versailles."
         }
       ]
+    },
+    {
+      "itinerary_id": "itinerary_124",
+      "title": "Tokyo Adventure",
+      "user": {
+        "username": "asiafan22",
+        "uuid": "550e8400-e29b-41d4-a716-446655440010"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["tokyo", "japan", "asia"],
+      "description": "Experience the blend of traditional and modern Japan in Tokyo.",
+      "rating": 4.8,
+      "price_rage": "$$$$",
+      "likes": 230,
+      "duration": 7,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_201",
+              "title": "Shibuya Crossing",
+              "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_202",
+              "title": "Meiji Shrine",
+              "thumbnail": "https://images.unsplash.com/photo-1583072141578-5463320639a8?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_203",
+              "title": "Tokyo Skytree",
+              "thumbnail": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_204",
+              "title": "Akihabara District",
+              "thumbnail": "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "japanlover",
+            "uuid": "550e8400-e29b-41d4-a716-446655440011"
+          },
+          "comment": "The best Tokyo itinerary I've seen! Used it for my trip last month."
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_125",
+      "title": "Rome in a Week",
+      "user": {
+        "username": "historyBuff",
+        "uuid": "550e8400-e29b-41d4-a716-446655440020"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["rome", "italy", "europe", "history"],
+      "description": "Walk through centuries of history in the eternal city.",
+      "rating": 4.7,
+      "price_rage": "$$$",
+      "likes": 185,
+      "duration": 7,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_301",
+              "title": "Colosseum",
+              "thumbnail": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_302",
+              "title": "Roman Forum",
+              "thumbnail": "https://images.unsplash.com/photo-1626268289705-c86953d4517c?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_303",
+              "title": "Vatican Museums",
+              "thumbnail": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_304",
+              "title": "Trevi Fountain",
+              "thumbnail": "https://images.unsplash.com/photo-1525874684015-58379d421a52?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "pizza_lover",
+            "uuid": "550e8400-e29b-41d4-a716-446655440021"
+          },
+          "comment": "Don't miss the pizza at Da Michele!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_126",
+      "title": "New York City Weekend",
+      "user": {
+        "username": "urbanExplorer",
+        "uuid": "550e8400-e29b-41d4-a716-446655440030"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["nyc", "usa", "city", "weekend"],
+      "description": "Make the most of a weekend in the Big Apple.",
+      "rating": 4.3,
+      "price_rage": "$$$$",
+      "likes": 152,
+      "duration": 3,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_401",
+              "title": "Central Park",
+              "thumbnail": "https://images.unsplash.com/photo-1568515387631-8b650bbcdb90?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_402",
+              "title": "Metropolitan Museum of Art",
+              "thumbnail": "https://images.unsplash.com/photo-1566127444981-0660fa96d92e?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_403",
+              "title": "Empire State Building",
+              "thumbnail": "https://images.unsplash.com/photo-1583842761829-4141abcde41c?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_404",
+              "title": "Brooklyn Bridge",
+              "thumbnail": "https://images.unsplash.com/photo-1546975490-e8b92a360b24?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "foodie99",
+            "uuid": "550e8400-e29b-41d4-a716-446655440031"
+          },
+          "comment": "Add Katz's Deli to your food list!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_127",
+      "title": "Bali Relaxation",
+      "user": {
+        "username": "beachLover",
+        "uuid": "550e8400-e29b-41d4-a716-446655440040"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["bali", "indonesia", "beach", "relaxation"],
+      "description": "Unwind on the Island of the Gods with this peaceful itinerary.",
+      "rating": 4.9,
+      "price_rage": "$$",
+      "likes": 312,
+      "duration": 10,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_501",
+              "title": "Ubud Monkey Forest",
+              "thumbnail": "https://images.unsplash.com/photo-1556084253-012c666cae53?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_502",
+              "title": "Tegalalang Rice Terrace",
+              "thumbnail": "https://images.unsplash.com/photo-1531256379416-9f000e90aacc?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_503",
+              "title": "Uluwatu Temple",
+              "thumbnail": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_504",
+              "title": "Kuta Beach",
+              "thumbnail": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "yogaenthusiast",
+            "uuid": "550e8400-e29b-41d4-a716-446655440041"
+          },
+          "comment": "The yoga retreats in Ubud are a must!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_128",
+      "title": "Barcelona City Break",
+      "user": {
+        "username": "tapasLover",
+        "uuid": "550e8400-e29b-41d4-a716-446655440050"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["barcelona", "spain", "europe", "architecture"],
+      "description": "Experience Gaudí's masterpieces and delicious Catalan cuisine.",
+      "rating": 4.6,
+      "price_rage": "$$$",
+      "likes": 196,
+      "duration": 4,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_601",
+              "title": "Sagrada Familia",
+              "thumbnail": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_602",
+              "title": "Park Güell",
+              "thumbnail": "https://images.unsplash.com/photo-1593368858664-a7fe556ab936?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_603",
+              "title": "La Rambla",
+              "thumbnail": "https://images.unsplash.com/photo-1568707971057-0af0bb18afc7?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_604",
+              "title": "Barceloneta Beach",
+              "thumbnail": "https://images.unsplash.com/photo-1591958911259-bee2173bdccc?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "architecture_fan",
+            "uuid": "550e8400-e29b-41d4-a716-446655440051"
+          },
+          "comment": "Casa Batlló is also worth a visit!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_129",
+      "title": "Kyoto Cultural Experience",
+      "user": {
+        "username": "cultureBuff",
+        "uuid": "550e8400-e29b-41d4-a716-446655440060"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["kyoto", "japan", "culture", "temples"],
+      "description": "Immerse yourself in the traditional culture of Japan's ancient capital.",
+      "rating": 4.8,
+      "price_rage": "$$$",
+      "likes": 278,
+      "duration": 6,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_701",
+              "title": "Fushimi Inari Shrine",
+              "thumbnail": "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_702",
+              "title": "Kiyomizu-dera Temple",
+              "thumbnail": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_703",
+              "title": "Arashiyama Bamboo Grove",
+              "thumbnail": "https://images.unsplash.com/photo-1605649461784-65433d575423?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_704",
+              "title": "Gion District",
+              "thumbnail": "https://images.unsplash.com/photo-1583979879143-88a0d9f33bee?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "teaLover",
+            "uuid": "550e8400-e29b-41d4-a716-446655440061"
+          },
+          "comment": "The tea ceremony experience was unforgettable!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_130",
+      "title": "Amsterdam Canal Tour",
+      "user": {
+        "username": "cyclingFan",
+        "uuid": "550e8400-e29b-41d4-a716-446655440070"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["amsterdam", "netherlands", "canals", "europe"],
+      "description": "Explore the Venice of the North by bike and boat.",
+      "rating": 4.5,
+      "price_rage": "$$$",
+      "likes": 165,
+      "duration": 4,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_801",
+              "title": "Rijksmuseum",
+              "thumbnail": "https://images.unsplash.com/photo-1583153419150-74c8b1b90b62?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_802",
+              "title": "Anne Frank House",
+              "thumbnail": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_803",
+              "title": "Canal Cruise",
+              "thumbnail": "https://images.unsplash.com/photo-1573032862273-e2aa028054c1?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_804",
+              "title": "Vondelpark",
+              "thumbnail": "https://images.unsplash.com/photo-1588002260707-bd9249c873d6?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "tulipLover",
+            "uuid": "550e8400-e29b-41d4-a716-446655440071"
+          },
+          "comment": "Rent a bike - it's the best way to see the city!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_131",
+      "title": "Greek Island Hopping",
+      "user": {
+        "username": "islandExplorer",
+        "uuid": "550e8400-e29b-41d4-a716-446655440080"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["greece", "islands", "santorini", "mykonos"],
+      "description": "Island-hop through the stunning Cyclades.",
+      "rating": 4.9,
+      "price_rage": "$$$$",
+      "likes": 325,
+      "duration": 12,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_901",
+              "title": "Athens Acropolis",
+              "thumbnail": "https://images.unsplash.com/photo-1503152394-c571994fd383?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_902",
+              "title": "Ferry to Mykonos",
+              "thumbnail": "https://images.unsplash.com/photo-1557632258-934054b334af?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_903",
+              "title": "Mykonos Windmills",
+              "thumbnail": "https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_904",
+              "title": "Little Venice",
+              "thumbnail": "https://images.unsplash.com/photo-1563789031959-4c02bcb41319?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "sunseeker",
+            "uuid": "550e8400-e29b-41d4-a716-446655440081"
+          },
+          "comment": "Sunset in Oia, Santorini is a must-see!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_132",
+      "title": "Iceland Ring Road Adventure",
+      "user": {
+        "username": "northernLights",
+        "uuid": "550e8400-e29b-41d4-a716-446655440090"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1492158244976-29b84ba93025?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["iceland", "roadtrip", "nature", "adventure"],
+      "description": "Drive Iceland's famous Ring Road to see waterfalls, glaciers, and volcanoes.",
+      "rating": 4.7,
+      "price_rage": "$$$$",
+      "likes": 210,
+      "duration": 10,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_1001",
+              "title": "Blue Lagoon",
+              "thumbnail": "https://images.unsplash.com/photo-1494870703004-6e8c4a30037a?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1002",
+              "title": "Reykjavik Exploration",
+              "thumbnail": "https://images.unsplash.com/photo-1532274301889-000012b6278f?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_1003",
+              "title": "Golden Circle",
+              "thumbnail": "https://images.unsplash.com/photo-1585089476472-5a6896381276?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1004",
+              "title": "Seljalandsfoss Waterfall",
+              "thumbnail": "https://images.unsplash.com/photo-1534774592507-488885376ad3?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "photographer101",
+            "uuid": "550e8400-e29b-41d4-a716-446655440091"
+          },
+          "comment": "Bring good camera gear - the landscapes are incredible!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_133",
+      "title": "Safari in Tanzania",
+      "user": {
+        "username": "wildLifeLover",
+        "uuid": "550e8400-e29b-41d4-a716-446655440100"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["tanzania", "safari", "wildlife", "africa"],
+      "description": "Witness the Great Migration and spot the Big Five in the Serengeti.",
+      "rating": 4.9,
+      "price_rage": "$$$$$",
+      "likes": 298,
+      "duration": 8,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_1101",
+              "title": "Arrive in Arusha",
+              "thumbnail": "https://images.unsplash.com/photo-1558385953-eb761cc1a55e?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1102",
+              "title": "Tarangire National Park",
+              "thumbnail": "https://images.unsplash.com/photo-1601551453670-89d25a1c7429?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_1103",
+              "title": "Serengeti National Park",
+              "thumbnail": "https://images.unsplash.com/photo-1565264217666-4c41c39ffa56?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1104",
+              "title": "Ngorongoro Crater",
+              "thumbnail": "https://images.unsplash.com/photo-1589713463133-a5dd33e4d1b3?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "photoSafari",
+            "uuid": "550e8400-e29b-41d4-a716-446655440101"
+          },
+          "comment": "The balloon safari over the Serengeti is worth every penny!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_134",
+      "title": "Vietnam North to South",
+      "user": {
+        "username": "phoLover",
+        "uuid": "550e8400-e29b-41d4-a716-446655440110"
+      },
+      "thumbnail": "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1000&auto=format&fit=crop",
+      "tags": ["vietnam", "asia", "culture", "food"],
+      "description": "Journey through Vietnam from Hanoi to Ho Chi Minh City.",
+      "rating": 4.6,
+      "price_rage": "$$",
+      "likes": 245,
+      "duration": 14,
+      "timeline": [
+        {
+          "day": 1,
+          "activities": [
+            {
+              "activity_id": "activity_1201",
+              "title": "Hanoi Old Quarter",
+              "thumbnail": "https://images.unsplash.com/photo-1571424161765-c4080147f74f?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1202",
+              "title": "Water Puppet Show",
+              "thumbnail": "https://images.unsplash.com/photo-1577717755099-a3695197d19d?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "activities": [
+            {
+              "activity_id": "activity_1203",
+              "title": "Ha Long Bay Cruise",
+              "thumbnail": "https://images.unsplash.com/photo-1573167710701-35950a41e251?q=80&w=1000&auto=format&fit=crop"
+            },
+            {
+              "activity_id": "activity_1204",
+              "title": "Overnight on Boat",
+              "thumbnail": "https://images.unsplash.com/photo-1605143185109-14018c67c9d6?q=80&w=1000&auto=format&fit=crop"
+            }
+          ]
+        }
+      ],
+      "comments": [
+        {
+          "user": {
+            "username": "foodTraveler",
+            "uuid": "550e8400-e29b-41d4-a716-446655440111"
+          },
+          "comment": "The street food in Hanoi was incredible!"
+        }
+      ]
+    },
+    {
+      "itinerary_id": "itinerary_135",
+      "title": "Cape Town Exploration",
+      "user": {
+        "username": "africaFan",
+        "uuid": "550e8400-e29b-41d4-a716-446655440120"
+      }
     }
   ]
 }

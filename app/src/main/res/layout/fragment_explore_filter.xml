@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/White">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/White">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/White"
+            app:title="Filter"
+            app:titleTextColor="@color/PrimaryText" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/layout_padding_medium">
+
+            <!-- Price Section -->
+            <TextView
+                style="@style/Text.H3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_small"
+                android:text="Price" />
+
+            <com.google.android.material.slider.RangeSlider
+                android:id="@+id/priceRangeSlider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_small"
+                android:valueFrom="0"
+                android:valueTo="1000"
+                app:labelBehavior="withinBounds"
+                app:thumbColor="@color/PrimaryBlue"
+                app:trackColorActive="@color/PrimaryBlue"
+                app:trackColorInactive="@color/SecondaryBlue"
+                app:values="@array/initial_price_range" />
+
+            <TextView
+                android:id="@+id/priceRangeText"
+                style="@style/Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_medium"
+                android:gravity="center"
+                android:text="$0 - $1000" />
+
+            <!-- Rating Section -->
+            <TextView
+                style="@style/Text.H3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_small"
+                android:text="Rating · at least" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_medium"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/ratingAny"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="Any" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/rating35"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="3.5 ★" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/rating40"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="4.0 ★" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/rating45"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="4.5 ★" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Hours Section -->
+            <TextView
+                style="@style/Text.H3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_small"
+                android:text="Hours" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/layout_margin_medium"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/hoursAny"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="Any" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/hoursOpenNow"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="Open now" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/hoursCustom"
+                        style="@style/Widget.Wandr.TagButton"
+                        android:text="Custom" />
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/applyButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="@dimen/layout_margin_medium"
+        android:text="Apply"
+        android:textAllCaps="false"
+        app:cornerRadius="16dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout> 
