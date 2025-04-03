@@ -38,7 +38,7 @@ public class LanguageActivity extends AppCompatActivity {
         }
 
         // Initialize views
-        languageRadioGroup = findViewById(R.id.language_radio_group);
+        languageRadioGroup = findViewById(R.id.languageRadioGroup);
 
         // Set up radio group listener
         languageRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
@@ -90,22 +90,19 @@ public class LanguageActivity extends AppCompatActivity {
         String savedLanguage = prefs.getString(KEY_LANGUAGE, "English");
         switch (savedLanguage) {
             case "English":
-                languageRadioGroup.check(R.id.english_radio);
+                languageRadioGroup.check(R.id.englishRadio);
                 break;
             case "Spanish":
-                languageRadioGroup.check(R.id.spanish_radio);
+                languageRadioGroup.check(R.id.spanishRadio);
                 break;
             case "French":
-                languageRadioGroup.check(R.id.french_radio);
+                languageRadioGroup.check(R.id.frenchRadio);
                 break;
             case "German":
-                languageRadioGroup.check(R.id.german_radio);
-                break;
-            case "Italian":
-                languageRadioGroup.check(R.id.italian_radio);
+                languageRadioGroup.check(R.id.germanRadio);
                 break;
             default:
-                languageRadioGroup.check(R.id.english_radio);
+                languageRadioGroup.check(R.id.englishRadio);
         }
     }
 

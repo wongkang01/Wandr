@@ -2,8 +2,6 @@ package com.example.Wandr.Activities;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,12 +9,13 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 
 public class ThemeActivity extends AppCompatActivity {
     private static final String PREFS_NAME = "WandrPrefs";
     private static final String KEY_THEME = "theme";
     private SharedPreferences prefs;
-    private RadioGroup themeRadioGroup;
+    private SwitchMaterial darkModeSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,17 +34,14 @@ public class ThemeActivity extends AppCompatActivity {
         }
 
         // Initialize views
-        themeRadioGroup = findViewById(R.id.theme_radio_group);
+        darkModeSwitch = findViewById(R.id.dark_mode_switch);
 
-        // Set up radio group listener
-        themeRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            RadioButton selectedButton = findViewById(checkedId);
-            if (selectedButton != null) {
-                String theme = selectedButton.getText().toString();
-                saveThemeSetting(theme);
-                applyTheme(theme);
-                Toast.makeText(this, "Theme changed to " + theme, Toast.LENGTH_SHORT).show();
-            }
+        // Set up switch listener
+        darkModeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            String theme = isChecked ? "Dark" : "Light";
+            saveThemeSetting(theme);
+            applyTheme(theme);
+            Toast.makeText(this, "Theme changed to " + theme, Toast.LENGTH_SHORT).show();
         });
 
         // Load saved theme setting
@@ -57,33 +53,15 @@ public class ThemeActivity extends AppCompatActivity {
     }
 
     private void loadThemeSetting() {
-        String savedTheme = prefs.getString(KEY_THEME, "System Default");
-        switch (savedTheme) {
-            case "Light":
-                themeRadioGroup.check(R.id.light_radio);
-                break;
-            case "Dark":
-                themeRadioGroup.check(R.id.dark_radio);
-                break;
-            case "System Default":
-                themeRadioGroup.check(R.id.system_radio);
-                break;
-            default:
-                themeRadioGroup.check(R.id.system_radio);
-        }
+        String savedTheme = prefs.getString(KEY_THEME, "Light");
+        darkModeSwitch.setChecked(savedTheme.equals("Dark"));
     }
 
     private void applyTheme(String theme) {
-        switch (theme) {
-            case "Light":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                break;
-            case "Dark":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                break;
-            case "System Default":
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-                break;
+        if (theme.equals("Dark")) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         }
     }
 

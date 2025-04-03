@@ -86,43 +86,31 @@
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipPriceLowToHigh"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Price: Low to High"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/price_low_to_high" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipPriceHighToLow"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Price: High to Low"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/price_high_to_low" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipRatingHighToLow"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Rating: High to Low"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/rating_high_to_low" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipRatingLowToHigh"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Rating: Low to High"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/rating_low_to_high" />
     </com.google.android.material.chip.ChipGroup>
 
     <TextView
@@ -144,64 +132,46 @@
         app:chipSpacingVertical="8dp">
 
         <com.google.android.material.chip.Chip
-            android:id="@+id/chipAllTypes"
+            android:id="@+id/chipAll"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="All"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/all" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipEsim"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="eSIM"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/esim" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipInsurance"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Insurance"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/insurance" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipTransport"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Transport"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/transport" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipHotel"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hotel"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/hotel" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipGuide"
+            style="@style/Widget.Material3.Chip.Filter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Guide"
-            style="@style/Widget.MaterialComponents.Chip.Choice"
-            app:chipBackgroundColor="@color/chip_background_color"
-            app:chipStrokeColor="@color/PrimaryBlue"
-            app:chipStrokeWidth="1dp" />
+            android:text="@string/guide" />
     </com.google.android.material.chip.ChipGroup>
 
     <LinearLayout
@@ -218,7 +188,7 @@
             android:textColor="@color/PrimaryBlue"
             app:strokeColor="@color/PrimaryBlue"
             app:strokeWidth="1dp"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             app:cornerRadius="8dp"
             android:layout_marginEnd="8dp" />
 

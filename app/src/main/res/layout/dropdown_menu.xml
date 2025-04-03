@@ -1,22 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="#E6FFFFFF"
-    android:elevation="4dp"
     app:cardCornerRadius="16dp"
-    android:padding="8dp">
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="#E6FFFFFF">
 
-    <TextView
-        android:id="@+id/optionText"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Activities"
-        android:textColor="@color/PrimaryText"
-        android:padding="16dp"
-        android:background="?attr/selectableItemBackground"
-        android:textSize="16sp" />
+        android:orientation="vertical"
+        android:padding="8dp">
 
-</LinearLayout> 
+        <TextView
+            android:id="@+id/optionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Activities"
+            android:textColor="@color/PrimaryText"
+            android:padding="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView> 

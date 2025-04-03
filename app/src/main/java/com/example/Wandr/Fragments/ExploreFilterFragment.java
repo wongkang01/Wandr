@@ -15,6 +15,8 @@ import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.slider.RangeSlider;
 
+import java.util.List;
+
 public class ExploreFilterFragment extends Fragment {
     private View rootView;
     private RangeSlider priceRangeSlider;
@@ -75,10 +77,34 @@ public class ExploreFilterFragment extends Fragment {
     }
     
     private void setupPriceRangeSlider() {
+        // Initialize the slider with default values
+        priceRangeSlider.setValues(0f, 1000f);
+        
+        // Set initial filter values
+        currentFilter.setMinPrice(0f);
+        currentFilter.setMaxPrice(1000f);
+        
         priceRangeSlider.addOnChangeListener((slider, value, fromUser) -> {
-            currentFilter.setMinPrice(slider.getValues().get(0));
-            currentFilter.setMaxPrice(slider.getValues().get(1));
-            updatePriceRangeText();
+            try {
+                List<Float> values = slider.getValues();
+                if (values != null && values.size() >= 2) {
+                    float minPrice = values.get(0);
+                    float maxPrice = values.get(1);
+                    
+                    // Ensure min price is not greater than max price
+                    if (minPrice <= maxPrice) {
+                        currentFilter.setMinPrice(minPrice);
+                        currentFilter.setMaxPrice(maxPrice);
+                        updatePriceRangeText();
+                    }
+                }
+            } catch (Exception e) {
+                // If there's any error, reset to default values
+                slider.setValues(0f, 1000f);
+                currentFilter.setMinPrice(0f);
+                currentFilter.setMaxPrice(1000f);
+                updatePriceRangeText();
+            }
         });
         
         // Initialize price range text

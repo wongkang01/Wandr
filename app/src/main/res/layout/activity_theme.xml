@@ -12,7 +12,7 @@
         android:background="@color/White"
         app:elevation="0dp">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
@@ -20,7 +20,7 @@
             app:navigationIcon="@drawable/ic_back"
             app:title="Theme"
             app:titleTextColor="@color/PrimaryText"
-            app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -51,52 +51,21 @@
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
-                <RadioGroup
-                    android:id="@+id/theme_radio_group"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="16dp">
 
-                    <RadioButton
-                        android:id="@+id/light_radio"
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/dark_mode_switch"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="Light"
+                        android:text="Dark Mode"
                         android:textColor="@color/PrimaryText"
                         android:textSize="16sp" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
-
-                    <RadioButton
-                        android:id="@+id/dark_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="Dark"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/Divider" />
-
-                    <RadioButton
-                        android:id="@+id/system_radio"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:padding="16dp"
-                        android:text="System Default"
-                        android:textColor="@color/PrimaryText"
-                        android:textSize="16sp" />
-                </RadioGroup>
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </ScrollView>

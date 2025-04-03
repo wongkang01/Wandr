@@ -7,12 +7,12 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.Wandr.R;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.navigation.NavigationBarView;
 import java.util.Map;
 
 public class MainNavigationManager implements NavigationManager {
     private final AppCompatActivity activity;
-    private final BottomNavigationView bottomNavigationView;
+    private final NavigationBarView bottomNavigationView;
     private final Map<Integer, Integer> selectedIcons;
     private final Map<Integer, Integer> unselectedIcons;
     private NavigationListener navigationListener;
@@ -21,7 +21,7 @@ public class MainNavigationManager implements NavigationManager {
     private final Runnable resetDoubleBackToExit;
 
     public MainNavigationManager(AppCompatActivity activity, 
-                               BottomNavigationView bottomNavigationView,
+                               NavigationBarView bottomNavigationView,
                                Map<Integer, Integer> selectedIcons,
                                Map<Integer, Integer> unselectedIcons) {
         this.activity = activity;

@@ -57,7 +57,7 @@
         <!-- Title Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/titleInputLayout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/layout_margin_small"
@@ -74,7 +74,7 @@
         <!-- Description Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/descriptionInputLayout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/layout_margin_small"
@@ -92,7 +92,7 @@
         <!-- Tag Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tagInputLayout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/layout_margin_small"
@@ -117,13 +117,12 @@
         <!-- Location Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/locationInputLayout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/layout_margin_small"
-            android:hint="Search location"
-            app:startIconDrawable="@drawable/ic_location"
-            app:endIconMode="clear_text">
+            android:hint="Add location"
+            app:startIconDrawable="@drawable/location_on_24px">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/locationInput"
@@ -177,7 +176,7 @@
         <!-- Music Input -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/musicInputLayout"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/layout_margin_large"
@@ -195,6 +194,7 @@
         <!-- Upload Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/uploadButton"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="Upload"
