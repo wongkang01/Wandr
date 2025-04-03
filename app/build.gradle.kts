@@ -66,4 +66,9 @@ dependencies {
     // Material3 Dependency
     implementation("com.google.android.material:material:1.9.0")
     implementation("androidx.compose.material3:material3:1.0.1")
+
+    // Google Places Dependency
+    implementation("com.google.android.libraries.places:places:3.3.0")
+    implementation("com.google.android.gms:play-services-places:17.0.0")
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
 }
