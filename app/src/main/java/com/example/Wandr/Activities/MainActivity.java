@@ -115,11 +115,23 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
 
     @Override
     public void onSwipeRight() {
-        NavigationItem prevItem = NavigationItem.fromIndex(currentItem.getIndex() - 1);
-        if (prevItem != currentItem) {
-            currentItem = prevItem;
-            navigationManager.navigate(createFragment(prevItem.getIndex()), true);
-            navigationManager.updateBottomNavigationIcon(prevItem.getIndex());
+        // If we're on HomePageFragment, let the fragment handle the swipe
+        if (currentItem == NavigationItem.HOME) {
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameLayout);
+            if (currentFragment instanceof HomePageFragment) {
+                ((HomePageFragment) currentFragment).onSwipeRight();
+                return;
+            }
+        }
+
+        // Otherwise handle navigation between bottom nav items
+        if (currentItem != NavigationItem.HOME) {
+            NavigationItem prevItem = NavigationItem.fromIndex(currentItem.getIndex() - 1);
+            if (prevItem != currentItem) {
+                currentItem = prevItem;
+                navigationManager.navigate(createFragment(prevItem.getIndex()), true);
+                navigationManager.updateBottomNavigationIcon(prevItem.getIndex());
+            }
         }
     }
 

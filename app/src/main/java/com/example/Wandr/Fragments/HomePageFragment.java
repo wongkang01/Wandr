@@ -22,6 +22,8 @@ import com.example.Wandr.R;
 import com.example.Wandr.utils.SwipeGestureListener;
 import com.google.firebase.auth.FirebaseAuth;
 
+import com.example.Wandr.Activities.ItineraryPageActivity;
+
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link HomePageFragment#newInstance} factory method to
@@ -64,10 +66,17 @@ public class HomePageFragment extends Fragment implements SwipeGestureListener.S
         // Set up touch listener for the root layout
         View rootLayout = view.findViewById(R.id.rootLayout);
         rootLayout.setOnTouchListener((v, event) -> {
+            boolean handled = gestureDetector.onTouchEvent(event);
+
+            // Return true if the gesture was handled to prevent it from propagating to the activity
+            if (handled) {
+                return true;
+            }
+
             if (event.getAction() == MotionEvent.ACTION_UP) {
                 v.performClick();
             }
-            return gestureDetector.onTouchEvent(event);
+            return false; // Allow the event to propagate if not handled
         });
         
         TextView textView = view.findViewById(R.id.displayName);
@@ -104,9 +113,16 @@ public class HomePageFragment extends Fragment implements SwipeGestureListener.S
             getActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         }
     }
-    
+
     @Override
     public void onSwipeRight() {
-        // Not needed for this implementation
+        // Open ItineraryPageActivity with a default itinerary ID
+        Intent intent = new Intent(getActivity(), ItineraryPageActivity.class);
+        intent.putExtra("itinerary_id", "itinerary_123"); // Using a default ID from your sample
+        startActivity(intent);
+        if (getActivity() != null) {
+            getActivity().overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+        }
+        return; // Add this to prevent the event from propagating further
     }
 }
