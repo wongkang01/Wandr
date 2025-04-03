@@ -1,5 +1,6 @@
 package com.example.Wandr.Fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -28,6 +29,7 @@ import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.Filter;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
+import com.example.Wandr.Activities.ActPageActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -381,8 +383,9 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
     @Override
     public void onItemClick(ActivityItem item) {
-        // Handle item click
-        Toast.makeText(getContext(), "Selected: " + item.getTitle(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(getContext(), ActPageActivity.class);
+        intent.putExtra("activity_id", item.getId());
+        startActivity(intent);
     }
 
     public void switchToItineraries() {
