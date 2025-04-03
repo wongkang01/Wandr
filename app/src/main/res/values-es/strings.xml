@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wandr</string>
+    <string name="settings">Configuración</string>
+    <string name="notifications">Notificaciones</string>
+    <string name="language">Idioma</string>
+    <string name="theme">Tema</string>
+    <string name="edit_profile">Editar Perfil</string>
+    <string name="change_password">Cambiar Contraseña</string>
+    <string name="privacy">Privacidad</string>
+    <string name="about">Acerca de</string>
+    <string name="help">Ayuda</string>
+    <string name="terms">Términos y Condiciones</string>
+    <string name="logout">Cerrar Sesión</string>
+    <string name="choose_language">Elige tu idioma preferido</string>
+    <string name="english">Inglés</string>
+    <string name="spanish">Español</string>
+    <string name="french">Francés</string>
+    <string name="german">Alemán</string>
+    <string name="italian">Italiano</string>
+</resources> 

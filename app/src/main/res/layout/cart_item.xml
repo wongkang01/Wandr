@@ -93,8 +93,8 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_close"
+            android:src="@drawable/ic_delete"
             android:contentDescription="Remove item"
-            android:tint="#757575" />
+            android:tint="#FF0000" />
     </LinearLayout>
 </androidx.cardview.widget.CardView> 

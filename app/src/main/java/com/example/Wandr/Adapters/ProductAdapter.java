@@ -79,9 +79,13 @@ public class ProductAdapter extends ListAdapter<Product, ProductAdapter.ProductV
             tvProductName.setText(product.getName());
             tvRating.setText(String.format("%.1f", product.getRating()));
             
-            String priceText = product.getFormattedPrice() != null ? 
-                product.getFormattedPrice() : 
-                String.format("%s%.2f", getCurrencySymbol(currentCurrency), product.getPrice());
+            String priceText = product.getFormattedPrice();
+            if (priceText == null) {
+                double priceToShow = product.getConvertedPrice() > 0 ? 
+                    product.getConvertedPrice() : 
+                    product.getPrice();
+                priceText = String.format("%.2f", priceToShow);
+            }
             tvPrice.setText(priceText);
             
             Glide.with(context)
@@ -112,6 +116,23 @@ public class ProductAdapter extends ListAdapter<Product, ProductAdapter.ProductV
 
         @Override
         public boolean areContentsTheSame(@NonNull Product oldItem, @NonNull Product newItem) {
+            // Check if any price-related fields have changed
+            String oldFormattedPrice = oldItem.getFormattedPrice();
+            String newFormattedPrice = newItem.getFormattedPrice();
+            
+            if (oldFormattedPrice == null && newFormattedPrice == null) {
+                // Both are null, check other price fields
+                if (oldItem.getConvertedPrice() != newItem.getConvertedPrice()) {
+                    return false;
+                }
+            } else if (oldFormattedPrice == null || newFormattedPrice == null) {
+                // One is null and the other isn't
+                return false;
+            } else if (!oldFormattedPrice.equals(newFormattedPrice)) {
+                // Both are non-null but different
+                return false;
+            }
+            
             return oldItem.equals(newItem);
         }
     }

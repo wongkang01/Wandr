@@ -41,11 +41,17 @@ public class ProductDetailActivity extends AppCompatActivity {
     private TextView tvQuantity;
     private int currentQuantity = 1;
     private ReviewAdapterNew reviewAdapter;
+    private String currentCurrency = "USD";
+    private double exchangeRate = 1.0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_product_detail);
+
+        // Get currency information from intent
+        currentCurrency = getIntent().getStringExtra("current_currency");
+        exchangeRate = getIntent().getDoubleExtra("exchange_rate", 1.0);
 
         // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -97,9 +103,11 @@ public class ProductDetailActivity extends AppCompatActivity {
                 return;
             }
 
-            // Format the price
-            NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
-            product.setFormattedPrice(formatter.format(product.getPrice()));
+            // Convert and format the price
+            double convertedPrice = product.getPrice() * exchangeRate;
+            product.setConvertedPrice(convertedPrice);
+            NumberFormat formatter = NumberFormat.getCurrencyInstance(getLocaleForCurrency(currentCurrency));
+            product.setFormattedPrice(formatter.format(convertedPrice));
 
             // Update UI with product details
             updateUI();
@@ -107,6 +115,20 @@ public class ProductDetailActivity extends AppCompatActivity {
             e.printStackTrace();
             Toast.makeText(this, "Error loading product details", Toast.LENGTH_SHORT).show();
             finish();
+        }
+    }
+
+    private Locale getLocaleForCurrency(String currencyCode) {
+        switch (currencyCode) {
+            case "USD": return Locale.US;
+            case "EUR": return Locale.GERMANY;
+            case "GBP": return Locale.UK;
+            case "JPY": return Locale.JAPAN;
+            case "AUD": return new Locale("en", "AU");
+            case "CAD": return new Locale("en", "CA");
+            case "CHF": return new Locale("de", "CH");
+            case "CNY": return Locale.CHINA;
+            default: return Locale.US;
         }
     }
 
@@ -178,6 +200,7 @@ public class ProductDetailActivity extends AppCompatActivity {
             LottieAnimationView lottieAnimation = bottomSheetView.findViewById(R.id.lottieAnimation);
             lottieAnimation.setAnimationFromUrl("https://lottie.host/b272ea32-03bd-4e6a-8541-facbbb640cd5/PdoQiyxBvW.lottie");
             lottieAnimation.setSpeed(1f);
+            lottieAnimation.setRepeatCount(0); // Don't loop the animation
             lottieAnimation.playAnimation();
             
             // Set confirmation message
@@ -187,12 +210,12 @@ public class ProductDetailActivity extends AppCompatActivity {
             bottomSheetDialog.setContentView(bottomSheetView);
             bottomSheetDialog.show();
             
-            // Auto dismiss after animation completes (approximately 1 second) plus 2 seconds
+            // Dismiss after 3 seconds (1 second for animation + 2 seconds display time)
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 if (bottomSheetDialog.isShowing()) {
                     bottomSheetDialog.dismiss();
                 }
-            }, 3000); // 1 second for animation + 2 seconds display time
+            }, 3000);
         });
     }
 

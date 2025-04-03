@@ -79,9 +79,13 @@ public class FeaturedProductAdapter extends ListAdapter<Product, FeaturedProduct
             tvProductName.setText(product.getName());
             tvRating.setText(String.format("%.1f", product.getRating()));
             
-            String priceText = product.getFormattedPrice() != null ? 
-                product.getFormattedPrice() : 
-                String.format("%s%.2f", getCurrencySymbol(currentCurrency), product.getPrice());
+            String priceText = product.getFormattedPrice();
+            if (priceText == null) {
+                double priceToShow = product.getConvertedPrice() > 0 ? 
+                    product.getConvertedPrice() : 
+                    product.getPrice();
+                priceText = String.format("%.2f", priceToShow);
+            }
             tvPrice.setText(priceText);
             
             Glide.with(context)
@@ -112,6 +116,12 @@ public class FeaturedProductAdapter extends ListAdapter<Product, FeaturedProduct
 
         @Override
         public boolean areContentsTheSame(@NonNull Product oldItem, @NonNull Product newItem) {
+            if (!oldItem.getFormattedPrice().equals(newItem.getFormattedPrice())) {
+                return false;
+            }
+            if (oldItem.getConvertedPrice() != newItem.getConvertedPrice()) {
+                return false;
+            }
             return oldItem.equals(newItem);
         }
     }

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -90,7 +91,6 @@ public class CartAdapter extends ListAdapter<CartItem, CartAdapter.CartViewHolde
             btnRemove.setOnClickListener(v -> {
                 if (currentItem != null) {
                     animateRemoval();
-                    listener.onItemRemoved(currentItem.getProduct());
                 }
             });
         }
@@ -101,7 +101,22 @@ public class CartAdapter extends ListAdapter<CartItem, CartAdapter.CartViewHolde
         }
 
         private void animateRemoval() {
-            itemView.startAnimation(AnimationUtils.loadAnimation(context, R.anim.item_remove));
+            Animation animation = AnimationUtils.loadAnimation(context, R.anim.cart_item_remove);
+            animation.setAnimationListener(new Animation.AnimationListener() {
+                @Override
+                public void onAnimationStart(Animation animation) {}
+
+                @Override
+                public void onAnimationEnd(Animation animation) {
+                    if (currentItem != null) {
+                        listener.onItemRemoved(currentItem.getProduct());
+                    }
+                }
+
+                @Override
+                public void onAnimationRepeat(Animation animation) {}
+            });
+            itemView.startAnimation(animation);
         }
 
         public void bind(CartItem cartItem) {
@@ -127,21 +142,7 @@ public class CartAdapter extends ListAdapter<CartItem, CartAdapter.CartViewHolde
 
         @Override
         public boolean areContentsTheSame(@NonNull CartItem oldItem, @NonNull CartItem newItem) {
-            // Check if quantity has changed
-            if (oldItem.getQuantity() != newItem.getQuantity()) {
-                return false;
-            }
-            
-            // Check if price has changed (in case of currency conversion)
-            double oldPrice = oldItem.getProduct().getConvertedPrice() > 0 ? 
-                oldItem.getProduct().getConvertedPrice() : 
-                oldItem.getProduct().getPrice();
-                
-            double newPrice = newItem.getProduct().getConvertedPrice() > 0 ? 
-                newItem.getProduct().getConvertedPrice() : 
-                newItem.getProduct().getPrice();
-                
-            return oldPrice == newPrice;
+            return oldItem.getQuantity() == newItem.getQuantity();
         }
     }
 } 

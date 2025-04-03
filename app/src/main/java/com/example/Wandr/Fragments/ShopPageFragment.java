@@ -220,6 +220,62 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
                 filteredProducts.add(product);
             }
         }
+        
+        // Update UI based on search results
+        if (filteredProducts.isEmpty() && !query.isEmpty()) {
+            // No products found - show message and hide other sections
+            binding.tvNoProducts.setVisibility(View.VISIBLE);
+            binding.rvProducts.setVisibility(View.GONE);
+            binding.allProductsHeader.setVisibility(View.GONE);
+            
+            // Hide featured section with animation
+            binding.tvFeaturedTitle.animate()
+                .alpha(0f)
+                .setDuration(300)
+                .withEndAction(() -> binding.tvFeaturedTitle.setVisibility(View.GONE))
+                .start();
+
+            binding.featuredSection.animate()
+                .alpha(0f)
+                .setDuration(300)
+                .withEndAction(() -> binding.featuredSection.setVisibility(View.GONE))
+                .start();
+        } else {
+            // Products found or empty query - restore normal view
+            binding.tvNoProducts.setVisibility(View.GONE);
+            binding.rvProducts.setVisibility(View.VISIBLE);
+            binding.allProductsHeader.setVisibility(View.VISIBLE);
+            
+            // Handle featured section visibility based on query
+            if (query.isEmpty()) {
+                binding.tvFeaturedTitle.setVisibility(View.VISIBLE);
+                binding.tvFeaturedTitle.setAlpha(0f);
+                binding.tvFeaturedTitle.animate()
+                    .alpha(1f)
+                    .setDuration(300)
+                    .start();
+
+                binding.featuredSection.setVisibility(View.VISIBLE);
+                binding.featuredSection.setAlpha(0f);
+                binding.featuredSection.animate()
+                    .alpha(1f)
+                    .setDuration(300)
+                    .start();
+            } else {
+                binding.tvFeaturedTitle.animate()
+                    .alpha(0f)
+                    .setDuration(300)
+                    .withEndAction(() -> binding.tvFeaturedTitle.setVisibility(View.GONE))
+                    .start();
+
+                binding.featuredSection.animate()
+                    .alpha(0f)
+                    .setDuration(300)
+                    .withEndAction(() -> binding.featuredSection.setVisibility(View.GONE))
+                    .start();
+            }
+        }
+        
         productAdapter.submitList(filteredProducts);
     }
 
@@ -317,7 +373,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     }
 
     private void setupCurrencyButton() {
-        binding.btnCurrency.setText(currentCurrency);
+        binding.btnCurrency.setText(currentCurrency.trim());
         binding.btnCurrency.setOnClickListener(v -> showCurrencySelector());
     }
 
@@ -339,13 +395,19 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     public void onCurrencyClick(String currency) {
         if (!currency.equals(currentCurrency)) {
             currentCurrency = currency;
-            binding.btnCurrency.setText(currentCurrency);
-            updatePrices();
+            binding.btnCurrency.setText(currency.trim());
+            
+            if (exchangeRates != null) {
+                updatePrices();
+            } else {
+                // If exchange rates haven't been fetched yet, fetch them
+                fetchExchangeRates();
+            }
         }
     }
 
     private void updateCurrencyButton() {
-        binding.btnCurrency.setText(currentCurrency);
+        binding.btnCurrency.setText(currentCurrency.trim());
     }
 
     private void fetchExchangeRates() {
@@ -375,28 +437,42 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     }
 
     private void updatePrices() {
-        if (exchangeRates == null) return;
-
-        double rate = exchangeRates.get(currentCurrency).getAsDouble();
-        NumberFormat formatter = NumberFormat.getCurrencyInstance(getLocaleForCurrency(currentCurrency));
-
-        // Update featured products
-        List<Product> featuredProducts = featuredProductAdapter.getCurrentList();
-        for (Product product : featuredProducts) {
-            double convertedPrice = product.getPrice() * rate;
-            product.setConvertedPrice(convertedPrice);
-            product.setFormattedPrice(formatter.format(convertedPrice));
+        if (exchangeRates == null) {
+            Toast.makeText(requireContext(), "Exchange rates not available. Please try again.", Toast.LENGTH_SHORT).show();
+            return;
         }
-        featuredProductAdapter.submitList(featuredProducts);
 
-        // Update all products
-        List<Product> allProducts = productAdapter.getCurrentList();
-        for (Product product : allProducts) {
-            double convertedPrice = product.getPrice() * rate;
-            product.setConvertedPrice(convertedPrice);
-            product.setFormattedPrice(formatter.format(convertedPrice));
+        try {
+            double rate = exchangeRates.get(currentCurrency).getAsDouble();
+            NumberFormat formatter = NumberFormat.getCurrencyInstance(getLocaleForCurrency(currentCurrency));
+
+            // Update featured products
+            List<Product> featuredProducts = featuredProductAdapter.getCurrentList();
+            for (Product product : featuredProducts) {
+                double convertedPrice = product.getPrice() * rate;
+                product.setConvertedPrice(convertedPrice);
+                product.setFormattedPrice(formatter.format(convertedPrice));
+            }
+            featuredProductAdapter.submitList(featuredProducts);
+            featuredProductAdapter.updateCurrency(currentCurrency, rate);
+
+            // Update all products
+            List<Product> allProducts = productAdapter.getCurrentList();
+            for (Product product : allProducts) {
+                double convertedPrice = product.getPrice() * rate;
+                product.setConvertedPrice(convertedPrice);
+                product.setFormattedPrice(formatter.format(convertedPrice));
+            }
+            productAdapter.submitList(allProducts);
+            productAdapter.updateCurrency(currentCurrency, rate);
+
+            // Update cart total if it's visible
+            if (cartBottomSheet != null && cartBottomSheet.isShowing()) {
+                updateCartTotal();
+            }
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Error updating prices. Please try again.", Toast.LENGTH_SHORT).show();
         }
-        productAdapter.submitList(allProducts);
     }
 
     private Locale getLocaleForCurrency(String currencyCode) {
@@ -419,12 +495,13 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String query = s.toString();
+                filterProducts(query);
+            }
 
             @Override
-            public void afterTextChanged(Editable s) {
-                filterProducts(s.toString());
-            }
+            public void afterTextChanged(Editable s) {}
         });
     }
 
@@ -477,24 +554,8 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
 
     private void updateCartTotal() {
         if (tvTotalPrice != null) {
-            String totalPrice = String.format("%s%.2f", 
-                getCurrencySymbol(currentCurrency), 
-                cartManager.getTotalConvertedPrice());
+            String totalPrice = String.format("%.2f", cartManager.getTotalConvertedPrice());
             tvTotalPrice.setText(totalPrice);
-        }
-    }
-
-    private String getCurrencySymbol(String currencyCode) {
-        switch (currencyCode) {
-            case "USD": return "$";
-            case "EUR": return "€";
-            case "GBP": return "£";
-            case "JPY": return "¥";
-            case "AUD": return "A$";
-            case "CAD": return "C$";
-            case "CHF": return "Fr";
-            case "CNY": return "¥";
-            default: return "$";
         }
     }
 
@@ -502,6 +563,8 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     public void onProductClick(Product product) {
         Intent intent = new Intent(requireContext(), ProductDetailActivity.class);
         intent.putExtra("product_id", product.getId());
+        intent.putExtra("current_currency", currentCurrency);
+        intent.putExtra("exchange_rate", exchangeRates != null ? exchangeRates.get(currentCurrency).getAsDouble() : 1.0);
         startActivity(intent);
     }
 
