@@ -1,0 +1,545 @@
+{
+  "products": [
+    {
+      "id": "esim_1",
+      "type": "esim",
+      "name": "Global eSIM - 10GB",
+      "price": 29.99,
+      "rating": 4.8,
+      "purchaseCount": 1250,
+      "reviews": [
+        {
+          "userName": "Sarah Johnson",
+          "date": "2024-03-15",
+          "rating": 5.0,
+          "comment": "Perfect for my 2-week trip to Europe. Easy to set up and great coverage.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Michael Chen",
+          "date": "2024-03-10",
+          "rating": 4.5,
+          "comment": "Good coverage but had some issues with activation. Customer support was helpful.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Emma Wilson",
+          "date": "2024-03-05",
+          "rating": 4.8,
+          "comment": "Used this for my business trip. Reliable connection throughout.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "10GB of data valid for 14 days across 40+ countries. Includes unlimited calls and texts within the network.",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500"
+    },
+    {
+      "id": "esim_2",
+      "type": "esim",
+      "name": "Asia Pacific eSIM - 15GB",
+      "price": 34.99,
+      "rating": 4.6,
+      "purchaseCount": 980,
+      "reviews": [
+        {
+          "userName": "David Kim",
+          "date": "2024-03-18",
+          "rating": 4.7,
+          "comment": "Excellent coverage in Japan and South Korea. Fast speeds throughout.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Lisa Wong",
+          "date": "2024-03-12",
+          "rating": 4.5,
+          "comment": "Great value for money. Used it in Singapore and Malaysia.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "15GB of data valid for 30 days across Asia Pacific region. Includes local calls and texts.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+    },
+    {
+      "id": "insurance_1",
+      "type": "travel_insurance",
+      "name": "Comprehensive Travel Insurance",
+      "price": 49.99,
+      "rating": 4.9,
+      "purchaseCount": 850,
+      "reviews": [
+        {
+          "userName": "Robert Smith",
+          "date": "2024-03-20",
+          "rating": 5.0,
+          "comment": "Peace of mind during my travels. Claims process was smooth.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Jennifer Lee",
+          "date": "2024-03-15",
+          "rating": 4.8,
+          "comment": "Had to use it for a medical emergency. Quick response and full coverage.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Thomas Brown",
+          "date": "2024-03-08",
+          "rating": 5.0,
+          "comment": "Best travel insurance I've used. Comprehensive coverage at a reasonable price.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Full coverage including medical expenses, trip cancellation, lost baggage, and emergency assistance. Valid for 30 days.",
+      "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500"
+    },
+    {
+      "id": "insurance_2",
+      "type": "travel_insurance",
+      "name": "Basic Travel Protection",
+      "price": 29.99,
+      "rating": 4.5,
+      "purchaseCount": 1200,
+      "reviews": [
+        {
+          "userName": "Alex Turner",
+          "date": "2024-03-17",
+          "rating": 4.5,
+          "comment": "Good basic coverage at an affordable price.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Maria Garcia",
+          "date": "2024-03-11",
+          "rating": 4.4,
+          "comment": "Simple and straightforward. Got it for a short trip.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Essential coverage for medical emergencies and trip cancellation. Valid for 15 days.",
+      "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500"
+    },
+    {
+      "id": "transport_1",
+      "type": "pickup_dropoff",
+      "name": "Airport VIP Transfer",
+      "price": 79.99,
+      "rating": 4.7,
+      "purchaseCount": 650,
+      "reviews": [
+        {
+          "userName": "William Taylor",
+          "date": "2024-03-19",
+          "rating": 4.8,
+          "comment": "Luxury vehicle, professional driver, and excellent service.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sophie Anderson",
+          "date": "2024-03-14",
+          "rating": 4.6,
+          "comment": "Great for business travel. Driver was punctual and professional.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Private luxury vehicle transfer from airport to hotel. Includes flight tracking and meet & greet service.",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500"
+    },
+    {
+      "id": "transport_2",
+      "type": "pickup_dropoff",
+      "name": "Group Shuttle Service",
+      "price": 39.99,
+      "rating": 4.4,
+      "purchaseCount": 1100,
+      "reviews": [
+        {
+          "userName": "James Wilson",
+          "date": "2024-03-16",
+          "rating": 4.4,
+          "comment": "Comfortable and punctual service for our group of 8.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Emily Chen",
+          "date": "2024-03-09",
+          "rating": 4.3,
+          "comment": "Good value for group travel. Driver was friendly and helpful.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Shared shuttle service for up to 8 passengers. Includes luggage assistance and 24/7 support.",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500"
+    },
+    {
+      "id": "hotel_1",
+      "type": "hotel_stays",
+      "name": "Luxury Beach Resort",
+      "price": 299.99,
+      "rating": 4.9,
+      "purchaseCount": 450,
+      "reviews": [
+        {
+          "userName": "Olivia Parker",
+          "date": "2024-03-21",
+          "rating": 5.0,
+          "comment": "Stunning ocean views and impeccable service. Will definitely return!",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Daniel Martinez",
+          "date": "2024-03-13",
+          "rating": 4.8,
+          "comment": "Perfect honeymoon destination. Staff went above and beyond.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Rachel Green",
+          "date": "2024-03-07",
+          "rating": 5.0,
+          "comment": "The spa services were exceptional. Best vacation ever!",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "5-star beachfront resort with private pool, spa access, and all-inclusive dining. Minimum 2-night stay.",
+      "image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500"
+    },
+    {
+      "id": "hotel_2",
+      "type": "hotel_stays",
+      "name": "City Center Boutique Hotel",
+      "price": 149.99,
+      "rating": 4.6,
+      "purchaseCount": 750,
+      "reviews": [
+        {
+          "userName": "Kevin O'Brien",
+          "date": "2024-03-18",
+          "rating": 4.6,
+          "comment": "Perfect location and charming atmosphere. Great value for money.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Laura Thompson",
+          "date": "2024-03-12",
+          "rating": 4.5,
+          "comment": "Loved the breakfast buffet and the rooftop bar.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Boutique hotel in city center with modern amenities, breakfast included, and easy access to attractions.",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500"
+    },
+    {
+      "id": "guide_1",
+      "type": "tour_guide",
+      "name": "Private City Tour Guide",
+      "price": 89.99,
+      "rating": 4.8,
+      "purchaseCount": 550,
+      "reviews": [
+        {
+          "userName": "Peter Schmidt",
+          "date": "2024-03-20",
+          "rating": 4.8,
+          "comment": "Knowledgeable guide who showed us hidden gems of the city.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Anna Kowalski",
+          "date": "2024-03-15",
+          "rating": 4.9,
+          "comment": "Excellent local insights and great recommendations for restaurants.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "8-hour private guided tour with local expert. Includes transportation and entrance fees to major attractions.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+    },
+    {
+      "id": "guide_2",
+      "type": "tour_guide",
+      "name": "Adventure Tour Guide",
+      "price": 129.99,
+      "rating": 4.7,
+      "purchaseCount": 400,
+      "reviews": [
+        {
+          "userName": "Mark Thompson",
+          "date": "2024-03-19",
+          "rating": 4.7,
+          "comment": "Amazing experience exploring the countryside with a professional guide.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sofia Rodriguez",
+          "date": "2024-03-14",
+          "rating": 4.8,
+          "comment": "Great adventure! Guide was experienced and safety-conscious.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Full-day adventure tour including hiking, local lunch, and cultural experiences. Small group size.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+    },
+    {
+      "id": "esim_3",
+      "type": "esim",
+      "name": "Europe eSIM - 20GB",
+      "price": 39.99,
+      "rating": 4.7,
+      "purchaseCount": 850,
+      "reviews": [
+        {
+          "userName": "Carlos Rodriguez",
+          "date": "2024-03-20",
+          "rating": 4.8,
+          "comment": "Perfect for my month-long European tour. Fast speeds everywhere.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sophie Martin",
+          "date": "2024-03-15",
+          "rating": 4.6,
+          "comment": "Great coverage across all EU countries. Easy activation.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "20GB of data valid for 30 days across all European countries. Includes EU roaming and local calls.",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500"
+    },
+    {
+      "id": "esim_4",
+      "type": "esim",
+      "name": "Business eSIM - Unlimited",
+      "price": 59.99,
+      "rating": 4.8,
+      "purchaseCount": 600,
+      "reviews": [
+        {
+          "userName": "Richard Chen",
+          "date": "2024-03-19",
+          "rating": 4.9,
+          "comment": "Essential for my international business trips. Reliable connection.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Emma Thompson",
+          "date": "2024-03-12",
+          "rating": 4.7,
+          "comment": "Unlimited data is perfect for video calls and large file transfers.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Unlimited data for 30 days with priority network access. Includes business support and global coverage.",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500"
+    },
+    {
+      "id": "insurance_3",
+      "type": "travel_insurance",
+      "name": "Family Travel Insurance",
+      "price": 79.99,
+      "rating": 4.8,
+      "purchaseCount": 700,
+      "reviews": [
+        {
+          "userName": "David Wilson",
+          "date": "2024-03-21",
+          "rating": 4.9,
+          "comment": "Perfect for family vacations. Covers all our needs.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sarah Chen",
+          "date": "2024-03-16",
+          "rating": 4.7,
+          "comment": "Great coverage for the whole family. Peace of mind.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Family coverage for up to 6 members. Includes child-specific benefits and family emergency assistance.",
+      "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500"
+    },
+    {
+      "id": "insurance_4",
+      "type": "travel_insurance",
+      "name": "Adventure Sports Coverage",
+      "price": 89.99,
+      "rating": 4.7,
+      "purchaseCount": 450,
+      "reviews": [
+        {
+          "userName": "Mike Johnson",
+          "date": "2024-03-18",
+          "rating": 4.8,
+          "comment": "Covers all my extreme sports activities. Worth every penny.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Lisa Anderson",
+          "date": "2024-03-13",
+          "rating": 4.6,
+          "comment": "Perfect for my skiing trip. Includes equipment coverage.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Specialized coverage for adventure sports and activities. Includes equipment protection and emergency evacuation.",
+      "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500"
+    },
+    {
+      "id": "transport_3",
+      "type": "pickup_dropoff",
+      "name": "Luxury SUV Transfer",
+      "price": 99.99,
+      "rating": 4.8,
+      "purchaseCount": 500,
+      "reviews": [
+        {
+          "userName": "James Brown",
+          "date": "2024-03-20",
+          "rating": 4.9,
+          "comment": "Spacious SUV perfect for family travel. Professional service.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Maria Garcia",
+          "date": "2024-03-15",
+          "rating": 4.7,
+          "comment": "Luxury comfort with plenty of space for luggage.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Premium SUV transfer with professional driver. Perfect for families or groups up to 6 people.",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500"
+    },
+    {
+      "id": "transport_4",
+      "type": "pickup_dropoff",
+      "name": "Helicopter Airport Transfer",
+      "price": 299.99,
+      "rating": 4.9,
+      "purchaseCount": 200,
+      "reviews": [
+        {
+          "userName": "John Smith",
+          "date": "2024-03-19",
+          "rating": 5.0,
+          "comment": "Unforgettable experience. Beats traffic every time.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Emma Davis",
+          "date": "2024-03-14",
+          "rating": 4.8,
+          "comment": "Ultimate luxury transfer. Worth the splurge.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Exclusive helicopter transfer from airport to city center. Includes champagne service and luxury ground transfer.",
+      "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500"
+    },
+    {
+      "id": "hotel_3",
+      "type": "hotel_stays",
+      "name": "Mountain Lodge Resort",
+      "price": 199.99,
+      "rating": 4.8,
+      "purchaseCount": 550,
+      "reviews": [
+        {
+          "userName": "Thomas Wilson",
+          "date": "2024-03-21",
+          "rating": 4.9,
+          "comment": "Stunning mountain views and cozy atmosphere.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sophie Chen",
+          "date": "2024-03-16",
+          "rating": 4.7,
+          "comment": "Perfect for winter sports enthusiasts.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Luxury mountain resort with ski-in/ski-out access. Includes spa, restaurant, and equipment rental.",
+      "image": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500"
+    },
+    {
+      "id": "hotel_4",
+      "type": "hotel_stays",
+      "name": "Historic Castle Hotel",
+      "price": 399.99,
+      "rating": 4.9,
+      "purchaseCount": 300,
+      "reviews": [
+        {
+          "userName": "William Parker",
+          "date": "2024-03-20",
+          "rating": 5.0,
+          "comment": "Magical experience staying in a real castle.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Isabella Martinez",
+          "date": "2024-03-15",
+          "rating": 4.8,
+          "comment": "Perfect for a romantic getaway. Historic charm everywhere.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Authentic castle hotel with medieval architecture. Includes guided tours and fine dining restaurant.",
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500"
+    },
+    {
+      "id": "guide_3",
+      "type": "tour_guide",
+      "name": "Food & Culture Tour",
+      "price": 109.99,
+      "rating": 4.8,
+      "purchaseCount": 450,
+      "reviews": [
+        {
+          "userName": "Alex Thompson",
+          "date": "2024-03-19",
+          "rating": 4.9,
+          "comment": "Amazing local food and cultural insights.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Sofia Garcia",
+          "date": "2024-03-14",
+          "rating": 4.7,
+          "comment": "Great way to experience local cuisine and traditions.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Full-day food and culture tour with local expert. Includes tastings at 6 different locations.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+    },
+    {
+      "id": "guide_4",
+      "type": "tour_guide",
+      "name": "Photography Tour",
+      "price": 149.99,
+      "rating": 4.9,
+      "purchaseCount": 350,
+      "reviews": [
+        {
+          "userName": "David Lee",
+          "date": "2024-03-21",
+          "rating": 5.0,
+          "comment": "Professional photographer guide. Learned so much.",
+          "verifiedPurchase": true
+        },
+        {
+          "userName": "Emma Wilson",
+          "date": "2024-03-16",
+          "rating": 4.8,
+          "comment": "Perfect spots for photography and great tips.",
+          "verifiedPurchase": true
+        }
+      ],
+      "description": "Professional photography tour with expert guide. Includes equipment tips and editing workshop.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500"
+    }
+  ]
+} 

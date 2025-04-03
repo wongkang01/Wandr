@@ -1,13 +1,24 @@
 package com.example.Wandr.Fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.Wandr.R;
+import com.example.Wandr.Adapters.ProfileTabAdapter;
+import com.example.Wandr.Activities.SettingsActivity;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -24,6 +35,16 @@ public class ProfilePageFragment extends Fragment {
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+
+    private ViewPager2 viewPager;
+    private TabLayout tabLayout;
+    private TextView tvProfileUsername;
+    private TextView tvActivitiesCount;
+    private TextView tvFollowersCount;
+    private TextView tvFollowingCount;
+    private TextView tvLikesCount;
+    private TextView tvBio;
+    private ImageButton btnSettings;
 
     public ProfilePageFragment() {
         // Required empty public constructor
@@ -61,5 +82,79 @@ public class ProfilePageFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_profile_page, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        
+        // Initialize views
+        initViews(view);
+        
+        // Set up ViewPager and TabLayout
+        setupViewPager();
+        
+        // Set up click listeners
+        setupClickListeners();
+        
+        // Load user data (this would be replaced with actual data loading)
+        loadUserData();
+    }
+    
+    private void initViews(View view) {
+        viewPager = view.findViewById(R.id.viewPager);
+        tabLayout = view.findViewById(R.id.tabLayout);
+        tvProfileUsername = view.findViewById(R.id.tvProfileUsername);
+        tvActivitiesCount = view.findViewById(R.id.tvActivitiesCount);
+        tvFollowersCount = view.findViewById(R.id.tvFollowersCount);
+        tvFollowingCount = view.findViewById(R.id.tvFollowingCount);
+        tvLikesCount = view.findViewById(R.id.tvLikesCount);
+        tvBio = view.findViewById(R.id.tvBio);
+        btnSettings = view.findViewById(R.id.btnSettings);
+    }
+    
+    private void setupViewPager() {
+        // Create adapter for ViewPager
+        ProfileTabAdapter tabAdapter = new ProfileTabAdapter(requireActivity());
+        viewPager.setAdapter(tabAdapter);
+        
+        // Connect TabLayout with ViewPager2
+        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
+            switch (position) {
+                case 0:
+                    tab.setText("Activities");
+                    break;
+                case 1:
+                    tab.setText("Itineraries");
+                    break;
+                case 2:
+                    tab.setText("My Trips");
+                    break;
+                case 3:
+                    tab.setIcon(R.drawable.ic_bookmark);
+                    break;
+            }
+        }).attach();
+    }
+    
+    private void setupClickListeners() {
+        // Settings button click listener
+        btnSettings.setOnClickListener(v -> {
+            // Launch settings activity
+            Intent settingsIntent = new Intent(getActivity(), SettingsActivity.class);
+            startActivity(settingsIntent);
+        });
+    }
+    
+    private void loadUserData() {
+        // This method would load actual user data from a database or API
+        // For now, we'll just set some placeholder data
+        
+        tvProfileUsername.setText("@johndoe");
+        tvBio.setText("Travel enthusiast and adventure seeker. Love exploring new places and meeting new people.");
+        tvActivitiesCount.setText("42");
+        tvFollowersCount.setText("1.2K");
+        tvFollowingCount.setText("348");
+        tvLikesCount.setText("5.7K");
     }
 }

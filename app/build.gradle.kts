@@ -43,6 +43,7 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
+    implementation("androidx.biometric:biometric:1.2.0-alpha05")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
@@ -60,8 +61,20 @@ dependencies {
     implementation("com.google.firebase:firebase-database-ktx:21.0.0")
 
     // Glide Dependency
-    implementation("com.github.bumptech.glide:glide:4.12.0")
-    annotationProcessor("com.github.bumptech.glide:compiler:4.12.0")
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+
+    // Gson Dependency
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // OkHttp Dependency
+    implementation("com.squareup.okhttp3:okhttp:4.9.3")
+
+    // Lottie Animation
+    implementation("com.airbnb.android:lottie:6.3.0")
+
+    // CircleImageView
+    implementation("de.hdodenhof:circleimageview:3.1.0")
 
     // Material3 Dependency
     implementation("com.google.android.material:material:1.9.0")
