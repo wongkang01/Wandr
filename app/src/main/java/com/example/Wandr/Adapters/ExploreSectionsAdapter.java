@@ -37,8 +37,33 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
 
     @Override
     public void onBindViewHolder(@NonNull SectionViewHolder holder, int position) {
-        ExploreSection<T> section = sections.get(position);
-        holder.bind(section);
+        ExploreSection section = sections.get(position);
+        holder.sectionTitle.setText(section.getTitle());
+
+        // Setup the horizontal RecyclerView
+        LinearLayoutManager layoutManager = new LinearLayoutManager(
+                context, LinearLayoutManager.HORIZONTAL, false);
+        holder.itemsRecyclerView.setLayoutManager(layoutManager);
+        holder.itemsRecyclerView.setHasFixedSize(true);
+
+        // Remove any existing item decorations
+        while (holder.itemsRecyclerView.getItemDecorationCount() > 0) {
+            holder.itemsRecyclerView.removeItemDecorationAt(0);
+        }
+
+        // Add minimal spacing between items
+        holder.itemsRecyclerView.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(android.graphics.Rect outRect, android.view.View view,
+                                     RecyclerView parent, RecyclerView.State state) {
+                outRect.right = 1; // Minimal spacing between items
+            }
+        });
+
+        // Set adapter
+        HorizontalItemAdapter adapter = new HorizontalItemAdapter(
+                context, section.getActivities(), itemClickListener);
+        holder.itemsRecyclerView.setAdapter(adapter);
     }
 
     @Override

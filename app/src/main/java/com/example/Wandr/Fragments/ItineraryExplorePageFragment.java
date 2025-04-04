@@ -169,6 +169,50 @@ package com.example.Wandr.Fragments;
                         json = new String(buffer, StandardCharsets.UTF_8);
                     } catch (IOException ex) {
                         ex.printStackTrace();
+            }
+            
+            // Price sections
+            if (!budgetItems.isEmpty()) {
+                sections.add(new ExploreSection("Budget Friendly", budgetItems));
+            }
+            
+            if (!midRangeItems.isEmpty()) {
+                sections.add(new ExploreSection("Mid-Range", midRangeItems));
+            }
+            
+            if (!luxuryItems.isEmpty()) {
+                sections.add(new ExploreSection("Luxury Experiences", luxuryItems));
+            }
+
+            // Store all sections for filtering
+            allSections.addAll(sections);
+            
+            // Notify adapter of data change
+            sectionsAdapter.notifyDataSetChanged();
+
+        } catch (IOException | JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(getContext(), "Error loading data", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void filterSections(String query) {
+        sections.clear();
+        if (query.isEmpty() && selectedButton == null) {
+            sections.addAll(allSections);
+        } else {
+            for (ExploreSection section : allSections) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+                for (ActivityItem item : section.getActivities()) {
+                    boolean matchesSearch = query.isEmpty() || 
+                        item.getTitle().toLowerCase().contains(query.toLowerCase());
+                    
+                    // Check if the section title matches the selected button text
+                    boolean matchesTag = selectedButton == null || 
+                        section.getTitle().equals(selectedButton.getText().toString());
+                    
+                    if (matchesSearch && matchesTag) {
+                        filteredItems.add(item);
                     }
                     return json;
                 }

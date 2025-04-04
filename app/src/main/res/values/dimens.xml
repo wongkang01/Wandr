@@ -40,4 +40,6 @@
     <dimen name="input_height">56dp</dimen>
     <dimen name="input_padding">16dp</dimen>
     <dimen name="input_margin_bottom">16dp</dimen>
+
+    <dimen name="status_bar_height">24dp</dimen>
 </resources>

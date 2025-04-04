@@ -1,29 +1,34 @@
 {
     "data": {
-        "user": {
-            "username": "traveler123",
-            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      "activity_id": "activity_1",
+      "user": {
+        "username": "traveler123",
+        "profile_image": "https://cdn.travelapp.com/users/550e8400-e29b-41d4-a716-446655440000/profile.jpg",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "video": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/baguio.mp4?alt=media&token=29d5ec9f-c27c-4e11-9b92-64fd909e079b",
+        "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+      },
+      "caption": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+      "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "tags": ["paris", "france", "europe"],
+      "stats": {
+        "likes": 1250,
+        "comments": 87,
+        "shares": 43
+      },
+      "price": 25.0,
+      "media_gallery": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
         },
-        "title": "Visit the Eiffel Tower",
-        "tags": [
-            "paris",
-            "france",
-            "europe"
-        ],
-        "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
-        "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
-        "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-        "price": 25.0,
-        "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg",
-        "media": [
-            {
-                "type": "image",
-                "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
-            },
-            {
-                "type": "video",
-                "url": "https://www.youtube.com/watch?v=123456"
-            }
-        ]
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/baguio.mp4?alt=media&token=29d5ec9f-c27c-4e11-9b92-64fd909e079b"
+        }
+      ]
     }
-}
+  }

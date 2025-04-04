@@ -1,290 +1,586 @@
 {
-"_comment": "This is sample response for explore page. It contains list of activities.",
-"data": [
-{
-"activity_id": "activity_1",
-"title": "Visit the Eiffel Tower",
-"user": {
-"username": "traveler123",
-"uuid": "550e8400-e29b-41d4-a716-446655440000"
-},
-"tags": [
-"paris",
-"france",
-"europe"
-],
-"description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
-"location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
-"location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-"rating": 4.8,
-"price": 25,
-"thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_2",
-"title": "Louvre Museum",
-"user": {
-"username": "traveler234",
-"uuid": "550e8400-e29b-41d4-a716-446655440001"
-},
-"tags": [
-"paris",
-"france",
-"europe"
-],
-"description": "The Louvre, or the Louvre Museum, is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the 1st arrondissement.",
-"location": "Rue de Rivoli, 75001 Paris, France",
-"location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-"rating": 4.7,
-"price": 20,
-"thumbnail": "https://images.unsplash.com/photo-1564426375078-76fbfe70a903?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_3",
-"title": "Notre-Dame Cathedral",
-"user": {
-"username": "traveler345",
-"uuid": "550e8400-e29b-41d4-a716-446655440002"
-},
-"tags": [
-"paris",
-"france",
-"europe"
-],
-"description": "Notre-Dame de Paris, referred to simply as Notre-Dame, is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris.",
-"location": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, France",
-"location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-"rating": 4.6,
-"price": 15,
-"thumbnail": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_4",
-"title": "Colosseum",
-"user": {
-"username": "traveler456",
-"uuid": "550e8400-e29b-41d4-a716-446655440003"
-},
-"tags": [
-"rome",
-"italy",
-"europe"
-],
-"description": "The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today.",
-"location": "Piazza del Colosseo, 1, 00184 Roma RM, Italy",
-"location_link": "https://goo.gl/maps/hGtb53v9yeCJ9g8V7",
-"rating": 4.7,
-"price": 16,
-"thumbnail": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_5",
-"title": "Vatican Museums",
-"user": {
-"username": "traveler567",
-"uuid": "550e8400-e29b-41d4-a716-446655440004"
-},
-"tags": [
-"vatican",
-"rome",
-"italy",
-"europe"
-],
-"description": "The Vatican Museums are the public art and sculpture museums in the Vatican City. They display works from the immense collection amassed by the Catholic Church and the papacy throughout the centuries.",
-"location": "00120 Vatican City",
-"location_link": "https://goo.gl/maps/VyJvCHBJQFcmrwzq7",
-"rating": 4.6,
-"price": 17,
-"thumbnail": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_6",
-"title": "Sagrada Familia",
-"user": {
-"username": "traveler678",
-"uuid": "550e8400-e29b-41d4-a716-446655440005"
-},
-"tags": [
-"barcelona",
-"spain",
-"europe"
-],
-"description": "The Basílica de la Sagrada Família is a large unfinished Roman Catholic minor basilica in Barcelona, designed by Catalan architect Antoni Gaudí.",
-"location": "Carrer de Mallorca, 401, 08013 Barcelona, Spain",
-"location_link": "https://goo.gl/maps/L5AoFVLkRrCZ6jYo8",
-"rating": 4.7,
-"price": 26,
-"thumbnail": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_7",
-"title": "British Museum",
-"user": {
-"username": "traveler789",
-"uuid": "550e8400-e29b-41d4-a716-446655440006"
-},
-"tags": [
-"london",
-"uk",
-"europe"
-],
-"description": "The British Museum, in the Bloomsbury area of London, United Kingdom, is a public institution dedicated to human history, art and culture.",
-"location": "Great Russell St, Bloomsbury, London WC1B 3DG, UK",
-"location_link": "https://goo.gl/maps/NM7JcgCjY5XwuMLJ8",
-"rating": 4.7,
-"price": 0,
-"thumbnail": "https://images.unsplash.com/photo-1605367177286-f3d4345218a1?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_8",
-"title": "Tokyo Skytree",
-"user": {
-"username": "traveler890",
-"uuid": "550e8400-e29b-41d4-a716-446655440007"
-},
-"tags": [
-"tokyo",
-"japan",
-"asia"
-],
-"description": "Tokyo Skytree is a broadcasting and observation tower in Sumida, Tokyo. It became the tallest structure in Japan in 2010 and reached its full height of 634 meters in March 2011.",
-"location": "1 Chome-1-2 Oshiage, Sumida City, Tokyo 131-0045, Japan",
-"location_link": "https://goo.gl/maps/Ec7V9aLYmQTygYDa7",
-"rating": 4.5,
-"price": 18,
-"thumbnail": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_9",
-"title": "Statue of Liberty",
-"user": {
-"username": "traveler901",
-"uuid": "550e8400-e29b-41d4-a716-446655440008"
-},
-"tags": [
-"new york",
-"usa",
-"north america"
-],
-"description": "The Statue of Liberty is a colossal neoclassical sculpture on Liberty Island in New York Harbor in New York City, in the United States.",
-"location": "New York, NY 10004, USA",
-"location_link": "https://goo.gl/maps/AfuDzckjWPCPWBSw9",
-"rating": 4.7,
-"price": 23,
-"thumbnail": "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_10",
-"title": "Sydney Opera House",
-"user": {
-"username": "traveler012",
-"uuid": "550e8400-e29b-41d4-a716-446655440009"
-},
-"tags": [
-"sydney",
-"australia",
-"oceania"
-],
-"description": "The Sydney Opera House is a multi-venue performing arts centre at Sydney Harbour. It is one of the 20th century's most famous and distinctive buildings.",
-"location": "Bennelong Point, Sydney NSW 2000, Australia",
-"location_link": "https://goo.gl/maps/2yV3ZvPZ3bJwCQe97",
-"rating": 4.7,
-"price": 40,
-"thumbnail": "https://images.unsplash.com/photo-1599352318279-b31286b88bcf?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_11",
-"title": "Great Wall of China",
-"user": {
-"username": "traveler123",
-"uuid": "550e8400-e29b-41d4-a716-446655440010"
-},
-"tags": [
-"beijing",
-"china",
-"asia"
-],
-"description": "The Great Wall of China is a series of fortifications that were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups.",
-"location": "Huairou District, China",
-"location_link": "https://goo.gl/maps/2BvmKwVX1APZRyhg7",
-"rating": 4.8,
-"price": 30,
-"thumbnail": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_12",
-"title": "Christ the Redeemer",
-"user": {
-"username": "traveler234",
-"uuid": "550e8400-e29b-41d4-a716-446655440011"
-},
-"tags": [
-"rio de janeiro",
-"brazil",
-"south america"
-],
-"description": "Christ the Redeemer is an Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, created by French sculptor Paul Landowski and built by Brazilian engineer Heitor da Silva Costa.",
-"location": "Parque Nacional da Tijuca - Alto da Boa Vista, Rio de Janeiro - RJ, Brazil",
-"location_link": "https://goo.gl/maps/W5hYhK7Lw7JwuQ1N6",
-"rating": 4.8,
-"price": 22,
-"thumbnail": "https://images.unsplash.com/photo-1544989164-22f9a9337481?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_13",
-"title": "Acropolis of Athens",
-"user": {
-"username": "traveler345",
-"uuid": "550e8400-e29b-41d4-a716-446655440012"
-},
-"tags": [
-"athens",
-"greece",
-"europe"
-],
-"description": "The Acropolis of Athens is an ancient citadel located on a rocky outcrop above the city of Athens and contains the remains of several ancient buildings of great architectural and historic significance.",
-"location": "Athens 105 58, Greece",
-"location_link": "https://goo.gl/maps/7nRnxvXWnfLsvYB38",
-"rating": 4.8,
-"price": 20,
-"thumbnail": "https://images.unsplash.com/photo-1555993539-1732b0258235?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_14",
-"title": "Chichen Itza",
-"user": {
-"username": "traveler456",
-"uuid": "550e8400-e29b-41d4-a716-446655440013"
-},
-"tags": [
-"yucatan",
-"mexico",
-"north america"
-],
-"description": "Chichen Itza was a large pre-Columbian city built by the Maya people of the Terminal Classic period. The archaeological site is located in Tinúm Municipality, Yucatán State, Mexico.",
-"location": "Yucatan, Mexico",
-"location_link": "https://goo.gl/maps/Nt94jFxc5UDBMWQY6",
-"rating": 4.7,
-"price": 25,
-"thumbnail": "https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop"
-},
-{
-"activity_id": "activity_15",
-"title": "Taj Mahal",
-"user": {
-"username": "traveler567",
-"uuid": "550e8400-e29b-41d4-a716-446655440014"
-},
-"tags": [
-"agra",
-"india",
-"asia"
-],
-"description": "The Taj Mahal is an ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal.",
-"location": "Agra, Uttar Pradesh, India",
-"location_link": "https://goo.gl/maps/jfFQNg7JxTKtdQr77",
-"rating": 4.8,
-"price": 14,
-"thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop"
+  "_comment": "This is sample response for explore page. It contains list of activities.",
+  "data": [
+    {
+      "activity_id": "activity_1",
+      "title": "Visit the Eiffel Tower",
+      "user": {
+        "username": "traveler123",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+      "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 4.8,
+      "price": 25,
+      "thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Swiss.mp4?alt=media&token=546ac2d7-88ef-436e-9ef8-59394c4c1d96"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_2",
+      "title": "Louvre Museum",
+      "user": {
+        "username": "traveler234",
+        "uuid": "550e8400-e29b-41d4-a716-446655440001"
+      },
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "The Louvre, or the Louvre Museum, is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the 1st arrondissement.",
+      "location": "Rue de Rivoli, 75001 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 1.7,
+      "price": 20,
+      "thumbnail": "https://images.unsplash.com/photo-1564426375078-76fbfe70a903?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Tokyo.mp4?alt=media&token=580820ee-d47e-4194-b7ce-474dc030e717"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_3",
+      "title": "Notre-Dame Cathedral",
+      "user": {
+        "username": "traveler345",
+        "uuid": "550e8400-e29b-41d4-a716-446655440002"
+      },
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "Notre-Dame de Paris, referred to simply as Notre-Dame, is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris.",
+      "location": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 2.6,
+      "price": 15,
+      "thumbnail": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-10.mp4?alt=media&token=9bd75b9e-4432-4fcc-bbc7-0f4e74716c51"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_4",
+      "title": "Colosseum",
+      "user": {
+        "username": "traveler456",
+        "uuid": "550e8400-e29b-41d4-a716-446655440003"
+      },
+      "tags": [
+        "rome",
+        "italy",
+        "europe"
+      ],
+      "description": "The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today.",
+      "location": "Piazza del Colosseo, 1, 00184 Roma RM, Italy",
+      "location_link": "https://goo.gl/maps/hGtb53v9yeCJ9g8V7",
+      "rating": 4.7,
+      "price": 16,
+      "thumbnail": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-10.mp4?alt=media&token=9bd75b9e-4432-4fcc-bbc7-0f4e74716c51"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_5",
+      "title": "Vatican Museums",
+      "user": {
+        "username": "traveler567",
+        "uuid": "550e8400-e29b-41d4-a716-446655440004"
+      },
+      "tags": [
+        "vatican",
+        "rome",
+        "italy",
+        "europe"
+      ],
+      "description": "The Vatican Museums are the public art and sculpture museums in the Vatican City. They display works from the immense collection amassed by the Catholic Church and the papacy throughout the centuries.",
+      "location": "00120 Vatican City",
+      "location_link": "https://goo.gl/maps/VyJvCHBJQFcmrwzq7",
+      "rating": 3.6,
+      "price": 17,
+      "thumbnail": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-11.mp4?alt=media&token=385918ea-dc37-4d3a-b9aa-249e762ec281"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_6",
+      "title": "Sagrada Familia",
+      "user": {
+        "username": "traveler678",
+        "uuid": "550e8400-e29b-41d4-a716-446655440005"
+      },
+      "tags": [
+        "barcelona",
+        "spain",
+        "europe"
+      ],
+      "description": "The Basílica de la Sagrada Família is a large unfinished Roman Catholic minor basilica in Barcelona, designed by Catalan architect Antoni Gaudí.",
+      "location": "Carrer de Mallorca, 401, 08013 Barcelona, Spain",
+      "location_link": "https://goo.gl/maps/L5AoFVLkRrCZ6jYo8",
+      "rating": 3.2,
+      "price": 26,
+      "thumbnail": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-12.mp4?alt=media&token=9708ed09-014d-44d2-bc53-e523fb0404ff"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_7",
+      "title": "British Museum",
+      "user": {
+        "username": "traveler789",
+        "uuid": "550e8400-e29b-41d4-a716-446655440006"
+      },
+      "tags": [
+        "london",
+        "uk",
+        "europe"
+      ],
+      "description": "The British Museum, in the Bloomsbury area of London, United Kingdom, is a public institution dedicated to human history, art and culture.",
+      "location": "Great Russell St, Bloomsbury, London WC1B 3DG, UK",
+      "location_link": "https://goo.gl/maps/NM7JcgCjY5XwuMLJ8",
+      "rating": 4.7,
+      "price": 0,
+      "thumbnail": "https://images.unsplash.com/photo-1605367177286-f3d4345218a1?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-13.mp4?alt=media&token=84125c09-c03e-42c7-a436-a864501de3fd"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_8",
+      "title": "Tokyo Skytree",
+      "user": {
+        "username": "traveler890",
+        "uuid": "550e8400-e29b-41d4-a716-446655440007"
+      },
+      "tags": [
+        "tokyo",
+        "japan",
+        "asia"
+      ],
+      "description": "Tokyo Skytree is a broadcasting and observation tower in Sumida, Tokyo. It became the tallest structure in Japan in 2010 and reached its full height of 634 meters in March 2011.",
+      "location": "1 Chome-1-2 Oshiage, Sumida City, Tokyo 131-0045, Japan",
+      "location_link": "https://goo.gl/maps/Ec7V9aLYmQTygYDa7",
+      "rating": 4.5,
+      "price": 18,
+      "thumbnail": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-2.mp4?alt=media&token=2a0431c2-cd74-4481-80fe-760cecaed609"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_9",
+      "title": "Statue of Liberty",
+      "user": {
+        "username": "traveler901",
+        "uuid": "550e8400-e29b-41d4-a716-446655440008"
+      },
+      "tags": [
+        "new york",
+        "usa",
+        "north america"
+      ],
+      "description": "The Statue of Liberty is a colossal neoclassical sculpture on Liberty Island in New York Harbor in New York City, in the United States.",
+      "location": "New York, NY 10004, USA",
+      "location_link": "https://goo.gl/maps/AfuDzckjWPCPWBSw9",
+      "rating": 4.7,
+      "price": 23,
+      "thumbnail": "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-3.mp4?alt=media&token=d1d5fe59-1bd0-4746-938f-75d22b1b74bc"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_10",
+      "title": "Sydney Opera House",
+      "user": {
+        "username": "traveler012",
+        "uuid": "550e8400-e29b-41d4-a716-446655440009"
+      },
+      "tags": [
+        "sydney",
+        "australia",
+        "oceania"
+      ],
+      "description": "The Sydney Opera House is a multi-venue performing arts centre at Sydney Harbour. It is one of the 20th century's most famous and distinctive buildings.",
+      "location": "Bennelong Point, Sydney NSW 2000, Australia",
+      "location_link": "https://goo.gl/maps/2yV3ZvPZ3bJwCQe97",
+      "rating": 4.7,
+      "price": 40,
+      "thumbnail": "https://images.unsplash.com/photo-1599352318279-b31286b88bcf?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_11",
+      "title": "Great Wall of China",
+      "user": {
+        "username": "traveler123",
+        "uuid": "550e8400-e29b-41d4-a716-446655440010"
+      },
+      "tags": [
+        "beijing",
+        "china",
+        "asia"
+      ],
+      "description": "The Great Wall of China is a series of fortifications that were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups.",
+      "location": "Huairou District, China",
+      "location_link": "https://goo.gl/maps/2BvmKwVX1APZRyhg7",
+      "rating": 4.8,
+      "price": 30,
+      "thumbnail": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_12",
+      "title": "Christ the Redeemer",
+      "user": {
+        "username": "traveler234",
+        "uuid": "550e8400-e29b-41d4-a716-446655440011"
+      },
+      "tags": [
+        "rio de janeiro",
+        "brazil",
+        "south america"
+      ],
+      "description": "Christ the Redeemer is an Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, created by French sculptor Paul Landowski and built by Brazilian engineer Heitor da Silva Costa.",
+      "location": "Parque Nacional da Tijuca - Alto da Boa Vista, Rio de Janeiro - RJ, Brazil",
+      "location_link": "https://goo.gl/maps/W5hYhK7Lw7JwuQ1N6",
+      "rating": 4.8,
+      "price": 22,
+      "thumbnail": "https://images.unsplash.com/photo-1544989164-22f9a9337481?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_13",
+      "title": "Acropolis of Athens",
+      "user": {
+        "username": "traveler345",
+        "uuid": "550e8400-e29b-41d4-a716-446655440012"
+      },
+      "tags": [
+        "athens",
+        "greece",
+        "europe"
+      ],
+      "description": "The Acropolis of Athens is an ancient citadel located on a rocky outcrop above the city of Athens and contains the remains of several ancient buildings of great architectural and historic significance.",
+      "location": "Athens 105 58, Greece",
+      "location_link": "https://goo.gl/maps/7nRnxvXWnfLsvYB38",
+      "rating": 4.8,
+      "price": 20,
+      "thumbnail": "https://images.unsplash.com/photo-1555993539-1732b0258235?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_14",
+      "title": "Chichen Itza",
+      "user": {
+        "username": "traveler456",
+        "uuid": "550e8400-e29b-41d4-a716-446655440013"
+      },
+      "tags": [
+        "yucatan",
+        "mexico",
+        "north america"
+      ],
+      "description": "Chichen Itza was a large pre-Columbian city built by the Maya people of the Terminal Classic period. The archaeological site is located in Tinúm Municipality, Yucatán State, Mexico.",
+      "location": "Yucatan, Mexico",
+      "location_link": "https://goo.gl/maps/Nt94jFxc5UDBMWQY6",
+      "rating": 4.7,
+      "price": 25,
+      "thumbnail": "https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_15",
+      "title": "Taj Mahal",
+      "user": {
+        "username": "traveler567",
+        "uuid": "550e8400-e29b-41d4-a716-446655440014"
+      },
+      "tags": [
+        "agra",
+        "india",
+        "asia"
+      ],
+      "description": "The Taj Mahal is an ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal.",
+      "location": "Agra, Uttar Pradesh, India",
+      "location_link": "https://goo.gl/maps/jfFQNg7JxTKtdQr77",
+      "rating": 4.8,
+      "price": 14,
+      "thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_16",
+      "title": "Local Food Tour",
+      "user": {
+        "username": "foodie001",
+        "uuid": "550e8400-e29b-41d4-a716-446655440015"
+      },
+      "tags": [
+        "food",
+        "local",
+        "culture"
+      ],
+      "description": "Explore local cuisine and hidden food spots in the city.",
+      "location": "Downtown, Cityville",
+      "location_link": "https://goo.gl/maps/example1",
+      "rating": 3.2,
+      "price": 30,
+      "thumbnail": "https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_17",
+      "title": "Mountain Hiking Adventure",
+      "user": {
+        "username": "adventureGuy",
+        "uuid": "550e8400-e29b-41d4-a716-446655440016"
+      },
+      "tags": [
+        "hiking",
+        "adventure",
+        "nature"
+      ],
+      "description": "Join us for a thrilling hike through scenic mountain trails.",
+      "location": "Rocky Mountains, USA",
+      "location_link": "https://goo.gl/maps/example2",
+      "rating": 4.0,
+      "price": 50,
+      "thumbnail": "https://images.unsplash.com/photo-1516569421603-93c01061c7e8?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_18",
+      "title": "Street Art Walk",
+      "user": {
+        "username": "artLover",
+        "uuid": "550e8400-e29b-41d4-a716-446655440017"
+      },
+      "tags": [
+        "art",
+        "culture",
+        "urban"
+      ],
+      "description": "Discover vibrant street art and murals in the urban landscape.",
+      "location": "Brooklyn, New York, USA",
+      "location_link": "https://goo.gl/maps/example3",
+      "rating": 2.8,
+      "price": 0,
+      "thumbnail": "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_19",
+      "title": "City Nightlife Tour",
+      "user": {
+        "username": "nightOwl",
+        "uuid": "550e8400-e29b-41d4-a716-446655440018"
+      },
+      "tags": [
+        "nightlife",
+        "city",
+        "entertainment"
+      ],
+      "description": "Experience the best bars, clubs, and live music scenes in the city.",
+      "location": "Metropolis, USA",
+      "location_link": "https://goo.gl/maps/example4",
+      "rating": 3.7,
+      "price": 45,
+      "thumbnail": "https://images.unsplash.com/photo-1507919989-345eb2d6d4e2?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    },
+    {
+      "activity_id": "activity_20",
+      "title": "Historical Museum Visit",
+      "user": {
+        "username": "historyBuff",
+        "uuid": "550e8400-e29b-41d4-a716-446655440019"
+      },
+      "tags": [
+        "museum",
+        "history",
+        "education"
+      ],
+      "description": "Explore ancient artifacts and exhibits in a renowned historical museum.",
+      "location": "London, UK",
+      "location_link": "https://goo.gl/maps/example5",
+      "rating": 5.0,
+      "price": 18,
+      "thumbnail": "https://images.unsplash.com/photo-1571168546733-cd3d4313f3bb?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ]
+    }
+  ]
 }
-]}
