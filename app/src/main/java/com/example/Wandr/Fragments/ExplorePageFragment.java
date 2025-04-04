@@ -40,10 +40,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public class ExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
     private RecyclerView rvSections;
@@ -179,96 +177,16 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     }
 
     private void loadDataFromJson() {
-        try {
-            String jsonString = loadJSONFromAsset("sample_responses/activities.json");
-            if (jsonString != null) {
-                JSONObject root = new JSONObject(jsonString);
-                JSONArray activities = root.getJSONArray("data");
-                
-                // Create sections based on tags, ratings, etc.
-                List<ActivityItem> popularItems = new ArrayList<>();
-                Map<String, List<ActivityItem>> continentMap = new HashMap<>();
-                
-                for (int i = 0; i < activities.length(); i++) {
-                    JSONObject activity = activities.getJSONObject(i);
-                    
-                    // Get tags array and convert to List<String>
-                    JSONArray tagsArray = activity.getJSONArray("tags");
-                    List<String> tags = new ArrayList<>();
-                    for (int j = 0; j < tagsArray.length(); j++) {
-                        tags.add(tagsArray.getString(j));
-                    }
-                    
-                    // Create ActivityItem with all required parameters
-                    ActivityItem item = new ActivityItem(
-                        activity.getString("activity_id"),
-                        activity.getString("title"),
-                        activity.getString("description"),
-                        activity.getDouble("rating"),
-                        parsePrice(activity.getString("price")), // Convert price string to double
-                        "Wandr", // Default username since user object is removed
-                        activity.getString("thumbnail"),
-                        activity.getString("location"),
-                        tags
-                    );
-                    
-                    // Add to sections based on criteria
-                    if (item.getRating() >= 4.5) {
-                        popularItems.add(item);
-                    }
-                    
-                    // Add to continent sections based on tags
-                    for (String tag : tags) {
-                        switch (tag.toLowerCase()) {
-                            case "europe":
-                            case "asia":
-                            case "north america":
-                            case "south america":
-                            case "africa":
-                            case "oceania":
-                                continentMap.computeIfAbsent(tag.toLowerCase(), k -> new ArrayList<>()).add(item);
-                                break;
-                        }
-                    }
-                }
-                
-                // Clear existing sections
-                sections.clear();
-                
-                // Add Popular section if not empty
-                if (!popularItems.isEmpty()) {
-                    sections.add(new ExploreSection("Popular", popularItems));
-                }
-                
-                // Add Continent sections
-                for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
-                    if (!entry.getValue().isEmpty()) {
-                        String title = entry.getKey().substring(0, 1).toUpperCase() + entry.getKey().substring(1);
-                        sections.add(new ExploreSection(title, entry.getValue()));
-                    }
-                }
-                
-                // Update adapter
-                sectionsAdapter.notifyDataSetChanged();
+        String jsonString = loadJSONFromAsset("sample_responses/activities.json");
+        if (jsonString != null) {
+            try {
+                parseJSON(jsonString);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                Toast.makeText(getContext(), "Error parsing JSON data", Toast.LENGTH_SHORT).show();
             }
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(getContext(), "Error loading data from activities.json", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private double parsePrice(String priceString) {
-        switch (priceString) {
-            case "Free":
-                return 0.0;
-            case "$":
-                return 10.0;
-            case "$$":
-                return 30.0;
-            case "$$$":
-                return 50.0;
-            default:
-                return 0.0;
+        } else {
+            Toast.makeText(getContext(), "Error loading data", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -391,7 +309,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         // Notify adapter
         sectionsAdapter.notifyDataSetChanged();
     }
-  
+
     private boolean passesFilters(double rating, double price) {
         // Check price filter
         if (price < currentFilter.getMinPrice() || price > currentFilter.getMaxPrice()) {
@@ -420,7 +338,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         } else {
             for (ExploreSection<ActivityItem> section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getActivities()) {
+                for (ActivityItem item : section.getItems()) {
                     // Check if the item has the selected tag
                     if (item.getTags().contains(tag)) {
                         filteredItems.add(item);
@@ -441,13 +359,13 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         } else {
             for (ExploreSection<ActivityItem> section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getActivities()) {
-                    boolean matchesSearch = query.isEmpty() || 
-                        item.getTitle().toLowerCase().contains(query.toLowerCase());
+                for (ActivityItem item : section.getItems()) {
+                    boolean matchesSearch = query.isEmpty() ||
+                            item.getTitle().toLowerCase().contains(query.toLowerCase());
 
                     // Check if the section title matches the selected button text
                     boolean matchesTag = selectedButton == null ||
-                        section.getTitle().equals(selectedButton.getText().toString());
+                            section.getTitle().equals(selectedButton.getText().toString());
 
                     if (matchesSearch && matchesTag) {
                         filteredItems.add(item);
@@ -480,10 +398,10 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         // Create the dropdown popup window
         View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
         dropdownPopup = new PopupWindow(
-            dropdownView,
-            LayoutParams.WRAP_CONTENT,
-            LayoutParams.WRAP_CONTENT,
-            true
+                dropdownView,
+                LayoutParams.WRAP_CONTENT,
+                LayoutParams.WRAP_CONTENT,
+                true
         );
 
         // Set background to make corners rounded

@@ -22,7 +22,7 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
     private HorizontalItemAdapter.OnItemClickListener<T> itemClickListener;
 
     public ExploreSectionsAdapter(Context context, List<ExploreSection<T>> sections,
-                               HorizontalItemAdapter.OnItemClickListener<T> itemClickListener) {
+                                  HorizontalItemAdapter.OnItemClickListener<T> itemClickListener) {
         this.context = context;
         this.sections = sections;
         this.itemClickListener = itemClickListener;
@@ -37,33 +37,8 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
 
     @Override
     public void onBindViewHolder(@NonNull SectionViewHolder holder, int position) {
-        ExploreSection section = sections.get(position);
-        holder.sectionTitle.setText(section.getTitle());
-
-        // Setup the horizontal RecyclerView
-        LinearLayoutManager layoutManager = new LinearLayoutManager(
-                context, LinearLayoutManager.HORIZONTAL, false);
-        holder.itemsRecyclerView.setLayoutManager(layoutManager);
-        holder.itemsRecyclerView.setHasFixedSize(true);
-
-        // Remove any existing item decorations
-        while (holder.itemsRecyclerView.getItemDecorationCount() > 0) {
-            holder.itemsRecyclerView.removeItemDecorationAt(0);
-        }
-
-        // Add minimal spacing between items
-        holder.itemsRecyclerView.addItemDecoration(new RecyclerView.ItemDecoration() {
-            @Override
-            public void getItemOffsets(android.graphics.Rect outRect, android.view.View view,
-                                     RecyclerView parent, RecyclerView.State state) {
-                outRect.right = 1; // Minimal spacing between items
-            }
-        });
-
-        // Set adapter
-        HorizontalItemAdapter adapter = new HorizontalItemAdapter(
-                context, section.getActivities(), itemClickListener);
-        holder.itemsRecyclerView.setAdapter(adapter);
+        ExploreSection<T> section = sections.get(position);
+        holder.bind(section);
     }
 
     @Override
@@ -86,11 +61,11 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
 
             // Set up horizontal RecyclerView
             rvHorizontalItems.setLayoutManager(
-                new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+                    new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             );
 
             HorizontalItemAdapter<T> adapter = new HorizontalItemAdapter<>(
-                context, section.getItems(), itemClickListener
+                    context, section.getItems(), itemClickListener
             );
 
             rvHorizontalItems.setAdapter(adapter);
