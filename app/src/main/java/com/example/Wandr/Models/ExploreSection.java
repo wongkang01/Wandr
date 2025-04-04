@@ -2,13 +2,13 @@ package com.example.Wandr.Models;
 
 import java.util.List;
 
-public class ExploreSection {
+public class ExploreSection<T extends ItemInterface> {
     private String title;
-    private List<ActivityItem> activities;
+    private List<T> items;
 
-    public ExploreSection(String title, List<ActivityItem> activities) {
+    public ExploreSection(String title, List<T> items) {
         this.title = title;
-        this.activities = activities;
+        this.items = items;
     }
 
     public String getTitle() {
@@ -19,11 +19,11 @@ public class ExploreSection {
         this.title = title;
     }
 
-    public List<ActivityItem> getActivities() {
-        return activities;
+    public List<T> getItems() {
+        return items;
     }
 
-    public void setActivities(List<ActivityItem> activities) {
-        this.activities = activities;
+    public void setItems(List<T> items) {
+        this.items = items;
     }
-} 
+}
