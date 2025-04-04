@@ -179,16 +179,96 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     }
 
     private void loadDataFromJson() {
-        String jsonString = loadJSONFromAsset("sample_responses/activities.json");
-        if (jsonString != null) {
-            try {
-                parseJSON(jsonString);
-            } catch (JSONException e) {
-                e.printStackTrace();
-                Toast.makeText(getContext(), "Error parsing JSON data", Toast.LENGTH_SHORT).show();
+        try {
+            String jsonString = loadJSONFromAsset("sample_responses/activities.json");
+            if (jsonString != null) {
+                JSONObject root = new JSONObject(jsonString);
+                JSONArray activities = root.getJSONArray("data");
+                
+                // Create sections based on tags, ratings, etc.
+                List<ActivityItem> popularItems = new ArrayList<>();
+                Map<String, List<ActivityItem>> continentMap = new HashMap<>();
+                
+                for (int i = 0; i < activities.length(); i++) {
+                    JSONObject activity = activities.getJSONObject(i);
+                    
+                    // Get tags array and convert to List<String>
+                    JSONArray tagsArray = activity.getJSONArray("tags");
+                    List<String> tags = new ArrayList<>();
+                    for (int j = 0; j < tagsArray.length(); j++) {
+                        tags.add(tagsArray.getString(j));
+                    }
+                    
+                    // Create ActivityItem with all required parameters
+                    ActivityItem item = new ActivityItem(
+                        activity.getString("activity_id"),
+                        activity.getString("title"),
+                        activity.getString("description"),
+                        activity.getDouble("rating"),
+                        parsePrice(activity.getString("price")), // Convert price string to double
+                        "Wandr", // Default username since user object is removed
+                        activity.getString("thumbnail"),
+                        activity.getString("location"),
+                        tags
+                    );
+                    
+                    // Add to sections based on criteria
+                    if (item.getRating() >= 4.5) {
+                        popularItems.add(item);
+                    }
+                    
+                    // Add to continent sections based on tags
+                    for (String tag : tags) {
+                        switch (tag.toLowerCase()) {
+                            case "europe":
+                            case "asia":
+                            case "north america":
+                            case "south america":
+                            case "africa":
+                            case "oceania":
+                                continentMap.computeIfAbsent(tag.toLowerCase(), k -> new ArrayList<>()).add(item);
+                                break;
+                        }
+                    }
+                }
+                
+                // Clear existing sections
+                sections.clear();
+                
+                // Add Popular section if not empty
+                if (!popularItems.isEmpty()) {
+                    sections.add(new ExploreSection("Popular", popularItems));
+                }
+                
+                // Add Continent sections
+                for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
+                    if (!entry.getValue().isEmpty()) {
+                        String title = entry.getKey().substring(0, 1).toUpperCase() + entry.getKey().substring(1);
+                        sections.add(new ExploreSection(title, entry.getValue()));
+                    }
+                }
+                
+                // Update adapter
+                sectionsAdapter.notifyDataSetChanged();
             }
-        } else {
-            Toast.makeText(getContext(), "Error loading data", Toast.LENGTH_SHORT).show();
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(getContext(), "Error loading data from activities.json", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private double parsePrice(String priceString) {
+        switch (priceString) {
+            case "Free":
+                return 0.0;
+            case "$":
+                return 10.0;
+            case "$$":
+                return 30.0;
+            case "$$$":
+                return 50.0;
+            default:
+                return 0.0;
         }
     }
 
@@ -205,111 +285,6 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             ex.printStackTrace();
         }
         return json;
-    }
-
-    private void parseJSON(String jsonString) throws JSONException {
-        JSONObject rootObject = new JSONObject(jsonString);
-        JSONArray dataArray = rootObject.getJSONArray("data");
-
-        // Create lists to store all items for different sections
-        List<ActivityItem> allItems = new ArrayList<>();
-        List<ActivityItem> popularItems = new ArrayList<>();
-        Map<String, List<ActivityItem>> continentMap = new HashMap<>();
-        List<ActivityItem> budgetItems = new ArrayList<>();
-        List<ActivityItem> midRangeItems = new ArrayList<>();
-        List<ActivityItem> luxuryItems = new ArrayList<>();
-
-        // Process all activities
-        for (int i = 0; i < dataArray.length(); i++) {
-            JSONObject activityObject = dataArray.getJSONObject(i);
-            
-            // Extract data
-            String id = activityObject.getString("activity_id");
-            String title = activityObject.getString("title");
-            String description = activityObject.getString("description");
-            double rating = activityObject.getDouble("rating");
-            double price = activityObject.getDouble("price");
-            String username = activityObject.getJSONObject("user").getString("username");
-            String thumbnail = activityObject.getString("thumbnail");
-            String location = activityObject.getString("location");
-            
-            // Apply filters
-            if (!passesFilters(rating, price)) {
-                continue;
-            }
-
-            // Create activity item and add to appropriate lists
-            List<String> tags = new ArrayList<>();
-            JSONArray tagsArray = activityObject.getJSONArray("tags");
-            for (int j = 0; j < tagsArray.length(); j++) {
-                tags.add(tagsArray.getString(j));
-            }
-
-            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, tags);
-            allItems.add(activityItem);
-
-            // Add to sections based on criteria
-            if (rating >= 4.5) {
-                popularItems.add(activityItem);
-            }
-
-            // Add to continent sections
-            for (String tag : tags) {
-                switch (tag.toLowerCase()) {
-                    case "asia":
-                    case "europe":
-                    case "north america":
-                    case "south america":
-                    case "africa":
-                    case "oceania":
-                        continentMap.computeIfAbsent(tag, k -> new ArrayList<>()).add(activityItem);
-                        break;
-                }
-            }
-
-            // Add to price sections
-            if (price < 20) {
-                budgetItems.add(activityItem);
-            } else if (price < 50) {
-                midRangeItems.add(activityItem);
-            } else {
-                luxuryItems.add(activityItem);
-            }
-        }
-
-        // Create sections
-        sections.clear();
-        allSections.clear();
-
-        if (!popularItems.isEmpty()) {
-            sections.add(new ExploreSection("Popular", popularItems));
-            allSections.add(new ExploreSection("Popular", popularItems));
-        }
-
-        for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
-            if (!entry.getValue().isEmpty()) {
-                sections.add(new ExploreSection(entry.getKey(), entry.getValue()));
-                allSections.add(new ExploreSection(entry.getKey(), entry.getValue()));
-            }
-        }
-
-        if (!budgetItems.isEmpty()) {
-            sections.add(new ExploreSection("Budget Friendly", budgetItems));
-            allSections.add(new ExploreSection("Budget Friendly", budgetItems));
-        }
-
-        if (!midRangeItems.isEmpty()) {
-            sections.add(new ExploreSection("Mid-Range", midRangeItems));
-            allSections.add(new ExploreSection("Mid-Range", midRangeItems));
-        }
-
-        if (!luxuryItems.isEmpty()) {
-            sections.add(new ExploreSection("Luxury Experiences", luxuryItems));
-            allSections.add(new ExploreSection("Luxury Experiences", luxuryItems));
-        }
-
-        // Notify adapter
-        sectionsAdapter.notifyDataSetChanged();
     }
 
     private boolean passesFilters(double rating, double price) {
@@ -340,7 +315,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         } else {
             for (ExploreSection section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
+                for (ActivityItem item : section.getActivities()) {
                     // Check if the item has the selected tag
                     if (item.getTags().contains(tag)) {
                         filteredItems.add(item);
@@ -361,7 +336,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         } else {
             for (ExploreSection section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
+                for (ActivityItem item : section.getActivities()) {
                     boolean matchesSearch = query.isEmpty() || 
                         item.getTitle().toLowerCase().contains(query.toLowerCase());
                     

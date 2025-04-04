@@ -253,7 +253,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         } else {
             for (ExploreSection section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
+                for (ActivityItem item : section.getActivities()) {
                     boolean matchesSearch = query.isEmpty() || 
                         item.getTitle().toLowerCase().contains(query.toLowerCase());
                     

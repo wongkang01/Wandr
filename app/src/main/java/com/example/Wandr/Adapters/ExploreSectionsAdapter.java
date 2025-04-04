@@ -62,7 +62,7 @@ public class ExploreSectionsAdapter extends RecyclerView.Adapter<ExploreSections
 
         // Set adapter
         HorizontalItemAdapter adapter = new HorizontalItemAdapter(
-                context, section.getItems(), itemClickListener);
+                context, section.getActivities(), itemClickListener);
         holder.itemsRecyclerView.setAdapter(adapter);
     }
 

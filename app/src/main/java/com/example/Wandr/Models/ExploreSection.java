@@ -4,11 +4,11 @@ import java.util.List;
 
 public class ExploreSection {
     private String title;
-    private List<ActivityItem> items;
+    private List<ActivityItem> activities;
 
-    public ExploreSection(String title, List<ActivityItem> items) {
+    public ExploreSection(String title, List<ActivityItem> activities) {
         this.title = title;
-        this.items = items;
+        this.activities = activities;
     }
 
     public String getTitle() {
@@ -19,11 +19,11 @@ public class ExploreSection {
         this.title = title;
     }
 
-    public List<ActivityItem> getItems() {
-        return items;
+    public List<ActivityItem> getActivities() {
+        return activities;
     }
 
-    public void setItems(List<ActivityItem> items) {
-        this.items = items;
+    public void setActivities(List<ActivityItem> activities) {
+        this.activities = activities;
     }
 } 
