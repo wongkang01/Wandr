@@ -105,6 +105,15 @@
         <activity android:name=".Activities.HelpActivity" />
         <activity android:name=".Activities.TermsActivity" />
         <activity android:name=".Activities.AboutActivity" />
+        <activity
+            android:name=".Activities.UserPostsViewerActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Wandr.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>
