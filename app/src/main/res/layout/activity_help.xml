@@ -72,12 +72,12 @@
                         android:background="@color/Divider" />
 
                     <TextView
-                        android:id="@+id/contact_support_text"
+                        android:id="@+id/contact_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:padding="16dp"
-                        android:text="@string/contact_support"
+                        android:text="@string/contact_us"
                         android:textColor="@color/PrimaryText"
                         android:textSize="16sp" />
 
@@ -87,12 +87,12 @@
                         android:background="@color/Divider" />
 
                     <TextView
-                        android:id="@+id/report_bug_text"
+                        android:id="@+id/report_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:padding="16dp"
-                        android:text="@string/report_bug"
+                        android:text="@string/report_issue"
                         android:textColor="@color/PrimaryText"
                         android:textSize="16sp" />
                 </LinearLayout>

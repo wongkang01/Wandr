@@ -59,4 +59,13 @@
     <string name="transport">Transport</string>
     <string name="hotel">Hotel</string>
     <string name="guide">Guide</string>
+    <!-- Edit Profile -->
+    <string name="name">Name</string>
+    <string name="save">Save</string>
+    <!-- Help -->
+    <string name="contact_us">Contact Us</string>
+    <string name="report_issue">Report an Issue</string>
+    <!-- Theme -->
+    <string name="light_theme">Light Theme</string>
+    <string name="dark_theme">Dark Theme</string>
 </resources>

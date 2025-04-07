@@ -84,7 +84,7 @@ public class FeaturedProductAdapter extends ListAdapter<Product, FeaturedProduct
                 double priceToShow = product.getConvertedPrice() > 0 ? 
                     product.getConvertedPrice() : 
                     product.getPrice();
-                priceText = String.format("%.2f", priceToShow);
+                priceText = getCurrencySymbol(currentCurrency) + String.format("%.2f", priceToShow);
             }
             tvPrice.setText(priceText);
             
