@@ -43,6 +43,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private ImageView ivActivity;
@@ -159,7 +160,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         rvComments = findViewById(R.id.rvComments);
         rvComments.setLayoutManager(new LinearLayoutManager(this));
         rvComments.setNestedScrollingEnabled(false);
-        commentAdapter = new CommentAdapter(commentList);
+        commentAdapter = new CommentAdapter(this, commentList);
         rvComments.setAdapter(commentAdapter);
     }
 
@@ -395,9 +396,22 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         for (int i = 0; i < commentsArray.length(); i++) {
             JSONObject commentObj = commentsArray.getJSONObject(i);
             JSONObject userObj = commentObj.getJSONObject("user");
+            
+            String commentId = commentObj.optString("comment_id", UUID.randomUUID().toString());
+            String userId = userObj.optString("user_id", "");
             String username = userObj.getString("username");
             String commentText = commentObj.getString("comment");
-            Comment comment = new Comment(username, commentText);
+            String timestamp = commentObj.optString("timestamp", "Just now");
+            String userAvatarUrl = userObj.optString("avatar", "");
+
+            Comment comment = new Comment(
+                commentId,
+                userId,
+                username,
+                commentText,
+                timestamp,
+                userAvatarUrl
+            );
             commentList.add(comment);
         }
         commentAdapter.notifyDataSetChanged();
@@ -413,7 +427,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
     private void toggleLike() {
         isLiked = !isLiked;
-        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favoritel_24px;
+        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
         btnLikeBottom.setIconResource(iconRes);
         
         // Add animation for like action

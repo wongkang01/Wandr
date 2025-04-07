@@ -1,5 +1,6 @@
 package com.example.Wandr.Fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -28,6 +29,7 @@ import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.Filter;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
+import com.example.Wandr.Activities.ActPageActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -38,16 +40,14 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
-public class ExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener {
+public class ExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
     private RecyclerView rvSections;
-    private ExploreSectionsAdapter sectionsAdapter;
-    private List<ExploreSection> sections;
-    private List<ExploreSection> allSections;
+    private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
+    private List<ExploreSection<ActivityItem>> sections;
+    private List<ExploreSection<ActivityItem>> allSections;
     private EditText searchEditText;
     private MaterialButton selectedButton;
     private PopupWindow dropdownPopup;
@@ -68,7 +68,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
 
         // Set up adapter
-        sectionsAdapter = new ExploreSectionsAdapter(getContext(), sections, this);
+        sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
         rvSections.setAdapter(sectionsAdapter);
 
         // Initialize EditText for search
@@ -141,10 +141,10 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             // Inflate the custom layout
             View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
             MaterialButton button = buttonView.findViewById(R.id.tagButton);
-            
+
             // Set the text
             button.setText(tag);
-            
+
             // Set the click listener
             button.setOnClickListener(v -> {
                 if (selectedButton != null && selectedButton != button) {
@@ -153,7 +153,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                     selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
                     selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
                 }
-                
+
                 if (selectedButton == button) {
                     // Deselect the button
                     selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
@@ -170,7 +170,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                     filterSections(searchEditText.getText().toString());
                 }
             });
-            
+
             // Add the button to the layout
             container.addView(buttonView);
         }
@@ -220,7 +220,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         // Process all activities
         for (int i = 0; i < dataArray.length(); i++) {
             JSONObject activityObject = dataArray.getJSONObject(i);
-            
+
             // Extract data
             String id = activityObject.getString("activity_id");
             String title = activityObject.getString("title");
@@ -230,7 +230,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
             String username = activityObject.getJSONObject("user").getString("username");
             String thumbnail = activityObject.getString("thumbnail");
             String location = activityObject.getString("location");
-            
+
             // Apply filters
             if (!passesFilters(rating, price)) {
                 continue;
@@ -280,30 +280,30 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         allSections.clear();
 
         if (!popularItems.isEmpty()) {
-            sections.add(new ExploreSection("Popular", popularItems));
-            allSections.add(new ExploreSection("Popular", popularItems));
+            sections.add(new ExploreSection<>("Popular", popularItems));
+            allSections.add(new ExploreSection<>("Popular", popularItems));
         }
 
         for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
             if (!entry.getValue().isEmpty()) {
-                sections.add(new ExploreSection(entry.getKey(), entry.getValue()));
-                allSections.add(new ExploreSection(entry.getKey(), entry.getValue()));
+                sections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
+                allSections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
             }
         }
 
         if (!budgetItems.isEmpty()) {
-            sections.add(new ExploreSection("Budget Friendly", budgetItems));
-            allSections.add(new ExploreSection("Budget Friendly", budgetItems));
+            sections.add(new ExploreSection<>("Budget Friendly", budgetItems));
+            allSections.add(new ExploreSection<>("Budget Friendly", budgetItems));
         }
 
         if (!midRangeItems.isEmpty()) {
-            sections.add(new ExploreSection("Mid-Range", midRangeItems));
-            allSections.add(new ExploreSection("Mid-Range", midRangeItems));
+            sections.add(new ExploreSection<>("Mid-Range", midRangeItems));
+            allSections.add(new ExploreSection<>("Mid-Range", midRangeItems));
         }
 
         if (!luxuryItems.isEmpty()) {
-            sections.add(new ExploreSection("Luxury Experiences", luxuryItems));
-            allSections.add(new ExploreSection("Luxury Experiences", luxuryItems));
+            sections.add(new ExploreSection<>("Luxury Experiences", luxuryItems));
+            allSections.add(new ExploreSection<>("Luxury Experiences", luxuryItems));
         }
 
         // Notify adapter
@@ -336,7 +336,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         if (tag.isEmpty()) {
             sections.addAll(allSections);
         } else {
-            for (ExploreSection section : allSections) {
+            for (ExploreSection<ActivityItem> section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
                 for (ActivityItem item : section.getItems()) {
                     // Check if the item has the selected tag
@@ -345,7 +345,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                     }
                 }
                 if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection(section.getTitle(), filteredItems));
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
                 }
             }
         }
@@ -357,22 +357,22 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         if (query.isEmpty() && selectedButton == null) {
             sections.addAll(allSections);
         } else {
-            for (ExploreSection section : allSections) {
+            for (ExploreSection<ActivityItem> section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
                 for (ActivityItem item : section.getItems()) {
-                    boolean matchesSearch = query.isEmpty() || 
-                        item.getTitle().toLowerCase().contains(query.toLowerCase());
-                    
+                    boolean matchesSearch = query.isEmpty() ||
+                            item.getTitle().toLowerCase().contains(query.toLowerCase());
+
                     // Check if the section title matches the selected button text
-                    boolean matchesTag = selectedButton == null || 
-                        section.getTitle().equals(selectedButton.getText().toString());
-                    
+                    boolean matchesTag = selectedButton == null ||
+                            section.getTitle().equals(selectedButton.getText().toString());
+
                     if (matchesSearch && matchesTag) {
                         filteredItems.add(item);
                     }
                 }
                 if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection(section.getTitle(), filteredItems));
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
                 }
             }
         }
@@ -381,8 +381,9 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
     @Override
     public void onItemClick(ActivityItem item) {
-        // Handle item click
-        Toast.makeText(getContext(), "Selected: " + item.getTitle(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(getContext(), ActPageActivity.class);
+        intent.putExtra("activity_id", item.getId());
+        startActivity(intent);
     }
 
     public void switchToItineraries() {
@@ -393,30 +394,30 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
     private void setupToggleButton(View view) {
         MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
-        
+
         // Create the dropdown popup window
         View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
         dropdownPopup = new PopupWindow(
-            dropdownView,
-            LayoutParams.WRAP_CONTENT,
-            LayoutParams.WRAP_CONTENT,
-            true
+                dropdownView,
+                LayoutParams.WRAP_CONTENT,
+                LayoutParams.WRAP_CONTENT,
+                true
         );
-        
+
         // Set background to make corners rounded
         dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
-        
+
         // Set up click listener for the single option
         TextView optionText = dropdownView.findViewById(R.id.optionText);
         optionText.setText("Itineraries");
-        
+
         optionText.setOnClickListener(v -> {
             toggleButton.setText("Itineraries");
             dropdownPopup.dismiss();
             isDropdownVisible = false;
             switchToItineraries();
         });
-        
+
         // Set up toggle button click listener
         toggleButton.setOnClickListener(v -> {
             if (!isDropdownVisible) {

@@ -8,26 +8,27 @@ import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.TextView;
 
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.example.Wandr.Models.ActivityItem;
-import com.example.Wandr.Models.User;
+import com.example.Wandr.Models.ItemInterface;
 import com.example.Wandr.R;
+import com.example.Wandr.Models.ItineraryItem;
 
 import java.util.List;
 
-public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAdapter.DestinationViewHolder> {
+public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView.Adapter<HorizontalItemAdapter<T>.ViewHolder> {
     private Context context;
-    private List<ActivityItem> items;
-    private OnItemClickListener listener;
+    private List<T> items;
+    private OnItemClickListener<T> listener;
 
-    public interface OnItemClickListener {
-        void onItemClick(ActivityItem item);
+    public interface OnItemClickListener<T> {
+        void onItemClick(T item);
     }
 
-    public HorizontalItemAdapter(Context context, List<ActivityItem> items, OnItemClickListener listener) {
+    public HorizontalItemAdapter(Context context, List<T> items, OnItemClickListener<T> listener) {
         this.context = context;
         this.items = items;
         this.listener = listener;
@@ -35,14 +36,14 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
 
     @NonNull
     @Override
-    public DestinationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.base_card_item, parent, false);
-        return new DestinationViewHolder(view);
+        return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull DestinationViewHolder holder, int position) {
-        ActivityItem item = items.get(position);
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        T item = items.get(position);
         holder.bind(item);
     }
 
@@ -51,7 +52,12 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
         return items.size();
     }
 
-    class DestinationViewHolder extends RecyclerView.ViewHolder {
+    public void setItems(List<T> items) {
+        this.items = items;
+        notifyDataSetChanged();
+    }
+
+    class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
         RatingBar ratingBar;
@@ -60,7 +66,7 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
         TextView tvAuthor;
         ImageView ivDestination;
 
-        public DestinationViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
@@ -78,12 +84,22 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
             });
         }
 
-        void bind(ActivityItem item) {
+        void bind(T item) {
             tvTitle.setText(item.getTitle());
             tvDescription.setText(item.getDescription());
             ratingBar.setRating((float) item.getRating());
             tvRating.setText(String.format("%.1f", item.getRating()));
-            tvPrice.setText(String.format("$%.2f", item.getPrice()));
+
+            // Check item type to display appropriate price format
+            if (item instanceof ItineraryItem) {
+                // Display price range for itinerary items
+                ItineraryItem itineraryItem = (ItineraryItem) item;
+                tvPrice.setText(itineraryItem.getPriceRange());
+            } else {
+                // Display numeric price for activity items
+                tvPrice.setText(String.format("$%.2f", item.getPrice()));
+            }
+
             tvAuthor.setText(item.getOwner().getUsername());
 
             // Load image using Glide directly
@@ -92,4 +108,4 @@ public class HorizontalItemAdapter extends RecyclerView.Adapter<HorizontalItemAd
                     .into(ivDestination);
         }
     }
-} 
+}

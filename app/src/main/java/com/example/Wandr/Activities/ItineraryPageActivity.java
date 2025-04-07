@@ -9,7 +9,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.RatingBar;
@@ -20,7 +19,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -506,7 +504,7 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
 
     private void toggleLike() {
         isLiked = !isLiked;
-        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favoritel_24px;
+        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
         btnLike.setImageResource(iconRes);
 
         // Add animation for like action
