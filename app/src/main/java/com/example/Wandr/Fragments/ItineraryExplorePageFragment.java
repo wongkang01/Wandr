@@ -47,7 +47,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
+        View view = inflater.inflate(R.layout.fragment_itinerary_explore_page, container, false);
 
         // Initialize sections list
         sections = new ArrayList<>();

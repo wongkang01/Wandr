@@ -2,17 +2,17 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="4dp"
-    app:cardBackgroundColor="#E6FFFFFF">
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/White">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="8dp">
+        android:paddingVertical="4dp">
 
         <TextView
             android:id="@+id/optionText"
@@ -20,9 +20,11 @@
             android:layout_height="wrap_content"
             android:text="Activities"
             android:textColor="@color/PrimaryText"
-            android:padding="16dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
             android:background="?attr/selectableItemBackground"
-            android:textSize="16sp" />
+            android:textSize="14sp"
+            android:fontFamily="sans-serif" />
 
     </LinearLayout>
 

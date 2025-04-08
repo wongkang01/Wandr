@@ -31,6 +31,7 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.example.Wandr.Adapters.CommentAdapter;
+import com.example.Wandr.Fragments.CommentPageFragment;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
 import com.example.Wandr.utils.SwipeGestureListener;
@@ -49,28 +50,26 @@ import java.util.UUID;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private ImageView ivActivity;
-    private ImageView ivUserAvatar;
-    private TextView tvLocation;
-    private String locationLink;
-    private LinearLayout llTagsContainer;
-    private ImageView[] stars = new ImageView[5];
-    private ImageView[] priceIcons = new ImageView[3];
-    private TextView tvDescription;
     private ImageButton btnBack;
     private MaterialButton btnLikeBottom;
     private MaterialButton btnShareBottom;
+    private MaterialButton btnComment;
+    private ImageView ivUserAvatar;
+    private TextView tvDescription;
+    private TextView tvLocation;
+    private LinearLayout llTagsContainer;
+    private MaterialButton tvTagsLabel;
     private View contentContainer;
-
-    private RecyclerView rvComments;
-    private List<Comment> commentList = new ArrayList<>();
-    private CommentAdapter commentAdapter;
+    private ImageView[] stars = new ImageView[5];
+    private ImageView[] priceIcons = new ImageView[3];
     private String activityId;
-
+    private String locationLink;
     private boolean isLiked = false;
-    private GestureDetector gestureDetector;
-    private GestureDetector doubleTapDetector;
     private static final int DOUBLE_TAP_TIMEOUT = 300;
     private long lastTapTime = 0;
+
+    private GestureDetector gestureDetector;
+    private GestureDetector doubleTapDetector;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,6 +91,16 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
 
         initViews();
+
+        // Load comments fragment
+        if (savedInstanceState == null) {
+            CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(activityId);
+            getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.commentsContainer, commentPageFragment)
+                .commit();
+        }
+
         setupListeners();
         contentContainer.setVisibility(View.GONE);
         loadActivityData();
@@ -159,12 +168,10 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         btnBack = findViewById(R.id.btnBack);
         btnLikeBottom = findViewById(R.id.btnLikeBottom);
         btnShareBottom = findViewById(R.id.btnShareBottom);
+        btnComment = findViewById(R.id.btnComment);
+        tvTagsLabel = findViewById(R.id.tvTagsLabel);
 
-        rvComments = findViewById(R.id.rvComments);
-        rvComments.setLayoutManager(new LinearLayoutManager(this));
-        rvComments.setNestedScrollingEnabled(false);
-        commentAdapter = new CommentAdapter(this, commentList);
-        rvComments.setAdapter(commentAdapter);
+        setupListeners();
     }
 
     private void setupListeners() {
@@ -197,6 +204,9 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                 }
             }
         });
+
+        // Add comment button click listener
+        btnComment.setVisibility(View.GONE); // Hide comment button since comments are shown directly
     }
 
     private void loadActivityData() {
@@ -280,18 +290,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                 .load(thumbnail)
                 .centerCrop()
                 .error(R.drawable.placeholder_image)
-                .listener(new RequestListener<Drawable>() {
-                    @Override
-                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
-                        Toast.makeText(ActPageActivity.this, "Could not load image", Toast.LENGTH_SHORT).show();
-                        return false;
-                    }
-
-                    @Override
-                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
-                        return false;
-                    }
-                })
                 .into(ivActivity);
 
             JSONObject user = activityData.getJSONObject("user");
@@ -310,11 +308,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
             JSONArray tags = activityData.getJSONArray("tags");
             displayTags(tags);
-
-            if (activityData.has("comments")) {
-                JSONArray commentsArray = activityData.getJSONArray("comments");
-                displayComments(commentsArray);
-            }
 
             contentContainer.setVisibility(View.VISIBLE);
 
@@ -392,32 +385,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             
             llTagsContainer.addView(button);
         }
-    }
-
-    private void displayComments(JSONArray commentsArray) throws JSONException {
-        commentList.clear();
-        for (int i = 0; i < commentsArray.length(); i++) {
-            JSONObject commentObj = commentsArray.getJSONObject(i);
-            JSONObject userObj = commentObj.getJSONObject("user");
-            
-            String commentId = commentObj.optString("comment_id", UUID.randomUUID().toString());
-            String userId = userObj.optString("user_id", "");
-            String username = userObj.getString("username");
-            String commentText = commentObj.getString("comment");
-            String timestamp = commentObj.optString("timestamp", "Just now");
-            String userAvatarUrl = userObj.optString("avatar", "");
-
-            Comment comment = new Comment(
-                commentId,
-                userId,
-                username,
-                commentText,
-                timestamp,
-                userAvatarUrl
-            );
-            commentList.add(comment);
-        }
-        commentAdapter.notifyDataSetChanged();
     }
 
     private void setCircularBackground(ImageView imageView) {
