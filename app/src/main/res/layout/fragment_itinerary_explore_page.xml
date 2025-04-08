@@ -15,17 +15,9 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/toggleButton"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            style="@style/ToggleButton"
             android:text="Itineraries"
-            android:textColor="@color/PrimaryText"
-            android:textSize="16sp"
-            android:textAllCaps="false"
-            app:icon="@drawable/arrow_down_24px"
-            app:iconGravity="end"
-            app:iconTint="@color/PrimaryText"
-            app:cornerRadius="16dp" />
+            app:icon="@drawable/arrow_down_24px" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"

@@ -17,36 +17,43 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.Wandr.Adapters.CommentAdapter;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
+import com.example.Wandr.Utils.JsonUtils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
 public class CommentPageFragment extends BottomSheetDialogFragment {
+    private static final String TAG = "CommentPageFragment";
     private RecyclerView commentsRecyclerView;
     private TextInputEditText commentInput;
     private MaterialButton postButton;
     private CommentAdapter commentAdapter;
-    private FirebaseFirestore db;
-    private FirebaseAuth auth;
-    private String videoId; // ID of the video being commented on
+    private String activityId; // ID of the activity being commented on
     private OnDismissListener onDismissListener;
+    private OnCommentAddedListener onCommentAddedListener;
 
     public interface OnDismissListener {
         void onDismiss();
     }
 
+    public interface OnCommentAddedListener {
+        void onCommentAdded(Comment comment);
+    }
+
     public void setOnDismissListener(OnDismissListener listener) {
         this.onDismissListener = listener;
+    }
+
+    public void setOnCommentAddedListener(OnCommentAddedListener listener) {
+        this.onCommentAddedListener = listener;
     }
 
     @Override
@@ -57,10 +64,10 @@ public class CommentPageFragment extends BottomSheetDialogFragment {
         }
     }
 
-    public static CommentPageFragment newInstance(String videoId) {
+    public static CommentPageFragment newInstance(String activityId) {
         CommentPageFragment fragment = new CommentPageFragment();
         Bundle args = new Bundle();
-        args.putString("video_id", videoId);
+        args.putString("activity_id", activityId);
         fragment.setArguments(args);
         return fragment;
     }
@@ -69,10 +76,8 @@ public class CommentPageFragment extends BottomSheetDialogFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setStyle(STYLE_NORMAL, R.style.AppBottomSheetDialogTheme);
-        db = FirebaseFirestore.getInstance();
-        auth = FirebaseAuth.getInstance();
         if (getArguments() != null) {
-            videoId = getArguments().getString("video_id");
+            activityId = getArguments().getString("activity_id");
         }
     }
 
@@ -126,60 +131,51 @@ public class CommentPageFragment extends BottomSheetDialogFragment {
     private void handlePostComment() {
         String commentText = commentInput.getText().toString().trim();
         if (!commentText.isEmpty()) {
-            FirebaseUser currentUser = auth.getCurrentUser();
-            if (currentUser != null) {
-                String commentId = UUID.randomUUID().toString();
-                String timestamp = new SimpleDateFormat("MMM d, yyyy HH:mm", Locale.getDefault())
-                    .format(new Date());
+            String commentId = UUID.randomUUID().toString();
+            String timestamp = new SimpleDateFormat("MMM d, yyyy HH:mm", Locale.getDefault())
+                .format(new Date());
 
-                Comment newComment = new Comment(
-                    commentId,
-                    currentUser.getUid(),
-                    currentUser.getDisplayName(),
-                    commentText,
-                    timestamp,
-                    currentUser.getPhotoUrl() != null ? currentUser.getPhotoUrl().toString() : null
-                );
+            // For demo purposes, using a mock user
+            String mockUserId = UUID.randomUUID().toString();
+            String mockUsername = "user_" + mockUserId.substring(0, 4);
 
-                // Add to Firestore
-                db.collection("videos")
-                    .document(videoId)
-                    .collection("comments")
-                    .document(commentId)
-                    .set(newComment)
-                    .addOnSuccessListener(aVoid -> {
-                        // Add to RecyclerView
-                        commentAdapter.addComment(newComment);
-                        commentInput.setText("");
-                        commentsRecyclerView.smoothScrollToPosition(0);
-                    })
-                    .addOnFailureListener(e -> 
-                        Toast.makeText(requireContext(), "Failed to post comment", Toast.LENGTH_SHORT).show()
-                    );
+            Comment newComment = new Comment(
+                commentId,
+                mockUserId,
+                mockUsername,
+                commentText,
+                timestamp,
+                null // No photo URL for now
+            );
+
+            // Add to JSON file
+            boolean success = JsonUtils.addCommentToActivity(requireContext(), activityId, newComment);
+            if (success) {
+                // Add to RecyclerView
+                commentAdapter.addComment(newComment);
+                commentInput.setText("");
+                commentsRecyclerView.smoothScrollToPosition(0);
+                Toast.makeText(requireContext(), "Comment posted successfully", Toast.LENGTH_SHORT).show();
+                
+                // Notify the activity that a comment was added
+                if (onCommentAddedListener != null) {
+                    onCommentAddedListener.onCommentAdded(newComment);
+                }
+            } else {
+                Toast.makeText(requireContext(), "Failed to post comment", Toast.LENGTH_SHORT).show();
             }
         }
     }
 
     private void loadComments() {
-        if (videoId != null) {
-            Log.d("CommentPageFragment", "Loading comments for video ID: " + videoId);
-            db.collection("videos")
-                .document(videoId)
-                .collection("comments")
-                .orderBy("timestamp")
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    Log.d("CommentPageFragment", "Successfully loaded " + queryDocumentSnapshots.size() + " comments");
-                    for (Comment comment : queryDocumentSnapshots.toObjects(Comment.class)) {
-                        commentAdapter.addComment(comment);
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    Log.e("CommentPageFragment", "Failed to load comments: " + e.getMessage());
-                    Toast.makeText(requireContext(), "Failed to load comments", Toast.LENGTH_SHORT).show();
-                });
+        if (activityId != null) {
+            Log.d(TAG, "Loading comments for activity ID: " + activityId);
+            List<Comment> comments = JsonUtils.getCommentsForActivity(requireContext(), activityId);
+            for (Comment comment : comments) {
+                commentAdapter.addComment(comment);
+            }
         } else {
-            Log.e("CommentPageFragment", "videoId is null when trying to load comments");
+            Log.e(TAG, "activityId is null when trying to load comments");
         }
     }
 } 

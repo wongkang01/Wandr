@@ -487,17 +487,28 @@ public class HomePageFragment extends Fragment {
     private void showCommentPage(int position) {
         if (position != RecyclerView.NO_POSITION && position < videoItems.size()) {
             VideoItem currentVideo = videoItems.get(position);
-            VideoAdapter.VideoViewHolder currentHolder = (VideoAdapter.VideoViewHolder) 
-                videoRecyclerView.findViewHolderForAdapterPosition(position);
+            RecyclerView.ViewHolder holder = videoRecyclerView.findViewHolderForAdapterPosition(position);
+            VideoAdapter.VideoViewHolder currentHolder = null;
             
-            if (currentHolder != null) {
+            if (holder instanceof VideoAdapter.VideoViewHolder) {
+                currentHolder = (VideoAdapter.VideoViewHolder) holder;
                 currentHolder.pauseVideo();
             }
 
+            final VideoAdapter.VideoViewHolder finalHolder = currentHolder;
+            
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(currentVideo.getId());
             commentPageFragment.setOnDismissListener(() -> {
-                if (currentHolder != null) {
-                    currentHolder.resumeVideo();
+                if (finalHolder != null) {
+                    finalHolder.resumeVideo();
+                }
+            });
+            commentPageFragment.setOnCommentAddedListener(comment -> {
+                // Update the comments in the current video item
+                if (currentVideo != null) {
+                    currentVideo.addComment(comment);
+                    // Notify adapter of the change to refresh the view
+                    videoAdapter.notifyItemChanged(position);
                 }
             });
             commentPageFragment.show(getChildFragmentManager(), "CommentBottomSheet");

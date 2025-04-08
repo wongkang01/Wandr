@@ -214,8 +214,8 @@ public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.Post
 
         // Set up comments RecyclerView
         commentsRecyclerView.setLayoutManager(new LinearLayoutManager(context));
-        CommentsAdapter commentsAdapter = new CommentsAdapter(post.getComments());
-        commentsRecyclerView.setAdapter(commentsAdapter);
+        CommentAdapter commentAdapter = new CommentAdapter(context, post.getComments());
+        commentsRecyclerView.setAdapter(commentAdapter);
 
         // Set up post button click listener
         postButton.setOnClickListener(v -> {
@@ -232,7 +232,7 @@ public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.Post
                 );
 
                 // Add comment to adapter
-                commentsAdapter.addComment(newComment);
+                commentAdapter.addComment(newComment);
                 commentInput.setText("");
 
                 // Update the post's comment count
@@ -247,7 +247,7 @@ public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.Post
         bottomSheetDialog.show();
     }
 
-    private void loadComments(Context context, String postId, CommentsAdapter adapter) {
+    private void loadComments(Context context, String postId, CommentAdapter adapter) {
         try {
             // Read the activities.json file
             String jsonString = loadJSONFromAsset(context, "sample_responses/activities.json");
@@ -277,7 +277,7 @@ public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.Post
                     }
 
                     // Update adapter with comments
-                    adapter.updateComments(comments);
+                    adapter.setComments(comments);
                     break;
                 }
             }

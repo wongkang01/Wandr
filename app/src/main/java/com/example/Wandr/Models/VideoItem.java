@@ -1,5 +1,8 @@
 package com.example.Wandr.Models;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class VideoItem {
     private String id;
     private String title;
@@ -10,6 +13,7 @@ public class VideoItem {
     private boolean isLiked;
     private int likeCount;
     private int commentCount;
+    private List<Comment> comments;
 
     public VideoItem(String id, String title, String description, String videoUrl, 
                     String username, String thumbnail) {
@@ -22,6 +26,7 @@ public class VideoItem {
         this.isLiked = false;
         this.likeCount = 0;
         this.commentCount = 0;
+        this.comments = new ArrayList<>();
     }
 
     public String getId() { return id; }
@@ -33,6 +38,7 @@ public class VideoItem {
     public boolean isLiked() { return isLiked; }
     public int getLikeCount() { return likeCount; }
     public int getCommentCount() { return commentCount; }
+    public List<Comment> getComments() { return new ArrayList<>(comments); }
 
     public void setLiked(boolean liked) {
         isLiked = liked;
@@ -45,5 +51,10 @@ public class VideoItem {
 
     public void setCommentCount(int count) {
         this.commentCount = Math.max(0, count);
+    }
+
+    public void addComment(Comment comment) {
+        comments.add(comment);
+        commentCount = comments.size();
     }
 } 
