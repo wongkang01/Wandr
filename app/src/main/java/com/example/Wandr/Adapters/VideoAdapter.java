@@ -232,7 +232,7 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
 
         private void updateLikeButton(VideoItem item) {
             int tintColor = item.isLiked() ? 
-                    context.getResources().getColor(R.color.PrimaryBlue) :
+                    context.getResources().getColor(R.color.White) :
                     context.getResources().getColor(R.color.White);
             likeButton.setIcon(context.getDrawable(
                 item.isLiked() ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px

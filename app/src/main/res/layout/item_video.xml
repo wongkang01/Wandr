@@ -98,7 +98,7 @@
         android:id="@+id/interaction_buttons"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
+        android:layout_marginEnd="24dp"
         android:orientation="vertical"
         app:layout_constraintBottom_toTopOf="@+id/bottom_section"
         app:layout_constraintEnd_toEndOf="parent"
@@ -111,7 +111,7 @@
             android:layout_height="48dp"
             android:layout_marginBottom="16dp"
             app:icon="@drawable/favorite_24px"
-            app:iconSize="32dp"
+            app:iconSize="35dp"
             app:iconTint="@color/White" />
 
         <com.google.android.material.button.MaterialButton
