@@ -8,10 +8,12 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 import android.widget.VideoView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -45,7 +47,7 @@ public class HomePageFragment extends Fragment {
     private static final int PAGE_SIZE = 5; // Number of videos to load at once
 
     private TabLayout tabLayout;
-    private MaterialButton searchButton;
+    private ImageButton searchButton;
     private RecyclerView videoRecyclerView;
     private VideoAdapter videoAdapter;
     private ArrayList<VideoItem> videoItems;
@@ -61,6 +63,7 @@ public class HomePageFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         Log.d(TAG, "onCreateView called");
+        EdgeToEdge.enable(getActivity());
         View view = inflater.inflate(R.layout.fragment_home_page, container, false);
         
         if (savedInstanceState != null) {
@@ -73,24 +76,25 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        EdgeToEdge.enable(getActivity());
         Log.d(TAG, "onViewCreated called");
 
-        // Set up system bars
-        if (getActivity() != null && getActivity().getWindow() != null) {
-            View decorView = getActivity().getWindow().getDecorView();
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            decorView.setSystemUiVisibility(flags);
-            getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-        }
+//        // Set up system bars
+//        if (getActivity() != null && getActivity().getWindow() != null) {
+//            View decorView = getActivity().getWindow().getDecorView();
+//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+//            decorView.setSystemUiVisibility(flags);
+//            getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+//        }
 
         // Initialize views
         videoRecyclerView = view.findViewById(R.id.video_recycler_view);
         loadingIndicator = view.findViewById(R.id.loading_indicator);
-        tabLayout = view.findViewById(R.id.tab_layout);
+//        tabLayout = view.findViewById(R.id.tab_layout);
         searchButton = view.findViewById(R.id.search_button);
 
         // Set up RecyclerView
@@ -162,21 +166,21 @@ public class HomePageFragment extends Fragment {
             }
         });
 
-        // Set up tab selection listener
-        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-            @Override
-            public void onTabSelected(TabLayout.Tab tab) {
-                resetAndReload();
-            }
-
-            @Override
-            public void onTabUnselected(TabLayout.Tab tab) {}
-
-            @Override
-            public void onTabReselected(TabLayout.Tab tab) {
-                scrollToTop();
-            }
-        });
+//        // Set up tab selection listener
+//        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+//            @Override
+//            public void onTabSelected(TabLayout.Tab tab) {
+//                resetAndReload();
+//            }
+//
+//            @Override
+//            public void onTabUnselected(TabLayout.Tab tab) {}
+//
+//            @Override
+//            public void onTabReselected(TabLayout.Tab tab) {
+//                scrollToTop();
+//            }
+//        });
 
         // Set up search button
         searchButton.setOnClickListener(v -> {
@@ -310,8 +314,8 @@ public class HomePageFragment extends Fragment {
         }
 
         try {
-            boolean isFollowingTab = tabLayout.getSelectedTabPosition() == 0;
-            Log.d(TAG, "Loading page " + page + " for tab: " + (isFollowingTab ? "Following" : "For You"));
+//            boolean isFollowingTab = tabLayout.getSelectedTabPosition() == 0;
+//            Log.d(TAG, "Loading page " + page + " for tab: " + (isFollowingTab ? "Following" : "For You"));
 
             int startIndex = page * PAGE_SIZE;
             int endIndex = Math.min(startIndex + PAGE_SIZE, allActivities.length());
@@ -326,10 +330,10 @@ public class HomePageFragment extends Fragment {
                 JSONObject activity = allActivities.getJSONObject(i);
                 double rating = activity.getDouble("rating");
                 
-                if (isFollowingTab && rating < 4.0) {
-                    Log.d(TAG, "Skipping activity " + activity.getString("title") + " (rating: " + rating + ")");
-                    continue;
-                }
+//                if (isFollowingTab && rating < 4.0) {
+//                    Log.d(TAG, "Skipping activity " + activity.getString("title") + " (rating: " + rating + ")");
+//                    continue;
+//                }
 
                 JSONObject user = activity.getJSONObject("user");
                 String username = user.getString("username");
@@ -398,7 +402,7 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putInt(KEY_TAB_POSITION, tabLayout.getSelectedTabPosition());
+//        outState.putInt(KEY_TAB_POSITION, tabLayout.getSelectedTabPosition());
         outState.putInt(KEY_CURRENT_POSITION, currentPosition);
     }
 
