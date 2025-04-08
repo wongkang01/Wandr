@@ -159,112 +159,95 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
             
             try {
                 Uri videoUri = Uri.parse(videoUrl);
-                holder.videoView.setVideoURI(videoUri);
-                holder.currentVideoUrl = videoUrl;
-                holder.isVideoPrepared = false;
-                holder.isPlaying = false;
-
-                holder.videoView.setOnPreparedListener(mp -> {
-                    Log.d(TAG, "Video prepared successfully for URL: " + videoUrl);
-                    holder.isVideoPrepared = true;
-                    if (holder.isPlaying) {
-                        Log.d(TAG, "Starting video playback as it was marked as playing");
-                        mp.start();
-                    }
-                });
-
-                holder.videoView.setOnErrorListener((mp, what, extra) -> {
-                    Log.e(TAG, "Video error occurred - URL: " + videoUrl);
-                    Log.e(TAG, "Error what: " + what + ", extra: " + extra);
+                mainHandler.post(() -> {
+                    holder.videoView.setVideoURI(videoUri);
+                    holder.currentVideoUrl = videoUrl;
                     holder.isVideoPrepared = false;
-                    holder.isPlaying = false;
-                    // Try to load a fallback video or show an error message
-                    Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
-                    return false;
-                });
 
-                holder.videoView.setOnCompletionListener(mp -> {
-                    Log.d(TAG, "Video completed - URL: " + videoUrl);
-                    holder.isPlaying = false;
-                });
+                    holder.videoView.setOnPreparedListener(mp -> {
+                        Log.d(TAG, "Video prepared successfully for URL: " + videoUrl);
+                        holder.isVideoPrepared = true;
+                        mp.setLooping(true);
+                        // Start playing automatically once prepared
+                        holder.startVideo();
+                    });
 
-                holder.videoView.setOnInfoListener((mp, what, extra) -> {
-                    Log.d(TAG, "Video info - URL: " + videoUrl + ", what: " + what + ", extra: " + extra);
-                    return false;
+                    holder.videoView.setOnErrorListener((mp, what, extra) -> {
+                        Log.e(TAG, "Video error occurred - URL: " + videoUrl);
+                        Log.e(TAG, "Error what: " + what + ", extra: " + extra);
+                        holder.isVideoPrepared = false;
+                        holder.isPlaying = false;
+                        Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
+                        return false;
+                    });
+
+                    holder.videoView.setOnCompletionListener(mp -> {
+                        Log.d(TAG, "Video completed - URL: " + videoUrl);
+                        // Restart the video when it completes
+                        if (holder.isPlaying) {
+                            holder.startVideo();
+                        }
+                    });
                 });
             } catch (Exception e) {
                 Log.e(TAG, "Error setting up video view: " + e.getMessage());
-                Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
+                mainHandler.post(() -> {
+                    Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
+                });
             }
         }
 
-        private void setupUserInterface(VideoItem item) {
-            if (item.getThumbnail() != null && !item.getThumbnail().isEmpty()) {
-                Glide.with(context)
-                        .load(item.getThumbnail())
-                        .circleCrop()
-                        .error(R.drawable.default_avatar)
-                        .into(userProfileImage);
-            } else {
-                userProfileImage.setImageResource(R.drawable.default_avatar);
-            }
-
-            usernameText.setText(item.getUsername());
-            descriptionText.setText(item.getDescription());
-
-            descriptionText.post(() -> {
-                if (descriptionText.getLineCount() > MAX_LINES_COLLAPSED) {
-                    expandDescriptionButton.setVisibility(View.VISIBLE);
-                } else {
-                    expandDescriptionButton.setVisibility(View.GONE);
+        public void startVideo() {
+            if (!isPlaying) {
+                isPlaying = true;
+                if (isVideoPrepared) {
+                    videoView.start();
                 }
-            });
-
-            updateLikeButton(item);
-            updateInteractionButtons();
-        }
-
-        private void updateInteractionButtons() {
-            int whiteColor = context.getResources().getColor(R.color.White);
-            commentButton.setIconTint(android.content.res.ColorStateList.valueOf(whiteColor));
-            shareButton.setIconTint(android.content.res.ColorStateList.valueOf(whiteColor));
-        }
-
-        private void updateLikeButton(VideoItem item) {
-            int tintColor = item.isLiked() ? 
-                    context.getResources().getColor(R.color.PrimaryBlue) :
-                    context.getResources().getColor(R.color.White);
-            likeButton.setIcon(context.getDrawable(
-                item.isLiked() ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px
-            ));
-            likeButton.setIconTint(android.content.res.ColorStateList.valueOf(tintColor));
+            }
         }
 
         public void pauseVideo() {
-            Log.d(TAG, "Pausing video playback");
-            isPlaying = false;
-            if (videoView != null && videoView.isPlaying()) {
-                videoView.pause();
-            }
-        }
-
-        public void resumeVideo() {
-            Log.d(TAG, "Resuming video playback");
-            isPlaying = true;
-            if (videoView != null && isVideoPrepared) {
-                videoView.start();
+            if (isPlaying) {
+                isPlaying = false;
+                if (videoView != null) {
+                    videoView.pause();
+                }
             }
         }
 
         public void releaseVideo() {
-            Log.d(TAG, "Releasing video resources");
+            isPlaying = false;
+            isVideoPrepared = false;
             if (videoView != null) {
                 videoView.stopPlayback();
-                videoView.setVideoURI(null);
             }
-            isVideoPrepared = false;
-            isPlaying = false;
             currentVideoUrl = null;
+        }
+
+        private void setupUserInterface(VideoItem item) {
+            // Set username
+            usernameText.setText(item.getUsername());
+
+            // Set description
+            descriptionText.setText(item.getDescription());
+            descriptionText.setMaxLines(MAX_LINES_COLLAPSED);
+            expandDescriptionButton.setText("more");
+            isDescriptionExpanded = false;
+
+            // Load user profile image
+            Glide.with(context)
+                .load(item.getThumbnail())
+                .circleCrop()
+                .into(userProfileImage);
+
+            // Update like button state
+            updateLikeButton(item);
+        }
+
+        private void updateLikeButton(VideoItem item) {
+            likeButton.setIconTint(android.content.res.ColorStateList.valueOf(
+                item.isLiked() ? context.getColor(R.color.PrimaryRed) : context.getColor(R.color.White)
+            ));
         }
     }
 }

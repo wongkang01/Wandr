@@ -42,7 +42,9 @@ public class HomePageFragment extends Fragment {
     private static final String TAG = "HomePageFragment";
     private static final String KEY_TAB_POSITION = "tab_position";
     private static final String KEY_CURRENT_POSITION = "current_position";
-    private static final int PAGE_SIZE = 5; // Number of videos to load at once
+    private static final int PAGE_SIZE = 5;
+    private static final int SWIPE_THRESHOLD = 100;
+    private static final int SWIPE_VELOCITY_THRESHOLD = 100;
 
     private TabLayout tabLayout;
     private MaterialButton searchButton;
@@ -50,12 +52,57 @@ public class HomePageFragment extends Fragment {
     private VideoAdapter videoAdapter;
     private ArrayList<VideoItem> videoItems;
     private GestureDetector gestureDetector;
-    private int currentPosition = -1;
+    private int currentPosition = 0;
     private VideoView currentVideoView;
     private ProgressBar loadingIndicator;
     private boolean isLoading = false;
     private JSONArray allActivities;
     private int currentPage = 0;
+
+    private static class CustomLayoutManager extends LinearLayoutManager {
+        private float lastTouchY;
+        private RecyclerView recyclerView;
+
+        public CustomLayoutManager(android.content.Context context) {
+            super(context);
+        }
+
+        @Override
+        public void onAttachedToWindow(RecyclerView view) {
+            super.onAttachedToWindow(view);
+            recyclerView = view;
+        }
+
+        @Override
+        public boolean canScrollVertically() {
+            return true; // Always allow vertical scrolling
+        }
+
+        @Override
+        public int scrollVerticallyBy(int dy, RecyclerView.Recycler recycler, RecyclerView.State state) {
+            int scrolled = super.scrollVerticallyBy(dy, recycler, state);
+            
+            // Ensure we don't scroll past the first or last item
+            int firstVisibleItem = findFirstVisibleItemPosition();
+            int lastVisibleItem = findLastVisibleItemPosition();
+            
+            if (firstVisibleItem == 0) {
+                View firstChild = getChildAt(0);
+                if (firstChild != null && getDecoratedTop(firstChild) > 0) {
+                    offsetChildrenVertical(-getDecoratedTop(firstChild));
+                }
+            }
+            
+            if (lastVisibleItem == getItemCount() - 1) {
+                View lastChild = getChildAt(getChildCount() - 1);
+                if (lastChild != null && getDecoratedBottom(lastChild) < getHeight()) {
+                    offsetChildrenVertical(getHeight() - getDecoratedBottom(lastChild));
+                }
+            }
+            
+            return scrolled;
+        }
+    }
 
     @Nullable
     @Override
@@ -75,67 +122,52 @@ public class HomePageFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         Log.d(TAG, "onViewCreated called");
 
-        // Set up system bars
+        setupSystemUI();
+        initializeViews(view);
+        setupRecyclerView();
+        setupTabLayout();
+        setupSearchButton();
+        setupGestureDetector();
+        loadVideos();
+    }
+
+    private void setupSystemUI() {
         if (getActivity() != null && getActivity().getWindow() != null) {
             View decorView = getActivity().getWindow().getDecorView();
             int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
             decorView.setSystemUiVisibility(flags);
+            
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            getActivity().getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
         }
+    }
 
-        // Initialize views
+    private void initializeViews(View view) {
         videoRecyclerView = view.findViewById(R.id.video_recycler_view);
         loadingIndicator = view.findViewById(R.id.loading_indicator);
         tabLayout = view.findViewById(R.id.tab_layout);
         searchButton = view.findViewById(R.id.search_button);
-
-        // Set up RecyclerView
         videoItems = new ArrayList<>();
         videoAdapter = new VideoAdapter(requireContext(), videoItems, this::showCommentPage);
+    }
 
-        // Use ViewPager2-like behavior for RecyclerView with custom layout manager
-        LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext()) {
-            @Override
-            public boolean canScrollVertically() {
-                return true;
-            }
-
-            @Override
-            public int scrollVerticallyBy(int dy, RecyclerView.Recycler recycler, RecyclerView.State state) {
-                int firstVisibleItem = findFirstCompletelyVisibleItemPosition();
-                
-                // If at first item and trying to scroll/drag up (dy < 0), prevent movement
-                if (firstVisibleItem == 0 && dy < 0) {
-                    return 0;
-                }
-                
-                return super.scrollVerticallyBy(dy, recycler, state);
-            }
-        };
+    private void setupRecyclerView() {
+        CustomLayoutManager layoutManager = new CustomLayoutManager(requireContext());
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         videoRecyclerView.setLayoutManager(layoutManager);
-
-        // Disable overscroll effect
         videoRecyclerView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        videoRecyclerView.setHasFixedSize(true);
+        videoRecyclerView.setAdapter(videoAdapter);
 
-        // Set up PagerSnapHelper for snapping
         PagerSnapHelper snapHelper = new PagerSnapHelper();
         snapHelper.attachToRecyclerView(videoRecyclerView);
 
-        // Set fixed size for better performance
-        videoRecyclerView.setHasFixedSize(true);
-        
-        // Set adapter
-        videoRecyclerView.setAdapter(videoAdapter);
-
-        // Ensure RecyclerView is visible
-        videoRecyclerView.setVisibility(View.VISIBLE);
-
-        // Handle scroll state changes for video playback
+        // Add scroll listener for video playback
         videoRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
@@ -144,25 +176,47 @@ public class HomePageFragment extends Fragment {
                     if (centerView != null) {
                         int position = layoutManager.getPosition(centerView);
                         if (position != currentPosition) {
-                            // Stop previous video
-                            if (currentVideoView != null) {
-                                currentVideoView.pause();
-                            }
-                            // Start new video
-                            VideoView videoView = centerView.findViewById(R.id.video_player_view);
-                            if (videoView != null) {
-                                currentPosition = position;
-                                currentVideoView = videoView;
-                                videoView.setVisibility(View.VISIBLE);
-                                videoView.start();
-                            }
+                            handleVideoTransition(position, centerView);
                         }
+                    }
+                } else if (newState == RecyclerView.SCROLL_STATE_DRAGGING || 
+                          newState == RecyclerView.SCROLL_STATE_SETTLING) {
+                    // Pause current video when scrolling starts
+                    if (currentVideoView != null) {
+                        currentVideoView.pause();
+                    }
+                }
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (!isLoading && layoutManager != null) {
+                    int visibleItemCount = layoutManager.getChildCount();
+                    int totalItemCount = layoutManager.getItemCount();
+                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+                    
+                    if ((visibleItemCount + firstVisibleItemPosition) >= totalItemCount - 2) {
+                        loadMoreVideos();
                     }
                 }
             }
         });
+    }
 
-        // Set up tab selection listener
+    private void handleVideoTransition(int position, View centerView) {
+        if (currentVideoView != null) {
+            currentVideoView.pause();
+        }
+        VideoView videoView = centerView.findViewById(R.id.video_player_view);
+        if (videoView != null) {
+            currentPosition = position;
+            currentVideoView = videoView;
+            videoView.setVisibility(View.VISIBLE);
+            videoView.start();
+        }
+    }
+
+    private void setupTabLayout() {
         tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
@@ -177,66 +231,47 @@ public class HomePageFragment extends Fragment {
                 scrollToTop();
             }
         });
+    }
 
-        // Set up search button
-        searchButton.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Search clicked", Toast.LENGTH_SHORT).show();
-        });
+    private void setupSearchButton() {
+        searchButton.setOnClickListener(v -> 
+            Toast.makeText(getContext(), "Search clicked", Toast.LENGTH_SHORT).show());
+    }
 
-        // Load initial videos
-        loadVideos();
-
-        // Add gesture detection for horizontal swipes
+    private void setupGestureDetector() {
         gestureDetector = new GestureDetector(requireContext(), 
             new GestureDetector.SimpleOnGestureListener() {
-                private static final int SWIPE_THRESHOLD = 100;
-                private static final int SWIPE_VELOCITY_THRESHOLD = 100;
-
                 @Override
                 public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
                     float diffX = e2.getX() - e1.getX();
                     float diffY = e2.getY() - e1.getY();
-
-                    if (Math.abs(diffX) > Math.abs(diffY) && 
-                        Math.abs(diffX) > SWIPE_THRESHOLD && 
-                        Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
-                        
-                        if (diffX < 0) { // Swipe Left
-                            handleSwipeLeft();
-                            return true;
-                        } else { // Swipe Right
-                            onSwipeRight();
+                    
+                    if (Math.abs(diffX) > Math.abs(diffY)) {
+                        if (Math.abs(diffX) > SWIPE_THRESHOLD && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
+                            if (diffX > 0) {
+                                onSwipeRight();
+                            } else {
+                                handleSwipeLeft();
+                            }
                             return true;
                         }
                     }
                     return false;
                 }
-        });
+            });
 
-        // Attach the gesture detector to the VideoView
+        // Add touch listener to RecyclerView
         videoRecyclerView.setOnTouchListener((v, event) -> {
-            gestureDetector.onTouchEvent(event);
-            return false; // Allow other touch events to be processed
-        });
-
-        // Add scroll listener for pagination
-        videoRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                
-                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                if (layoutManager != null) {
-                    int visibleItemCount = layoutManager.getChildCount();
-                    int totalItemCount = layoutManager.getItemCount();
-                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
-                    
-                    // Load more videos when user is near the end of the list
-                    if (!isLoading && (visibleItemCount + firstVisibleItemPosition) >= totalItemCount - 2) {
-                        loadMoreVideos();
-                    }
+            if (event.getAction() == MotionEvent.ACTION_DOWN || 
+                event.getAction() == MotionEvent.ACTION_MOVE) {
+                CustomLayoutManager customLayoutManager = (CustomLayoutManager) videoRecyclerView.getLayoutManager();
+                if (customLayoutManager != null) {
+                    customLayoutManager.lastTouchY = event.getY();
                 }
             }
+            // Process gesture detector events
+            gestureDetector.onTouchEvent(event);
+            return false;
         });
     }
 
@@ -249,7 +284,38 @@ public class HomePageFragment extends Fragment {
 
     private void scrollToTop() {
         if (videoRecyclerView != null && !videoItems.isEmpty()) {
-            videoRecyclerView.smoothScrollToPosition(0);
+            // First scroll to position 0
+            videoRecyclerView.scrollToPosition(0);
+            
+            // Post a delayed action to ensure proper snapping
+            videoRecyclerView.post(() -> {
+                RecyclerView.LayoutManager layoutManager = videoRecyclerView.getLayoutManager();
+                if (layoutManager instanceof LinearLayoutManager) {
+                    View firstChild = layoutManager.getChildAt(0);
+                    if (firstChild != null) {
+                        int decoratedTop = layoutManager.getDecoratedTop(firstChild);
+                        int snapDistance = decoratedTop - layoutManager.getPaddingTop();
+                        if (snapDistance != 0) {
+                            videoRecyclerView.smoothScrollBy(0, snapDistance);
+                        }
+                    }
+                }
+                
+                // Start playing the first video
+                View firstItem = videoRecyclerView.getChildAt(0);
+                if (firstItem != null) {
+                    VideoView videoView = firstItem.findViewById(R.id.video_player_view);
+                    if (videoView != null) {
+                        currentPosition = 0;
+                        if (currentVideoView != null && currentVideoView != videoView) {
+                            currentVideoView.pause();
+                        }
+                        currentVideoView = videoView;
+                        videoView.setVisibility(View.VISIBLE);
+                        videoView.start();
+                    }
+                }
+            });
         }
     }
 
@@ -422,16 +488,17 @@ public class HomePageFragment extends Fragment {
         // Re-apply system bar settings when fragment resumes
         if (getActivity() != null && getActivity().getWindow() != null) {
             View decorView = getActivity().getWindow().getDecorView();
-            // Show status bar but hide navigation bar
             int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                     | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
             decorView.setSystemUiVisibility(flags);
 
-            // Make status bar transparent with dark icons
+            // Make both status bar and navigation bar transparent
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+            getActivity().getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
         }
         if (currentVideoView != null && currentPosition != -1) {
             currentVideoView.start();
@@ -497,7 +564,7 @@ public class HomePageFragment extends Fragment {
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(currentVideo.getId());
             commentPageFragment.setOnDismissListener(() -> {
                 if (currentHolder != null) {
-                    currentHolder.resumeVideo();
+                    currentHolder.startVideo();
                 }
             });
             commentPageFragment.show(getChildFragmentManager(), "CommentBottomSheet");
