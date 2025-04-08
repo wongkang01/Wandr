@@ -1,73 +1,88 @@
 package com.example.Wandr.Activities;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.CompoundButton;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.Switch;
+import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
+import com.example.Wandr.core.SettingsBaseActivity;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
-public class PrivacyActivity extends AppCompatActivity {
-    private SwitchMaterial profileVisibilitySwitch;
-    private SwitchMaterial locationSharingSwitch;
-    private SwitchMaterial activityVisibilitySwitch;
+public class PrivacyActivity extends SettingsBaseActivity {
+    private SwitchMaterial profileSwitch;
+    private SwitchMaterial locationSwitch;
+    private SwitchMaterial activitySwitch;
+    private SwitchMaterial socialSwitch;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_privacy);
+        rootView = findViewById(android.R.id.content);
 
         // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Privacy Settings");
+            getSupportActionBar().setTitle(R.string.privacy);
         }
 
-        // Initialize views
-        profileVisibilitySwitch = findViewById(R.id.profile_visibility_switch);
-        locationSharingSwitch = findViewById(R.id.location_sharing_switch);
-        activityVisibilitySwitch = findViewById(R.id.activity_visibility_switch);
+        // Initialize switches
+        profileSwitch = findViewById(R.id.profileSwitch);
+        locationSwitch = findViewById(R.id.locationSwitch);
+        activitySwitch = findViewById(R.id.activitySwitch);
+        socialSwitch = findViewById(R.id.socialSwitch);
 
         // Set up switch listeners
-        profileVisibilitySwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Implement profile visibility logic
+        setupSwitchListeners();
+    }
+
+    private void setupSwitchListeners() {
+        // Load current privacy settings
+        SharedPreferences prefs = getSharedPreferences("WandrPrefs", MODE_PRIVATE);
+        profileSwitch.setChecked(prefs.getBoolean("profile_visibility", true));
+        locationSwitch.setChecked(prefs.getBoolean("location_sharing", false));
+        activitySwitch.setChecked(prefs.getBoolean("activity_visibility", true));
+        socialSwitch.setChecked(prefs.getBoolean("social_privacy", true));
+
+        // Set up listeners
+        profileSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             savePrivacySetting("profile_visibility", isChecked);
+            Toast.makeText(this, "Profile visibility " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
         });
 
-        locationSharingSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Implement location sharing logic
+        locationSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             savePrivacySetting("location_sharing", isChecked);
+            Toast.makeText(this, "Location sharing " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
         });
 
-        activityVisibilitySwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            // TODO: Implement activity visibility logic
+        activitySwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
             savePrivacySetting("activity_visibility", isChecked);
+            Toast.makeText(this, "Activity visibility " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
         });
 
-        // Load saved privacy settings
-        loadPrivacySettings();
+        socialSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            savePrivacySetting("social_privacy", isChecked);
+            Toast.makeText(this, "Social privacy " + (isChecked ? "enabled" : "disabled"), Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void savePrivacySetting(String key, boolean value) {
-        // TODO: Implement saving privacy settings to SharedPreferences or backend
-    }
-
-    private void loadPrivacySettings() {
-        // TODO: Implement loading privacy settings from SharedPreferences or backend
-        // For now, set default values
-        profileVisibilitySwitch.setChecked(true);
-        locationSharingSwitch.setChecked(false);
-        activityVisibilitySwitch.setChecked(true);
+        SharedPreferences.Editor editor = getSharedPreferences("WandrPrefs", MODE_PRIVATE).edit();
+        editor.putBoolean(key, value);
+        editor.apply();
     }
 
     @Override
-    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            finish();
+            onBackPressed();
             return true;
         }
         return super.onOptionsItemSelected(item);

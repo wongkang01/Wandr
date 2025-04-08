@@ -163,3 +163,197 @@ Wandr is an Android application that helps users discover and share activities. 
 
 ## Contact
 For questions or issues, contact the development team.
+
+# Wandr Database Schema
+
+This document outlines the complete database schema for the Wandr travel application, covering activities, user management, account settings, and shop functionality.
+
+## Table of Contents
+1. [Users Table](#users-table)
+2. [User Settings Table](#user-settings-table)
+3. [Activities Table](#activities-table)
+4. [Activity Tags Table](#activity-tags-table)
+5. [Activity Media Table](#activity-media-table)
+6. [Comments Table](#comments-table)
+7. [Likes Table](#likes-table)
+8. [Products Table](#products-table)
+9. [Cart Table](#cart-table)
+10. [Cart Items Table](#cart-items-table)
+11. [User Stats Table](#user-stats-table)
+12. [User Follows Table](#user-follows-table)
+
+## Users Table
+```sql
+CREATE TABLE users (
+    uuid VARCHAR(36) PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    name VARCHAR(100),
+    profile_picture_url TEXT,
+    bio TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## User Settings Table
+```sql
+CREATE TABLE user_settings (
+    user_uuid VARCHAR(36) PRIMARY KEY REFERENCES users(uuid),
+    push_notifications_enabled BOOLEAN DEFAULT true,
+    email_notifications_enabled BOOLEAN DEFAULT true,
+    trip_updates_enabled BOOLEAN DEFAULT true,
+    social_updates_enabled BOOLEAN DEFAULT true,
+    marketing_notifications_enabled BOOLEAN DEFAULT false,
+    biometric_auth_enabled BOOLEAN DEFAULT false,
+    language VARCHAR(10) DEFAULT 'en',
+    theme VARCHAR(20) DEFAULT 'light',
+    currency VARCHAR(3) DEFAULT 'USD',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Activities Table
+```sql
+CREATE TABLE activities (
+    activity_id VARCHAR(36) PRIMARY KEY,
+    user_uuid VARCHAR(36) REFERENCES users(uuid),
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    location VARCHAR(200) NOT NULL,
+    location_link TEXT,
+    rating DECIMAL(2,1) CHECK (rating >= 0 AND rating <= 5),
+    price DECIMAL(10,2) NOT NULL,
+    thumbnail_url TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Activity Tags Table
+```sql
+CREATE TABLE activity_tags (
+    activity_id VARCHAR(36) REFERENCES activities(activity_id),
+    tag VARCHAR(50) NOT NULL,
+    PRIMARY KEY (activity_id, tag)
+);
+```
+
+## Activity Media Table
+```sql
+CREATE TABLE activity_media (
+    media_id VARCHAR(36) PRIMARY KEY,
+    activity_id VARCHAR(36) REFERENCES activities(activity_id),
+    media_type VARCHAR(10) NOT NULL CHECK (media_type IN ('image', 'video')),
+    media_url TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Comments Table
+```sql
+CREATE TABLE comments (
+    comment_id VARCHAR(36) PRIMARY KEY,
+    activity_id VARCHAR(36) REFERENCES activities(activity_id),
+    user_uuid VARCHAR(36) REFERENCES users(uuid),
+    text TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Likes Table
+```sql
+CREATE TABLE likes (
+    activity_id VARCHAR(36) REFERENCES activities(activity_id),
+    user_uuid VARCHAR(36) REFERENCES users(uuid),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (activity_id, user_uuid)
+);
+```
+
+## Products Table
+```sql
+CREATE TABLE products (
+    product_id VARCHAR(36) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    image_url TEXT,
+    stock_quantity INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Cart Table
+```sql
+CREATE TABLE cart (
+    cart_id VARCHAR(36) PRIMARY KEY,
+    user_uuid VARCHAR(36) REFERENCES users(uuid),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Cart Items Table
+```sql
+CREATE TABLE cart_items (
+    cart_id VARCHAR(36) REFERENCES cart(cart_id),
+    product_id VARCHAR(36) REFERENCES products(product_id),
+    quantity INTEGER NOT NULL DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (cart_id, product_id)
+);
+```
+
+## User Stats Table
+```sql
+CREATE TABLE user_stats (
+    user_uuid VARCHAR(36) PRIMARY KEY REFERENCES users(uuid),
+    followers_count INTEGER DEFAULT 0,
+    following_count INTEGER DEFAULT 0,
+    activities_count INTEGER DEFAULT 0,
+    likes_count INTEGER DEFAULT 0,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## User Follows Table
+```sql
+CREATE TABLE user_follows (
+    follower_uuid VARCHAR(36) REFERENCES users(uuid),
+    following_uuid VARCHAR(36) REFERENCES users(uuid),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (follower_uuid, following_uuid)
+);
+```
+
+## Schema Overview
+
+This schema design supports the following features:
+
+1. **User Management**
+   - User profiles and authentication
+   - User settings and preferences
+   - User statistics and social connections
+
+2. **Activities**
+   - Activity creation and management
+   - Media attachments (images and videos)
+   - Tags and categorization
+   - Comments and likes
+   - Location information
+
+3. **Shop Functionality**
+   - Product management
+   - Shopping cart
+   - Cart items and quantities
+
+4. **Social Features**
+   - Following/followers system
+   - Activity interactions
+   - User statistics tracking
+
+All tables include appropriate timestamps for tracking creation and updates, and proper foreign key relationships to maintain data integrity.

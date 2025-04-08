@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -15,20 +16,30 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 
 import com.example.Wandr.R;
+import com.example.Wandr.core.SettingsBaseActivity;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
 import java.util.concurrent.Executor;
 
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends SettingsBaseActivity {
     private static final String PREFS_NAME = "WandrPrefs";
     private static final String KEY_BIOMETRIC_ENABLED = "biometric_enabled";
     private SwitchMaterial biometricSwitch;
     private SharedPreferences prefs;
+    private Toolbar toolbar;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_settings);
+        rootView = findViewById(android.R.id.content);
+        
+        // Initialize toolbar
+        toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle(R.string.settings);
+        }
 
         // Initialize SharedPreferences
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
@@ -40,14 +51,6 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void initViews() {
-        // Initialize toolbar
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Settings");
-        }
-
         // Initialize biometric switch
         biometricSwitch = findViewById(R.id.biometricSwitch);
     }

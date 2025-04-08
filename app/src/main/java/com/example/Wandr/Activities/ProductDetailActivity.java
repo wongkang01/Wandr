@@ -12,7 +12,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -22,6 +21,7 @@ import com.example.Wandr.Adapters.ReviewAdapterNew;
 import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.Models.Product;
 import com.example.Wandr.R;
+import com.example.Wandr.core.SettingsBaseActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -36,7 +36,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-public class ProductDetailActivity extends AppCompatActivity {
+public class ProductDetailActivity extends SettingsBaseActivity {
     private Product product;
     private TextView tvQuantity;
     private int currentQuantity = 1;
@@ -45,9 +45,9 @@ public class ProductDetailActivity extends AppCompatActivity {
     private double exchangeRate = 1.0;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_product_detail);
+        rootView = findViewById(android.R.id.content);
 
         // Get currency information from intent
         currentCurrency = getIntent().getStringExtra("current_currency");

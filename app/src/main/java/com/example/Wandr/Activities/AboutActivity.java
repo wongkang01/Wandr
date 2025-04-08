@@ -3,25 +3,25 @@ package com.example.Wandr.Activities;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
+import com.example.Wandr.core.SettingsBaseActivity;
 
-public class AboutActivity extends AppCompatActivity {
-
+public class AboutActivity extends SettingsBaseActivity {
     private Toolbar toolbar;
     private TextView versionText;
     private TextView descriptionText;
     private TextView featuresText;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_about);
+        rootView = findViewById(android.R.id.content);
 
         // Initialize views
         toolbar = findViewById(R.id.toolbar);

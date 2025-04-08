@@ -4,14 +4,15 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
-import com.google.android.material.imageview.ShapeableImageView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,7 +41,17 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     @Override
     public void onBindViewHolder(@NonNull CommentViewHolder holder, int position) {
         Comment comment = comments.get(position);
-        holder.bind(comment);
+        holder.usernameTextView.setText(comment.getUsername());
+        holder.commentTextTextView.setText(comment.getText());
+        holder.commentTimeTextView.setText(comment.getTimestamp());
+        
+        // Load user avatar if available
+        if (comment.getUserAvatarUrl() != null && !comment.getUserAvatarUrl().isEmpty()) {
+            Glide.with(context)
+                    .load(comment.getUserAvatarUrl())
+                    .circleCrop()
+                    .into(holder.userAvatar);
+        }
     }
 
     @Override
@@ -49,8 +60,8 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     }
 
     public void addComment(Comment comment) {
-        comments.add(0, comment); // Add to the top of the list
-        notifyItemInserted(0);
+        comments.add(comment);
+        notifyItemInserted(comments.size() - 1);
     }
 
     public void setComments(List<Comment> comments) {
@@ -59,25 +70,17 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     }
 
     static class CommentViewHolder extends RecyclerView.ViewHolder {
-        private ShapeableImageView userAvatar;
-        private TextView username;
-        private TextView commentText;
-        private TextView commentTime;
+        ImageView userAvatar;
+        TextView usernameTextView;
+        TextView commentTextTextView;
+        TextView commentTimeTextView;
 
         CommentViewHolder(@NonNull View itemView) {
             super(itemView);
-            userAvatar = itemView.findViewById(R.id.commentUserAvatar);
-            username = itemView.findViewById(R.id.commentUsername);
-            commentText = itemView.findViewById(R.id.commentText);
-            commentTime = itemView.findViewById(R.id.commentTime);
-        }
-
-        void bind(Comment comment) {
-            username.setText(comment.getUsername());
-            commentText.setText(comment.getText());
-            commentTime.setText(comment.getTimestamp());
-            // Just use the default circle background for the avatar
-            userAvatar.setImageResource(R.drawable.circle_background);
+            userAvatar = itemView.findViewById(R.id.userAvatar);
+            usernameTextView = itemView.findViewById(R.id.usernameTextView);
+            commentTextTextView = itemView.findViewById(R.id.commentTextTextView);
+            commentTimeTextView = itemView.findViewById(R.id.commentTimeTextView);
         }
     }
 }

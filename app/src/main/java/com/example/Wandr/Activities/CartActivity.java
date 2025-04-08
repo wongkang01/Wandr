@@ -8,7 +8,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +17,7 @@ import com.example.Wandr.Models.CartItem;
 import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.Models.Product;
 import com.example.Wandr.R;
+import com.example.Wandr.core.SettingsBaseActivity;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 
@@ -26,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class CartActivity extends AppCompatActivity implements CartAdapter.CartItemClickListener, CartManager.CartUpdateListener {
+public class CartActivity extends SettingsBaseActivity implements CartAdapter.CartItemClickListener, CartManager.CartUpdateListener {
     private CartManager cartManager;
     private CartAdapter cartAdapter;
     private TextView tvTotalPrice;
@@ -34,20 +34,27 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.CartI
     private RecyclerView rvCartItems;
     private MaterialButton btnPay;
     private BottomSheetDialog checkoutBottomSheet;
+    private String currentCurrency = "USD";
+    private double exchangeRate = 1.0;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_cart);
+        rootView = findViewById(android.R.id.content);
 
-        // Initialize views
+        // Get currency information from intent
+        currentCurrency = getIntent().getStringExtra("current_currency");
+        exchangeRate = getIntent().getDoubleExtra("exchange_rate", 1.0);
+
+        // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
+            getSupportActionBar().setTitle("Shopping Cart");
         }
 
+        // Initialize views
         tvTotalPrice = findViewById(R.id.tvTotalPrice);
         tvEmptyCart = findViewById(R.id.tvEmptyCart);
         rvCartItems = findViewById(R.id.rvCartItems);

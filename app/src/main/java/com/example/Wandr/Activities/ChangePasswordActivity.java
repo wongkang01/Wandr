@@ -3,86 +3,89 @@ package com.example.Wandr.Activities;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
-import com.google.android.material.textfield.TextInputLayout;
+import com.example.Wandr.core.SettingsBaseActivity;
+import com.google.android.material.button.MaterialButton;
 
-public class ChangePasswordActivity extends AppCompatActivity {
-    private TextInputLayout currentPasswordLayout, newPasswordLayout, confirmPasswordLayout;
-    private EditText currentPasswordEditText, newPasswordEditText, confirmPasswordEditText;
-    private Button changePasswordButton;
+public class ChangePasswordActivity extends SettingsBaseActivity {
+    private EditText etCurrentPassword;
+    private EditText etNewPassword;
+    private EditText etConfirmPassword;
+    private MaterialButton btnSave;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void initializeViews() {
         setContentView(R.layout.activity_change_password);
+        rootView = findViewById(android.R.id.content);
 
         // Set up toolbar
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Change Password");
+            getSupportActionBar().setTitle(R.string.change_password);
         }
 
         // Initialize views
-        currentPasswordLayout = findViewById(R.id.current_password_layout);
-        newPasswordLayout = findViewById(R.id.new_password_layout);
-        confirmPasswordLayout = findViewById(R.id.confirm_password_layout);
-        currentPasswordEditText = findViewById(R.id.current_password_edit_text);
-        newPasswordEditText = findViewById(R.id.new_password_edit_text);
-        confirmPasswordEditText = findViewById(R.id.confirm_password_edit_text);
-        changePasswordButton = findViewById(R.id.change_password_button);
+        etCurrentPassword = findViewById(R.id.etCurrentPassword);
+        etNewPassword = findViewById(R.id.etNewPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+        btnSave = findViewById(R.id.btnSave);
 
-        changePasswordButton.setOnClickListener(v -> {
+        // Set up save button
+        setupSaveButton();
+    }
+
+    private boolean validateInputs() {
+        boolean isValid = true;
+        String currentPassword = etCurrentPassword.getText().toString().trim();
+        String newPassword = etNewPassword.getText().toString().trim();
+        String confirmPassword = etConfirmPassword.getText().toString().trim();
+
+        if (currentPassword.isEmpty()) {
+            etCurrentPassword.setError("Current password is required");
+            isValid = false;
+        } else {
+            etCurrentPassword.setError(null);
+        }
+
+        if (newPassword.isEmpty()) {
+            etNewPassword.setError("New password is required");
+            isValid = false;
+        } else if (newPassword.length() < 6) {
+            etNewPassword.setError("Password must be at least 6 characters");
+            isValid = false;
+        } else {
+            etNewPassword.setError(null);
+        }
+
+        if (confirmPassword.isEmpty()) {
+            etConfirmPassword.setError("Please confirm your new password");
+            isValid = false;
+        } else if (!confirmPassword.equals(newPassword)) {
+            etConfirmPassword.setError("Passwords do not match");
+            isValid = false;
+        } else {
+            etConfirmPassword.setError(null);
+        }
+
+        return isValid;
+    }
+
+    private void setupSaveButton() {
+        btnSave.setOnClickListener(v -> {
             if (validateInputs()) {
                 // TODO: Implement password change logic
                 Toast.makeText(this, "Password changed successfully", Toast.LENGTH_SHORT).show();
                 finish();
             }
         });
-    }
-
-    private boolean validateInputs() {
-        boolean isValid = true;
-        String currentPassword = currentPasswordEditText.getText().toString().trim();
-        String newPassword = newPasswordEditText.getText().toString().trim();
-        String confirmPassword = confirmPasswordEditText.getText().toString().trim();
-
-        if (currentPassword.isEmpty()) {
-            currentPasswordLayout.setError("Current password is required");
-            isValid = false;
-        } else {
-            currentPasswordLayout.setError(null);
-        }
-
-        if (newPassword.isEmpty()) {
-            newPasswordLayout.setError("New password is required");
-            isValid = false;
-        } else if (newPassword.length() < 6) {
-            newPasswordLayout.setError("Password must be at least 6 characters");
-            isValid = false;
-        } else {
-            newPasswordLayout.setError(null);
-        }
-
-        if (confirmPassword.isEmpty()) {
-            confirmPasswordLayout.setError("Please confirm your new password");
-            isValid = false;
-        } else if (!confirmPassword.equals(newPassword)) {
-            confirmPasswordLayout.setError("Passwords do not match");
-            isValid = false;
-        } else {
-            confirmPasswordLayout.setError(null);
-        }
-
-        return isValid;
     }
 
     @Override

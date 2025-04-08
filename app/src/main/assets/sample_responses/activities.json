@@ -5,9 +5,32 @@
       "activity_id": "activity_1",
       "title": "Visit the Eiffel Tower",
       "user": {
-        "username": "traveler123",
+        "username": "johndoe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "Amazing view from the top! Definitely worth the wait in line."
+        },
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "The night lights show was spectacular!"
+        },
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "Pro tip: Buy tickets online to skip the queue."
+        }
+      ],
       "tags": [
         "paris",
         "france",
@@ -28,7 +51,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Swiss.mp4?alt=media&token=546ac2d7-88ef-436e-9ef8-59394c4c1d96"
         }
-      ]
+      ],
+      "likes": 856
     },
     {
       "activity_id": "activity_2",
@@ -37,6 +61,22 @@
         "username": "traveler234",
         "uuid": "550e8400-e29b-41d4-a716-446655440001"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "The Mona Lisa was smaller than I expected but still impressive."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "Spent 4 hours here and still didn't see everything!"
+        }
+      ],
       "tags": [
         "paris",
         "france",
@@ -57,7 +97,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Tokyo.mp4?alt=media&token=580820ee-d47e-4194-b7ce-474dc030e717"
         }
-      ]
+      ],
+      "likes": 723
     },
     {
       "activity_id": "activity_3",
@@ -66,6 +107,29 @@
         "username": "traveler345",
         "uuid": "550e8400-e29b-41d4-a716-446655440002"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The architecture is breathtaking. A must-visit in Paris."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "The stained glass windows are absolutely stunning."
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "Free entry but donations are appreciated."
+        }
+      ],
       "tags": [
         "paris",
         "france",
@@ -86,7 +150,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-10.mp4?alt=media&token=9bd75b9e-4432-4fcc-bbc7-0f4e74716c51"
         }
-      ]
+      ],
+      "likes": 945
     },
     {
       "activity_id": "activity_4",
@@ -95,6 +160,22 @@
         "username": "traveler456",
         "uuid": "550e8400-e29b-41d4-a716-446655440003"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "The guided tour was worth every penny."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Walking through history. Unforgettable experience."
+        }
+      ],
       "tags": [
         "rome",
         "italy",
@@ -115,7 +196,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-10.mp4?alt=media&token=9bd75b9e-4432-4fcc-bbc7-0f4e74716c51"
         }
-      ]
+      ],
+      "likes": 1023
     },
     {
       "activity_id": "activity_5",
@@ -124,6 +206,29 @@
         "username": "traveler567",
         "uuid": "550e8400-e29b-41d4-a716-446655440004"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "The Sistine Chapel ceiling is even more impressive in person."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Book tickets in advance to avoid long lines."
+        },
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440009"
+          },
+          "text": "The spiral staircase is a work of art itself."
+        }
+      ],
       "tags": [
         "vatican",
         "rome",
@@ -145,7 +250,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-11.mp4?alt=media&token=385918ea-dc37-4d3a-b9aa-249e762ec281"
         }
-      ]
+      ],
+      "likes": 789
     },
     {
       "activity_id": "activity_6",
@@ -154,6 +260,29 @@
         "username": "traveler678",
         "uuid": "550e8400-e29b-41d4-a716-446655440005"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Gaudi's masterpiece is even more impressive in person. The details are incredible!"
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "Book tickets in advance to avoid the long lines. The audio guide is worth it."
+        },
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "The stained glass windows create the most beautiful light patterns."
+        }
+      ],
       "tags": [
         "barcelona",
         "spain",
@@ -174,7 +303,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-12.mp4?alt=media&token=9708ed09-014d-44d2-bc53-e523fb0404ff"
         }
-      ]
+      ],
+      "likes": 1123
     },
     {
       "activity_id": "activity_7",
@@ -183,6 +313,22 @@
         "username": "traveler789",
         "uuid": "550e8400-e29b-41d4-a716-446655440006"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "The Rosetta Stone exhibit is fascinating. So much history in one place!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Free entry but donations are appreciated. The Egyptian collection is amazing."
+        }
+      ],
       "tags": [
         "london",
         "uk",
@@ -203,7 +349,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-13.mp4?alt=media&token=84125c09-c03e-42c7-a436-a864501de3fd"
         }
-      ]
+      ],
+      "likes": 876
     },
     {
       "activity_id": "activity_8",
@@ -212,6 +359,29 @@
         "username": "traveler890",
         "uuid": "550e8400-e29b-41d4-a716-446655440007"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "The view at sunset is absolutely breathtaking!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Fastest elevator I've ever been in. The observation deck is worth the price."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "Try to go on a clear day for the best views of Mount Fuji."
+        }
+      ],
       "tags": [
         "tokyo",
         "japan",
@@ -232,7 +402,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-2.mp4?alt=media&token=2a0431c2-cd74-4481-80fe-760cecaed609"
         }
-      ]
+      ],
+      "likes": 654
     },
     {
       "activity_id": "activity_9",
@@ -241,6 +412,22 @@
         "username": "traveler901",
         "uuid": "550e8400-e29b-41d4-a716-446655440008"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The ferry ride offers great photo opportunities of the statue."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Book tickets early for the crown access - it's a unique experience."
+        }
+      ],
       "tags": [
         "new york",
         "usa",
@@ -261,7 +448,8 @@
           "type": "video",
           "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-3.mp4?alt=media&token=d1d5fe59-1bd0-4746-938f-75d22b1b74bc"
         }
-      ]
+      ],
+      "likes": 987
     },
     {
       "activity_id": "activity_10",
@@ -270,6 +458,29 @@
         "username": "traveler012",
         "uuid": "550e8400-e29b-41d4-a716-446655440009"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "The architecture is even more impressive up close. A must-see in Sydney!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "The guided tour gives great insight into the building's history."
+        },
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "Try to catch a performance if you can - the acoustics are amazing."
+        }
+      ],
       "tags": [
         "sydney",
         "australia",
@@ -290,7 +501,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 1123
     },
     {
       "activity_id": "activity_11",
@@ -299,6 +511,22 @@
         "username": "traveler123",
         "uuid": "550e8400-e29b-41d4-a716-446655440010"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "Hiking the wall is challenging but the views are worth every step."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Visit early in the morning to avoid crowds and the heat."
+        }
+      ],
       "tags": [
         "beijing",
         "china",
@@ -319,7 +547,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 1345
     },
     {
       "activity_id": "activity_12",
@@ -328,6 +557,29 @@
         "username": "traveler234",
         "uuid": "550e8400-e29b-41d4-a716-446655440011"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "The view of Rio from the top is absolutely stunning!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Take the train up - it's part of the experience."
+        },
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "Go early to avoid the crowds and get the best photos."
+        }
+      ],
       "tags": [
         "rio de janeiro",
         "brazil",
@@ -348,7 +600,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 876
     },
     {
       "activity_id": "activity_13",
@@ -357,6 +610,22 @@
         "username": "traveler345",
         "uuid": "550e8400-e29b-41d4-a716-446655440012"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "The Parthenon is even more impressive in person than in photos."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Wear comfortable shoes - lots of walking on uneven surfaces."
+        }
+      ],
       "tags": [
         "athens",
         "greece",
@@ -377,7 +646,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 945
     },
     {
       "activity_id": "activity_14",
@@ -386,6 +656,29 @@
         "username": "traveler456",
         "uuid": "550e8400-e29b-41d4-a716-446655440013"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "The acoustics of the ball court are amazing - try clapping!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Hire a guide to learn about the fascinating Mayan history."
+        },
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "Bring plenty of water and sunscreen - it gets very hot."
+        }
+      ],
       "tags": [
         "yucatan",
         "mexico",
@@ -406,7 +699,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 789
     },
     {
       "activity_id": "activity_15",
@@ -415,6 +709,22 @@
         "username": "traveler567",
         "uuid": "550e8400-e29b-41d4-a716-446655440014"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "The marble changes color with the sunlight - magical!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Visit at sunrise for the best experience and photos."
+        }
+      ],
       "tags": [
         "agra",
         "india",
@@ -435,7 +745,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 1234
     },
     {
       "activity_id": "activity_16",
@@ -444,6 +755,29 @@
         "username": "foodie001",
         "uuid": "550e8400-e29b-41d4-a716-446655440015"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "The street food was amazing! Our guide knew all the best spots."
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Great way to experience local culture through food."
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "Came hungry, left stuffed! So many delicious dishes to try."
+        }
+      ],
       "tags": [
         "food",
         "local",
@@ -464,7 +798,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 567
     },
     {
       "activity_id": "activity_17",
@@ -473,6 +808,22 @@
         "username": "adventureGuy",
         "uuid": "550e8400-e29b-41d4-a716-446655440016"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440009"
+          },
+          "text": "The views from the summit were absolutely worth the climb!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Our guide was very knowledgeable about the local flora and fauna."
+        }
+      ],
       "tags": [
         "hiking",
         "adventure",
@@ -493,7 +844,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 876
     },
     {
       "activity_id": "activity_18",
@@ -502,6 +854,29 @@
         "username": "artLover",
         "uuid": "550e8400-e29b-41d4-a716-446655440017"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440010"
+          },
+          "text": "So many hidden gems in the back alleys. Our guide was amazing!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Great way to see a different side of the city. The murals are stunning."
+        },
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "Loved learning about the artists and their stories behind the art."
+        }
+      ],
       "tags": [
         "art",
         "culture",
@@ -522,7 +897,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 654
     },
     {
       "activity_id": "activity_19",
@@ -531,6 +907,22 @@
         "username": "nightOwl",
         "uuid": "550e8400-e29b-41d4-a716-446655440018"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "Great mix of bars and clubs. Our guide knew all the best spots!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "Perfect way to experience the city's nightlife safely."
+        }
+      ],
       "tags": [
         "nightlife",
         "city",
@@ -551,7 +943,8 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 432
     },
     {
       "activity_id": "activity_20",
@@ -560,6 +953,29 @@
         "username": "historyBuff",
         "uuid": "550e8400-e29b-41d4-a716-446655440019"
       },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "The exhibits are incredibly well-curated. So much to learn!"
+        },
+        {
+          "user": {
+            "username": "johndoe",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "text": "The audio guide really enhanced the experience."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "Spent hours here and still didn't see everything. Will be back!"
+        }
+      ],
       "tags": [
         "museum",
         "history",
@@ -580,7 +996,520 @@
           "type": "video",
           "url": "https://www.youtube.com/watch?v=123456"
         }
-      ]
+      ],
+      "likes": 789
+    },
+    {
+      "activity_id": "act17",
+      "title": "Sunset Yoga at Bondi Beach",
+      "description": "Experience the magic of sunset while practicing yoga on the iconic Bondi Beach. Perfect for all levels.",
+      "rating": 4.8,
+      "price": 25.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The sunset view during the session was absolutely magical!"
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "Great instructor and perfect location. Will definitely come back."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Bondi Beach, Sydney",
+      "tags": ["yoga", "beach", "sunset", "wellness"],
+      "likes": 856
+    },
+    {
+      "activity_id": "act18",
+      "title": "Hidden Waterfalls Hike",
+      "description": "Discover secret waterfalls in the Blue Mountains. Includes picnic lunch and swimming spots.",
+      "rating": 4.9,
+      "price": 35.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "The waterfalls were breathtaking! The hike was challenging but worth it."
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "Our guide was very knowledgeable about the local flora and fauna."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Blue Mountains, NSW",
+      "tags": ["hiking", "waterfalls", "nature", "adventure"],
+      "likes": 876
+    },
+    {
+      "activity_id": "act19",
+      "title": "Sydney Harbour Bridge Climb",
+      "description": "Climb to the top of the Sydney Harbour Bridge for breathtaking 360-degree views of the city.",
+      "rating": 4.7,
+      "price": 198.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440009"
+          },
+          "text": "The view from the top was absolutely worth the climb!"
+        },
+        {
+          "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440010"
+          },
+          "text": "Our guide was very informative and made us feel safe throughout."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Harbour Bridge",
+      "tags": ["adventure", "views", "landmark", "city"],
+      "likes": 654
+    },
+    {
+      "activity_id": "act20",
+      "title": "Surfing Lesson at Manly Beach",
+      "description": "Learn to surf with professional instructors at one of Sydney's most famous beaches.",
+      "rating": 4.6,
+      "price": 75.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "The instructors were patient and made learning fun!"
+        },
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "Caught my first wave! Such an amazing experience."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Manly Beach, Sydney",
+      "tags": ["surfing", "beach", "sports", "ocean"],
+      "likes": 432
+    },
+    {
+      "activity_id": "act21",
+      "title": "Wine Tasting in Hunter Valley",
+      "description": "Tour the famous Hunter Valley wine region with tastings at 4 premium wineries.",
+      "rating": 4.8,
+      "price": 120.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "The wine selection was excellent and the scenery was beautiful."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "Our guide was very knowledgeable about the local wines."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1510812431401-41d2bd5fb8ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Hunter Valley, NSW",
+      "tags": ["wine", "food", "tasting", "countryside"],
+      "likes": 567
+    },
+    {
+      "activity_id": "act22",
+      "title": "Coastal Walk from Bondi to Coogee",
+      "description": "Scenic coastal walk with stunning ocean views, passing several beautiful beaches.",
+      "rating": 4.9,
+      "price": 0.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The views were absolutely stunning! Perfect for photography."
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "Great way to see multiple beaches in one walk."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Bondi to Coogee, Sydney",
+      "tags": ["walking", "coastal", "scenic", "free"],
+      "likes": 876
+    },
+    {
+      "activity_id": "act23",
+      "title": "Sydney Opera House Backstage Tour",
+      "description": "Exclusive behind-the-scenes tour of the iconic Sydney Opera House.",
+      "rating": 4.7,
+      "price": 175.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "Fascinating to see the inner workings of this iconic building."
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "Our guide shared so many interesting stories about the Opera House."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Opera House",
+      "tags": ["culture", "architecture", "landmark", "tour"],
+      "likes": 654
+    },
+    {
+      "activity_id": "act24",
+      "title": "Kayaking in Pittwater",
+      "description": "Paddle through the calm waters of Pittwater, exploring hidden beaches and coves.",
+      "rating": 4.6,
+      "price": 45.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440009"
+          },
+          "text": "The water was so clear and calm. Perfect for beginners."
+        },
+        {
+          "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440010"
+          },
+          "text": "We saw dolphins! Such an amazing experience."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Pittwater, NSW",
+      "tags": ["kayaking", "water", "nature", "adventure"],
+      "likes": 432
+    },
+    {
+      "activity_id": "act25",
+      "title": "Aboriginal Cultural Experience",
+      "description": "Learn about Aboriginal culture through traditional dance, art, and storytelling.",
+      "rating": 4.8,
+      "price": 85.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "The storytelling session was incredibly moving."
+        },
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "Learned so much about Aboriginal culture and history."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Royal Botanic Garden, Sydney",
+      "tags": ["culture", "indigenous", "art", "education"],
+      "likes": 567
+    },
+    {
+      "activity_id": "act26",
+      "title": "Whale Watching Cruise",
+      "description": "Spot humpback whales on their annual migration along the NSW coast.",
+      "rating": 4.7,
+      "price": 95.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "Saw multiple whales breaching! Absolutely incredible."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "The crew was very knowledgeable about marine life."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Harbour",
+      "tags": ["wildlife", "ocean", "cruise", "nature"],
+      "likes": 432
+    },
+    {
+      "activity_id": "act27",
+      "title": "Sydney Tower Skywalk",
+      "description": "Walk on the edge of Sydney's tallest building with 360-degree views of the city.",
+      "rating": 4.6,
+      "price": 75.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The view was absolutely breathtaking! Worth every penny."
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "The safety briefing was thorough and made us feel secure."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Tower Eye",
+      "tags": ["adventure", "views", "city", "thrill"],
+      "likes": 567
+    },
+    {
+      "activity_id": "act28",
+      "title": "Bush Tucker Food Tour",
+      "description": "Experience traditional Australian bush foods and learn about native ingredients.",
+      "rating": 4.8,
+      "price": 120.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440007"
+          },
+          "text": "The flavors were unique and delicious. Great learning experience."
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440008"
+          },
+          "text": "Our guide was very knowledgeable about native ingredients."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Various locations, Sydney",
+      "tags": ["food", "culture", "indigenous", "tasting"],
+      "likes": 432
+    },
+    {
+      "activity_id": "act29",
+      "title": "Scuba Diving at Shelly Beach",
+      "description": "Discover the underwater world of Shelly Beach Marine Reserve.",
+      "rating": 4.7,
+      "price": 150.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440009"
+          },
+          "text": "The marine life was incredible! Saw so many colorful fish."
+        },
+        {
+          "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440010"
+          },
+          "text": "The instructors were very professional and made us feel safe."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Shelly Beach, Manly",
+      "tags": ["diving", "ocean", "wildlife", "adventure"],
+      "likes": 567
+    },
+    {
+      "activity_id": "act30",
+      "title": "Sydney Fish Market Tour",
+      "description": "Tour Australia's largest working fish market and enjoy a seafood breakfast.",
+      "rating": 4.6,
+      "price": 65.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler234",
+            "uuid": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "text": "The seafood was incredibly fresh and delicious!"
+        },
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "text": "Learned so much about the fishing industry in Australia."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Fish Market",
+      "tags": ["food", "market", "seafood", "tour"],
+      "likes": 432
+    },
+    {
+      "activity_id": "act31",
+      "title": "Luna Park Night Out",
+      "description": "Experience the iconic Luna Park amusement park at night with unlimited rides.",
+      "rating": 4.5,
+      "price": 55.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler456",
+            "uuid": "550e8400-e29b-41d4-a716-446655440003"
+          },
+          "text": "The park looks magical at night! Great atmosphere."
+        },
+        {
+          "user": {
+            "username": "traveler567",
+            "uuid": "550e8400-e29b-41d4-a716-446655440004"
+          },
+          "text": "The unlimited rides pass was definitely worth it."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Luna Park, Sydney",
+      "tags": ["amusement", "night", "family", "fun"],
+      "likes": 567
+    },
+    {
+      "activity_id": "act32",
+      "title": "Sydney Harbour Sunset Cruise",
+      "description": "Relax on a luxury yacht while watching the sunset over Sydney Harbour.",
+      "rating": 4.9,
+      "price": 95.00,
+      "user": {
+        "user_id": "550e8400-e29b-41d4-a716-446655440000",
+        "username": "johndoe",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "comments": [
+        {
+          "user": {
+            "username": "traveler678",
+            "uuid": "550e8400-e29b-41d4-a716-446655440005"
+          },
+          "text": "The sunset views were absolutely stunning!"
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440006"
+          },
+          "text": "Perfect way to end the day. The yacht was luxurious."
+        }
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "location": "Sydney Harbour",
+      "tags": ["cruise", "sunset", "luxury", "views"],
+      "likes": 432
     }
   ]
 }
