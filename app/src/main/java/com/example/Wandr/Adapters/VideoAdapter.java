@@ -1,6 +1,7 @@
 package com.example.Wandr.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Handler;
@@ -122,6 +123,21 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
                     VideoItem item = videoItems.get(position);
                     item.setLiked(!item.isLiked());
                     updateLikeButton(item);
+                }
+            });
+
+            shareButton.setOnClickListener(v -> {
+                int position = getAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    VideoItem item = videoItems.get(position);
+                    Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                    shareIntent.setType("text/plain");
+                    shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this video on Wandr!");
+                    String shareText = String.format("Check out this amazing video by %s on Wandr!\n\n%s\n\nDownload Wandr to watch more amazing travel content!", 
+                        item.getUsername(),
+                        item.getDescription());
+                    shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
+                    context.startActivity(Intent.createChooser(shareIntent, "Share via"));
                 }
             });
         }
