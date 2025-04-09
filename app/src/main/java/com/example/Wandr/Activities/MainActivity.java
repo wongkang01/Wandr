@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
+
 import com.example.Wandr.R;
 import com.example.Wandr.config.AppConfig;
 import com.example.Wandr.core.BaseActivity;
@@ -58,15 +60,11 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
     }
 
     private void setupNavigation() {
-        navigationManager = new MainNavigationManager(
-            this,
-            binding.bottomNavigationView,
-            AppConfig.getSelectedIcons(),
-            AppConfig.getUnselectedIcons()
-        );
-        navigationManager.setOnNavigationListener(this);
+        AppConfig appConfig = new AppConfig(this, binding.bottomNavigationView);
+        appConfig.setOnHomePage(true);
+        navigationManager = new MainNavigationManager(appConfig);
         currentItem = NavigationItem.HOME;
-        navigationManager.navigate(createFragment(currentItem.getIndex()), false);
+        navigationManager.navigate(createFragment(currentItem.getIndex()), true);
         navigationManager.updateBottomNavigationIcon(currentItem.getIndex());
     }
 
@@ -94,7 +92,7 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
             NavigationItem newItem = NavigationItem.fromMenuItemId(item.getItemId());
             if (newItem != currentItem) {
                 currentItem = newItem;
-                navigationManager.navigate(createFragment(newItem.getIndex()), false);
+                navigationManager.navigate(createFragment(newItem.getIndex()), true);
                 navigationManager.updateBottomNavigationIcon(newItem.getIndex());
             }
             return true;
@@ -142,17 +140,24 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
 
     /**
      * Creates a fragment based on the provided index
+     *
      * @param index The index of the fragment to create
      * @return The created fragment
      */
     private Fragment createFragment(int index) {
         switch (index) {
-            case 0: return new HomePageFragment();
-            case 1: return new ExploreContainerFragment();
-            case 2: return new UploadPageFragment();
-            case 3: return new ShopPageFragment();
-            case 4: return new ProfilePageFragment();
-            default: return new HomePageFragment();
+            case 0:
+                return new HomePageFragment();
+            case 1:
+                return new ExploreContainerFragment();
+            case 2:
+                return new UploadPageFragment();
+            case 3:
+                return new ShopPageFragment();
+            case 4:
+                return new ProfilePageFragment();
+            default:
+                return new HomePageFragment();
         }
     }
 }

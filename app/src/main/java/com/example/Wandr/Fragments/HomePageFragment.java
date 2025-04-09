@@ -425,14 +425,14 @@ public class HomePageFragment extends Fragment {
         super.onResume();
         // Re-apply system bar settings when fragment resumes
         if (getActivity() != null && getActivity().getWindow() != null) {
-            View decorView = getActivity().getWindow().getDecorView();
-            // Show status bar but hide navigation bar
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            decorView.setSystemUiVisibility(flags);
+//            View decorView = getActivity().getWindow().getDecorView();
+//            // Show status bar but hide navigation bar
+//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+//            decorView.setSystemUiVisibility(flags);
 
             // Make status bar transparent with dark icons
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);

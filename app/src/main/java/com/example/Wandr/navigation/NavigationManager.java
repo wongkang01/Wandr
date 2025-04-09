@@ -6,5 +6,4 @@ public interface NavigationManager {
     void navigate(Fragment fragment, boolean animate);
     void updateBottomNavigationIcon(int fragmentIndex);
     void handleBackPress();
-    void setOnNavigationListener(NavigationListener listener);
 } 
