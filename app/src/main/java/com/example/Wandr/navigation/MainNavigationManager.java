@@ -34,21 +34,6 @@ public class MainNavigationManager implements NavigationManager {
     @Override
     public void navigate(Fragment fragment, boolean animate) {
         FragmentTransaction transaction = activity.getSupportFragmentManager().beginTransaction();
-
-        if (animate) {
-            if (isOnUsersPage) {
-                transaction.setCustomAnimations(
-                    R.anim.slide_in_right,
-                    R.anim.slide_out_left
-                );
-            } else {
-                transaction.setCustomAnimations(
-                    R.anim.slide_in_left,
-                    R.anim.slide_out_right
-                );
-            }
-        }
-
         transaction.replace(R.id.frameLayout, fragment);
         transaction.commit();
     }
@@ -84,9 +69,4 @@ public class MainNavigationManager implements NavigationManager {
     @Override
     public void setOnNavigationListener(NavigationListener listener) {
         this.navigationListener = listener;
-    }
-
-    public void setOnUsersPage(boolean onUsersPage) {
-        this.isOnUsersPage = onUsersPage;
-    }
-} 
+    }}
