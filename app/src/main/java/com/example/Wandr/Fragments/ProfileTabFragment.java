@@ -15,9 +15,12 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Adapters.UserMediaGridAdapter;
+import com.example.Wandr.Adapters.UserItineraryGridAdapter;
 import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
 import com.example.Wandr.Activities.UserPostsViewerActivity;
+import com.example.Wandr.Activities.ItineraryPageActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,7 +38,9 @@ public class ProfileTabFragment extends Fragment {
     private int tabPosition;
     private RecyclerView recyclerView;
     private List<ActivityItem> userActivities = new ArrayList<>();
+    private List<ItineraryItem> userItineraries = new ArrayList<>();
     private UserMediaGridAdapter mediaGridAdapter;
+    private UserItineraryGridAdapter itineraryGridAdapter;
     private String userId = "550e8400-e29b-41d4-a716-446655440000"; // Using the UUID from the JSON
 
     public ProfileTabFragment() {
@@ -78,6 +83,8 @@ public class ProfileTabFragment extends Fragment {
 
         if (tabPosition == 0) { // Activities tab
             setupMediaGrid();
+        } else if (tabPosition == 1) { // Itineraries tab
+            setupItineraryGrid();
         } else {
             // Handle other tabs
             setupRecyclerView();
@@ -96,6 +103,19 @@ public class ProfileTabFragment extends Fragment {
         });
         recyclerView.setAdapter(mediaGridAdapter);
         loadUserActivities();
+    }
+
+    private void setupItineraryGrid() {
+        Log.d(TAG, "Setting up itinerary grid");
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        itineraryGridAdapter = new UserItineraryGridAdapter(getContext(), userItineraries, position -> {
+            ItineraryItem itinerary = userItineraries.get(position);
+            Intent intent = new Intent(getContext(), ItineraryPageActivity.class);
+            intent.putExtra("itinerary_id", itinerary.getId());
+            startActivity(intent);
+        });
+        recyclerView.setAdapter(itineraryGridAdapter);
+        loadUserItineraries();
     }
 
     private void setupRecyclerView() {
@@ -148,18 +168,101 @@ public class ProfileTabFragment extends Fragment {
             }
 
             Log.d(TAG, "Total matching activities found: " + userActivities.size());
+            if (userActivities.isEmpty()) {
+                Log.w(TAG, "No activities found for user: " + userId);
+            }
+
             if (mediaGridAdapter != null) {
                 mediaGridAdapter.notifyDataSetChanged();
                 Log.d(TAG, "Adapter notified of data change");
+            } else {
+                Log.e(TAG, "Adapter is null when trying to notify data change");
             }
+
         } catch (Exception e) {
             Log.e(TAG, "Error loading activities", e);
+        }
+    }
+
+    private void loadUserItineraries() {
+        Log.d(TAG, "Starting to load user itineraries");
+        try {
+            JSONObject itinerariesData = loadItinerariesFromJson();
+            if (itinerariesData == null) {
+                Log.e(TAG, "Failed to load itineraries data");
+                return;
+            }
+
+            JSONArray itineraries = itinerariesData.getJSONArray("data");
+            Log.d(TAG, "Total itineraries in JSON: " + itineraries.length());
+
+            userItineraries.clear(); // Clear existing itineraries
+            for (int i = 0; i < itineraries.length(); i++) {
+                JSONObject itinerary = itineraries.getJSONObject(i);
+                JSONObject user = itinerary.getJSONObject("user");
+                String userUuid = user.getString("uuid");
+                
+                Log.d(TAG, String.format("Checking itinerary %d: userUuid=%s, targetUuid=%s", 
+                    i, userUuid, userId));
+
+                if (userId.equals(userUuid)) {
+                    Log.d(TAG, "Found matching itinerary: " + itinerary.getString("title"));
+                    List<String> tags = new ArrayList<>();
+                    JSONArray tagsArray = itinerary.getJSONArray("tags");
+                    for (int j = 0; j < tagsArray.length(); j++) {
+                        tags.add(tagsArray.getString(j));
+                    }
+
+                    ItineraryItem itineraryItem = new ItineraryItem(
+                        itinerary.getString("itinerary_id"),
+                        itinerary.getString("title"),
+                        itinerary.getString("description"),
+                        itinerary.getDouble("rating"),
+                        user.getString("username"),
+                        itinerary.getString("thumbnail"),
+                        tags.get(0), // Use first tag as location
+                        tags,
+                        itinerary.getString("price_rage")
+                    );
+                    userItineraries.add(itineraryItem);
+                }
+            }
+
+            Log.d(TAG, "Total matching itineraries found: " + userItineraries.size());
+            if (userItineraries.isEmpty()) {
+                Log.w(TAG, "No itineraries found for user: " + userId);
+            }
+
+            if (itineraryGridAdapter != null) {
+                itineraryGridAdapter.notifyDataSetChanged();
+                Log.d(TAG, "Adapter notified of data change");
+            } else {
+                Log.e(TAG, "Adapter is null when trying to notify data change");
+            }
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error loading itineraries", e);
         }
     }
 
     private JSONObject loadActivitiesFromJson() {
         try {
             String jsonData = loadJSONFromAsset("sample_responses/activities.json");
+            if (jsonData == null) {
+                Log.e(TAG, "Failed to load JSON data from assets");
+                return null;
+            }
+            Log.d(TAG, "Successfully loaded JSON data");
+            return new JSONObject(jsonData);
+        } catch (JSONException e) {
+            Log.e(TAG, "Error parsing JSON data", e);
+            return null;
+        }
+    }
+
+    private JSONObject loadItinerariesFromJson() {
+        try {
+            String jsonData = loadJSONFromAsset("sample_responses/itinerary_by_id.json");
             if (jsonData == null) {
                 Log.e(TAG, "Failed to load JSON data from assets");
                 return null;
