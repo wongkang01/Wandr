@@ -415,6 +415,14 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         optionText.setOnClickListener(v -> {
             toggleButton.setText("Itineraries");
+            // Update button style for Itineraries
+            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
+            toggleButton.setTextSize(16);
+            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
+            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setStrokeWidth(0);
             dropdownPopup.dismiss();
             isDropdownVisible = false;
             switchToItineraries();
