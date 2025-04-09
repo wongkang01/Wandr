@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,12 +21,18 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
     private Context context;
     private List<ExploreSection<T>> sections;
     private HorizontalItemAdapter.OnItemClickListener<T> itemClickListener;
+    private boolean isFilterSelected = false;
 
     public ExploreSectionsAdapter(Context context, List<ExploreSection<T>> sections,
                                   HorizontalItemAdapter.OnItemClickListener<T> itemClickListener) {
         this.context = context;
         this.sections = sections;
         this.itemClickListener = itemClickListener;
+    }
+
+    public void setFilterSelected(boolean isSelected) {
+        this.isFilterSelected = isSelected;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -48,27 +55,31 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
 
     class SectionViewHolder extends RecyclerView.ViewHolder {
         TextView tvSectionTitle;
-        RecyclerView rvHorizontalItems;
+        RecyclerView rvItems;
 
         SectionViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSectionTitle = itemView.findViewById(R.id.tvSectionTitle);
-            rvHorizontalItems = itemView.findViewById(R.id.rvHorizontalItems);
+            rvItems = itemView.findViewById(R.id.rvHorizontalItems);
         }
 
         void bind(ExploreSection<T> section) {
             tvSectionTitle.setText(section.getTitle());
 
-            // Set up horizontal RecyclerView
-            rvHorizontalItems.setLayoutManager(
-                    new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-            );
+            // Set up layout manager based on filter selection
+            if (isFilterSelected) {
+                // Use grid layout when filter is selected
+                rvItems.setLayoutManager(new GridLayoutManager(context, 2));
+            } else {
+                // Use horizontal layout when no filter is selected
+                rvItems.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
+            }
 
             HorizontalItemAdapter<T> adapter = new HorizontalItemAdapter<>(
                     context, section.getItems(), itemClickListener
             );
 
-            rvHorizontalItems.setAdapter(adapter);
+            rvItems.setAdapter(adapter);
         }
     }
 }
