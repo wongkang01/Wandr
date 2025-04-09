@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -17,14 +18,9 @@ import com.example.Wandr.R;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentViewHolder> {
+public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHolder> {
     private Context context;
     private List<Comment> comments;
-
-    public CommentAdapter(Context context) {
-        this.context = context;
-        this.comments = new ArrayList<>();
-    }
 
     public CommentAdapter(Context context, List<Comment> comments) {
         this.context = context;
@@ -33,25 +29,15 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
 
     @NonNull
     @Override
-    public CommentViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.item_comment, parent, false);
-        return new CommentViewHolder(view);
+        return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull CommentViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Comment comment = comments.get(position);
-        holder.usernameTextView.setText(comment.getUsername());
-        holder.commentTextTextView.setText(comment.getText());
-        holder.commentTimeTextView.setText(comment.getTimestamp());
-        
-        // Load user avatar if available
-        if (comment.getUserAvatarUrl() != null && !comment.getUserAvatarUrl().isEmpty()) {
-            Glide.with(context)
-                    .load(comment.getUserAvatarUrl())
-                    .circleCrop()
-                    .into(holder.userAvatar);
-        }
+        holder.bind(comment);
     }
 
     @Override
@@ -60,8 +46,8 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
     }
 
     public void addComment(Comment comment) {
-        comments.add(comment);
-        notifyItemInserted(comments.size() - 1);
+        comments.add(0, comment); // Add to beginning of list
+        notifyItemInserted(0);
     }
 
     public void setComments(List<Comment> comments) {
@@ -69,18 +55,45 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         notifyDataSetChanged();
     }
 
-    static class CommentViewHolder extends RecyclerView.ViewHolder {
-        ImageView userAvatar;
-        TextView usernameTextView;
-        TextView commentTextTextView;
-        TextView commentTimeTextView;
+    public class ViewHolder extends RecyclerView.ViewHolder {
+        private ImageView userAvatar;
+        private TextView usernameTextView;
+        private TextView commentTimeTextView;
+        private TextView commentTextTextView;
+        private RatingBar ratingBar;
 
-        CommentViewHolder(@NonNull View itemView) {
+        public ViewHolder(@NonNull View itemView) {
             super(itemView);
             userAvatar = itemView.findViewById(R.id.userAvatar);
             usernameTextView = itemView.findViewById(R.id.usernameTextView);
-            commentTextTextView = itemView.findViewById(R.id.commentTextTextView);
             commentTimeTextView = itemView.findViewById(R.id.commentTimeTextView);
+            commentTextTextView = itemView.findViewById(R.id.commentTextTextView);
+            ratingBar = itemView.findViewById(R.id.commentRatingBar);
+        }
+
+        public void bind(Comment comment) {
+            usernameTextView.setText(comment.getUsername());
+            commentTimeTextView.setText(comment.getTimestamp());
+            commentTextTextView.setText(comment.getText());
+            
+            // Show rating bar only if rating is greater than 0
+            if (comment.getRating() > 0) {
+                ratingBar.setVisibility(View.VISIBLE);
+                ratingBar.setRating(comment.getRating());
+            } else {
+                ratingBar.setVisibility(View.GONE);
+            }
+
+            // Load user avatar if available
+            if (comment.getUserAvatarUrl() != null && !comment.getUserAvatarUrl().isEmpty()) {
+                Glide.with(context)
+                    .load(comment.getUserAvatarUrl())
+                    .circleCrop()
+                    .placeholder(R.drawable.circle_background)
+                    .into(userAvatar);
+            } else {
+                userAvatar.setImageResource(R.drawable.circle_background);
+            }
         }
     }
 }

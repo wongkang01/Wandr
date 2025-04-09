@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RatingBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -29,16 +30,19 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.ArrayList;
 
 public class CommentPageFragment extends BottomSheetDialogFragment {
     private static final String TAG = "CommentPageFragment";
     private RecyclerView commentsRecyclerView;
     private TextInputEditText commentInput;
     private MaterialButton postButton;
+    private RatingBar ratingBar;
     private CommentAdapter commentAdapter;
     private String activityId; // ID of the activity being commented on
     private OnDismissListener onDismissListener;
     private OnCommentAddedListener onCommentAddedListener;
+    private float currentRating = 0f;
 
     public interface OnDismissListener {
         void onDismiss();
@@ -106,12 +110,18 @@ public class CommentPageFragment extends BottomSheetDialogFragment {
         commentsRecyclerView = view.findViewById(R.id.commentsRecyclerView);
         commentInput = view.findViewById(R.id.commentInput);
         postButton = view.findViewById(R.id.postButton);
+        ratingBar = view.findViewById(R.id.ratingBar);
 
         // Set up RecyclerView
-        commentAdapter = new CommentAdapter(requireContext());
+        commentAdapter = new CommentAdapter(requireContext(), new ArrayList<>());
         commentsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         commentsRecyclerView.setAdapter(commentAdapter);
         
+        // Set up rating bar listener
+        ratingBar.setOnRatingBarChangeListener((ratingBar, rating, fromUser) -> {
+            currentRating = rating;
+        });
+
         // Set up click listeners
         postButton.setOnClickListener(v -> handlePostComment());
 
@@ -130,40 +140,51 @@ public class CommentPageFragment extends BottomSheetDialogFragment {
 
     private void handlePostComment() {
         String commentText = commentInput.getText().toString().trim();
-        if (!commentText.isEmpty()) {
-            String commentId = UUID.randomUUID().toString();
-            String timestamp = new SimpleDateFormat("MMM d, yyyy HH:mm", Locale.getDefault())
-                .format(new Date());
+        
+        // Check if comment is provided
+        if (commentText.isEmpty()) {
+            Toast.makeText(requireContext(), "Please add a comment", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            // For demo purposes, using a mock user
-            String mockUserId = UUID.randomUUID().toString();
-            String mockUsername = "user_" + mockUserId.substring(0, 4);
+        String commentId = UUID.randomUUID().toString();
+        String timestamp = new SimpleDateFormat("MMM d, yyyy HH:mm", Locale.getDefault())
+            .format(new Date());
 
-            Comment newComment = new Comment(
-                commentId,
-                mockUserId,
-                mockUsername,
-                commentText,
-                timestamp,
-                null // No photo URL for now
-            );
+        // For demo purposes, using a mock user
+        String mockUserId = UUID.randomUUID().toString();
+        String mockUsername = "user_" + mockUserId.substring(0, 4);
 
-            // Add to JSON file
-            boolean success = JsonUtils.addCommentToActivity(requireContext(), activityId, newComment);
-            if (success) {
-                // Add to RecyclerView
-                commentAdapter.addComment(newComment);
-                commentInput.setText("");
-                commentsRecyclerView.smoothScrollToPosition(0);
-                Toast.makeText(requireContext(), "Comment posted successfully", Toast.LENGTH_SHORT).show();
-                
-                // Notify the activity that a comment was added
-                if (onCommentAddedListener != null) {
-                    onCommentAddedListener.onCommentAdded(newComment);
-                }
-            } else {
-                Toast.makeText(requireContext(), "Failed to post comment", Toast.LENGTH_SHORT).show();
+        Comment newComment = new Comment(
+            commentId,
+            mockUserId,
+            mockUsername,
+            commentText,
+            timestamp,
+            null, // No photo URL for now
+            currentRating // Include the rating if provided
+        );
+
+        // Add to JSON file
+        boolean success = JsonUtils.addCommentToActivity(requireContext(), activityId, newComment);
+        if (success) {
+            // Add to RecyclerView
+            commentAdapter.addComment(newComment);
+            
+            // Clear inputs
+            commentInput.setText("");
+            ratingBar.setRating(0f);
+            currentRating = 0f;
+            
+            commentsRecyclerView.smoothScrollToPosition(0);
+            Toast.makeText(requireContext(), "Comment posted successfully", Toast.LENGTH_SHORT).show();
+            
+            // Notify the activity that a comment was added
+            if (onCommentAddedListener != null) {
+                onCommentAddedListener.onCommentAdded(newComment);
             }
+        } else {
+            Toast.makeText(requireContext(), "Failed to post comment", Toast.LENGTH_SHORT).show();
         }
     }
 
