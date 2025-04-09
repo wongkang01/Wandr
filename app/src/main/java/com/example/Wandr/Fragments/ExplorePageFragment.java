@@ -243,7 +243,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                 tags.add(tagsArray.getString(j));
             }
 
-            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, tags);
+            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, "10:00 AM", tags);
             allItems.add(activityItem);
 
             // Add to sections based on criteria

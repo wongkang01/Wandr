@@ -14,6 +14,7 @@ import com.example.Wandr.Activities.ActPageActivity;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
 import java.util.List;
+import java.util.Locale;
 
 public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.ActivityViewHolder> {
     private Context context;
@@ -34,14 +35,15 @@ public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.Activi
     @Override
     public void onBindViewHolder(@NonNull ActivityViewHolder holder, int position) {
         ActivityItem activity = activities.get(position);
-        
-        // Load image using Glide
-        Glide.with(context)
-            .load(activity.getThumbnail())
-            .into(holder.activityImage);
-        
-        holder.activityTitle.setText(activity.getTitle());
-        holder.activityLocation.setText(activity.getLocation());
+        holder.tvActivityName.setText(activity.getTitle());
+        holder.tvActivityLocation.setText(activity.getLocation());
+        holder.tvActivityPrice.setText(String.format(Locale.getDefault(), "$%.2f", activity.getPrice()));
+
+        if (activity.getThumbnail() != null && !activity.getThumbnail().isEmpty()) {
+            Glide.with(context)
+                .load(activity.getThumbnail())
+                .into(holder.ivActivityImage);
+        }
         
         // Set click listener to navigate to activity details
         holder.itemView.setOnClickListener(v -> {
@@ -57,15 +59,17 @@ public class ActivityAdapter extends RecyclerView.Adapter<ActivityAdapter.Activi
     }
 
     static class ActivityViewHolder extends RecyclerView.ViewHolder {
-        ImageView activityImage;
-        TextView activityTitle;
-        TextView activityLocation;
+        ImageView ivActivityImage;
+        TextView tvActivityName;
+        TextView tvActivityLocation;
+        TextView tvActivityPrice;
 
         ActivityViewHolder(@NonNull View itemView) {
             super(itemView);
-            activityImage = itemView.findViewById(R.id.activity_image);
-            activityTitle = itemView.findViewById(R.id.activity_title);
-            activityLocation = itemView.findViewById(R.id.activity_location);
+            ivActivityImage = itemView.findViewById(R.id.ivActivityImage);
+            tvActivityName = itemView.findViewById(R.id.tvActivityName);
+            tvActivityLocation = itemView.findViewById(R.id.tvActivityLocation);
+            tvActivityPrice = itemView.findViewById(R.id.tvActivityPrice);
         }
     }
 } 

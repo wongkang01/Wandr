@@ -77,4 +77,9 @@ public class ActivityModel extends BaseItemModel {
     public int hashCode() {
         return Objects.hash(super.hashCode(), location, locationLink);
     }
+
+    @Override
+    public String getUsername() {
+        return owner.getUsername();
+    }
 }
