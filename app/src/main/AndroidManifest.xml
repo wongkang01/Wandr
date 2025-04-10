@@ -139,7 +139,6 @@
         <activity
             android:name=".Activities.AddActivitiesActivity"
             android:exported="false" />
-        <activity android:name=".Activities.UserActivity" />
     </application>
 
 </manifest>

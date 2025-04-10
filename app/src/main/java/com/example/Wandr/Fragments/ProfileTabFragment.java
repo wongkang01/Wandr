@@ -8,23 +8,29 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Activities.PlanTripActivity;
+import com.example.Wandr.Activities.PlanTripActivity;
 import com.example.Wandr.Adapters.UserMediaGridAdapter;
 import com.example.Wandr.Adapters.UserItineraryGridAdapter;
+import com.example.Wandr.Adapters.ItineraryAdapter;
 import com.example.Wandr.Adapters.ItineraryAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
 import com.example.Wandr.Activities.UserPostsViewerActivity;
 import com.example.Wandr.Activities.ItineraryPageActivity;
+import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -44,13 +50,17 @@ public class ProfileTabFragment extends Fragment {
     private int tabPosition;
     private RecyclerView recyclerView;
     private TextView emptyStateText;
+    private TextView emptyStateText;
     private List<ActivityItem> userActivities = new ArrayList<>();
+    private List<ActivityItem> savedActivities = new ArrayList<>();
     private List<ActivityItem> savedActivities = new ArrayList<>();
     private List<ItineraryItem> userItineraries = new ArrayList<>();
     private UserMediaGridAdapter mediaGridAdapter;
     private UserMediaGridAdapter savedActivitiesAdapter;
+    private UserMediaGridAdapter savedActivitiesAdapter;
     private UserItineraryGridAdapter itineraryGridAdapter;
     private String userId = "550e8400-e29b-41d4-a716-446655440000"; // Using the UUID from the JSON
+    private FloatingActionButton fabPlanTrip;
     private FloatingActionButton fabPlanTrip;
 
     public ProfileTabFragment() {
@@ -86,6 +96,9 @@ public class ProfileTabFragment extends Fragment {
         Log.d(TAG, "onViewCreated called for tab position: " + tabPosition);
 
         recyclerView = view.findViewById(R.id.recyclerView);
+        emptyStateText = view.findViewById(R.id.emptyStateText);
+        fabPlanTrip = view.findViewById(R.id.fabPlanTrip);
+        
         emptyStateText = view.findViewById(R.id.emptyStateText);
         fabPlanTrip = view.findViewById(R.id.fabPlanTrip);
         
@@ -189,6 +202,18 @@ public class ProfileTabFragment extends Fragment {
             Intent intent = new Intent(getActivity(), PlanTripActivity.class);
             startActivity(intent);
         });
+        // My Trips tab doesn't need to load any data yet
+        if (emptyStateText != null) {
+            emptyStateText.setVisibility(View.VISIBLE);
+            emptyStateText.setText("No trips planned yet");
+        }
+    }
+
+    private void setupFabClickListener() {
+        fabPlanTrip.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), PlanTripActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void loadUserActivities() {
@@ -229,6 +254,7 @@ public class ProfileTabFragment extends Fragment {
                         user.getString("username"),
                         activity.getString("thumbnail"),
                         activity.getString("location"),
+                        "10:00 AM", // Default time for now
                         "10:00 AM", // Default time for now
                         tags
                     );
