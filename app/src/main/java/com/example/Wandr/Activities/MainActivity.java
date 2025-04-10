@@ -18,7 +18,7 @@ import com.example.Wandr.utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class MainActivity extends BaseActivity implements SwipeGestureListener.SwipeCallback, NavigationListener {
+public class MainActivity extends BaseActivity implements NavigationListener {
     private ActivityMainBinding binding;
     private NavigationManager navigationManager;
     private GestureDetector gestureDetector;
@@ -36,7 +36,6 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
         }
 
         setupNavigation();
-        setupGestureDetector();
         setupBackButtonHandler();
         setupBottomNavigation();
     }
@@ -70,15 +69,6 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
         navigationManager.updateBottomNavigationIcon(currentItem.getIndex());
     }
 
-    private void setupGestureDetector() {
-        gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
-        binding.frameLayout.getRootView().setOnTouchListener((v, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_UP) {
-                v.performClick();
-            }
-            return gestureDetector.onTouchEvent(event);
-        });
-    }
 
     private void setupBackButtonHandler() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -91,7 +81,18 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
 
     private void setupBottomNavigation() {
         binding.bottomNavigationView.setOnItemSelectedListener(item -> {
-            NavigationItem newItem = NavigationItem.fromMenuItemId(item.getItemId());
+            int itemId = item.getItemId();
+
+            // Special case for upload button
+            if (itemId == R.id.uploadPage) {
+                // Launch UploadPageActivity
+                Intent intent = new Intent(this, UploadPageActivity.class);
+                startActivity(intent);
+                return false;
+            }
+
+            // Normal fragment navigation for other items
+            NavigationItem newItem = NavigationItem.fromMenuItemId(itemId);
             if (newItem != currentItem) {
                 currentItem = newItem;
                 navigationManager.navigate(createFragment(newItem.getIndex()), false);
@@ -99,40 +100,6 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
             }
             return true;
         });
-    }
-
-    @Override
-    public void onSwipeLeft() {
-        if (currentItem != NavigationItem.HOME) {
-            NavigationItem nextItem = NavigationItem.fromIndex(currentItem.getIndex() + 1);
-            if (nextItem != currentItem) {
-                currentItem = nextItem;
-                navigationManager.navigate(createFragment(nextItem.getIndex()), true);
-                navigationManager.updateBottomNavigationIcon(nextItem.getIndex());
-            }
-        }
-    }
-
-    @Override
-    public void onSwipeRight() {
-        // If we're on HomePageFragment, let the fragment handle the swipe
-        if (currentItem == NavigationItem.HOME) {
-            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.frameLayout);
-            if (currentFragment instanceof HomePageFragment) {
-                ((HomePageFragment) currentFragment).onSwipeRight();
-                return;
-            }
-        }
-
-        // Otherwise handle navigation between bottom nav items
-        if (currentItem != NavigationItem.HOME) {
-            NavigationItem prevItem = NavigationItem.fromIndex(currentItem.getIndex() - 1);
-            if (prevItem != currentItem) {
-                currentItem = prevItem;
-                navigationManager.navigate(createFragment(prevItem.getIndex()), true);
-                navigationManager.updateBottomNavigationIcon(prevItem.getIndex());
-            }
-        }
     }
 
     @Override
@@ -149,7 +116,7 @@ public class MainActivity extends BaseActivity implements SwipeGestureListener.S
         switch (index) {
             case 0: return new HomePageFragment();
             case 1: return new ExploreContainerFragment();
-            case 2: return new UploadPageFragment();
+            case 2: return new UploadActivityFragment();
             case 3: return new ShopPageFragment();
             case 4: return new ProfilePageFragment();
             default: return new HomePageFragment();

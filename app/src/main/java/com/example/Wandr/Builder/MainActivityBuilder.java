@@ -57,7 +57,7 @@ public class MainActivityBuilder {
         return new Fragment[]{
             new HomePageFragment(),
             new ExplorePageFragment(),
-            new UploadPageFragment(),
+            new UploadActivityFragment(),
             new ShopPageFragment(),
             new ProfilePageFragment()
         };

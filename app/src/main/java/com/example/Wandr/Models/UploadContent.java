@@ -19,6 +19,9 @@ public class UploadContent {
     private int currentMediaPosition;
     private LatLng latLng;
     private double[] priceRange;
+    private double price;
+    private String currency = "USD";
+
 
     public UploadContent() {
         mediaUris = new ArrayList<>();
@@ -110,11 +113,27 @@ public class UploadContent {
         this.latLng = latLng;
     }
 
-    public double[] getPriceRange() {
-        return priceRange;
+//    public double[] getPriceRange() {
+//        return priceRange;
+//    }
+//
+//    public void setPriceRange(double[] priceRange) {
+//        this.priceRange = priceRange;
+//    }
+
+    public void setPrice(double price) {
+        this.price = price;
     }
 
-    public void setPriceRange(double[] priceRange) {
-        this.priceRange = priceRange;
+    // Replace getPriceRange() with getPrice()
+    public double getPrice() {
+        return price;
+    }
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 } 
