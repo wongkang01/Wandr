@@ -14,11 +14,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.nio.file.Files;
 
 public class JsonFileManager {
     private static final String TAG = "JsonFileManager";
@@ -28,8 +28,13 @@ public class JsonFileManager {
 
     public static void savePlannedTrip(Context context, ItineraryItem itinerary) {
         try {
+            // Log the file path
+            File file = new File(context.getFilesDir(), PLANNED_TRIPS_FILE);
+            Log.d(TAG, "Saving planned trip to: " + file.getAbsolutePath());
+            
             // Create or load existing trips
             List<ItineraryItem> trips = loadPlannedTrips(context);
+            Log.d(TAG, "Current number of trips: " + trips.size());
             
             // Add new trip
             trips.add(itinerary);
@@ -59,6 +64,9 @@ public class JsonFileManager {
             
             root.put("data", tripsArray);
             
+            // Log the JSON content before saving
+            Log.d(TAG, "Saving JSON content: " + root.toString(2));
+            
             // Save to file
             FileOutputStream fos = context.openFileOutput(PLANNED_TRIPS_FILE, Context.MODE_PRIVATE);
             fos.write(root.toString().getBytes());
@@ -70,11 +78,37 @@ public class JsonFileManager {
         }
     }
 
+    private static boolean verifyAssetsFile(Context context) {
+        try {
+            String[] assets = context.getAssets().list("");
+            Log.d(TAG, "Available assets: " + String.join(", ", assets));
+            
+            for (String asset : assets) {
+                if (asset.equals(PLANNED_TRIPS_FILE)) {
+                    Log.d(TAG, "Found planned_trips.json in assets");
+                    return true;
+                }
+            }
+            Log.d(TAG, "planned_trips.json not found in assets");
+            return false;
+        } catch (IOException e) {
+            Log.e(TAG, "Error checking assets: " + e.getMessage());
+            return false;
+        }
+    }
+
     public static List<ItineraryItem> loadPlannedTrips(Context context) {
         List<ItineraryItem> trips = new ArrayList<>();
+        Log.d(TAG, "Starting loadPlannedTrips");
+        
+        // First try to load from saved file
         try {
             File file = new File(context.getFilesDir(), PLANNED_TRIPS_FILE);
+            Log.d(TAG, "Checking for planned_trips.json at: " + file.getAbsolutePath());
+            Log.d(TAG, "File exists: " + file.exists());
+            
             if (file.exists()) {
+                Log.d(TAG, "Found planned_trips.json in app data directory");
                 FileInputStream fis = context.openFileInput(PLANNED_TRIPS_FILE);
                 BufferedReader reader = new BufferedReader(new InputStreamReader(fis));
                 StringBuilder sb = new StringBuilder();
@@ -84,48 +118,120 @@ public class JsonFileManager {
                     sb.append(line);
                 }
                 
-                JSONObject root = new JSONObject(sb.toString());
+                String jsonContent = sb.toString();
+                Log.d(TAG, "Content of planned_trips.json: " + jsonContent);
+                
+                JSONObject root = new JSONObject(jsonContent);
                 JSONArray tripsArray = root.getJSONArray("data");
                 
                 for (int i = 0; i < tripsArray.length(); i++) {
                     JSONObject tripJson = tripsArray.getJSONObject(i);
-                    
-                    String id = tripJson.getString("itinerary_id");
-                    String title = tripJson.getString("title");
-                    String description = tripJson.getString("description");
-                    String location = tripJson.getString("location");
-                    String duration = tripJson.getString("duration");
-                    String priceRange = tripJson.getString("price_range");
-                    
-                    // Get tags
-                    List<String> tags = new ArrayList<>();
-                    JSONArray tagsArray = tripJson.getJSONArray("tags");
-                    for (int j = 0; j < tagsArray.length(); j++) {
-                        tags.add(tagsArray.getString(j));
-                    }
-                    
-                    ItineraryItem trip = new ItineraryItem(
-                        id,
-                        title,
-                        description,
-                        0.0, // Initial rating
-                        USER_ID,
-                        null, // No thumbnail for planned trips
-                        location,
-                        tags,
-                        priceRange
-                    );
-                    trip.setDuration(duration);
-                    
+                    ItineraryItem trip = createItineraryItemFromJson(tripJson);
                     trips.add(trip);
                 }
                 
-                Log.d(TAG, "Successfully loaded " + trips.size() + " planned trips");
+                Log.d(TAG, "Loaded " + trips.size() + " trips from planned_trips.json");
+            } else {
+                Log.d(TAG, "planned_trips.json not found in app data directory");
             }
         } catch (IOException | JSONException e) {
-            Log.e(TAG, "Error loading planned trips", e);
+            Log.e(TAG, "Error reading planned_trips.json: " + e.getMessage(), e);
         }
+        
+        // If no saved trips, load from assets
+        if (trips.isEmpty()) {
+            try {
+                Log.d(TAG, "Attempting to load from assets/planned_trips.json");
+                
+                // List all available assets
+                String[] assets = context.getAssets().list("");
+                Log.d(TAG, "Available assets: " + String.join(", ", assets));
+                
+                // Check if planned_trips.json exists in assets
+                boolean found = false;
+                for (String asset : assets) {
+                    if (asset.equals(PLANNED_TRIPS_FILE)) {
+                        found = true;
+                        break;
+                    }
+                }
+                
+                if (!found) {
+                    Log.e(TAG, "planned_trips.json not found in assets directory");
+                    return trips;
+                }
+                
+                InputStream is = context.getAssets().open(PLANNED_TRIPS_FILE);
+                Log.d(TAG, "Successfully opened assets/planned_trips.json");
+                
+                BufferedReader reader = new BufferedReader(new InputStreamReader(is));
+                StringBuilder sb = new StringBuilder();
+                String line;
+                
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line);
+                }
+                
+                String jsonContent = sb.toString();
+                Log.d(TAG, "Content of assets/planned_trips.json: " + jsonContent);
+                
+                JSONObject root = new JSONObject(jsonContent);
+                JSONArray tripsArray = root.getJSONArray("data");
+                
+                for (int i = 0; i < tripsArray.length(); i++) {
+                    JSONObject tripJson = tripsArray.getJSONObject(i);
+                    ItineraryItem trip = createItineraryItemFromJson(tripJson);
+                    trips.add(trip);
+                }
+                
+                Log.d(TAG, "Loaded " + trips.size() + " trips from assets/planned_trips.json");
+            } catch (IOException e) {
+                Log.e(TAG, "Error reading assets/planned_trips.json: " + e.getMessage(), e);
+                e.printStackTrace();
+            } catch (JSONException e) {
+                Log.e(TAG, "Error parsing assets/planned_trips.json: " + e.getMessage(), e);
+                e.printStackTrace();
+            } catch (Exception e) {
+                Log.e(TAG, "Unexpected error loading from assets: " + e.getMessage(), e);
+                e.printStackTrace();
+            }
+        }
+        
+        Log.d(TAG, "Finished loadPlannedTrips with " + trips.size() + " trips");
         return trips;
+    }
+
+    private static ItineraryItem createItineraryItemFromJson(JSONObject json) throws JSONException {
+        String id = json.optString("itinerary_id", UUID.randomUUID().toString());
+        String title = json.getString("title");
+        String description = json.getString("description");
+        String location = json.optString("location", "");
+        String duration = json.optString("duration", "");
+        String priceRange = json.optString("price_range", "$");
+        
+        // Set default values for required fields
+        double rating = json.optDouble("rating", 0.0);
+        String username = json.optString("username", "system");
+        String thumbnail = json.optString("thumbnail", null);
+        
+        // Handle tags
+        List<String> tags = new ArrayList<>();
+        if (json.has("tags")) {
+            JSONArray tagsArray = json.getJSONArray("tags");
+            for (int i = 0; i < tagsArray.length(); i++) {
+                tags.add(tagsArray.getString(i));
+            }
+        }
+        
+        try {
+            ItineraryItem item = new ItineraryItem(id, title, description, rating, username, thumbnail, location, tags, priceRange);
+            item.setDuration(duration);
+            return item;
+        } catch (IllegalArgumentException e) {
+            Log.e(TAG, "Error creating ItineraryItem: " + e.getMessage());
+            Log.d(TAG, "JSON content: " + json.toString(2));
+            throw new JSONException("Failed to create ItineraryItem: " + e.getMessage());
+        }
     }
 
     public static void saveItinerary(Context context, JSONObject itinerary) {
@@ -183,5 +289,20 @@ public class JsonFileManager {
         }
         
         return itineraries;
+    }
+
+    private static String getAvailableAssets(Context context) {
+        try {
+            StringBuilder sb = new StringBuilder();
+            String[] assets = context.getAssets().list("");
+            if (assets != null) {
+                for (String asset : assets) {
+                    sb.append(asset).append(", ");
+                }
+            }
+            return sb.toString();
+        } catch (IOException e) {
+            return "Error listing assets: " + e.getMessage();
+        }
     }
 } 

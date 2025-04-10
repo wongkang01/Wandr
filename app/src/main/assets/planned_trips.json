@@ -1,0 +1,13 @@
+{
+  "data": [
+    {
+      "itinerary_id": "sample-1",
+      "title": "Sample Trip",
+      "description": "This is a sample trip",
+      "location": "Sample Location",
+      "duration": "3 days",
+      "price_range": "$500.00",
+      "tags": ["sample", "test"]
+    }
+  ]
+} 
