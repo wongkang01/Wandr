@@ -77,8 +77,11 @@ dependencies {
     implementation("de.hdodenhof:circleimageview:3.1.0")
 
     // Material3 Dependency
-    implementation("com.google.android.material:material:1.9.0")
-    implementation("androidx.compose.material3:material3:1.0.1")
+    implementation("androidx.compose.material3:material3:1.1.2")
+    implementation("androidx.compose.material3:material3-window-size-class:1.1.2")
+    implementation("androidx.compose.material3:material3-adaptive:1.0.0-alpha01")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite:1.0.0-alpha01")
+    implementation("androidx.compose.material3:material3-adaptive-navigation-suite-android:1.0.0-alpha01")
 
     // Google Places Dependency
     implementation("com.google.android.libraries.places:places:3.3.0")

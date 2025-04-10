@@ -241,4 +241,41 @@
         <item name="android:background">@android:color/transparent</item>
         <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.ExtraLarge.Top</item>
     </style>
+
+    <style name="ModernPopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/modern_popup_background</item>
+        <item name="android:dropDownHorizontalOffset">-8dp</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+    </style>
+
+    <style name="ModernPopupMenuOverlay" parent="ThemeOverlay.Material3">
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:itemBackground">@android:color/transparent</item>
+        <item name="popupMenuStyle">@style/ModernPopupMenu</item>
+        <item name="android:textAppearanceListItemSmall">@style/ModernPopupMenuText</item>
+        <item name="android:dropDownListViewStyle">@style/ModernDropDownListView</item>
+    </style>
+
+    <style name="ModernDropDownListView" parent="Widget.Material3.ListView.DropDown">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:listSelector">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="ModernPopupMenuText" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.Wandr.Tab" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="TextAppearance.Wandr.Tab.Selected" parent="TextAppearance.Wandr.Tab">
+        <item name="android:textColor">@color/PrimaryText</item>
+    </style>
 </resources>

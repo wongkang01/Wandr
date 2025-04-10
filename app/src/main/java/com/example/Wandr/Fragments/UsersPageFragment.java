@@ -14,10 +14,12 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.Activities.PlanTripActivity;
 import com.example.Wandr.Activities.UserPostsViewerActivity;
 import com.example.Wandr.Adapters.UserMediaGridAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -35,6 +37,7 @@ public class UsersPageFragment extends Fragment {
     private List<ActivityItem> userActivities = new ArrayList<>();
     private UserMediaGridAdapter mediaGridAdapter;
     private String userId = "550e8400-e29b-41d4-a716-446655440000"; // Using the UUID from the JSON
+    private FloatingActionButton fabPlanTrip;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -82,6 +85,8 @@ public class UsersPageFragment extends Fragment {
     private void initViews(View view) {
         Log.d(TAG, "Initializing views");
         rvMediaGrid = view.findViewById(R.id.rvMediaGrid);
+        fabPlanTrip = view.findViewById(R.id.fabPlanTrip);
+        
         if (rvMediaGrid == null) {
             Log.e(TAG, "RecyclerView not found in layout");
             return;
@@ -96,6 +101,13 @@ public class UsersPageFragment extends Fragment {
             startActivity(intent);
         });
         rvMediaGrid.setAdapter(mediaGridAdapter);
+
+        // Set up FAB click listener
+        fabPlanTrip.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), PlanTripActivity.class);
+            startActivity(intent);
+        });
+
         Log.d(TAG, "Views initialized successfully");
     }
 
@@ -138,6 +150,7 @@ public class UsersPageFragment extends Fragment {
                         user.getString("username"),
                         activity.getString("thumbnail"),
                         activity.getString("location"),
+                        "10:00 AM", // Default time for now
                         tags
                     );
                     userActivities.add(activityItem);

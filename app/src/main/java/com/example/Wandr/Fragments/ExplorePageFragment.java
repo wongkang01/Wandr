@@ -22,14 +22,17 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.Activities.ActPageActivity;
+import com.example.Wandr.Activities.UserActivity;
 import com.example.Wandr.Adapters.ExploreSectionsAdapter;
 import com.example.Wandr.Adapters.HorizontalItemAdapter;
+import com.example.Wandr.Adapters.UserSearchAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.Filter;
+import com.example.Wandr.Models.UserSearchItem;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
-import com.example.Wandr.Activities.ActPageActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -43,11 +46,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
+public class ExplorePageFragment extends Fragment implements 
+        HorizontalItemAdapter.OnItemClickListener<ActivityItem>,
+        UserSearchAdapter.OnUserClickListener {
+    
     private RecyclerView rvSections;
+    private RecyclerView rvUserSearch;
     private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
+    private UserSearchAdapter userSearchAdapter;
     private List<ExploreSection<ActivityItem>> sections;
     private List<ExploreSection<ActivityItem>> allSections;
+    private List<UserSearchItem> userSearchResults;
     private EditText searchEditText;
     private MaterialButton selectedButton;
     private PopupWindow dropdownPopup;
@@ -62,14 +71,21 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         // Initialize sections list
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
+        userSearchResults = new ArrayList<>();
 
-        // Initialize RecyclerView with correct ID
+        // Initialize RecyclerViews
         rvSections = view.findViewById(R.id.rvSections);
+        rvUserSearch = view.findViewById(R.id.rvUserSearch);
+        
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
+        rvUserSearch.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        // Set up adapter
+        // Set up adapters
         sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
+        userSearchAdapter = new UserSearchAdapter(getContext(), userSearchResults, this);
+        
         rvSections.setAdapter(sectionsAdapter);
+        rvUserSearch.setAdapter(userSearchAdapter);
 
         // Initialize EditText for search
         searchEditText = view.findViewById(R.id.searchEditText);
@@ -81,7 +97,9 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                filterSections(s.toString());
+                String query = s.toString();
+                filterSections(query);
+                searchUsers(query);
             }
 
             @Override
@@ -96,7 +114,6 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         // Set up filter button
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
-            // Navigate to filter fragment using fragment transaction
             if (getParentFragment() != null) {
                 ExploreFilterFragment filterFragment = new ExploreFilterFragment();
                 FragmentTransaction transaction = getParentFragment().getChildFragmentManager().beginTransaction();
@@ -121,6 +138,57 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
         addTagButtons(tagsContainer);
 
         return view;
+    }
+
+    private void searchUsers(String query) {
+        if (query.isEmpty()) {
+            userSearchResults.clear();
+            userSearchAdapter.notifyDataSetChanged();
+            rvUserSearch.setVisibility(View.GONE);
+            rvSections.setVisibility(View.VISIBLE);
+            return;
+        }
+
+        try {
+            String jsonString = loadJSONFromAsset("sample_responses/users.json");
+            if (jsonString != null) {
+                JSONObject rootObject = new JSONObject(jsonString);
+                JSONArray dataArray = rootObject.getJSONArray("data");
+                
+                List<UserSearchItem> filteredUsers = new ArrayList<>();
+                
+                for (int i = 0; i < dataArray.length(); i++) {
+                    JSONObject userObject = dataArray.getJSONObject(i);
+                    String username = userObject.getString("username");
+                    
+                    if (username.toLowerCase().contains(query.toLowerCase())) {
+                        String uuid = userObject.getString("uuid");
+                        String profilePicture = userObject.getString("profile_picture");
+                        
+                        UserSearchItem user = new UserSearchItem(uuid, username, profilePicture);
+                        filteredUsers.add(user);
+                    }
+                }
+                
+                userSearchResults.clear();
+                userSearchResults.addAll(filteredUsers);
+                userSearchAdapter.notifyDataSetChanged();
+                
+                // Show/hide appropriate views
+                rvUserSearch.setVisibility(filteredUsers.isEmpty() ? View.GONE : View.VISIBLE);
+                rvSections.setVisibility(filteredUsers.isEmpty() ? View.VISIBLE : View.GONE);
+                
+            }
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onUserClick(UserSearchItem user) {
+        Intent intent = new Intent(getContext(), UserActivity.class);
+        intent.putExtra("user_id", user.getUuid());
+        startActivity(intent);
     }
 
     private void addTagButtons(LinearLayout container) {
@@ -243,7 +311,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                 tags.add(tagsArray.getString(j));
             }
 
-            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, tags);
+            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, "10:00 AM", tags);
             allItems.add(activityItem);
 
             // Add to sections based on criteria
@@ -286,8 +354,10 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
             if (!entry.getValue().isEmpty()) {
-                sections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
-                allSections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
+                // Capitalize continent names
+                String sectionTitle = capitalizeWords(entry.getKey());
+                sections.add(new ExploreSection<>(sectionTitle, entry.getValue()));
+                allSections.add(new ExploreSection<>(sectionTitle, entry.getValue()));
             }
         }
 
@@ -308,6 +378,22 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         // Notify adapter
         sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private String capitalizeWords(String input) {
+        if (input == null || input.isEmpty()) {
+            return input;
+        }
+        String[] words = input.split(" ");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                result.append(Character.toUpperCase(word.charAt(0)))
+                      .append(word.substring(1).toLowerCase())
+                      .append(" ");
+            }
+        }
+        return result.toString().trim();
     }
 
     private boolean passesFilters(double rating, double price) {

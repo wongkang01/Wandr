@@ -4,12 +4,18 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.Toast;
+import android.widget.PopupWindow;
+import android.graphics.drawable.ColorDrawable;
+import android.view.Gravity;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -22,6 +28,7 @@ import com.example.Wandr.Adapters.HorizontalItemAdapter;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
+import com.example.Wandr.utils.JsonFileManager;
 import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONArray;
@@ -36,6 +43,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import android.animation.ObjectAnimator;
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+
+import android.view.ContextThemeWrapper;
+
 public class ItineraryExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ItineraryItem> {
     private RecyclerView rvSections;
     private ExploreSectionsAdapter<ItineraryItem> sectionsAdapter;
@@ -43,6 +58,8 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     private List<ExploreSection<ItineraryItem>> allSections;
     private EditText searchEditText;
     private MaterialButton selectedButton;
+    private PopupWindow dropdownPopup;
+    private boolean isDropdownVisible = false;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -60,6 +77,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         // Set up adapter
         sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
         rvSections.setAdapter(sectionsAdapter);
+
+        // Initialize toggle button with custom dropdown
+        setupToggleButton(view);
 
         // Initialize EditText for search
         searchEditText = view.findViewById(R.id.searchEditText);
@@ -88,6 +108,13 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         addTagButtons(tagsContainer);
 
         return view;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.d("ItineraryExplorePage", "Fragment resumed, reloading data");
+        loadDataFromJson();
     }
 
     private void addTagButtons(LinearLayout container) {
@@ -144,17 +171,39 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     }
 
     private void loadDataFromJson() {
+        List<ItineraryItem> allItems = new ArrayList<>();
+        
+        // Load from assets
         String jsonString = loadJSONFromAsset("sample_responses/itineraries.json");
         if (jsonString != null) {
             try {
-                parseJSON(jsonString);
+                parseJSON(jsonString, allItems);
+                Log.d("ItineraryExplorePage", "Loaded " + allItems.size() + " items from assets");
             } catch (JSONException e) {
+                Log.e("ItineraryExplorePage", "Error parsing JSON data: " + e.getMessage());
                 e.printStackTrace();
                 Toast.makeText(getContext(), "Error parsing JSON data", Toast.LENGTH_SHORT).show();
             }
-        } else {
-            Toast.makeText(getContext(), "Error loading data", Toast.LENGTH_SHORT).show();
         }
+
+        // Load from saved file
+        List<JSONObject> savedItineraries = JsonFileManager.getItineraries(getContext());
+        Log.d("ItineraryExplorePage", "Loaded " + savedItineraries.size() + " saved itineraries");
+        
+        for (JSONObject itineraryJson : savedItineraries) {
+            try {
+                ItineraryItem itineraryItem = createItineraryItemFromJson(itineraryJson);
+                allItems.add(itineraryItem);
+                Log.d("ItineraryExplorePage", "Added saved itinerary: " + itineraryItem.getTitle());
+            } catch (JSONException e) {
+                Log.e("ItineraryExplorePage", "Error creating itinerary from JSON: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
+        Log.d("ItineraryExplorePage", "Total items after loading: " + allItems.size());
+        // Process all items
+        processItineraryItems(allItems);
     }
 
     private String loadJSONFromAsset(String fileName) {
@@ -172,31 +221,28 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         return json;
     }
 
-    private void parseJSON(String jsonString) throws JSONException {
+    private void parseJSON(String jsonString, List<ItineraryItem> allItems) throws JSONException {
         JSONObject rootObject = new JSONObject(jsonString);
         JSONArray dataArray = rootObject.getJSONArray("data");
-
-        // Create lists to store all items for different sections
-        List<ItineraryItem> allItems = new ArrayList<>();
-        List<ItineraryItem> popularItems = new ArrayList<>();
-        Map<String, List<ItineraryItem>> continentMap = new HashMap<>();
-        List<ItineraryItem> budgetItems = new ArrayList<>();
-        List<ItineraryItem> midRangeItems = new ArrayList<>();
-        List<ItineraryItem> luxuryItems = new ArrayList<>();
 
         // Process all itineraries
         for (int i = 0; i < dataArray.length(); i++) {
             JSONObject itineraryObject = dataArray.getJSONObject(i);
+            ItineraryItem itineraryItem = createItineraryItemFromJson(itineraryObject);
+            allItems.add(itineraryItem);
+        }
+    }
 
-            // Extract data
+    private ItineraryItem createItineraryItemFromJson(JSONObject itineraryObject) throws JSONException {
+        try {
             String id = itineraryObject.getString("itinerary_id");
             String title = itineraryObject.getString("title");
             String description = itineraryObject.getString("description");
             double rating = itineraryObject.getDouble("rating");
             String username = itineraryObject.getJSONObject("user").getString("username");
-            String thumbnail = itineraryObject.getString("thumbnail");
-            String priceRange = itineraryObject.getString("price_rage"); // Note the typo in the JSON field
-            String location = ""; // Location is not provided in the JSON for itineraries
+            String thumbnail = itineraryObject.optString("thumbnail", null);
+            String location = itineraryObject.optString("location", "Location not specified");
+            String priceRange = itineraryObject.optString("price_range", "$"); // Use price_range instead of price_rage
 
             // Get tags
             List<String> tags = new ArrayList<>();
@@ -205,88 +251,114 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                 tags.add(tagsArray.getString(j));
             }
 
-            // Create itinerary item
-            ItineraryItem itineraryItem = new ItineraryItem(id, title, description, rating, username, thumbnail, location, tags, priceRange);
-            allItems.add(itineraryItem);
+            Log.d("ItineraryExplorePage", "Creating itinerary item: " + title);
+            return new ItineraryItem(id, title, description, rating, username, thumbnail, location, tags, priceRange);
+        } catch (JSONException e) {
+            Log.e("ItineraryExplorePage", "Error creating itinerary from JSON: " + e.getMessage());
+            throw e;
+        }
+    }
 
-            // Add to sections based on criteria
-            if (rating >= 4.5) {
-                popularItems.add(itineraryItem);
+    private void processItineraryItems(List<ItineraryItem> allItems) {
+        // Create lists to store items for different sections
+        List<ItineraryItem> popularItems = new ArrayList<>();
+        List<ItineraryItem> allItemsList = new ArrayList<>(allItems); // New section for all items
+        Map<String, List<ItineraryItem>> continentMap = new HashMap<>();
+        List<ItineraryItem> budgetItems = new ArrayList<>();
+        List<ItineraryItem> midRangeItems = new ArrayList<>();
+        List<ItineraryItem> luxuryItems = new ArrayList<>();
+
+        Log.d("ItineraryExplorePage", "Processing " + allItems.size() + " items");
+
+        // Add to sections based on criteria
+        for (ItineraryItem item : allItems) {
+            Log.d("ItineraryExplorePage", "Processing item: " + item.getTitle() + 
+                  " Rating: " + item.getRating() + 
+                  " Price Range: " + item.getPriceRange() + 
+                  " Tags: " + item.getTags());
+
+            // Add to popular if rating is high
+            if (item.getRating() >= 4.5) {
+                popularItems.add(item);
             }
 
             // Add to continent sections based on tags
-            for (String tag : tags) {
+            for (String tag : item.getTags()) {
                 String lowercaseTag = tag.toLowerCase();
                 if (lowercaseTag.contains("asia") || lowercaseTag.equals("japan") ||
                         lowercaseTag.equals("china") || lowercaseTag.equals("india")) {
-                    continentMap.computeIfAbsent("Asia", k -> new ArrayList<>()).add(itineraryItem);
+                    continentMap.computeIfAbsent("Asia", k -> new ArrayList<>()).add(item);
                 } else if (lowercaseTag.contains("europe") || lowercaseTag.equals("france") ||
                         lowercaseTag.equals("italy") || lowercaseTag.equals("spain")) {
-                    continentMap.computeIfAbsent("Europe", k -> new ArrayList<>()).add(itineraryItem);
+                    continentMap.computeIfAbsent("Europe", k -> new ArrayList<>()).add(item);
                 } else if (lowercaseTag.contains("north america") || lowercaseTag.equals("usa") ||
                         lowercaseTag.equals("canada") || lowercaseTag.equals("mexico")) {
-                    continentMap.computeIfAbsent("North America", k -> new ArrayList<>()).add(itineraryItem);
+                    continentMap.computeIfAbsent("North America", k -> new ArrayList<>()).add(item);
                 } else if (lowercaseTag.contains("south america") || lowercaseTag.equals("brazil") ||
-                        lowercaseTag.equals("peru") || lowercaseTag.equals("argentina")) {
-                    continentMap.computeIfAbsent("South America", k -> new ArrayList<>()).add(itineraryItem);
-                } else if (lowercaseTag.contains("africa") || lowercaseTag.equals("egypt") ||
-                        lowercaseTag.equals("south africa") || lowercaseTag.equals("morocco")) {
-                    continentMap.computeIfAbsent("Africa", k -> new ArrayList<>()).add(itineraryItem);
-                } else if (lowercaseTag.contains("oceania") || lowercaseTag.equals("australia") ||
-                        lowercaseTag.equals("new zealand")) {
-                    continentMap.computeIfAbsent("Oceania", k -> new ArrayList<>()).add(itineraryItem);
+                        lowercaseTag.equals("argentina") || lowercaseTag.equals("peru")) {
+                    continentMap.computeIfAbsent("South America", k -> new ArrayList<>()).add(item);
                 }
             }
 
-            // Add to price sections
-            switch (priceRange) {
-                case "$":
-                case "$$":
-                    budgetItems.add(itineraryItem);
-                    break;
-                case "$$$":
-                    midRangeItems.add(itineraryItem);
-                    break;
-                case "$$$$":
-                case "$$$$$":
-                    luxuryItems.add(itineraryItem);
-                    break;
+            // Add to price range sections
+            String priceRange = item.getPriceRange().toLowerCase();
+            if (priceRange.contains("budget") || priceRange.contains("$") || priceRange.contains("cheap")) {
+                budgetItems.add(item);
+            } else if (priceRange.contains("mid") || priceRange.contains("$$")) {
+                midRangeItems.add(item);
+            } else if (priceRange.contains("luxury") || priceRange.contains("$$$")) {
+                luxuryItems.add(item);
             }
         }
 
         // Create sections
-        sections.clear();
-        allSections.clear();
-
-        if (!popularItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Popular", popularItems));
-            allSections.add(new ExploreSection<>("Popular", popularItems));
+        sections = new ArrayList<>();
+        
+        // Add "All Itineraries" section first
+        if (!allItemsList.isEmpty()) {
+            sections.add(new ExploreSection<>("All Itineraries", allItemsList));
+            Log.d("ItineraryExplorePage", "Added All Itineraries section with " + allItemsList.size() + " items");
         }
 
+        // Add other sections if they have items
+        if (!popularItems.isEmpty()) {
+            sections.add(new ExploreSection<>("Popular", popularItems));
+        }
+        if (!budgetItems.isEmpty()) {
+            sections.add(new ExploreSection<>("Budget Friendly", budgetItems));
+        }
+        if (!midRangeItems.isEmpty()) {
+            sections.add(new ExploreSection<>("Mid-Range", midRangeItems));
+        }
+        if (!luxuryItems.isEmpty()) {
+            sections.add(new ExploreSection<>("Luxury Experiences", luxuryItems));
+        }
         for (Map.Entry<String, List<ItineraryItem>> entry : continentMap.entrySet()) {
             if (!entry.getValue().isEmpty()) {
-                sections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
-                allSections.add(new ExploreSection<>(entry.getKey(), entry.getValue()));
+                String sectionTitle = capitalizeWords(entry.getKey());
+                sections.add(new ExploreSection<>(sectionTitle, entry.getValue()));
             }
         }
 
-        if (!budgetItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Budget Friendly", budgetItems));
-            allSections.add(new ExploreSection<>("Budget Friendly", budgetItems));
-        }
+        // Update adapter
+        sectionsAdapter.updateSections(sections);
+        Log.d("ItineraryExplorePage", "Updated sections. Total sections: " + sections.size());
+    }
 
-        if (!midRangeItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Mid-Range", midRangeItems));
-            allSections.add(new ExploreSection<>("Mid-Range", midRangeItems));
+    private String capitalizeWords(String input) {
+        if (input == null || input.isEmpty()) {
+            return input;
         }
-
-        if (!luxuryItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Luxury Experiences", luxuryItems));
-            allSections.add(new ExploreSection<>("Luxury Experiences", luxuryItems));
+        String[] words = input.split(" ");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                result.append(Character.toUpperCase(word.charAt(0)))
+                      .append(word.substring(1).toLowerCase())
+                      .append(" ");
+            }
         }
-
-        // Notify adapter
-        sectionsAdapter.notifyDataSetChanged();
+        return result.toString().trim();
     }
 
     private void filterSections(String query) {
@@ -314,6 +386,49 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             }
         }
         sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void setupToggleButton(View view) {
+        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
+        toggleButton.setText("Itineraries");
+
+        // Create the dropdown popup window
+        View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
+        dropdownPopup = new PopupWindow(
+                dropdownView,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true
+        );
+
+        // Set background to make corners rounded
+        dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
+
+        // Set up click listener for the single option
+        TextView optionText = dropdownView.findViewById(R.id.optionText);
+        optionText.setText("Activities");
+
+        optionText.setOnClickListener(v -> {
+            toggleButton.setText("Activities");
+            dropdownPopup.dismiss();
+            isDropdownVisible = false;
+            if (getParentFragment() instanceof ExploreContainerFragment) {
+                ((ExploreContainerFragment) getParentFragment()).switchToActivities();
+            }
+        });
+
+        // Set up toggle button click listener
+        toggleButton.setOnClickListener(v -> {
+            if (!isDropdownVisible) {
+                // Show dropdown below the toggle button
+                dropdownPopup.showAsDropDown(toggleButton, 0, 0, Gravity.BOTTOM);
+                isDropdownVisible = true;
+            } else {
+                // Hide dropdown if already visible
+                dropdownPopup.dismiss();
+                isDropdownVisible = false;
+            }
+        });
     }
 
     @Override
