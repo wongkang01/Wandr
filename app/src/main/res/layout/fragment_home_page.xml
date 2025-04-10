@@ -82,6 +82,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center|top"
+        android:layout_marginTop="40dp"
         android:padding="10dp"
         >
 
@@ -109,7 +110,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="top|end"
         android:background="@drawable/ic_search"
-        android:layout_margin="10dp"/>
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="50dp"/>
 
     <ProgressBar
         android:id="@+id/loading_indicator"

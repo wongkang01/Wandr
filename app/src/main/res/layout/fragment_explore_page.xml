@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,17 +15,25 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/toggleButton"
-            style="@style/Widget.Material3.Button.TextButton"
+            style="@style/ToggleButton"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
+            android:layout_height="40dp"
             android:text="Activities"
             android:textColor="@color/PrimaryText"
             android:textSize="16sp"
             android:textAllCaps="false"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
             app:icon="@drawable/arrow_down_24px"
             app:iconGravity="end"
             app:iconTint="@color/PrimaryText"
-            app:cornerRadius="16dp" />
+            app:iconPadding="0dp"
+            app:iconSize="20dp"
+            app:rippleColor="@android:color/transparent" />
 
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -73,7 +81,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fillViewport="true"
-        android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp">
 
         <LinearLayout
@@ -88,6 +95,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
         android:contentDescription="List of explore sections" />
 
 </LinearLayout>

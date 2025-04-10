@@ -160,6 +160,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                     selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
                     selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
                     selectedButton = null;
+                    sectionsAdapter.setFilterSelected(false);
                     filterSections(searchEditText.getText().toString());
                 } else {
                     // Select the button
@@ -167,6 +168,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                     button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
                     button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
                     selectedButton = button;
+                    sectionsAdapter.setFilterSelected(true);
                     filterSections(searchEditText.getText().toString());
                 }
             });
@@ -413,6 +415,14 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
 
         optionText.setOnClickListener(v -> {
             toggleButton.setText("Itineraries");
+            // Update button style for Itineraries
+            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
+            toggleButton.setTextSize(16);
+            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
+            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setStrokeWidth(0);
             dropdownPopup.dismiss();
             isDropdownVisible = false;
             switchToItineraries();

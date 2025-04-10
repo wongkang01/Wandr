@@ -1,14 +1,19 @@
 package com.example.Wandr.Fragments;
 
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewGroup.LayoutParams;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -43,11 +48,13 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     private List<ExploreSection<ItineraryItem>> allSections;
     private EditText searchEditText;
     private MaterialButton selectedButton;
+    private PopupWindow dropdownPopup;
+    private boolean isDropdownVisible = false;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
+        View view = inflater.inflate(R.layout.fragment_itinerary_explore_page, container, false);
 
         // Initialize sections list
         sections = new ArrayList<>();
@@ -80,6 +87,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             }
         });
 
+        // Setup toggle button with dropdown
+        setupToggleButton(view);
+
         // Load data
         loadDataFromJson();
 
@@ -88,6 +98,52 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         addTagButtons(tagsContainer);
 
         return view;
+    }
+
+    private void setupToggleButton(View view) {
+        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
+
+        // Create the dropdown popup window
+        View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
+        dropdownPopup = new PopupWindow(
+                dropdownView,
+                LayoutParams.WRAP_CONTENT,
+                LayoutParams.WRAP_CONTENT,
+                true
+        );
+
+        // Set background to make corners rounded
+        dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
+
+        // Set up click listener for the single option
+        TextView optionText = dropdownView.findViewById(R.id.optionText);
+        optionText.setText("Activities");
+
+        optionText.setOnClickListener(v -> {
+            toggleButton.setText("Activities");
+            dropdownPopup.dismiss();
+            isDropdownVisible = false;
+            switchToActivities();
+        });
+
+        // Set up toggle button click listener
+        toggleButton.setOnClickListener(v -> {
+            if (!isDropdownVisible) {
+                // Show dropdown below the toggle button
+                dropdownPopup.showAsDropDown(toggleButton, 0, 0, Gravity.BOTTOM);
+                isDropdownVisible = true;
+            } else {
+                // Hide dropdown if already visible
+                dropdownPopup.dismiss();
+                isDropdownVisible = false;
+            }
+        });
+    }
+
+    private void switchToActivities() {
+        if (getParentFragment() instanceof ExploreContainerFragment) {
+            ((ExploreContainerFragment) getParentFragment()).switchToActivities();
+        }
     }
 
     private void addTagButtons(LinearLayout container) {

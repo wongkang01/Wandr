@@ -43,12 +43,4 @@ public class AppConfig {
     public static Map<Integer, Integer> getUnselectedIcons() {
         return new HashMap<>(UNSELECTED_ICONS);
     }
-
-    public static final int BACK_PRESS_DELAY = 2000;
-    
-    public static int[] getNavigationItemIds() {
-        return Arrays.stream(NavigationItem.values())
-            .mapToInt(NavigationItem::getMenuItemId)
-            .toArray();
-    }
 } 

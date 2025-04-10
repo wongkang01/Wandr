@@ -427,12 +427,12 @@ public class HomePageFragment extends Fragment {
         if (getActivity() != null && getActivity().getWindow() != null) {
             View decorView = getActivity().getWindow().getDecorView();
             // Show status bar but hide navigation bar
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            decorView.setSystemUiVisibility(flags);
+//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+//            decorView.setSystemUiVisibility(flags);
 
             // Make status bar transparent with dark icons
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
@@ -491,17 +491,28 @@ public class HomePageFragment extends Fragment {
     private void showCommentPage(int position) {
         if (position != RecyclerView.NO_POSITION && position < videoItems.size()) {
             VideoItem currentVideo = videoItems.get(position);
-            VideoAdapter.VideoViewHolder currentHolder = (VideoAdapter.VideoViewHolder) 
-                videoRecyclerView.findViewHolderForAdapterPosition(position);
+            RecyclerView.ViewHolder holder = videoRecyclerView.findViewHolderForAdapterPosition(position);
+            VideoAdapter.VideoViewHolder currentHolder = null;
             
-            if (currentHolder != null) {
+            if (holder instanceof VideoAdapter.VideoViewHolder) {
+                currentHolder = (VideoAdapter.VideoViewHolder) holder;
                 currentHolder.pauseVideo();
             }
 
+            final VideoAdapter.VideoViewHolder finalHolder = currentHolder;
+            
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(currentVideo.getId());
             commentPageFragment.setOnDismissListener(() -> {
-                if (currentHolder != null) {
-                    currentHolder.resumeVideo();
+                if (finalHolder != null) {
+                    finalHolder.resumeVideo();
+                }
+            });
+            commentPageFragment.setOnCommentAddedListener(comment -> {
+                // Update the comments in the current video item
+                if (currentVideo != null) {
+                    currentVideo.addComment(comment);
+                    // Notify adapter of the change to refresh the view
+                    videoAdapter.notifyItemChanged(position);
                 }
             });
             commentPageFragment.show(getChildFragmentManager(), "CommentBottomSheet");
