@@ -166,22 +166,31 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
             }
 
             executorService.execute(() -> {
-                setupVideoView(this, videoUrl);
+                try {
+                    Uri videoUri = Uri.parse(videoUrl);
+                    mainHandler.post(() -> {
+                        setupVideoView(this, videoUri);
+                    });
+                } catch (Exception e) {
+                    Log.e(TAG, "Error parsing video URL: " + e.getMessage());
+                    mainHandler.post(() -> {
+                        Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
+                    });
+                }
             });
         }
 
-        private void setupVideoView(VideoViewHolder holder, String videoUrl) {
-            Log.d(TAG, "Setting up video view with URL: " + videoUrl);
+        private void setupVideoView(VideoViewHolder holder, Uri videoUri) {
+            Log.d(TAG, "Setting up video view with URL: " + videoUri);
             
             try {
-                Uri videoUri = Uri.parse(videoUrl);
                 holder.videoView.setVideoURI(videoUri);
-                holder.currentVideoUrl = videoUrl;
+                holder.currentVideoUrl = videoUri.toString();
                 holder.isVideoPrepared = false;
                 holder.isPlaying = false;
 
                 holder.videoView.setOnPreparedListener(mp -> {
-                    Log.d(TAG, "Video prepared successfully for URL: " + videoUrl);
+                    Log.d(TAG, "Video prepared successfully for URL: " + videoUri);
                     holder.isVideoPrepared = true;
                     if (holder.isPlaying) {
                         Log.d(TAG, "Starting video playback as it was marked as playing");
@@ -190,22 +199,21 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
                 });
 
                 holder.videoView.setOnErrorListener((mp, what, extra) -> {
-                    Log.e(TAG, "Video error occurred - URL: " + videoUrl);
+                    Log.e(TAG, "Video error occurred - URL: " + videoUri);
                     Log.e(TAG, "Error what: " + what + ", extra: " + extra);
                     holder.isVideoPrepared = false;
                     holder.isPlaying = false;
-                    // Try to load a fallback video or show an error message
                     Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
                     return false;
                 });
 
                 holder.videoView.setOnCompletionListener(mp -> {
-                    Log.d(TAG, "Video completed - URL: " + videoUrl);
+                    Log.d(TAG, "Video completed - URL: " + videoUri);
                     holder.isPlaying = false;
                 });
 
                 holder.videoView.setOnInfoListener((mp, what, extra) -> {
-                    Log.d(TAG, "Video info - URL: " + videoUrl + ", what: " + what + ", extra: " + extra);
+                    Log.d(TAG, "Video info - URL: " + videoUri + ", what: " + what + ", extra: " + extra);
                     return false;
                 });
             } catch (Exception e) {

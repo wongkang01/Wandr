@@ -7,9 +7,18 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -110,6 +119,14 @@
             android:name=".Activities.ProductDetailActivity"
             android:theme="@style/Theme.Wandr" />
         <activity
+            android:name=".Activities.UserActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".Activities.SettingsActivity"
             android:theme="@style/Theme.Wandr" />
         <activity
@@ -120,6 +137,9 @@
             android:theme="@style/Theme.Wandr" />
         <activity
             android:name=".Activities.PrivacyActivity"
+            android:theme="@style/Theme.Wandr" />
+        <activity
+            android:name=".Activities.PlanTripActivity"
             android:theme="@style/Theme.Wandr" />
         <activity android:name=".Activities.NotificationsActivity" />
         <activity android:name=".Activities.LanguageActivity" />
@@ -136,6 +156,18 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".Activities.SavedActivitiesViewerActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Wandr.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".Activities.AddActivitiesActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

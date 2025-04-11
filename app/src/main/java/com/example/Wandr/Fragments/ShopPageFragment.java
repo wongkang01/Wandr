@@ -418,18 +418,31 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
         client.newCall(request).enqueue(new Callback() {
             @Override
             public void onFailure(@NonNull Call call, @NonNull IOException e) {
-                requireActivity().runOnUiThread(() -> 
-                    Toast.makeText(requireContext(), "Failed to fetch exchange rates", Toast.LENGTH_SHORT).show()
-                );
+                if (isAdded() && getActivity() != null) {
+                    getActivity().runOnUiThread(() -> {
+                        if (isAdded() && getContext() != null) {
+                            Toast.makeText(getContext(), "Failed to fetch exchange rates", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
             }
 
             @Override
             public void onResponse(@NonNull Call call, @NonNull Response response) throws IOException {
+                if (!isAdded() || getActivity() == null) {
+                    return;
+                }
+
                 if (response.isSuccessful()) {
                     String responseBody = response.body().string();
                     exchangeRates = gson.fromJson(responseBody, JsonObject.class)
                             .getAsJsonObject("rates");
-                    requireActivity().runOnUiThread(() -> updatePrices());
+                    
+                    getActivity().runOnUiThread(() -> {
+                        if (isAdded() && getActivity() != null) {
+                            updatePrices();
+                        }
+                    });
                 }
                 response.close();
             }
@@ -437,8 +450,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     }
 
     private void updatePrices() {
-        if (exchangeRates == null) {
-            Toast.makeText(requireContext(), "Exchange rates not available. Please try again.", Toast.LENGTH_SHORT).show();
+        if (!isAdded() || getContext() == null || exchangeRates == null) {
             return;
         }
 
@@ -471,7 +483,9 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
                 updateCartTotal();
             }
         } catch (Exception e) {
-            Toast.makeText(requireContext(), "Error updating prices. Please try again.", Toast.LENGTH_SHORT).show();
+            if (isAdded() && getContext() != null) {
+                Toast.makeText(getContext(), "Error updating prices. Please try again.", Toast.LENGTH_SHORT).show();
+            }
         }
     }
 
