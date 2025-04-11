@@ -2,8 +2,10 @@ package com.example.Wandr.Fragments;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -26,6 +28,14 @@ import android.widget.AutoCompleteTextView;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.UUID;
 
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.libraries.places.api.model.AutocompletePrediction;
@@ -125,6 +135,100 @@ public class UploadActivityFragment extends Fragment {
         setupListeners();
         setupCurrencyDropdown();
 
+        refreshMediaLibrary();
+
+    }
+    private void refreshMediaLibrary() {
+        // Get directory to scan
+        File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+        Log.d("MediaScanner", "Scanning directory: " + picturesDir.getAbsolutePath());
+
+        // List all files before scanning
+        File[] files = picturesDir.listFiles();
+        if (files != null) {
+            Log.d("MediaScanner", "Found " + files.length + " files before scanning:");
+            for (File file : files) {
+                Log.d("MediaScanner", "- " + file.getName());
+            }
+        }
+
+        // Scan the entire Pictures directory
+        MediaScannerConnection.scanFile(requireContext(),
+                new String[]{picturesDir.getAbsolutePath()},
+                new String[]{"image/jpeg", "image/png", "image/jpg"},
+                (path, uri) -> {
+                    Log.d("MediaScanner", "Media scan completed for: " + path);
+                    Log.d("MediaScanner", "-> uri=" + uri);
+                    new Handler(Looper.getMainLooper()).post(() ->
+                        Toast.makeText(getContext(), "Media library refreshed", Toast.LENGTH_SHORT).show());
+                });
+    }
+    private void setupMediaPicker() {
+        binding.btnAddMedia.setOnClickListener(v -> openMediaPicker());
+
+        // Add a debug button to scan media library first
+        binding.uploadButton.setOnLongClickListener(v -> {
+            refreshMediaLibrary();
+            Toast.makeText(getContext(), "Scanning media files...", Toast.LENGTH_SHORT).show();
+            return true;
+        });
+    }
+    private void openMediaPicker() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        intent.setType("image/*,video/*");
+
+        try {
+            mediaPickerLauncher.launch(intent);
+        } catch (Exception e) {
+            Log.e("MediaPicker", "Error opening media picker", e);
+            Toast.makeText(getContext(), "Error opening media picker: " + e.getMessage(),
+                    Toast.LENGTH_SHORT).show();
+
+            // Fallback to loading directly from Pictures folder if media picker fails
+            loadFirstImageFromPictures();
+        }
+    }
+
+    private void loadFirstImageFromPictures() {
+        File picturesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+        File[] files = picturesDir.listFiles((dir, name) ->
+                name.toLowerCase().endsWith(".jpg") ||
+                name.toLowerCase().endsWith(".jpeg") ||
+                name.toLowerCase().endsWith(".png"));
+
+        if (files != null && files.length > 0) {
+            Uri imageUri = Uri.fromFile(files[0]);
+            selectedMedia.add(imageUri);
+
+            // Fix: Don't call the non-existent setMediaUris method
+            // Instead, just update the media adapter directly
+
+            // Update UI
+            binding.uploadPlaceholder.setVisibility(View.GONE);
+            binding.mediaViewPager.setVisibility(View.VISIBLE);
+
+            if (mediaPagerAdapter != null) {
+                // Update adapter with new media
+                mediaPagerAdapter.notifyDataSetChanged();
+            }
+
+            Toast.makeText(getContext(), "Loaded image: " + files[0].getName(),
+                    Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(getContext(), "No images found in Pictures folder",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void updateMediaPreviewVisibility() {
+        if (selectedMedia.isEmpty()) {
+            binding.uploadPlaceholder.setVisibility(View.VISIBLE);
+            binding.mediaViewPager.setVisibility(View.GONE);
+        } else {
+            binding.uploadPlaceholder.setVisibility(View.GONE);
+            binding.mediaViewPager.setVisibility(View.VISIBLE);
+        }
     }
 
     private void setupLocationInput() {
@@ -336,20 +440,20 @@ public class UploadActivityFragment extends Fragment {
 //            uploadContent.setMusic(text.toString())));
     }
 
-    private void setupMediaPicker() {
-        binding.btnAddMedia.setOnClickListener(v -> {
-            if (selectedMedia.size() >= MAX_MEDIA_COUNT) {
-                Toast.makeText(getContext(),
-                    "Maximum " + MAX_MEDIA_COUNT + " media items allowed",
-                    Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-            intent.setType("image/* video/*");
-            mediaPickerLauncher.launch(intent);
-        });
-    }
+//    private void setupMediaPicker() {
+//        binding.btnAddMedia.setOnClickListener(v -> {
+//            if (selectedMedia.size() >= MAX_MEDIA_COUNT) {
+//                Toast.makeText(getContext(),
+//                    "Maximum " + MAX_MEDIA_COUNT + " media items allowed",
+//                    Toast.LENGTH_SHORT).show();
+//                return;
+//            }
+//
+//            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+//            intent.setType("image/* video/*");
+//            mediaPickerLauncher.launch(intent);
+//        });
+//    }
 
     private void setupViewPager() {
         mediaPagerAdapter = new MediaPagerAdapter(requireActivity());
@@ -405,10 +509,10 @@ public class UploadActivityFragment extends Fragment {
         uploadContent.addTag(tag);
     }
 
-    private void updateMediaPreviewVisibility() {
-        binding.uploadPlaceholder.setVisibility(selectedMedia.isEmpty() ? View.VISIBLE : View.GONE);
-        binding.mediaViewPager.setVisibility(selectedMedia.isEmpty() ? View.GONE : View.VISIBLE);
-    }
+//    private void updateMediaPreviewVisibility() {
+//        binding.uploadPlaceholder.setVisibility(selectedMedia.isEmpty() ? View.VISIBLE : View.GONE);
+//        binding.mediaViewPager.setVisibility(selectedMedia.isEmpty() ? View.GONE : View.VISIBLE);
+//    }
 
     private boolean validateInput() {
         boolean isValid = true;
@@ -456,8 +560,107 @@ public class UploadActivityFragment extends Fragment {
 
     private void performUpload() {
         prepareUploadContent();
-        // TODO: Implement actual upload logic
-        Toast.makeText(getContext(), "Upload started...", Toast.LENGTH_SHORT).show();
+
+        if (uploadContent.getMediaUris().isEmpty()) {
+            Toast.makeText(getContext(), "Please add at least one photo or video", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Create JSON structure for the activity
+        JSONObject activityJson = createActivityJson();
+
+        // Save the JSON file
+        saveJsonToFile(activityJson);
+
+        Toast.makeText(getContext(), "Activity uploaded successfully", Toast.LENGTH_SHORT).show();
+    }
+
+    private JSONObject createActivityJson() {
+        try {
+            JSONObject activityJson = new JSONObject();
+
+            // Generate a unique activity ID
+            String activityId = "activity_" + System.currentTimeMillis();
+
+            // User info - would be fetched from authentication in a real app
+            JSONObject userObject = new JSONObject();
+            userObject.put("username", "current_user"); // Replace with actual username
+            userObject.put("uuid", UUID.randomUUID().toString());
+
+            // Add user to the activity
+            activityJson.put("user", userObject);
+            activityJson.put("activity_id", activityId);
+
+            // Basic info
+            activityJson.put("title", uploadContent.getTitle());
+            activityJson.put("description", uploadContent.getDescription());
+            activityJson.put("location", uploadContent.getLocation());
+
+            // Map location would be used in a real app
+            activityJson.put("location_link", "https://goo.gl/maps/placeholder");
+
+            // Default values
+            activityJson.put("rating", 0.0); // New activities start with no rating
+            activityJson.put("price", uploadContent.getPrice());
+
+            // First media item becomes the thumbnail
+            if (!uploadContent.getMediaUris().isEmpty()) {
+                activityJson.put("thumbnail", uploadContent.getMediaUris().get(0).toString());
+            }
+
+            // Media array
+            JSONArray mediaArray = new JSONArray();
+            for (Uri mediaUri : uploadContent.getMediaUris()) {
+                JSONObject mediaObject = new JSONObject();
+                // Determine if it's an image or video (simplified)
+                String mimeType = getContext().getContentResolver().getType(mediaUri);
+                String type = mimeType != null && mimeType.startsWith("video") ? "video" : "image";
+
+                mediaObject.put("type", type);
+                mediaObject.put("url", mediaUri.toString());
+                mediaArray.put(mediaObject);
+            }
+            activityJson.put("media", mediaArray);
+
+            // Tags array
+            JSONArray tagsArray = new JSONArray();
+            for (String tag : uploadContent.getTags()) {
+                tagsArray.put(tag);
+            }
+            activityJson.put("tags", tagsArray);
+
+            // Empty initial likes/comments
+            activityJson.put("likes", 0);
+            activityJson.put("comments", new JSONArray());
+
+            return activityJson;
+        } catch (JSONException e) {
+            Log.e("UploadActivity", "Error creating JSON: " + e.getMessage());
+            return new JSONObject();
+        }
+    }
+
+    private void saveJsonToFile(JSONObject jsonObject) {
+        try {
+            // Create filename with timestamp to ensure uniqueness
+            String filename = "activity_" + System.currentTimeMillis() + ".json";
+
+            // Get app's private files directory
+            File dir = new File(requireContext().getFilesDir(), "activities");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            File file = new File(dir, filename);
+            FileWriter writer = new FileWriter(file);
+            writer.write(jsonObject.toString(2)); // Pretty print with indentation
+            writer.close();
+
+            Log.d("UploadActivity", "Saved activity to: " + file.getAbsolutePath());
+        } catch (IOException | JSONException e) {
+            Log.e("UploadActivity", "Error saving JSON file: " + e.getMessage());
+            Toast.makeText(getContext(), "Error saving activity", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void prepareUploadContent() {

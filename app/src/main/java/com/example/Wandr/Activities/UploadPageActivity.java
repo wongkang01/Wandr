@@ -44,7 +44,7 @@ public class UploadPageActivity extends BaseActivity {
         // Connect TabLayout with ViewPager2
         new TabLayoutMediator(binding.tabLayout, binding.viewPager, (tab, position) -> {
             if (position == 0) {
-                tab.setText("Content");
+                tab.setText("Activity");
             } else {
                 tab.setText("Itinerary");
             }
