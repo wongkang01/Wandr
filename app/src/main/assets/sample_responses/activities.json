@@ -2,7 +2,7 @@
   "_comment": "This is sample response for explore page. It contains list of activities.",
   "data": [
     {
-      "activity_id": "activity_1",
+      "activity_id": "2",
       "title": "Visit the Eiffel Tower",
       "user": {
         "username": "johndoe",

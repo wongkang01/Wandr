@@ -14,6 +14,8 @@ public class AppConfig {
         initializeIcons();
     }
 
+    private static final String API_URL = "http://34.87.159.201:8080";
+
     private static void initializeIcons() {
         // Home
         SELECTED_ICONS.put(NavigationItem.HOME.getMenuItemId(), R.drawable.home_48px_filled);
@@ -34,6 +36,10 @@ public class AppConfig {
         // Profile
         SELECTED_ICONS.put(NavigationItem.PROFILE.getMenuItemId(), R.drawable.person_48px_filled);
         UNSELECTED_ICONS.put(NavigationItem.PROFILE.getMenuItemId(), R.drawable.person_48px);
+    }
+
+    public static String getApiUrl() {
+        return API_URL;
     }
 
     public static Map<Integer, Integer> getSelectedIcons() {

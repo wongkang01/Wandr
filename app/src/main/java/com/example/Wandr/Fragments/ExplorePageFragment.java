@@ -17,6 +17,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -58,7 +61,7 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
-
+        setupSystemBars(view);
         // Initialize sections list
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
@@ -439,6 +442,14 @@ public class ExplorePageFragment extends Fragment implements HorizontalItemAdapt
                 dropdownPopup.dismiss();
                 isDropdownVisible = false;
             }
+        });
+    }
+
+    protected void setupSystemBars(View view) {
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            return insets;
         });
     }
 }
