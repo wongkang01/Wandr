@@ -28,6 +28,7 @@ import com.example.Wandr.Activities.ItineraryPageActivity;
 import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.Wandr.utils.JsonFileManager;
+import com.example.Wandr.Adapters.MyTripsAdapter;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -185,7 +186,9 @@ public class ProfileTabFragment extends Fragment {
     }
 
     private void setupRecyclerView() {
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
+        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+        recyclerView.setLayoutManager(layoutManager);
         
         // Load planned trips
         List<ItineraryItem> plannedTrips = JsonFileManager.loadPlannedTrips(getContext());
@@ -202,8 +205,17 @@ public class ProfileTabFragment extends Fragment {
                 emptyStateText.setVisibility(View.GONE);
             }
             
-            // Create and set up adapter for planned trips
-            ItineraryAdapter adapter = new ItineraryAdapter(getContext(), plannedTrips);
+            // Create and set up adapter for planned trips using MyTripsAdapter
+            MyTripsAdapter adapter = new MyTripsAdapter(plannedTrips, trip -> {
+                Intent intent = new Intent(getActivity(), PlanTripActivity.class);
+                intent.putExtra("itinerary_id", trip.getId());
+                intent.putExtra("trip_title", trip.getTitle());
+                intent.putExtra("trip_description", trip.getDescription());
+                intent.putExtra("trip_location", trip.getLocation());
+                intent.putExtra("trip_duration", trip.getDuration());
+                intent.putExtra("trip_price_range", trip.getPriceRange());
+                startActivity(intent);
+            }, requireContext());
             recyclerView.setAdapter(adapter);
             adapter.notifyDataSetChanged(); // Ensure the adapter updates its view
         }

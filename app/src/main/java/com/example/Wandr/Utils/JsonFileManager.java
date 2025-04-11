@@ -3,6 +3,8 @@ package com.example.Wandr.utils;
 import android.content.Context;
 import android.util.Log;
 
+import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.Day;
 import com.example.Wandr.Models.ItineraryItem;
 
 import org.json.JSONArray;
@@ -36,8 +38,22 @@ public class JsonFileManager {
             List<ItineraryItem> trips = loadPlannedTrips(context);
             Log.d(TAG, "Current number of trips: " + trips.size());
             
-            // Add new trip
-            trips.add(itinerary);
+            // Check if this is an update to an existing trip
+            boolean isUpdate = false;
+            for (int i = 0; i < trips.size(); i++) {
+                if (trips.get(i).getId().equals(itinerary.getId())) {
+                    trips.set(i, itinerary); // Replace the old trip with the updated one
+                    isUpdate = true;
+                    Log.d(TAG, "Updating existing trip with ID: " + itinerary.getId());
+                    break;
+                }
+            }
+            
+            // If it's not an update, add as new trip
+            if (!isUpdate) {
+                trips.add(itinerary);
+                Log.d(TAG, "Adding new trip with ID: " + itinerary.getId());
+            }
             
             // Convert to JSON
             JSONObject root = new JSONObject();
@@ -54,25 +70,59 @@ public class JsonFileManager {
                 
                 // Add tags
                 JSONArray tagsArray = new JSONArray();
-                for (String tag : trip.getTags()) {
-                    tagsArray.put(tag);
+                if (trip.getTags() != null) {
+                    for (String tag : trip.getTags()) {
+                        tagsArray.put(tag);
+                    }
                 }
                 tripJson.put("tags", tagsArray);
-                
+
+                // Add days and activities
+                JSONArray daysArray = new JSONArray();
+                List<Day> tripDays = trip.getDays();
+                if (tripDays != null) {
+                    Log.d(TAG, "Saving " + tripDays.size() + " days for trip: " + trip.getTitle());
+                    for (int i = 0; i < tripDays.size(); i++) {
+                        Day day = tripDays.get(i);
+                        JSONObject dayJson = new JSONObject();
+                        dayJson.put("title", "Day " + (i + 1));
+                        
+                        JSONArray activitiesArray = new JSONArray();
+                        List<ActivityItem> dayActivities = day.getActivities();
+                        if (dayActivities != null) {
+                            Log.d(TAG, "Saving " + dayActivities.size() + " activities for Day " + (i + 1));
+                            for (ActivityItem activity : dayActivities) {
+                                JSONObject activityJson = new JSONObject();
+                                activityJson.put("title", activity.getTitle());
+                                activityJson.put("description", activity.getDescription());
+                                activityJson.put("time", activity.getTime());
+                                activityJson.put("location", activity.getLocation());
+                                activityJson.put("cost", activity.getPrice());
+                                String thumbnail = activity.getThumbnail();
+                                if (thumbnail != null) {
+                                    activityJson.put("thumbnail", thumbnail);
+                                    Log.d(TAG, "Saved thumbnail for activity: " + activity.getTitle());
+                                }
+                                activitiesArray.put(activityJson);
+                            }
+                        }
+                        dayJson.put("activities", activitiesArray);
+                        daysArray.put(dayJson);
+                    }
+                }
+                tripJson.put("days", daysArray);
                 tripsArray.put(tripJson);
             }
             
+            // Wrap the trips array in a "data" object
             root.put("data", tripsArray);
-            
-            // Log the JSON content before saving
-            Log.d(TAG, "Saving JSON content: " + root.toString(2));
             
             // Save to file
             FileOutputStream fos = context.openFileOutput(PLANNED_TRIPS_FILE, Context.MODE_PRIVATE);
             fos.write(root.toString().getBytes());
             fos.close();
             
-            Log.d(TAG, "Successfully saved planned trip: " + itinerary.getTitle());
+            Log.d(TAG, "Successfully saved planned trips");
         } catch (IOException | JSONException e) {
             Log.e(TAG, "Error saving planned trip", e);
         }
@@ -99,139 +149,105 @@ public class JsonFileManager {
 
     public static List<ItineraryItem> loadPlannedTrips(Context context) {
         List<ItineraryItem> trips = new ArrayList<>();
-        Log.d(TAG, "Starting loadPlannedTrips");
-        
-        // First try to load from saved file
         try {
             File file = new File(context.getFilesDir(), PLANNED_TRIPS_FILE);
-            Log.d(TAG, "Checking for planned_trips.json at: " + file.getAbsolutePath());
-            Log.d(TAG, "File exists: " + file.exists());
-            
-            if (file.exists()) {
-                Log.d(TAG, "Found planned_trips.json in app data directory");
-                FileInputStream fis = context.openFileInput(PLANNED_TRIPS_FILE);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(fis));
-                StringBuilder sb = new StringBuilder();
-                String line;
+            if (!file.exists()) {
+                Log.d(TAG, "No planned trips file exists yet");
+                return trips;
+            }
+
+            FileInputStream fis = context.openFileInput(PLANNED_TRIPS_FILE);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(fis));
+            StringBuilder content = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                content.append(line);
+            }
+            reader.close();
+            fis.close();
+
+            // Log the loaded JSON content
+            Log.d(TAG, "Loaded JSON content: " + content.toString());
+
+            JSONObject root = new JSONObject(content.toString());
+            JSONArray tripsArray = root.getJSONArray("data");
+
+            for (int i = 0; i < tripsArray.length(); i++) {
+                JSONObject tripJson = tripsArray.getJSONObject(i);
                 
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
+                // Load tags first
+                List<String> tags = new ArrayList<>();
+                JSONArray tagsArray = tripJson.getJSONArray("tags");
+                for (int j = 0; j < tagsArray.length(); j++) {
+                    tags.add(tagsArray.getString(j));
                 }
+
+                // Create new ItineraryItem with required fields
+                ItineraryItem trip = new ItineraryItem(
+                    tripJson.getString("itinerary_id"),
+                    tripJson.getString("title"),
+                    tripJson.optString("description", ""),
+                    0.0, // Default rating
+                    "current_user", // Default username
+                    null, // No thumbnail
+                    tripJson.getString("location"),
+                    tags,
+                    tripJson.getString("price_range")
+                );
+
+                // Set duration
+                trip.setDuration(tripJson.getInt("duration"));
+
+                // Load days and activities
+                List<Day> days = new ArrayList<>();
+                JSONArray daysArray = tripJson.getJSONArray("days");
+                Log.d(TAG, "Loading " + daysArray.length() + " days for trip: " + trip.getTitle());
                 
-                String jsonContent = sb.toString();
-                Log.d(TAG, "Content of planned_trips.json: " + jsonContent);
-                
-                JSONObject root = new JSONObject(jsonContent);
-                JSONArray tripsArray = root.getJSONArray("data");
-                
-                for (int i = 0; i < tripsArray.length(); i++) {
-                    JSONObject tripJson = tripsArray.getJSONObject(i);
-                    ItineraryItem trip = createItineraryItemFromJson(tripJson);
-                    trips.add(trip);
+                for (int j = 0; j < daysArray.length(); j++) {
+                    JSONObject dayJson = daysArray.getJSONObject(j);
+                    Day day = new Day(j + 1);
+                    
+                    List<ActivityItem> activities = new ArrayList<>();
+                    JSONArray activitiesArray = dayJson.getJSONArray("activities");
+                    Log.d(TAG, "Loading " + activitiesArray.length() + " activities for Day " + (j + 1));
+                    
+                    for (int k = 0; k < activitiesArray.length(); k++) {
+                        JSONObject activityJson = activitiesArray.getJSONObject(k);
+                        String activityId = UUID.randomUUID().toString(); // Generate a unique ID for the activity
+                        String title = activityJson.getString("title");
+                        String description = activityJson.getString("description");
+                        String time = activityJson.getString("time");
+                        String location = activityJson.getString("location");
+                        double cost = activityJson.getDouble("cost");
+                        String thumbnail = activityJson.optString("thumbnail", null);
+                        
+                        // Create ActivityItem with all required fields
+                        ActivityItem activityItem = new ActivityItem(
+                            activityId,
+                            title,
+                            description,
+                            0.0, // Default rating
+                            cost,
+                            "current_user", // Default username
+                            thumbnail,
+                            location,
+                            time,
+                            new ArrayList<>() // Empty tags list for now
+                        );
+                        activities.add(activityItem);
+                    }
+                    day.setActivities(activities);
+                    days.add(day);
                 }
+                trip.setDays(days);
+                trips.add(trip);
                 
-                Log.d(TAG, "Loaded " + trips.size() + " trips from planned_trips.json");
-            } else {
-                Log.d(TAG, "planned_trips.json not found in app data directory");
+                Log.d(TAG, "Successfully loaded trip: " + trip.getTitle());
             }
         } catch (IOException | JSONException e) {
-            Log.e(TAG, "Error reading planned_trips.json: " + e.getMessage(), e);
+            Log.e(TAG, "Error loading planned trips", e);
         }
-        
-        // If no saved trips, load from assets
-        if (trips.isEmpty()) {
-            try {
-                Log.d(TAG, "Attempting to load from assets/planned_trips.json");
-                
-                // List all available assets
-                String[] assets = context.getAssets().list("");
-                Log.d(TAG, "Available assets: " + String.join(", ", assets));
-                
-                // Check if planned_trips.json exists in assets
-                boolean found = false;
-                for (String asset : assets) {
-                    if (asset.equals(PLANNED_TRIPS_FILE)) {
-                        found = true;
-                        break;
-                    }
-                }
-                
-                if (!found) {
-                    Log.e(TAG, "planned_trips.json not found in assets directory");
-                    return trips;
-                }
-                
-                InputStream is = context.getAssets().open(PLANNED_TRIPS_FILE);
-                Log.d(TAG, "Successfully opened assets/planned_trips.json");
-                
-                BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
-                }
-                
-                String jsonContent = sb.toString();
-                Log.d(TAG, "Content of assets/planned_trips.json: " + jsonContent);
-                
-                JSONObject root = new JSONObject(jsonContent);
-                JSONArray tripsArray = root.getJSONArray("data");
-                
-                for (int i = 0; i < tripsArray.length(); i++) {
-                    JSONObject tripJson = tripsArray.getJSONObject(i);
-                    ItineraryItem trip = createItineraryItemFromJson(tripJson);
-                    trips.add(trip);
-                }
-                
-                Log.d(TAG, "Loaded " + trips.size() + " trips from assets/planned_trips.json");
-            } catch (IOException e) {
-                Log.e(TAG, "Error reading assets/planned_trips.json: " + e.getMessage(), e);
-                e.printStackTrace();
-            } catch (JSONException e) {
-                Log.e(TAG, "Error parsing assets/planned_trips.json: " + e.getMessage(), e);
-                e.printStackTrace();
-            } catch (Exception e) {
-                Log.e(TAG, "Unexpected error loading from assets: " + e.getMessage(), e);
-                e.printStackTrace();
-            }
-        }
-        
-        Log.d(TAG, "Finished loadPlannedTrips with " + trips.size() + " trips");
         return trips;
-    }
-
-    private static ItineraryItem createItineraryItemFromJson(JSONObject json) throws JSONException {
-        String id = json.optString("itinerary_id", UUID.randomUUID().toString());
-        String title = json.getString("title");
-        String description = json.getString("description");
-        String location = json.optString("location", "");
-        String duration = json.optString("duration", "");
-        String priceRange = json.optString("price_range", "$");
-        
-        // Set default values for required fields
-        double rating = json.optDouble("rating", 0.0);
-        String username = json.optString("username", "system");
-        String thumbnail = json.optString("thumbnail", null);
-        
-        // Handle tags
-        List<String> tags = new ArrayList<>();
-        if (json.has("tags")) {
-            JSONArray tagsArray = json.getJSONArray("tags");
-            for (int i = 0; i < tagsArray.length(); i++) {
-                tags.add(tagsArray.getString(i));
-            }
-        }
-        
-        try {
-            ItineraryItem item = new ItineraryItem(id, title, description, rating, username, thumbnail, location, tags, priceRange);
-            item.setDuration(duration);
-            return item;
-        } catch (IllegalArgumentException e) {
-            Log.e(TAG, "Error creating ItineraryItem: " + e.getMessage());
-            Log.d(TAG, "JSON content: " + json.toString(2));
-            throw new JSONException("Failed to create ItineraryItem: " + e.getMessage());
-        }
     }
 
     public static void saveItinerary(Context context, JSONObject itinerary) {

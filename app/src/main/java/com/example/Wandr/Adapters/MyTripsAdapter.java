@@ -1,5 +1,6 @@
 package com.example.Wandr.Adapters;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,6 +10,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.Day;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
 
@@ -17,14 +21,16 @@ import java.util.List;
 public class MyTripsAdapter extends RecyclerView.Adapter<MyTripsAdapter.TripViewHolder> {
     private List<ItineraryItem> trips;
     private OnTripClickListener listener;
+    private Context context;
 
     public interface OnTripClickListener {
         void onTripClick(ItineraryItem trip);
     }
 
-    public MyTripsAdapter(List<ItineraryItem> trips, OnTripClickListener listener) {
+    public MyTripsAdapter(List<ItineraryItem> trips, OnTripClickListener listener, Context context) {
         this.trips = trips;
         this.listener = listener;
+        this.context = context;
     }
 
     @NonNull
@@ -70,10 +76,22 @@ public class MyTripsAdapter extends RecyclerView.Adapter<MyTripsAdapter.TripView
         void bind(ItineraryItem trip) {
             tripTitle.setText(trip.getTitle());
             tripLocation.setText(trip.getLocation());
-            tripDuration.setText(trip.getDuration());
+            tripDuration.setText(String.valueOf(trip.getDuration()));
             
-            // Set default image for now
-            tripImage.setImageResource(R.drawable.ic_trip_placeholder);
+            // Load first activity thumbnail if available
+            if (trip.getDays() != null && !trip.getDays().isEmpty()) {
+                Day firstDay = trip.getDays().get(0);
+                if (firstDay.getActivities() != null && !firstDay.getActivities().isEmpty()) {
+                    ActivityItem firstActivity = firstDay.getActivities().get(0);
+                    String thumbnailUrl = firstActivity.getThumbnail();
+                    if (thumbnailUrl != null && !thumbnailUrl.isEmpty()) {
+                        Glide.with(context)
+                            .load(thumbnailUrl)
+                            .centerCrop()
+                            .into(tripImage);
+                    }
+                }
+            }
         }
     }
 } 

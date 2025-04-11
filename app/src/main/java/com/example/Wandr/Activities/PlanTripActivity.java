@@ -1,6 +1,7 @@
 package com.example.Wandr.Activities;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -32,6 +33,8 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -54,6 +57,8 @@ public class PlanTripActivity extends AppCompatActivity {
     private TimelineAdapter timelineAdapter;
     private List<Day> days;
     private List<String> tags;
+    private MaterialButton btnDelete;
+    private String currentItineraryId;
     public static final int REQUEST_CODE_ADD_ACTIVITY = 1;
 
     @Override
@@ -89,24 +94,26 @@ public class PlanTripActivity extends AppCompatActivity {
         Log.d("PlanTripActivity", "Received intent: " + (intent != null ? "not null" : "null"));
         
         if (intent != null) {
-            String itineraryId = intent.getStringExtra("itinerary_id");
-            Log.d("PlanTripActivity", "Received itinerary_id: " + itineraryId);
+            currentItineraryId = intent.getStringExtra("itinerary_id");
+            Log.d("PlanTripActivity", "Received itinerary_id: " + currentItineraryId);
             
-            if (itineraryId != null) {
-                // We're editing an existing trip, load the data
-                Log.d("PlanTripActivity", "Loading itinerary with ID: " + itineraryId);
+            if (currentItineraryId != null) {
+                // We're editing an existing trip, show delete button
+                btnDelete.setVisibility(View.VISIBLE);
+                // Load the data
+                Log.d("PlanTripActivity", "Loading itinerary with ID: " + currentItineraryId);
                 
                 // Post the load operation to ensure views are properly initialized
                 new Handler(Looper.getMainLooper()).post(() -> {
                     if (etTitle != null && etDescription != null && etLocation != null && 
                         etDuration != null && etTotalCost != null && cgTags != null) {
-                        loadItinerary(itineraryId);
+                        loadItinerary(currentItineraryId);
                     } else {
                         Log.e("PlanTripActivity", "Views not initialized properly, retrying in 100ms");
                         new Handler(Looper.getMainLooper()).postDelayed(() -> {
                             if (etTitle != null && etDescription != null && etLocation != null && 
                                 etDuration != null && etTotalCost != null && cgTags != null) {
-                                loadItinerary(itineraryId);
+                                loadItinerary(currentItineraryId);
                             } else {
                                 Log.e("PlanTripActivity", "Views still not initialized after retry");
                                 Toast.makeText(this, "Error initializing views", Toast.LENGTH_SHORT).show();
@@ -135,6 +142,7 @@ public class PlanTripActivity extends AppCompatActivity {
         etTotalCost = findViewById(R.id.etTotalCost);
         cgTags = findViewById(R.id.cgTags);
         rvTimeline = findViewById(R.id.rvTimeline);
+        btnDelete = findViewById(R.id.btnDelete);
 
         Log.d("PlanTripActivity", "Views initialized: " +
             "etTitle=" + (etTitle != null) +
@@ -143,7 +151,8 @@ public class PlanTripActivity extends AppCompatActivity {
             ", etDuration=" + (etDuration != null) +
             ", etTotalCost=" + (etTotalCost != null) +
             ", cgTags=" + (cgTags != null) +
-            ", rvTimeline=" + (rvTimeline != null));
+            ", rvTimeline=" + (rvTimeline != null) +
+            ", btnDelete=" + (btnDelete != null));
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         MaterialButton btnAddTag = findViewById(R.id.btnAddTag);
@@ -154,12 +163,23 @@ public class PlanTripActivity extends AppCompatActivity {
             "btnBack=" + (btnBack != null) +
             ", btnAddTag=" + (btnAddTag != null) +
             ", btnAddDay=" + (btnAddDay != null) +
-            ", btnSave=" + (btnSave != null));
+            ", btnSave=" + (btnSave != null) +
+            ", btnDelete=" + (btnDelete != null));
 
         btnBack.setOnClickListener(v -> finish());
         btnAddTag.setOnClickListener(v -> showAddTagDialog());
         btnAddDay.setOnClickListener(v -> addDay());
         btnSave.setOnClickListener(v -> saveItinerary());
+        btnDelete.setOnClickListener(v -> {
+            new MaterialAlertDialogBuilder(this)
+                .setTitle("Delete Trip")
+                .setMessage("Are you sure you want to delete this trip? This action cannot be undone.")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    deleteTrip();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+        });
     }
 
     private void setupClickListeners() {
@@ -208,7 +228,8 @@ public class PlanTripActivity extends AppCompatActivity {
     }
 
     private void updateDuration() {
-        etDuration.setText(String.format("%d day%s", days.size(), days.size() != 1 ? "s" : ""));
+        int numDays = days.size();
+        etDuration.setText(String.format("%d day%s", numDays, numDays != 1 ? "s" : ""));
     }
 
     private double calculateTotalCost() {
@@ -229,153 +250,203 @@ public class PlanTripActivity extends AppCompatActivity {
     private void loadItinerary(String itineraryId) {
         Log.d("PlanTripActivity", "Loading itinerary with ID: " + itineraryId);
         
+        // Create a new thread for file reading and JSON parsing
         new Thread(() -> {
             try {
-                // Read the planned_trips.json file using application context
-                InputStream is = getApplicationContext().getAssets().open("planned_trips.json");
-                BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-                StringBuilder sb = new StringBuilder();
-                String line;
-                
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
-                }
-                
-                String jsonContent = sb.toString();
-                Log.d("PlanTripActivity", "Content of planned_trips.json: " + jsonContent);
-                
-                JSONObject root = new JSONObject(jsonContent);
-                JSONArray tripsArray = root.getJSONArray("data");
-                
-                // Find the specific trip by itinerary_id
-                JSONObject selectedTripJson = null;
-                for (int i = 0; i < tripsArray.length(); i++) {
-                    JSONObject tripJson = tripsArray.getJSONObject(i);
-                    if (tripJson.getString("itinerary_id").equals(itineraryId)) {
-                        selectedTripJson = tripJson;
+                // Get all planned trips
+                List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(this);
+                Log.d("PlanTripActivity", "Loaded " + trips.size() + " trips from storage");
+
+                // Find the matching itinerary
+                ItineraryItem selectedTrip = null;
+                for (ItineraryItem trip : trips) {
+                    if (trip.getId().equals(itineraryId)) {
+                        selectedTrip = trip;
                         break;
                     }
                 }
-                
-                if (selectedTripJson != null) {
-                    Log.d("PlanTripActivity", "Found trip in JSON: " + selectedTripJson.toString(2));
+
+                if (selectedTrip != null) {
+                    Log.d("PlanTripActivity", "Found matching trip: " + selectedTrip.getTitle());
                     
-                    // Parse the data
-                    String title = selectedTripJson.getString("title");
-                    String description = selectedTripJson.getString("description");
-                    String location = selectedTripJson.getString("location");
-                    String duration = selectedTripJson.getString("duration");
-                    String priceRange = selectedTripJson.getString("price_range");
-                    JSONArray tagsArray = selectedTripJson.getJSONArray("tags");
+                    // Extract data from the itinerary
+                    final String title = selectedTrip.getTitle();
+                    final String description = selectedTrip.getDescription();
+                    final String location = selectedTrip.getLocation();
+                    final int duration = selectedTrip.getDuration();
+                    final String priceRange = selectedTrip.getPriceRange();
+                    final List<String> tagsList = selectedTrip.getTags();
                     
-                    // Update UI on main thread
+                    // Process days array before the lambda
+                    final List<Day> finalDays = new ArrayList<>();
+                    
+                    // Convert days and activities
+                    List<Day> itineraryDays = selectedTrip.getDays();
+                    if (itineraryDays != null && !itineraryDays.isEmpty()) {
+                        for (int i = 0; i < itineraryDays.size(); i++) {
+                            Day itineraryDay = itineraryDays.get(i);
+                            List<ActivityItem> activities = new ArrayList<>();
+                            
+                            // Convert activities
+                            if (itineraryDay.getActivities() != null) {
+                                for (ActivityItem activity : itineraryDay.getActivities()) {
+                                    ActivityItem newActivity = new ActivityItem(
+                                        UUID.randomUUID().toString(),
+                                        activity.getTitle(),
+                                        activity.getDescription(),
+                                        0.0, // Default rating
+                                        activity.getPrice(),
+                                        "current_user", // Default username
+                                        activity.getThumbnail(),
+                                        activity.getLocation(),
+                                        activity.getTime(),
+                                        new ArrayList<>() // Empty tags list
+                                    );
+                                    activities.add(newActivity);
+                                }
+                            }
+                            
+                            Day day = new Day(i + 1, activities);
+                            finalDays.add(day);
+                        }
+                    }
+                    
+                    // If no days were loaded, add a default day
+                    if (finalDays.isEmpty()) {
+                        Day defaultDay = new Day(1, new ArrayList<>());
+                        finalDays.add(defaultDay);
+                    }
+
+                    // Update UI on the main thread
                     runOnUiThread(() -> {
                         try {
-                            // Ensure views are initialized
-                            if (etTitle == null || etDescription == null || etLocation == null || 
-                                etDuration == null || etTotalCost == null || cgTags == null) {
-                                Log.e("PlanTripActivity", "Views not initialized properly");
-                                return;
+                            // Set the values in the UI
+                            if (etTitle != null) {
+                                etTitle.setText(title);
+                                Log.d("PlanTripActivity", "Set title: " + title);
                             }
-                            
-                            Log.d("PlanTripActivity", "Setting UI values: " +
-                                "title=" + title +
-                                ", description=" + description +
-                                ", location=" + location +
-                                ", duration=" + duration +
-                                ", priceRange=" + priceRange);
-                            
-                            etTitle.setText(title);
-                            etDescription.setText(description);
-                            etLocation.setText(location);
-                            etDuration.setText(duration);
-                            etTotalCost.setText(priceRange);
-                            
-                            // Clear existing tags
-                            cgTags.removeAllViews();
-                            tags.clear();
-                            
-                            // Add tags
-                            for (int i = 0; i < tagsArray.length(); i++) {
-                                addTag(tagsArray.getString(i));
+                            if (etDescription != null) {
+                                etDescription.setText(description);
+                                Log.d("PlanTripActivity", "Set description: " + description);
                             }
-                            
-                            // Load days if they exist
-                            if (selectedTripJson.has("days")) {
-                                JSONArray daysArray = selectedTripJson.getJSONArray("days");
-                                days.clear();
-                                for (int i = 0; i < daysArray.length(); i++) {
-                                    JSONObject dayJson = daysArray.getJSONObject(i);
-                                    Day day = new Day(i + 1, new ArrayList<>());
-                                    days.add(day);
+                            if (etLocation != null) {
+                                etLocation.setText(location);
+                                Log.d("PlanTripActivity", "Set location: " + location);
+                            }
+                            if (etDuration != null) {
+                                etDuration.setText(String.format("%d day%s", duration, duration != 1 ? "s" : ""));
+                                Log.d("PlanTripActivity", "Set duration: " + duration);
+                            }
+                            if (etTotalCost != null) {
+                                etTotalCost.setText(priceRange);
+                                Log.d("PlanTripActivity", "Set price range: " + priceRange);
+                            }
+                            if (cgTags != null) {
+                                cgTags.removeAllViews();
+                                for (String tag : tagsList) {
+                                    Chip chip = new Chip(this);
+                                    chip.setText(tag);
+                                    chip.setClickable(false);
+                                    chip.setCheckable(false);
+                                    cgTags.addView(chip);
                                 }
-                                timelineAdapter.notifyDataSetChanged();
-                            } else {
-                                // Add a default day if no days exist
-                                addDay();
+                                Log.d("PlanTripActivity", "Added " + tagsList.size() + " tags");
                             }
-                            
-                            Log.d("PlanTripActivity", "UI updated with trip data");
-                        } catch (JSONException e) {
-                            Log.e("PlanTripActivity", "Error setting UI values: " + e.getMessage());
-                            runOnUiThread(() -> Toast.makeText(this, "Error loading trip data", Toast.LENGTH_SHORT).show());
+
+                            // Update days list
+                            days.clear();
+                            days.addAll(finalDays);
+                            timelineAdapter.notifyDataSetChanged();
+                            Log.d("PlanTripActivity", "Updated days list with " + days.size() + " days");
+
+                        } catch (Exception e) {
+                            Log.e("PlanTripActivity", "Error updating UI: " + e.getMessage());
+                            e.printStackTrace();
+                            Toast.makeText(this, "Error loading trip data", Toast.LENGTH_SHORT).show();
                         }
                     });
                 } else {
-                    Log.e("PlanTripActivity", "Trip not found in planned_trips.json with ID: " + itineraryId);
-                    runOnUiThread(() -> Toast.makeText(this, "Error loading trip data", Toast.LENGTH_SHORT).show());
+                    Log.e("PlanTripActivity", "No trip found with ID: " + itineraryId);
+                    runOnUiThread(() -> Toast.makeText(this, "Trip not found", Toast.LENGTH_SHORT).show());
                 }
-            } catch (IOException | JSONException e) {
-                Log.e("PlanTripActivity", "Error loading trip data: " + e.getMessage());
-                runOnUiThread(() -> Toast.makeText(this, "Error loading trip data", Toast.LENGTH_SHORT).show());
+            } catch (Exception e) {
+                Log.e("PlanTripActivity", "Error loading itinerary: " + e.getMessage());
+                e.printStackTrace();
+                runOnUiThread(() -> Toast.makeText(this, "Error loading trip", Toast.LENGTH_SHORT).show());
             }
         }).start();
     }
 
     private void saveItinerary() {
         // Validate required fields
-        String title = etTitle.getText().toString().trim();
-        String description = etDescription.getText().toString().trim();
-        String location = etLocation.getText().toString().trim();
-
-        if (title.isEmpty()) {
-            showError(etTitle, "Title is required");
+        if (etTitle.getText().toString().trim().isEmpty()) {
+            etTitle.setError("Trip title is required");
             return;
         }
 
-        if (description.isEmpty()) {
-            showError(etDescription, "Description is required");
+        if (etDescription.getText().toString().trim().isEmpty()) {
+            etDescription.setError("Trip description is required");
             return;
         }
 
-        if (location.isEmpty()) {
-            showError(etLocation, "Location is required");
-            return;
+        // Get all tags from the ChipGroup
+        tags.clear();
+        for (int i = 0; i < cgTags.getChildCount(); i++) {
+            Chip chip = (Chip) cgTags.getChildAt(i);
+            tags.add(chip.getText().toString());
         }
 
-        // Calculate total cost
-        double totalCost = calculateTotalCost();
-
-        // Create new itinerary
-        ItineraryItem itinerary = new ItineraryItem(
-                UUID.randomUUID().toString(),
-                title,
-                description,
-                0.0, // Initial rating
-                "traveler123", // TODO: Get actual username
-                null, // TODO: Add thumbnail
-                location,
-                tags,
-                String.format("$%.2f", totalCost)
+        // Create new ItineraryItem or update existing one
+        String tripId = currentItineraryId != null ? currentItineraryId : UUID.randomUUID().toString();
+        ItineraryItem newTrip = new ItineraryItem(
+            tripId,
+            etTitle.getText().toString().trim(),
+            etDescription.getText().toString().trim(),
+            0.0, // Default rating
+            "current_user", // TODO: Replace with actual user
+            null, // No thumbnail yet
+            etLocation.getText().toString().trim(),
+            new ArrayList<>(tags), // Create a new copy of the tags list
+            etTotalCost.getText().toString().trim()
         );
+        newTrip.setDuration(days.size()); // Set duration as integer
 
-        // Set duration
-        itinerary.setDuration(String.format("%d day%s", days.size(), days.size() != 1 ? "s" : ""));
+        // Save days and activities
+        List<Day> itineraryDays = new ArrayList<>();
+        for (int i = 0; i < this.days.size(); i++) {
+            Day day = new Day(i + 1);
+            List<ActivityItem> activities = new ArrayList<>();
+            
+            // Get activities for this day
+            for (ActivityItem activity : this.days.get(i).getActivities()) {
+                ActivityItem newActivity = new ActivityItem(
+                    UUID.randomUUID().toString(),
+                    activity.getTitle(),
+                    activity.getDescription(),
+                    0.0, // Default rating
+                    activity.getPrice(),
+                    "current_user", // Default username
+                    activity.getThumbnail(),
+                    activity.getLocation(),
+                    activity.getTime(),
+                    new ArrayList<>() // Empty tags list
+                );
+                activities.add(newActivity);
+            }
+            
+            day.setActivities(activities);
+            itineraryDays.add(day);
+        }
+        
+        newTrip.setDays(itineraryDays);
 
-        // Save itinerary to storage
-        saveItineraryToStorage(itinerary);
+        // Save to JSON file
+        saveItineraryToStorage(newTrip);
 
-        Toast.makeText(this, "Itinerary saved!", Toast.LENGTH_SHORT).show();
+        // Show success message
+        Toast.makeText(this, "Trip saved successfully!", Toast.LENGTH_SHORT).show();
+        
+        // Return to previous screen
         finish();
     }
 
@@ -401,6 +472,97 @@ public class PlanTripActivity extends AppCompatActivity {
             TextInputLayout layout = (TextInputLayout) parent;
             layout.setError(error);
             editText.requestFocus();
+        }
+    }
+
+    private void deleteTrip() {
+        if (currentItineraryId == null) {
+            Toast.makeText(this, "Error: No trip selected", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            // Get all planned trips
+            List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(this);
+            
+            // Find and remove the trip
+            List<ItineraryItem> updatedTrips = new ArrayList<>();
+            for (ItineraryItem trip : trips) {
+                if (!trip.getId().equals(currentItineraryId)) {
+                    updatedTrips.add(trip);
+                }
+            }
+
+            // Clear the current file
+            File file = new File(getFilesDir(), "planned_trips.json");
+            if (file.exists()) {
+                file.delete();
+            }
+
+            // Save the updated trips
+            JSONObject root = new JSONObject();
+            JSONArray tripsArray = new JSONArray();
+            
+            for (ItineraryItem trip : updatedTrips) {
+                JSONObject tripJson = new JSONObject();
+                tripJson.put("itinerary_id", trip.getId());
+                tripJson.put("title", trip.getTitle());
+                tripJson.put("description", trip.getDescription());
+                tripJson.put("location", trip.getLocation());
+                tripJson.put("duration", trip.getDuration());
+                tripJson.put("price_range", trip.getPriceRange());
+                
+                JSONArray tagsArray = new JSONArray();
+                for (String tag : trip.getTags()) {
+                    tagsArray.put(tag);
+                }
+                tripJson.put("tags", tagsArray);
+
+                // Add days and activities
+                JSONArray daysArray = new JSONArray();
+                if (trip.getDays() != null) {
+                    for (Day day : trip.getDays()) {
+                        JSONObject dayJson = new JSONObject();
+                        dayJson.put("title", "Day " + day.getDayNumber());
+                        
+                        JSONArray activitiesArray = new JSONArray();
+                        if (day.getActivities() != null) {
+                            for (ActivityItem activity : day.getActivities()) {
+                                JSONObject activityJson = new JSONObject();
+                                activityJson.put("title", activity.getTitle());
+                                activityJson.put("description", activity.getDescription());
+                                activityJson.put("time", activity.getTime());
+                                activityJson.put("location", activity.getLocation());
+                                activityJson.put("cost", activity.getPrice());
+                                activityJson.put("thumbnail", activity.getThumbnail());
+                                activitiesArray.put(activityJson);
+                            }
+                        }
+                        dayJson.put("activities", activitiesArray);
+                        daysArray.put(dayJson);
+                    }
+                }
+                tripJson.put("days", daysArray);
+                
+                tripsArray.put(tripJson);
+            }
+            
+            root.put("data", tripsArray);
+            
+            // Save to file
+            FileOutputStream fos = openFileOutput("planned_trips.json", Context.MODE_PRIVATE);
+            fos.write(root.toString().getBytes());
+            fos.close();
+            
+            Log.d("PlanTripActivity", "Successfully deleted trip and saved updated list");
+            
+            // Show success message and finish activity
+            Toast.makeText(this, "Trip deleted successfully", Toast.LENGTH_SHORT).show();
+            finish();
+        } catch (Exception e) {
+            Log.e("PlanTripActivity", "Error deleting trip: " + e.getMessage());
+            e.printStackTrace();
+            Toast.makeText(this, "Error deleting trip", Toast.LENGTH_SHORT).show();
         }
     }
 

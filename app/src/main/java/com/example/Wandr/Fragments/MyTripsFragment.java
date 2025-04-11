@@ -52,7 +52,7 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
         recyclerView.setLayoutManager(layoutManager);
         
         plannedTrips = new ArrayList<>();
-        adapter = new MyTripsAdapter(plannedTrips, this);
+        adapter = new MyTripsAdapter(plannedTrips, this, requireContext());
         recyclerView.setAdapter(adapter);
         
         loadPlannedTrips();
@@ -66,60 +66,27 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
             plannedTrips.clear();
             
             try {
-                // Read directly from assets
-                InputStream is = getContext().getAssets().open("planned_trips.json");
-                BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-                StringBuilder sb = new StringBuilder();
-                String line;
+                // Load trips from internal storage using JsonFileManager
+                List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(getContext());
+                Log.d(TAG, "Loaded " + trips.size() + " trips from storage");
                 
-                while ((line = reader.readLine()) != null) {
-                    sb.append(line);
+                plannedTrips.addAll(trips);
+                
+                // Update UI
+                if (plannedTrips.isEmpty()) {
+                    emptyStateText.setVisibility(View.VISIBLE);
+                    recyclerView.setVisibility(View.GONE);
+                } else {
+                    emptyStateText.setVisibility(View.GONE);
+                    recyclerView.setVisibility(View.VISIBLE);
+                    adapter.notifyDataSetChanged();
                 }
-                
-                String jsonContent = sb.toString();
-                Log.d(TAG, "Content of planned_trips.json: " + jsonContent);
-                
-                JSONObject root = new JSONObject(jsonContent);
-                JSONArray tripsArray = root.getJSONArray("data");
-                
-                for (int i = 0; i < tripsArray.length(); i++) {
-                    JSONObject tripJson = tripsArray.getJSONObject(i);
-                    ItineraryItem trip = new ItineraryItem(
-                        tripJson.optString("itinerary_id", UUID.randomUUID().toString()),
-                        tripJson.getString("title"),
-                        tripJson.getString("description"),
-                        0.0, // default rating
-                        "system", // default username
-                        null, // no thumbnail
-                        tripJson.optString("location", ""),
-                        tripJson.has("tags") ? jsonArrayToList(tripJson.getJSONArray("tags")) : new ArrayList<>(),
-                        tripJson.optString("price_range", "$")
-                    );
-                    trip.setDuration(tripJson.optString("duration", ""));
-                    plannedTrips.add(trip);
-                }
-                
-                Log.d(TAG, "Loaded " + plannedTrips.size() + " trips from assets");
-            } catch (IOException | JSONException e) {
-                Log.e(TAG, "Error loading trips from assets: " + e.getMessage());
+            } catch (Exception e) {
+                Log.e(TAG, "Error loading planned trips: " + e.getMessage());
                 e.printStackTrace();
-            }
-            
-            adapter.notifyDataSetChanged();
-            
-            // Update empty state visibility
-            if (plannedTrips.isEmpty()) {
-                Log.d(TAG, "No trips found, showing empty state");
-                recyclerView.setVisibility(View.GONE);
                 emptyStateText.setVisibility(View.VISIBLE);
-                emptyStateText.setText("No trips planned yet");
-            } else {
-                Log.d(TAG, "Showing " + plannedTrips.size() + " trips");
-                recyclerView.setVisibility(View.VISIBLE);
-                emptyStateText.setVisibility(View.GONE);
+                recyclerView.setVisibility(View.GONE);
             }
-        } else {
-            Log.e(TAG, "Context is null, cannot load trips");
         }
     }
     
@@ -134,64 +101,46 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
     @Override
     public void onTripClick(ItineraryItem trip) {
         try {
-            // Read the planned_trips.json file
-            InputStream is = getContext().getAssets().open("planned_trips.json");
-            BufferedReader reader = new BufferedReader(new InputStreamReader(is));
-            StringBuilder sb = new StringBuilder();
-            String line;
+            // Get all planned trips
+            List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(getContext());
             
-            while ((line = reader.readLine()) != null) {
-                sb.append(line);
-            }
-            
-            String jsonContent = sb.toString();
-            Log.d(TAG, "Content of planned_trips.json: " + jsonContent);
-            
-            JSONObject root = new JSONObject(jsonContent);
-            JSONArray tripsArray = root.getJSONArray("data");
-            
-            // Find the specific trip by itinerary_id
-            JSONObject selectedTripJson = null;
-            for (int i = 0; i < tripsArray.length(); i++) {
-                JSONObject tripJson = tripsArray.getJSONObject(i);
-                if (tripJson.getString("itinerary_id").equals(trip.getId())) {
-                    selectedTripJson = tripJson;
+            // Find the specific trip by ID
+            ItineraryItem selectedTrip = null;
+            for (ItineraryItem t : trips) {
+                if (t.getId().equals(trip.getId())) {
+                    selectedTrip = t;
                     break;
                 }
             }
             
-            if (selectedTripJson != null) {
-                Log.d(TAG, "Found trip in JSON: " + selectedTripJson.toString(2));
+            if (selectedTrip != null) {
+                Log.d(TAG, "Found trip: " + selectedTrip.getTitle());
                 
                 Intent intent = new Intent(getContext(), PlanTripActivity.class);
-                intent.putExtra("itinerary_id", selectedTripJson.getString("itinerary_id"));
-                intent.putExtra("trip_title", selectedTripJson.getString("title"));
-                intent.putExtra("trip_description", selectedTripJson.getString("description"));
-                intent.putExtra("trip_location", selectedTripJson.getString("location"));
-                intent.putExtra("trip_duration", selectedTripJson.getString("duration"));
-                intent.putExtra("trip_price_range", selectedTripJson.getString("price_range"));
+                intent.putExtra("itinerary_id", selectedTrip.getId());
+                intent.putExtra("trip_title", selectedTrip.getTitle());
+                intent.putExtra("trip_description", selectedTrip.getDescription());
+                intent.putExtra("trip_location", selectedTrip.getLocation());
+                intent.putExtra("trip_duration", selectedTrip.getDuration());
+                intent.putExtra("trip_price_range", selectedTrip.getPriceRange());
                 
                 // Handle tags
-                JSONArray tagsArray = selectedTripJson.getJSONArray("tags");
-                String[] tags = new String[tagsArray.length()];
-                for (int i = 0; i < tagsArray.length(); i++) {
-                    tags[i] = tagsArray.getString(i);
-                }
+                String[] tags = selectedTrip.getTags().toArray(new String[0]);
                 intent.putExtra("trip_tags", tags);
                 
                 Log.d(TAG, "Starting PlanTripActivity with data: " +
-                    "id=" + selectedTripJson.getString("itinerary_id") +
-                    ", title=" + selectedTripJson.getString("title") +
-                    ", description=" + selectedTripJson.getString("description") +
-                    ", location=" + selectedTripJson.getString("location") +
-                    ", duration=" + selectedTripJson.getString("duration") +
-                    ", price_range=" + selectedTripJson.getString("price_range"));
+                    "id=" + selectedTrip.getId() +
+                    ", title=" + selectedTrip.getTitle() +
+                    ", description=" + selectedTrip.getDescription() +
+                    ", location=" + selectedTrip.getLocation() +
+                    ", duration=" + selectedTrip.getDuration() +
+                    ", price_range=" + selectedTrip.getPriceRange());
                 
                 startActivity(intent);
             } else {
-                Log.e(TAG, "Trip not found in planned_trips.json with ID: " + trip.getId());
+                Log.e(TAG, "Trip not found with ID: " + trip.getId());
             }
-        } catch (IOException | JSONException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Error loading trip data: " + e.getMessage());
         }
     }

@@ -44,7 +44,7 @@ public class UserItineraryGridAdapter extends RecyclerView.Adapter<UserItinerary
         
         holder.titleTextView.setText(item.getTitle());
         holder.locationTextView.setText(item.getLocation());
-        holder.durationTextView.setText(item.getDuration());
+        holder.durationTextView.setText(String.valueOf(item.getDuration()));
         
         // Load thumbnail using Glide
         Glide.with(context)

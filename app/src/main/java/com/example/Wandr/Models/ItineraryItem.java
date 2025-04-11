@@ -15,7 +15,8 @@ public class ItineraryItem implements Serializable, ItemInterface {
     private String location;
     private List<String> tags;
     private String priceRange;
-    private String duration;
+    private int duration;
+    private List<Day> days;
 
     public ItineraryItem(String id, String title, String description, double rating,
                         String username, String thumbnail, String location,
@@ -38,6 +39,7 @@ public class ItineraryItem implements Serializable, ItemInterface {
         this.location = location != null ? location.trim() : null;
         this.priceRange = priceRange != null ? priceRange.trim() : "$";
         setTags(new ArrayList<>(tags));
+        this.days = new ArrayList<>();
     }
 
     private void validateId(String id) {
@@ -104,12 +106,27 @@ public class ItineraryItem implements Serializable, ItemInterface {
         return priceRange;
     }
 
-    public String getDuration() {
+    public int getDuration() {
         return duration;
     }
 
-    public void setDuration(String duration) {
+    public void setDuration(int duration) {
         this.duration = duration;
+    }
+
+    public void setDuration(String duration) {
+        // Parse the duration string to get the number of days
+        // Format is "X day(s)"
+        try {
+            String[] parts = duration.split(" ");
+            if (parts.length >= 1) {
+                this.duration = Integer.parseInt(parts[0]);
+            } else {
+                this.duration = 0;
+            }
+        } catch (NumberFormatException e) {
+            this.duration = 0;
+        }
     }
 
     public void setLocation(String location) {
@@ -165,5 +182,13 @@ public class ItineraryItem implements Serializable, ItemInterface {
     @Override
     public int hashCode() {
         return Objects.hash(id);
+    }
+
+    public List<Day> getDays() {
+        return days;
+    }
+
+    public void setDays(List<Day> days) {
+        this.days = days;
     }
 }
