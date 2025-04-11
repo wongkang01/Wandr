@@ -94,16 +94,16 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         // Set up window insets for the main container
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
             return insets;
         });
 
         // Set up window insets for the AppBarLayout
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.ablHeader), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(0, systemBars.top, 0, 0);
-            return insets;
-        });
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.ablHeader), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+//            v.setPadding(0, systemBars.top, 0, 0);
+//            return insets;
+//        });
 
         // Set up window insets for the toolbar's content
         View toolbarContent = ((androidx.appcompat.widget.Toolbar) findViewById(R.id.toolbar)).getChildAt(0);

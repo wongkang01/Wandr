@@ -126,7 +126,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     @Override
     public void onResume() {
         super.onResume();
-        
+
         Log.d("ItineraryExplorePage", "Fragment resumed, reloading data");
         loadDataFromJson();
     }
@@ -363,7 +363,57 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     }
 
     private void setupToggleButton(View view) {
-        // Implementation of setupToggleButton
+        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
+
+        // Create the dropdown popup window
+        View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
+        dropdownPopup = new PopupWindow(
+                dropdownView,
+                LayoutParams.WRAP_CONTENT,
+                LayoutParams.WRAP_CONTENT,
+                true
+        );
+
+        // Set background to make corners rounded
+        dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
+
+        // Set up click listener for the single option
+        TextView optionText = dropdownView.findViewById(R.id.optionText);
+        optionText.setText("Activities");
+
+        optionText.setOnClickListener(v -> {
+            toggleButton.setText("Activities");
+            // Update button style for Itineraries
+            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
+            toggleButton.setTextSize(16);
+            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
+            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setStrokeWidth(0);
+            dropdownPopup.dismiss();
+            isDropdownVisible = false;
+            switchToActivities();
+        });
+
+        // Set up toggle button click listener
+        toggleButton.setOnClickListener(v -> {
+            if (!isDropdownVisible) {
+                // Show dropdown below the toggle button
+                dropdownPopup.showAsDropDown(toggleButton, 0, 0, Gravity.BOTTOM);
+                isDropdownVisible = true;
+            } else {
+                // Hide dropdown if already visible
+                dropdownPopup.dismiss();
+                isDropdownVisible = false;
+            }
+        });
+    }
+
+    public void switchToActivities() {
+        if (getParentFragment() instanceof ExploreContainerFragment) {
+            ((ExploreContainerFragment) getParentFragment()).switchToActivities();
+        }
     }
 
     @Override
