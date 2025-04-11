@@ -17,6 +17,8 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.example.Wandr.R;
 import com.example.Wandr.Adapters.ProfileTabAdapter;
 import com.example.Wandr.Activities.SettingsActivity;
+import com.example.Wandr.Activities.PlanTripActivity;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
@@ -45,6 +47,7 @@ public class ProfilePageFragment extends Fragment {
     private TextView tvLikesCount;
     private TextView tvBio;
     private ImageButton btnSettings;
+    private FloatingActionButton fabPlanTrip;
 
     public ProfilePageFragment() {
         // Required empty public constructor
@@ -111,11 +114,12 @@ public class ProfilePageFragment extends Fragment {
         tvLikesCount = view.findViewById(R.id.tvLikesCount);
         tvBio = view.findViewById(R.id.tvBio);
         btnSettings = view.findViewById(R.id.btnSettings);
+        fabPlanTrip = view.findViewById(R.id.fabPlanTrip);
     }
     
     private void setupViewPager() {
-        // Create adapter for ViewPager
-        ProfileTabAdapter tabAdapter = new ProfileTabAdapter(requireActivity());
+        // Initialize adapter with showAllTabs = true since this is the user's own profile
+        ProfileTabAdapter tabAdapter = new ProfileTabAdapter(requireActivity(), true);
         viewPager.setAdapter(tabAdapter);
         
         // Connect TabLayout with ViewPager2
@@ -131,10 +135,20 @@ public class ProfilePageFragment extends Fragment {
                     tab.setText("My Trips");
                     break;
                 case 3:
-                    tab.setIcon(R.drawable.ic_bookmark);
+                    tab.setText("Saved");
                     break;
             }
         }).attach();
+
+        // Add page change listener to handle FAB visibility
+        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                super.onPageSelected(position);
+                // Show FAB only in the "My Trips" tab (position 2)
+                fabPlanTrip.setVisibility(position == 2 ? View.VISIBLE : View.GONE);
+            }
+        });
     }
     
     private void setupClickListeners() {
@@ -143,6 +157,11 @@ public class ProfilePageFragment extends Fragment {
             // Launch settings activity
             Intent settingsIntent = new Intent(getActivity(), SettingsActivity.class);
             startActivity(settingsIntent);
+        });
+
+        fabPlanTrip.setOnClickListener(v -> {
+            Intent planTripIntent = new Intent(getActivity(), PlanTripActivity.class);
+            startActivity(planTripIntent);
         });
     }
     

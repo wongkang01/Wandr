@@ -118,6 +118,7 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
                         userObj.getString("username"),
                         activityObj.getString("thumbnail"),
                         activityObj.getString("location"),
+                        "10:00 AM", // Default time for now
                         tags
                     );
                     

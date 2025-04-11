@@ -225,12 +225,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/White"
-                app:tabGravity="fill"
-                app:tabIndicatorColor="@color/PrimaryPurple"
-                app:tabIndicatorHeight="3dp"
+                app:tabTextColor="@color/SecondaryText"
+                app:tabSelectedTextColor="@color/PrimaryText"
+                app:tabIndicatorColor="@color/PrimaryBlue"
+                app:tabIndicatorHeight="2dp"
+                app:tabIndicatorFullWidth="false"
                 app:tabMode="fixed"
-                app:tabSelectedTextColor="@color/PrimaryPurple"
-                app:tabTextColor="@color/SecondaryText">
+                app:tabGravity="fill"
+                app:tabRippleColor="@color/transparent"
+                app:tabPaddingStart="16dp"
+                app:tabPaddingEnd="16dp"
+                app:tabTextAppearance="@style/TextAppearance.Wandr.Tab"
+                app:tabSelectedTextAppearance="@style/TextAppearance.Wandr.Tab.Selected">
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
@@ -262,4 +268,15 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabPlanTrip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Plan a trip"
+        android:src="@drawable/ic_add"
+        android:elevation="8dp" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

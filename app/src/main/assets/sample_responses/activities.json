@@ -3,10 +3,10 @@
   "data": [
     {
       "activity_id": "2",
-      "title": "Visit the Eiffel Tower",
+      "title": "Ocean Exploring",
       "user": {
-        "username": "johndoe",
-        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+        "username": "Kipper McGarahanoooooo",
+        "uuid": "df6e8134-359a-429a-8e96-f795d944ab95"
       },
       "comments": [
         {
@@ -36,12 +36,12 @@
         "france",
         "europe"
       ],
-      "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
-      "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+      "description": "Join us for an exciting scuba diving adventure",
+      "location": "South Sea",
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
       "rating": 4.8,
       "price": 25,
-      "thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Ocean%20Exploring%203.jpg?alt=media&token=0789f85d-6887-4bb2-92ec-624338c4952f",
       "media": [
         {
           "type": "image",

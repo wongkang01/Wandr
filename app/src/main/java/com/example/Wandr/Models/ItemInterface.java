@@ -1,6 +1,7 @@
 package com.example.Wandr.Models;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Base interface for all items in the application.
@@ -32,6 +33,12 @@ public interface ItemInterface {
     String getThumbnail();
 
     /**
+     * Get the location of this item
+     * @return the item's location
+     */
+    String getLocation();
+
+    /**
      * Get the owner of this item
      * @return the owner user
      */
@@ -41,7 +48,7 @@ public interface ItemInterface {
      * Get the tags associated with this item
      * @return list of tags
      */
-    ArrayList<String> getTags();
+    List<String> getTags();
 
     /**
      * Get the rating of this item
@@ -54,4 +61,10 @@ public interface ItemInterface {
      * @return the price value
      */
     double getPrice();
+
+    /**
+     * Get the username associated with this item
+     * @return the username
+     */
+    String getUsername();
 } 

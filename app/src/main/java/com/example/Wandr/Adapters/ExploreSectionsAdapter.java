@@ -53,6 +53,11 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
         return sections.size();
     }
 
+    public void updateSections(List<ExploreSection<T>> newSections) {
+        this.sections = newSections;
+        notifyDataSetChanged();
+    }
+
     class SectionViewHolder extends RecyclerView.ViewHolder {
         TextView tvSectionTitle;
         RecyclerView rvItems;

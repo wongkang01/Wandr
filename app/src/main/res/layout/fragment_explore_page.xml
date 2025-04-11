@@ -4,82 +4,59 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:background="@color/White">
 
+    <!-- Search and Filter Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="8dp"
-        android:gravity="center_vertical">
+        android:padding="16dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/toggleButton"
-            style="@style/ToggleButton"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:text="Activities"
-            android:textColor="@color/PrimaryText"
-            android:textSize="16sp"
-            android:textAllCaps="false"
-            android:paddingStart="8dp"
-            android:paddingEnd="4dp"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            app:icon="@drawable/arrow_down_24px"
-            app:iconGravity="end"
-            app:iconTint="@color/PrimaryText"
-            app:iconPadding="0dp"
-            app:iconSize="20dp"
-            app:rippleColor="@android:color/transparent" />
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        <EditText
+            android:id="@+id/searchEditText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:hint="Search activities"
-            app:boxCornerRadiusTopStart="16dp"
-            app:boxCornerRadiusTopEnd="16dp"
-            app:boxCornerRadiusBottomStart="16dp"
-            app:boxCornerRadiusBottomEnd="16dp"
-            app:boxStrokeColor="@color/PrimaryBlue"
-            app:boxStrokeWidth="1dp"
-            app:startIconDrawable="@drawable/search_24px"
-            app:startIconTint="@color/SecondaryText"
-            app:endIconMode="clear_text">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/searchEditText"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:padding="12dp"
-                android:textColor="@color/PrimaryText"
-                android:textColorHint="@color/SecondaryText"
-                android:inputType="text"
-                android:maxLines="1" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:background="@drawable/search_background"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="8dp"
+            android:hint="Search activities, itineraries, or users"
+            android:padding="12dp"
+            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/filterButton"
-            style="@style/Widget.Material3.Button.IconButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            app:icon="@drawable/sort_24px"
-            app:iconTint="@color/PrimaryText"
+            android:text="Filter"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_filter"
             app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="24dp" />
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
     </LinearLayout>
 
+    <!-- Toggle Button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/toggleButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:text="Activities"
+        android:textAllCaps="false"
+        app:icon="@drawable/ic_arrow_down"
+        app:iconGravity="end"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+    <!-- Tags ScrollView -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginTop="8dp"
         android:fillViewport="true"
         android:layout_marginBottom="8dp">
 
@@ -87,17 +64,29 @@
             android:id="@+id/tagsLinearLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal" />
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
     </HorizontalScrollView>
 
+    <!-- User Search Results -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvUserSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:clipToPadding="false" />
+
+    <!-- Activity Sections -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSections"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="8dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
-        android:paddingBottom="8dp"
-        android:nestedScrollingEnabled="false"
-        android:contentDescription="List of explore sections" />
+        android:paddingBottom="16dp" />
 
 </LinearLayout>
