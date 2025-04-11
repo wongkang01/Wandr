@@ -1,16 +1,21 @@
 package com.example.Wandr.Fragments;
 
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewGroup.LayoutParams;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
+import android.widget.PopupWindow;
+import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.PopupWindow;
 import android.graphics.drawable.ColorDrawable;
@@ -64,7 +69,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
+        View view = inflater.inflate(R.layout.fragment_itinerary_explore_page, container, false);
 
         // Initialize sections list
         sections = new ArrayList<>();
@@ -99,6 +104,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                 // No action needed
             }
         });
+
+        // Setup toggle button with dropdown
+        setupToggleButton(view);
 
         // Load data
         loadDataFromJson();

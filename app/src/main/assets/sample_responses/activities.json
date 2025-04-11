@@ -2,7 +2,7 @@
   "_comment": "This is sample response for explore page. It contains list of activities.",
   "data": [
     {
-      "activity_id": "activity_1",
+      "activity_id": "2",
       "title": "Visit the Eiffel Tower",
       "user": {
         "username": "johndoe",
@@ -87,11 +87,11 @@
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
       "rating": 1.7,
       "price": 20,
-      "thumbnail": "https://images.unsplash.com/photo-1564426375078-76fbfe70a903?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://www.oxfordshiremind.org.uk/app/uploads/2020/06/WFW-2-1024x682-1.jpg",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://www.oxfordshiremind.org.uk/app/uploads/2020/06/WFW-2-1024x682-1.jpg"
         },
         {
           "type": "video",
@@ -293,11 +293,11 @@
       "location_link": "https://goo.gl/maps/L5AoFVLkRrCZ6jYo8",
       "rating": 3.2,
       "price": 26,
-      "thumbnail": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://cdn-imgix.headout.com/mircobrands-content/image/b299bd25f75c1e299c877fed458576fa-Sagrada%20Familia%20-%20Facades.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&fit=crop&ar=16%3A9&crop=faces?q=80&w=1000&auto=format&fit=crop",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://cdn-imgix.headout.com/mircobrands-content/image/b299bd25f75c1e299c877fed458576fa-Sagrada%20Familia%20-%20Facades.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&fit=crop&ar=16%3A9&crop=faces"
         },
         {
           "type": "video",
@@ -491,11 +491,11 @@
       "location_link": "https://goo.gl/maps/2yV3ZvPZ3bJwCQe97",
       "rating": 4.7,
       "price": 40,
-      "thumbnail": "https://images.unsplash.com/photo-1599352318279-b31286b88bcf?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://cdn-imgix.headout.com/tour/20072/TOUR-IMAGE/d85280d5-3c4f-4f54-bd7a-6fc5cc68597f-10732-sydney-sydney-and-bondi-tour-with-sydney-opera-house-tour-01.jpg?q=80&w=1000&auto=format&fit=crop",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://cdn-imgix.headout.com/tour/20072/TOUR-IMAGE/d85280d5-3c4f-4f54-bd7a-6fc5cc68597f-10732-sydney-sydney-and-bondi-tour-with-sydney-opera-house-tour-01.jpg"
         },
         {
           "type": "video",

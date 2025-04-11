@@ -2,6 +2,8 @@ package com.example.Wandr.Fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
@@ -23,10 +25,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.API.API;
 import com.example.Wandr.Activities.ActPageActivity;
 import com.example.Wandr.Adapters.VideoAdapter;
 import com.example.Wandr.Models.VideoItem;
 import com.example.Wandr.R;
+import com.example.Wandr.Utils.Container;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.tabs.TabLayout;
 
@@ -39,6 +43,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class HomePageFragment extends Fragment {
     private static final String TAG = "HomePageFragment";
@@ -79,22 +85,9 @@ public class HomePageFragment extends Fragment {
         EdgeToEdge.enable(getActivity());
         Log.d(TAG, "onViewCreated called");
 
-//        // Set up system bars
-//        if (getActivity() != null && getActivity().getWindow() != null) {
-//            View decorView = getActivity().getWindow().getDecorView();
-//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-//            decorView.setSystemUiVisibility(flags);
-//            getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
-//        }
-
         // Initialize views
         videoRecyclerView = view.findViewById(R.id.video_recycler_view);
         loadingIndicator = view.findViewById(R.id.loading_indicator);
-//        tabLayout = view.findViewById(R.id.tab_layout);
         searchButton = view.findViewById(R.id.search_button);
 
         // Set up RecyclerView
@@ -166,29 +159,14 @@ public class HomePageFragment extends Fragment {
             }
         });
 
-//        // Set up tab selection listener
-//        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
-//            @Override
-//            public void onTabSelected(TabLayout.Tab tab) {
-//                resetAndReload();
-//            }
-//
-//            @Override
-//            public void onTabUnselected(TabLayout.Tab tab) {}
-//
-//            @Override
-//            public void onTabReselected(TabLayout.Tab tab) {
-//                scrollToTop();
-//            }
-//        });
-
         // Set up search button
         searchButton.setOnClickListener(v -> {
             Toast.makeText(getContext(), "Search clicked", Toast.LENGTH_SHORT).show();
         });
 
         // Load initial videos
-        loadVideos();
+        API api = new API();
+        loadVideos(api);
 
         // Add gesture detection for horizontal swipes
         gestureDetector = new GestureDetector(requireContext(), 
@@ -244,20 +222,14 @@ public class HomePageFragment extends Fragment {
         });
     }
 
-    private void resetAndReload() {
-        currentPage = 0;
-        videoItems.clear();
-        videoAdapter.notifyDataSetChanged();
-        loadVideos();
-    }
+//    private void resetAndReload() {
+//        currentPage = 0;
+//        videoItems.clear();
+//        videoAdapter.notifyDataSetChanged();
+//        loadVideos();
+//    }
 
-    private void scrollToTop() {
-        if (videoRecyclerView != null && !videoItems.isEmpty()) {
-            videoRecyclerView.smoothScrollToPosition(0);
-        }
-    }
-
-    private void loadVideos() {
+    private void loadVideos(API api) {
         if (loadingIndicator != null) {
             loadingIndicator.setVisibility(View.VISIBLE);
         }
@@ -268,24 +240,37 @@ public class HomePageFragment extends Fragment {
         
         try {
             // Load JSON data first
-            String jsonData = loadJSONFromAsset("sample_responses/activities.json");
-            if (jsonData != null) {
-                JSONObject json = new JSONObject(jsonData);
-                allActivities = json.getJSONArray("data");
-                
-                // Load first page only after JSON is loaded
-                loadVideoPage(currentPage);
-            } else {
-                Log.e(TAG, "Failed to load JSON data");
-                if (loadingIndicator != null) {
-                    loadingIndicator.setVisibility(View.GONE);
+
+            Container<JSONArray> activities = new Container<>();
+            ExecutorService executor = Executors.newSingleThreadExecutor();
+            Handler handler = new Handler(Looper.getMainLooper());
+
+            executor.execute(new Runnable() {
+                @Override
+                public void run() {
+                    api.getActivities(activities);
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (!activities.isEmpty()) {
+                                allActivities = activities.get();
+
+                                // Load first page only after JSON is loaded
+                                loadVideoPage(currentPage);
+                            } else {
+                                Log.e(TAG, "Failed to load JSON data");
+                                if (loadingIndicator != null) {
+                                    loadingIndicator.setVisibility(View.GONE);
+                                }
+                                isLoading = false;
+                                Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
                 }
-                isLoading = false;
-                Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
-            }
-        } catch (JSONException e) {
-            Log.e(TAG, "Error parsing JSON data", e);
-            e.printStackTrace();
+            });
+        } catch (Exception e) {
+            Log.e(TAG, "Error loading data", e);
             if (loadingIndicator != null) {
                 loadingIndicator.setVisibility(View.GONE);
             }
@@ -314,13 +299,11 @@ public class HomePageFragment extends Fragment {
         }
 
         try {
-//            boolean isFollowingTab = tabLayout.getSelectedTabPosition() == 0;
-//            Log.d(TAG, "Loading page " + page + " for tab: " + (isFollowingTab ? "Following" : "For You"));
-
             int startIndex = page * PAGE_SIZE;
             int endIndex = Math.min(startIndex + PAGE_SIZE, allActivities.length());
 
             // If we've reached the end of the list, don't load more
+            Log.d("API", "Length" + allActivities.length());
             if (startIndex >= allActivities.length()) {
                 isLoading = false;
                 return;
@@ -328,18 +311,16 @@ public class HomePageFragment extends Fragment {
 
             for (int i = startIndex; i < endIndex; i++) {
                 JSONObject activity = allActivities.getJSONObject(i);
-                double rating = activity.getDouble("rating");
-                
 //                if (isFollowingTab && rating < 4.0) {
 //                    Log.d(TAG, "Skipping activity " + activity.getString("title") + " (rating: " + rating + ")");
 //                    continue;
 //                }
 
-                JSONObject user = activity.getJSONObject("user");
-                String username = user.getString("username");
+                JSONObject user = activity.getJSONObject("createdBy");
+                String username = user.getString("userName");
                 
-                JSONArray media = activity.getJSONArray("media");
-                String videoUrl = null;
+                JSONArray media = activity.getJSONArray("medias");
+                String videoUrl = "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Swiss.mp4?alt=media&token=546ac2d7-88ef-436e-9ef8-59394c4c1d96";
                 
                 for (int j = 0; j < media.length(); j++) {
                     JSONObject mediaItem = media.getJSONObject(j);
@@ -351,7 +332,7 @@ public class HomePageFragment extends Fragment {
                 
                 if (videoUrl != null) {
                     VideoItem videoItem = new VideoItem(
-                        activity.getString("activity_id"),
+                        activity.getString("activityId"),
                         activity.getString("title"),
                         activity.getString("description"),
                         videoUrl,
@@ -362,7 +343,6 @@ public class HomePageFragment extends Fragment {
                     Log.d(TAG, "Added video: " + videoItem.getTitle());
                 }
             }
-            
             videoAdapter.notifyDataSetChanged();
             
             // Start playing first video if this is the first page
@@ -408,7 +388,7 @@ public class HomePageFragment extends Fragment {
 
     private void restoreState(Bundle savedInstanceState) {
         int savedTabPosition = savedInstanceState.getInt(KEY_TAB_POSITION, 0);
-        tabLayout.selectTab(tabLayout.getTabAt(savedInstanceState.getInt(KEY_TAB_POSITION, 0)));
+//        tabLayout.selectTab(tabLayout.getTabAt(savedInstanceState.getInt(KEY_TAB_POSITION, 0)));
         currentPosition = savedInstanceState.getInt(KEY_CURRENT_POSITION, -1);
     }
 
@@ -423,16 +403,19 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // Re-apply system bar settings when fragment resumes
+        API api = new API();
+        loadVideos(api);
+        // Re-apply system bar se
+        // ttings when fragment resumes
         if (getActivity() != null && getActivity().getWindow() != null) {
             View decorView = getActivity().getWindow().getDecorView();
             // Show status bar but hide navigation bar
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            decorView.setSystemUiVisibility(flags);
+//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+//            decorView.setSystemUiVisibility(flags);
 
             // Make status bar transparent with dark icons
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
@@ -491,17 +474,28 @@ public class HomePageFragment extends Fragment {
     private void showCommentPage(int position) {
         if (position != RecyclerView.NO_POSITION && position < videoItems.size()) {
             VideoItem currentVideo = videoItems.get(position);
-            VideoAdapter.VideoViewHolder currentHolder = (VideoAdapter.VideoViewHolder) 
-                videoRecyclerView.findViewHolderForAdapterPosition(position);
+            RecyclerView.ViewHolder holder = videoRecyclerView.findViewHolderForAdapterPosition(position);
+            VideoAdapter.VideoViewHolder currentHolder = null;
             
-            if (currentHolder != null) {
+            if (holder instanceof VideoAdapter.VideoViewHolder) {
+                currentHolder = (VideoAdapter.VideoViewHolder) holder;
                 currentHolder.pauseVideo();
             }
 
+            final VideoAdapter.VideoViewHolder finalHolder = currentHolder;
+            
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(currentVideo.getId());
             commentPageFragment.setOnDismissListener(() -> {
-                if (currentHolder != null) {
-                    currentHolder.resumeVideo();
+                if (finalHolder != null) {
+                    finalHolder.resumeVideo();
+                }
+            });
+            commentPageFragment.setOnCommentAddedListener(comment -> {
+                // Update the comments in the current video item
+                if (currentVideo != null) {
+                    currentVideo.addComment(comment);
+                    // Notify adapter of the change to refresh the view
+                    videoAdapter.notifyItemChanged(position);
                 }
             });
             commentPageFragment.show(getChildFragmentManager(), "CommentBottomSheet");

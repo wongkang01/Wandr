@@ -34,7 +34,7 @@
     <string name="uploadpage">UploadPage</string>
     <string name="shoppage">ShopPage</string>
     <string name="profilepage">ProfilePage</string>
-    <string name="google_maps_key">YOUR_API_KEY</string>
+    <string name="google_maps_key">Insert_key_here</string>
     <string name="about_description_title">About Wandr</string>
     <string name="about_features_title">Features</string>
     <string name="about_description">Wandr is your ultimate travel companion, designed to help you discover, plan, and share your adventures. Our app combines powerful features with an intuitive interface to make your travel experience seamless and memorable.</string>

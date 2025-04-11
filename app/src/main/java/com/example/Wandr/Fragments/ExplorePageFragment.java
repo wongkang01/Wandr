@@ -17,6 +17,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -67,7 +70,7 @@ public class ExplorePageFragment extends Fragment implements
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
-
+        setupSystemBars(view);
         // Initialize sections list
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
@@ -228,6 +231,7 @@ public class ExplorePageFragment extends Fragment implements
                     selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
                     selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
                     selectedButton = null;
+                    sectionsAdapter.setFilterSelected(false);
                     filterSections(searchEditText.getText().toString());
                 } else {
                     // Select the button
@@ -235,6 +239,7 @@ public class ExplorePageFragment extends Fragment implements
                     button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
                     button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
                     selectedButton = button;
+                    sectionsAdapter.setFilterSelected(true);
                     filterSections(searchEditText.getText().toString());
                 }
             });
@@ -499,6 +504,14 @@ public class ExplorePageFragment extends Fragment implements
 
         optionText.setOnClickListener(v -> {
             toggleButton.setText("Itineraries");
+            // Update button style for Itineraries
+            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
+            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
+            toggleButton.setTextSize(16);
+            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
+            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
+            toggleButton.setStrokeWidth(0);
             dropdownPopup.dismiss();
             isDropdownVisible = false;
             switchToItineraries();
@@ -515,6 +528,14 @@ public class ExplorePageFragment extends Fragment implements
                 dropdownPopup.dismiss();
                 isDropdownVisible = false;
             }
+        });
+    }
+
+    protected void setupSystemBars(View view) {
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            return insets;
         });
     }
 }

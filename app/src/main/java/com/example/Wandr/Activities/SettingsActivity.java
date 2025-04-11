@@ -16,8 +16,10 @@ import androidx.biometric.BiometricPrompt;
 import androidx.core.content.ContextCompat;
 
 import com.example.Wandr.R;
+import com.example.Wandr.SplashActivity;
 import com.example.Wandr.core.SettingsBaseActivity;
 import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.concurrent.Executor;
 
@@ -32,7 +34,7 @@ public class SettingsActivity extends SettingsBaseActivity {
     protected void initializeViews() {
         setContentView(R.layout.activity_settings);
         rootView = findViewById(android.R.id.content);
-        
+
         // Initialize toolbar
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -169,10 +171,27 @@ public class SettingsActivity extends SettingsBaseActivity {
             startActivity(new Intent(this, TermsActivity.class));
         });
 
-        btnLogout.setOnClickListener(v -> {
-            // TODO: Implement logout functionality
-            finish();
-        });
+        btnLogout.setOnClickListener(v -> logout());
+    }
+
+    private void logout() {
+        // Sign out from Firebase Auth
+        FirebaseAuth.getInstance().signOut();
+
+        // Clear any saved preferences or cached data if needed
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putBoolean(KEY_BIOMETRIC_ENABLED, false);
+        // Add other preferences that should be cleared
+        editor.apply();
+
+        // Display logout message
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        // Navigate to login screen and clear back stack
+        Intent intent = new Intent(this, LandingActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     @Override
@@ -189,4 +208,4 @@ public class SettingsActivity extends SettingsBaseActivity {
         onBackPressed();
         return true;
     }
-} 
+}

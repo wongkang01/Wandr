@@ -13,6 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.Wandr.R;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -87,6 +88,7 @@ public class AuthActivity extends AppCompatActivity {
         Log.d("AuthActivity", "signInWithEmail:success");
         FirebaseUser user = mAuth.getCurrentUser();
         if (user != null) {
+            FirebaseApp.initializeApp(this);
             saveUserPreferences(email, user);
             navigateToMainActivity();
         }

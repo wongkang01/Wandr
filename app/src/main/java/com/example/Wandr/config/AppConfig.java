@@ -14,6 +14,8 @@ public class AppConfig {
         initializeIcons();
     }
 
+    private static final String API_URL = "http://34.87.159.201:8080";
+
     private static void initializeIcons() {
         // Home
         SELECTED_ICONS.put(NavigationItem.HOME.getMenuItemId(), R.drawable.home_48px_filled);
@@ -36,19 +38,15 @@ public class AppConfig {
         UNSELECTED_ICONS.put(NavigationItem.PROFILE.getMenuItemId(), R.drawable.person_48px);
     }
 
+    public static String getApiUrl() {
+        return API_URL;
+    }
+
     public static Map<Integer, Integer> getSelectedIcons() {
         return new HashMap<>(SELECTED_ICONS);
     }
 
     public static Map<Integer, Integer> getUnselectedIcons() {
         return new HashMap<>(UNSELECTED_ICONS);
-    }
-
-    public static final int BACK_PRESS_DELAY = 2000;
-    
-    public static int[] getNavigationItemIds() {
-        return Arrays.stream(NavigationItem.values())
-            .mapToInt(NavigationItem::getMenuItemId)
-            .toArray();
     }
 } 

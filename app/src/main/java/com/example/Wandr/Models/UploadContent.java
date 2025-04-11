@@ -2,15 +2,23 @@ package com.example.Wandr.Models;
 
 import android.net.Uri;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.android.gms.maps.model.LatLng;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.fasterxml.jackson.databind.ObjectWriter;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 public class UploadContent {
-    private List<Uri> mediaUris;
+    private List<Media> medias;
     private Set<String> tags;
     private String title;
     private String description;
@@ -19,21 +27,34 @@ public class UploadContent {
     private int currentMediaPosition;
     private LatLng latLng;
     private double[] priceRange;
+    private double price;
+    private String currency = "USD";
+    private String uid;
+
 
     public UploadContent() {
-        mediaUris = new ArrayList<>();
+        medias = new ArrayList<>();
         tags = new HashSet<>();
         currentMediaPosition = 0;
     }
 
-    public void addMediaUri(Uri uri) {
-        if (uri != null) {
-            mediaUris.add(uri);
+    public void addMediaUrl(String type, String url) {
+        if (url != null && type != null) {
+            Media media = new Media(url, type);
+            medias.add(media);
         }
     }
 
     public void removeMediaUri(Uri uri) {
-        mediaUris.remove(uri);
+        medias.remove(uri);
+    }
+
+    public void setUid(String uid) {
+        this.uid = uid;
+    }
+
+    private String getUid() {
+        return uid;
     }
 
     public void addTag(String tag) {
@@ -46,8 +67,8 @@ public class UploadContent {
         tags.remove(tag);
     }
 
-    public List<Uri> getMediaUris() {
-        return new ArrayList<>(mediaUris);
+    public List<Media> getMedias() {
+        return new ArrayList<Media>(medias);
     }
 
     public Set<String> getTags() {
@@ -91,15 +112,15 @@ public class UploadContent {
     }
 
     public void setCurrentMediaPosition(int position) {
-        if (position >= 0 && position < mediaUris.size()) {
+        if (position >= 0 && position < medias.size()) {
             this.currentMediaPosition = position;
         }
     }
 
     public boolean isValid() {
-        return !mediaUris.isEmpty() &&
-               title != null && !title.trim().isEmpty() &&
-               description != null && !description.trim().isEmpty();
+        return !medias.isEmpty() &&
+                title != null && !title.trim().isEmpty() &&
+                description != null && !description.trim().isEmpty();
     }
 
     public LatLng getLatLng() {
@@ -110,11 +131,65 @@ public class UploadContent {
         this.latLng = latLng;
     }
 
-    public double[] getPriceRange() {
-        return priceRange;
+//    public double[] getPriceRange() {
+//        return priceRange;
+//    }
+//
+//    public void setPriceRange(double[] priceRange) {
+//        this.priceRange = priceRange;
+//    }
+
+    public void setPrice(double price) {
+        this.price = price;
     }
 
-    public void setPriceRange(double[] priceRange) {
-        this.priceRange = priceRange;
+    // Replace getPriceRange() with getPrice()
+    public double getPrice() {
+        return price;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+
+    public JSONObject convertToJSON() {
+        JSONObject jsonObjectInner = new JSONObject();
+        try {
+            jsonObjectInner.put("title", title);
+            jsonObjectInner.put("description", description);
+            jsonObjectInner.put("location", location);
+            jsonObjectInner.put("locationLink", "dummy link");
+            jsonObjectInner.put("price", price);
+            jsonObjectInner.put("thumbnail", "dummy thumbnail");
+            JSONArray medias = convertMediasToJsonArray();
+            jsonObjectInner.put("status", new JSONObject().put("statusName", "Active"));
+            jsonObjectInner.put("createdBy", new JSONObject().put("userUid", uid));
+            jsonObjectInner.put("medias", medias);
+            return new JSONObject().put("data", jsonObjectInner);
+        } catch (JSONException e) {
+            return new JSONObject();
+        }
+    }
+
+    private JSONArray convertMediasToJsonArray() {
+        JSONArray jsonArray = new JSONArray();
+        for (Media media : medias) {
+            try {
+
+                String magicWord = media.getType().substring(0, 5);
+
+                JSONObject json = new JSONObject().put("type", magicWord)
+                        .put("url", media.getUrl());
+                jsonArray.put(json);
+            } catch (Exception e) {
+                continue;
+            }
+        }
+        return jsonArray;
     }
 } 
