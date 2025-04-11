@@ -14,7 +14,7 @@ import com.example.Wandr.navigation.MainNavigationManager;
 import com.example.Wandr.navigation.NavigationItem;
 import com.example.Wandr.navigation.NavigationListener;
 import com.example.Wandr.navigation.NavigationManager;
-import com.example.Wandr.utils.SwipeGestureListener;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 

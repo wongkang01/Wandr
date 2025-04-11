@@ -4,6 +4,9 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
@@ -30,25 +33,35 @@ import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
+import com.example.Wandr.API.API;
 import com.example.Wandr.Adapters.CommentAdapter;
 import com.example.Wandr.Fragments.CommentPageFragment;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.SwipeGestureListener;
+import com.example.Wandr.Utils.Container;
+import com.example.Wandr.config.AppConfig;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
+    private static final String TAG = "ActPageActivity";
     private ImageView ivActivity;
     private ImageButton btnBack;
     private MaterialButton btnLikeBottom;
@@ -96,14 +109,15 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         if (savedInstanceState == null) {
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(activityId);
             getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.commentsContainer, commentPageFragment)
-                .commit();
+                    .beginTransaction()
+                    .replace(R.id.commentsContainer, commentPageFragment)
+                    .commit();
         }
 
         setupListeners();
         contentContainer.setVisibility(View.GONE);
-        loadActivityData();
+        API api = new API();
+        loadActivityData(api, activityId);
 
         gestureDetector = new GestureDetector(this, new SwipeGestureListener(this));
         View rootView = findViewById(R.id.clMain);
@@ -153,7 +167,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         tvLocation = findViewById(R.id.tvLocation);
         llTagsContainer = findViewById(R.id.llTagsContainer);
         contentContainer = findViewById(R.id.contentContainer);
-        
+
         stars[0] = findViewById(R.id.star_1);
         stars[1] = findViewById(R.id.star_2);
         stars[2] = findViewById(R.id.star_3);
@@ -184,9 +198,9 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this activity!");
-            String shareText = String.format("I found this amazing activity on Wandr: %s\n%s", 
-                tvLocation.getText(),
-                tvDescription.getText());
+            String shareText = String.format("I found this amazing activity on Wandr: %s\n%s",
+                    tvLocation.getText(),
+                    tvDescription.getText());
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
             startActivity(Intent.createChooser(shareIntent, "Share via"));
         };
@@ -209,18 +223,35 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         btnComment.setVisibility(View.GONE); // Hide comment button since comments are shown directly
     }
 
-    private void loadActivityData() {
+    private void loadActivityData(API api, String activityId) {
+        Container<JSONObject> activity = new Container<>();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
         try {
-            JSONObject activityData = loadActivityFromJson();
-            if (activityData != null) {
-                displayActivityData(activityData);
-                contentContainer.setVisibility(View.VISIBLE);
-            } else {
-                showError("Activity not found");
-            }
+            executor.execute(new Runnable() {
+                @Override
+                public void run() {
+                    api.getActivityById(activity, activityId);
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (!activity.isEmpty()) {
+                                displayActivityData(activity.get());
+                                contentContainer.setVisibility(View.VISIBLE);
+                            } else {
+                                Log.e(TAG, "Failed to load JSON data");
+                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    });
+                }
+            });
         } catch (Exception e) {
             e.printStackTrace();
+            Log.e(TAG, "Error loading activity data: " + e.getMessage());
             showError("Error loading activity data");
+        } finally {
+            executor.shutdown();
         }
     }
 
@@ -274,12 +305,12 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
             String location = activityData.getString("location");
             tvLocation.setText(location);
-            locationLink = activityData.getString("location_link");
+            locationLink = activityData.getString("locationLink");
 
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            float rating = (float) activityData.getDouble("rating");
+            float rating = (float) 4.9;
             displayRating(rating);
 
             double price = activityData.getDouble("price");
@@ -287,32 +318,35 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
             String thumbnail = activityData.getString("thumbnail");
             Glide.with(this)
-                .load(thumbnail)
-                .centerCrop()
-                .error(R.drawable.placeholder_image)
-                .into(ivActivity);
+                    .load(thumbnail)
+                    .centerCrop()
+                    .error(R.drawable.placeholder_image)
+                    .into(ivActivity);
 
-            JSONObject user = activityData.getJSONObject("user");
-            String username = user.getString("username");
+            JSONObject user = activityData.getJSONObject("createdBy");
+            String username = user.getString("userName");
             String userAvatar = user.optString("avatar", "");
             if (!userAvatar.isEmpty()) {
                 Glide.with(this)
-                    .load(userAvatar)
-                    .circleCrop()
-                    .error(R.drawable.person_48px)
-                    .into(ivUserAvatar);
+                        .load(userAvatar)
+                        .circleCrop()
+                        .error(R.drawable.person_48px)
+                        .into(ivUserAvatar);
             } else {
                 ivUserAvatar.setImageResource(R.drawable.person_48px);
             }
             setCircularBackground(ivUserAvatar);
 
-            JSONArray tags = activityData.getJSONArray("tags");
+//            JSONArray tags = activityData.getJSONArray("tags");
+            ArrayList<String> tags = new ArrayList<>(List.of("Adventure", "Nature", "Culture"));
+
             displayTags(tags);
 
             contentContainer.setVisibility(View.VISIBLE);
 
         } catch (JSONException e) {
             e.printStackTrace();
+            Log.e(TAG, "Error parsing activity data: " + e.getMessage());
             showError("Error parsing activity data");
         }
     }
@@ -350,22 +384,22 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private void displayTags(JSONArray tags) throws JSONException {
+    private void displayTags(ArrayList<String> tags) throws JSONException {
         llTagsContainer.removeAllViews();
-        for (int i = 0; i < tags.length(); i++) {
-            String tag = tags.getString(i);
-            
+        for (int i = 0; i < tags.size(); i++) {
+            String tag = tags.get(i);
+
             // Create a MaterialButton instead of a Chip
             MaterialButton button = new MaterialButton(this);
             button.setText(tag);
             button.setClickable(true);
             button.setFocusable(true);
-            
+
             // Set initial appearance
             button.setBackgroundColor(getResources().getColor(R.color.White));
             button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
-            
+
             // Add click listener
             button.setOnClickListener(v -> {
                 if (button.isSelected()) {
@@ -382,7 +416,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                     button.setSelected(true);
                 }
             });
-            
+
             llTagsContainer.addView(button);
         }
     }
@@ -399,19 +433,19 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         isLiked = !isLiked;
         int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
         btnLikeBottom.setIconResource(iconRes);
-        
+
         // Add animation for like action
         btnLikeBottom.animate()
-            .scaleX(1.2f)
-            .scaleY(1.2f)
-            .setDuration(100)
-            .withEndAction(() -> {
-                btnLikeBottom.animate()
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(100)
-                    .start();
-            })
-            .start();
+                .scaleX(1.2f)
+                .scaleY(1.2f)
+                .setDuration(100)
+                .withEndAction(() -> {
+                    btnLikeBottom.animate()
+                            .scaleX(1f)
+                            .scaleY(1f)
+                            .setDuration(100)
+                            .start();
+                })
+                .start();
     }
 }

@@ -1,9 +1,11 @@
 package com.example.Wandr.Fragments;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -18,6 +20,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -27,6 +30,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+import com.example.Wandr.API.API;
+import com.example.Wandr.Activities.MainActivity;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.libraries.places.api.model.AutocompletePrediction;
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken;
@@ -47,12 +52,26 @@ import com.google.android.libraries.places.widget.AutocompleteActivity;
 import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageMetadata;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import org.json.JSONObject;
+
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class UploadActivityFragment extends Fragment {
+    private static final String TAG = "UploadActivityFragment";
     private FragmentUploadActivityPageBinding binding;
 
     private static final int MAX_MEDIA_COUNT = 10;
@@ -60,7 +79,9 @@ public class UploadActivityFragment extends Fragment {
     private MediaPagerAdapter mediaPagerAdapter;
     private UploadContent uploadContent;
 
-    private ActivityResultLauncher<Intent> mediaPickerLauncher;
+    private ActivityResultLauncher<Intent> mediaPickerLauncher, cameraLauncher;
+
+    private Uri capturedMediaUri;
 
     private static final int AUTOCOMPLETE_REQUEST_CODE = 1001;
     private Place selectedPlace;
@@ -83,12 +104,28 @@ public class UploadActivityFragment extends Fragment {
         uploadContent = new UploadContent();
 
         mediaPickerLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                    handleMediaResult(result.getData());
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                        Log.d(TAG, "Media selected: " + result.getData().getData());
+                        handleMediaResult(result.getData());
+                    }
                 }
-            }
+        );
+
+        cameraLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        if (capturedMediaUri != null) {
+                            Log.d(TAG, "Media captured: " + capturedMediaUri);
+                            selectedMedia.add(capturedMediaUri);
+                            uploadMedia(uploadContent, capturedMediaUri);
+                            mediaPagerAdapter.setMediaItems(selectedMedia);
+                            updateMediaPreviewVisibility();
+                        }
+                    }
+                }
         );
     }
 
@@ -131,10 +168,12 @@ public class UploadActivityFragment extends Fragment {
         // Just track text changes and update the model
         locationInput.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
 
             @Override
             public void afterTextChanged(Editable s) {
@@ -210,7 +249,7 @@ public class UploadActivityFragment extends Fragment {
 //        });
 //    }
 
-//    private void fetchPlacePredictions(String query) {
+    //    private void fetchPlacePredictions(String query) {
 //        Log.d("Places", "Fetching predictions for: " + query);
 //
 //        // Create a session token to group related requests
@@ -287,10 +326,12 @@ public class UploadActivityFragment extends Fragment {
     private void setupPriceInput() {
         priceInput.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
 
             @Override
             public void afterTextChanged(Editable s) {
@@ -307,6 +348,7 @@ public class UploadActivityFragment extends Fragment {
             }
         });
     }
+
     private void setupCurrencyDropdown() {
         // Define currency options
         String[] currencies = {"USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CNY", "INR"};
@@ -325,12 +367,13 @@ public class UploadActivityFragment extends Fragment {
             uploadContent.setCurrency(selectedCurrency);
         });
     }
+
     private void setupListeners() {
         binding.titleInput.addTextChangedListener(new SimpleTextWatcher(text ->
-            uploadContent.setTitle(text.toString())));
+                uploadContent.setTitle(text.toString())));
 
         binding.descriptionInput.addTextChangedListener(new SimpleTextWatcher(text ->
-            uploadContent.setDescription(text.toString())));
+                uploadContent.setDescription(text.toString())));
 
 //        binding.musicInput.addTextChangedListener(new SimpleTextWatcher(text ->
 //            uploadContent.setMusic(text.toString())));
@@ -340,15 +383,44 @@ public class UploadActivityFragment extends Fragment {
         binding.btnAddMedia.setOnClickListener(v -> {
             if (selectedMedia.size() >= MAX_MEDIA_COUNT) {
                 Toast.makeText(getContext(),
-                    "Maximum " + MAX_MEDIA_COUNT + " media items allowed",
-                    Toast.LENGTH_SHORT).show();
+                        "Maximum " + MAX_MEDIA_COUNT + " media items allowed",
+                        Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-            intent.setType("image/* video/*");
-            mediaPickerLauncher.launch(intent);
+            String[] options = {"Pick from Gallery", "Capture with Camera"};
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Select Media")
+                    .setItems(options, (dialog, which) -> {
+                        if (which == 0) {
+                            // Pick from gallery
+                            Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                            intent.setType("image/* video/*");
+                            mediaPickerLauncher.launch(intent);
+                        } else if (which == 1) {
+                            // Capture with camera
+                            openCamera();
+                        }
+                    })
+                    .show();
         });
+    }
+
+    private void openCamera() {
+        Intent cameraIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+
+        // Create a file to save the captured image
+
+        File mediaFile = new File(getContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES),
+                "captured_image_" + System.currentTimeMillis() + ".jpg");
+        capturedMediaUri = FileProvider.getUriForFile(requireContext(),
+                requireContext().getPackageName() + ".provider",
+                mediaFile);
+        cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, capturedMediaUri);
+
+        if (cameraIntent.resolveActivity(requireContext().getPackageManager()) != null) {
+            cameraLauncher.launch(cameraIntent);
+        }
     }
 
     private void setupViewPager() {
@@ -383,11 +455,44 @@ public class UploadActivityFragment extends Fragment {
         });
     }
 
+    private void uploadMedia(UploadContent uploadContent, Uri mediaUri) {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+        FirebaseApp app = FirebaseApp.initializeApp(getActivity());
+        String fileName = System.currentTimeMillis() + "_" + mediaUri.getLastPathSegment();
+        StorageReference file = FirebaseStorage.getInstance(app).getReference().child(fileName);
+        String uid = FirebaseAuth.getInstance(app).getCurrentUser().getUid();
+        uploadContent.setUid(uid);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                String type = getContext().getContentResolver().getType(mediaUri);
+                UploadTask uploadTask = file.putFile(mediaUri);
+                uploadTask.addOnSuccessListener(taskSnapshot -> {
+                    // Get the download URL
+                    file.getDownloadUrl().addOnSuccessListener(uri -> {
+                        handler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                uploadContent.addMediaUrl(type, uri.toString());
+                                Toast.makeText(getContext(), "Upload successful", Toast.LENGTH_LONG).show();
+                                Log.d("Firebase", "File uploaded successfully: " + uri.toString());
+                            }
+                        });
+                    });
+                }).addOnFailureListener(e -> {
+                    Log.e("Firebase", "Upload failed", e);
+                    Toast.makeText(getContext(), "Upload failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                });
+            }
+        });
+    }
+
     private void handleMediaResult(Intent data) {
         Uri selectedMediaUri = data.getData();
         if (selectedMediaUri != null) {
             selectedMedia.add(selectedMediaUri);
-            uploadContent.addMediaUri(selectedMediaUri);
+            uploadMedia(uploadContent, selectedMediaUri);
             mediaPagerAdapter.setMediaItems(selectedMedia);
             updateMediaPreviewVisibility();
         }
@@ -456,8 +561,35 @@ public class UploadActivityFragment extends Fragment {
 
     private void performUpload() {
         prepareUploadContent();
+        JSONObject uploadJSON = uploadContent.convertToJSON();
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+        Toast.makeText(getContext(), "Upload started for real...", Toast.LENGTH_SHORT).show();
+
+        executor.execute(() -> {
+            try {
+                API api = new API();
+                boolean isUploaded = api.uploadActivity(uploadJSON);
+
+                if(isUploaded) {
+                    handler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(getContext(), "Uploaded", Toast.LENGTH_SHORT).show();
+                            Intent i = new Intent(getActivity(), MainActivity.class);
+                            getActivity().finish();
+                        }
+                    });
+                }
+
+
+            } catch (Exception e) {
+                Log.e(TAG, "Error uploading content", e);
+            }
+        });
+
         // TODO: Implement actual upload logic
-        Toast.makeText(getContext(), "Upload started...", Toast.LENGTH_SHORT).show();
+
     }
 
     private void prepareUploadContent() {
@@ -498,10 +630,12 @@ public class UploadActivityFragment extends Fragment {
         }
 
         @Override
-        public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+        public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+        }
 
         @Override
-        public void onTextChanged(CharSequence s, int start, int before, int count) {}
+        public void onTextChanged(CharSequence s, int start, int before, int count) {
+        }
 
         @Override
         public void afterTextChanged(android.text.Editable s) {
@@ -512,6 +646,7 @@ public class UploadActivityFragment extends Fragment {
     private interface TextChangeListener {
         void onTextChanged(android.text.Editable text);
     }
+
     private static class PlaceAutocomplete {
         private final String placeId;
         private final String primaryText;

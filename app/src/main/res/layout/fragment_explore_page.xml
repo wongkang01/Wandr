@@ -97,6 +97,7 @@
         android:layout_marginTop="8dp"
         android:clipToPadding="false"
         android:paddingBottom="8dp"
+        android:nestedScrollingEnabled="false"
         android:contentDescription="List of explore sections" />
 
 </LinearLayout>

@@ -29,7 +29,7 @@ import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.SwipeGestureListener;
+import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
