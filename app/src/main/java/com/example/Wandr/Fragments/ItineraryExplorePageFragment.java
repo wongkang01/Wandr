@@ -22,7 +22,11 @@ import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -70,6 +74,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_itinerary_explore_page, container, false);
+        setupSystemBars(view);
 
         // Initialize sections list
         sections = new ArrayList<>();
@@ -121,6 +126,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     @Override
     public void onResume() {
         super.onResume();
+        
         Log.d("ItineraryExplorePage", "Fragment resumed, reloading data");
         loadDataFromJson();
     }
@@ -240,7 +246,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     }
 
     private ItineraryItem createItineraryItemFromJson(JSONObject itineraryObject) throws JSONException {
-        String id = itineraryObject.getString("id");
+        String id = itineraryObject.getString("itinerary_id");
         String title = itineraryObject.getString("title");
         String description = itineraryObject.getString("description");
         double rating = itineraryObject.getDouble("rating");
@@ -365,5 +371,13 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         Intent intent = new Intent(getContext(), ItineraryPageActivity.class);
         intent.putExtra("itinerary_id", item.getId());
         startActivity(intent);
+    }
+
+    protected void setupSystemBars(View view) {
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+            return insets;
+        });
     }
 }

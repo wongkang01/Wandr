@@ -20,9 +20,9 @@
           "day": 1,
           "activities": [
             {
-              "activity_id": "activity_1",
-              "title": "Visit the Eiffel Tower",
-              "thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop"
+              "activity_id": "2",
+              "title": "Ocean Exploring",
+              "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Ocean%20Exploring%203.jpg?alt=media&token=0789f85d-6887-4bb2-92ec-624338c4952f"
             },
             {
               "activity_id": "activity_2",
