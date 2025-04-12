@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.RatingBar;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -63,6 +64,8 @@ import java.util.concurrent.Executors;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private static final String TAG = "ActPageActivity";
+    private TextView tvActivityTitle;
+
     private ImageView ivActivity;
     private ImageButton btnBack;
     private MaterialButton btnLikeBottom;
@@ -74,7 +77,11 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
     private LinearLayout llTagsContainer;
     private MaterialButton tvTagsLabel;
     private View contentContainer;
-    private ImageView[] stars = new ImageView[5];
+    private RatingBar ratingBar;
+    private RatingBar priceRatingBar;
+
+
+    //    private ImageView[] stars = new ImageView[5];
     private ImageView[] priceIcons = new ImageView[3];
     private String activityId;
     private String locationLink;
@@ -182,20 +189,25 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
     private void initViews() {
         ivActivity = findViewById(R.id.ivActivity);
-        ivUserAvatar = findViewById(R.id.ivUserAvatar);
+//        ivUserAvatar = findViewById(R.id.ivUserAvatar);
+        tvActivityTitle = findViewById(R.id.tvActivityTitle);
         tvLocation = findViewById(R.id.tvLocation);
         llTagsContainer = findViewById(R.id.llTagsContainer);
         contentContainer = findViewById(R.id.contentContainer);
+        ratingBar = findViewById(R.id.ratingBar);
+        priceRatingBar = findViewById(R.id.priceRatingBar);
 
-        stars[0] = findViewById(R.id.star_1);
-        stars[1] = findViewById(R.id.star_2);
-        stars[2] = findViewById(R.id.star_3);
-        stars[3] = findViewById(R.id.star_4);
-        stars[4] = findViewById(R.id.star_5);
 
-        priceIcons[0] = findViewById(R.id.price_icon_1);
-        priceIcons[1] = findViewById(R.id.price_icon_2);
-        priceIcons[2] = findViewById(R.id.price_icon_3);
+
+//        stars[0] = findViewById(R.id.star_1);
+//        stars[1] = findViewById(R.id.star_2);
+//        stars[2] = findViewById(R.id.star_3);
+//        stars[3] = findViewById(R.id.star_4);
+//        stars[4] = findViewById(R.id.star_5);
+
+//        priceIcons[0] = findViewById(R.id.price_icon_1);
+//        priceIcons[1] = findViewById(R.id.price_icon_2);
+//        priceIcons[2] = findViewById(R.id.price_icon_3);
 
         tvDescription = findViewById(R.id.tvDescription);
         btnBack = findViewById(R.id.btnBack);
@@ -320,7 +332,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
     private void displayActivityData(JSONObject activityData) {
         try {
             String title = activityData.getString("title");
-            setTitle(title);
+            tvActivityTitle.setText(title);
 
             String location = activityData.getString("location");
             tvLocation.setText(location);
@@ -344,17 +356,17 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
             JSONObject user = activityData.getJSONObject("createdBy");
             String username = user.getString("userName");
-            String userAvatar = user.optString("avatar", "");
-            if (!userAvatar.isEmpty()) {
-                Glide.with(this)
-                        .load(userAvatar)
-                        .circleCrop()
-                        .error(R.drawable.person_48px)
-                        .into(ivUserAvatar);
-            } else {
-                ivUserAvatar.setImageResource(R.drawable.person_48px);
-            }
-            setCircularBackground(ivUserAvatar);
+//            String userAvatar = user.optString("avatar", "");
+//            if (!userAvatar.isEmpty()) {
+//                Glide.with(this)
+//                        .load(userAvatar)
+//                        .circleCrop()
+//                        .error(R.drawable.person_48px)
+//                        .into(ivUserAvatar);
+//            } else {
+//                ivUserAvatar.setImageResource(R.drawable.person_48px);
+//            }
+//            setCircularBackground(ivUserAvatar);
 
 //            JSONArray tags = activityData.getJSONArray("tags");
             ArrayList<String> tags = new ArrayList<>(List.of("Adventure", "Nature", "Culture"));
@@ -371,36 +383,31 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
     }
 
     private void displayRating(float rating) {
-        for (int i = 0; i < 5; i++) {
-            if (rating >= i + 1) {
-                stars[i].setImageResource(R.drawable.star_filled_24px);
-            } else if (rating > i && rating < i + 1) {
-                stars[i].setImageResource(R.drawable.star_half_24px);
-            } else {
-                stars[i].setImageResource(R.drawable.star_24px);
-            }
-        }
+        ratingBar.setRating(rating);
+//        for (int i = 0; i < 5; i++) {
+//            if (rating >= i + 1) {
+//                stars[i].setImageResource(R.drawable.star_filled_24px);
+//            } else if (rating > i && rating < i + 1) {
+//                stars[i].setImageResource(R.drawable.star_half_24px);
+//            } else {
+//                stars[i].setImageResource(R.drawable.star_24px);
+//            }
+//        }
     }
 
     private void displayPrice(double price) {
-        int activeColor = ContextCompat.getColor(this, R.color.PrimaryGreen);
-        int inactiveColor = ContextCompat.getColor(this, R.color.PrimaryText);
+        // Convert price to rating (1-3)
+        float priceRating = 1.0f; // Default to 1
 
-        // Default all to inactive
-        for (ImageView icon : priceIcons) {
-            icon.setColorFilter(inactiveColor);
+        if (price > 0 && price <= 30) {
+            priceRating = 1.0f;
+        } else if (price > 30 && price <= 60) {
+            priceRating = 2.0f;
+        } else if (price > 60) {
+            priceRating = 3.0f;
         }
 
-        // Activate based on price
-        if (price > 0) {
-            priceIcons[0].setColorFilter(activeColor);
-        }
-        if (price > 20) {
-            priceIcons[1].setColorFilter(activeColor);
-        }
-        if (price > 60) {
-            priceIcons[2].setColorFilter(activeColor);
-        }
+        priceRatingBar.setRating(priceRating);
     }
 
     private void displayTags(ArrayList<String> tags) throws JSONException {
