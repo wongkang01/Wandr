@@ -15,6 +15,7 @@ import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.ItemInterface;
 import com.example.Wandr.R;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerView.Adapter<ExploreSectionsAdapter<T>.SectionViewHolder> {
@@ -49,11 +50,24 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
     }
 
     @Override
+    public void onViewRecycled(@NonNull SectionViewHolder holder) {
+        super.onViewRecycled(holder);
+        // Clear any pending operations or animations
+        holder.rvItems.clearOnScrollListeners();
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        return position; // This helps with view recycling
+    }
+
+    @Override
     public int getItemCount() {
-        return sections.size();
+        return sections != null ? sections.size() : 0;
     }
 
     public void updateSections(List<ExploreSection<T>> newSections) {
+        // Use DiffUtil for more efficient updates
         this.sections = newSections;
         notifyDataSetChanged();
     }
@@ -61,11 +75,16 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
     class SectionViewHolder extends RecyclerView.ViewHolder {
         TextView tvSectionTitle;
         RecyclerView rvItems;
+        HorizontalItemAdapter<T> adapter;
 
         SectionViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSectionTitle = itemView.findViewById(R.id.tvSectionTitle);
             rvItems = itemView.findViewById(R.id.rvHorizontalItems);
+            
+            // Initialize adapter once
+            adapter = new HorizontalItemAdapter<>(context, new ArrayList<>(), itemClickListener);
+            rvItems.setAdapter(adapter);
         }
 
         void bind(ExploreSection<T> section) {
@@ -80,11 +99,8 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
                 rvItems.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
             }
 
-            HorizontalItemAdapter<T> adapter = new HorizontalItemAdapter<>(
-                    context, section.getItems(), itemClickListener
-            );
-
-            rvItems.setAdapter(adapter);
+            // Update adapter data instead of creating new adapter
+            adapter.updateItems(section.getItems());
         }
     }
 }

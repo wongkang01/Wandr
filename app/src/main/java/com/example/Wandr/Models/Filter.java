@@ -1,19 +1,29 @@
 package com.example.Wandr.Models;
 
 import android.os.Bundle;
+import java.io.Serializable;
 
-public class Filter {
+public class Filter implements Serializable {
+    public enum SortBy implements Serializable {
+        PRICE_HIGH,
+        PRICE_LOW,
+        RATING_HIGH,
+        RATING_LOW
+    }
+
     private float minPrice;
     private float maxPrice;
     private float minRating;
     private String hours;
+    private SortBy sortBy;
 
     public Filter() {
         // Default values
         this.minPrice = 0;
-        this.maxPrice = 1000;
+        this.maxPrice = 100000;
         this.minRating = 0;
         this.hours = "Any";
+        this.sortBy = SortBy.PRICE_HIGH; // Default sorting
     }
 
     public float getMinPrice() {
@@ -48,28 +58,28 @@ public class Filter {
         this.hours = hours;
     }
 
+    public SortBy getSortBy() {
+        return sortBy;
+    }
+
+    public void setSortBy(SortBy sortBy) {
+        this.sortBy = sortBy;
+    }
+
     public static Filter fromBundle(Bundle bundle) {
         Filter filter = new Filter();
         filter.setMinPrice(bundle.getFloat("minPrice", 0));
         filter.setMaxPrice(bundle.getFloat("maxPrice", 1000));
+        filter.setMinRating(bundle.getFloat("minRating", 0));
+        filter.setHours(bundle.getString("hours", "Any"));
         
-        String rating = bundle.getString("rating", "Any");
-        switch (rating) {
-            case "4.5 ★":
-                filter.setMinRating(4.5f);
-                break;
-            case "4.0 ★":
-                filter.setMinRating(4.0f);
-                break;
-            case "3.5 ★":
-                filter.setMinRating(3.5f);
-                break;
-            default:
-                filter.setMinRating(0);
-                break;
+        String sortBy = bundle.getString("sortBy", "PRICE_HIGH");
+        try {
+            filter.setSortBy(SortBy.valueOf(sortBy));
+        } catch (IllegalArgumentException e) {
+            filter.setSortBy(SortBy.PRICE_HIGH);
         }
         
-        filter.setHours(bundle.getString("hours", "Any"));
         return filter;
     }
 
@@ -79,6 +89,7 @@ public class Filter {
         bundle.putFloat("maxPrice", maxPrice);
         bundle.putFloat("minRating", minRating);
         bundle.putString("hours", hours);
+        bundle.putString("sortBy", sortBy.name());
         return bundle;
     }
 } 

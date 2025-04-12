@@ -51,6 +51,7 @@ public class HomePageFragment extends Fragment {
     private static final String KEY_TAB_POSITION = "tab_position";
     private static final String KEY_CURRENT_POSITION = "current_position";
     private static final int PAGE_SIZE = 5; // Number of videos to load at once
+    private static final int PRELOAD_COUNT = 2; // Number of videos to preload
 
     private TabLayout tabLayout;
     private ImageButton searchButton;
@@ -64,6 +65,8 @@ public class HomePageFragment extends Fragment {
     private boolean isLoading = false;
     private JSONArray allActivities;
     private int currentPage = 0;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService executorService = Executors.newFixedThreadPool(2);
 
     @Nullable
     @Override
@@ -125,6 +128,9 @@ public class HomePageFragment extends Fragment {
 
         // Set fixed size for better performance
         videoRecyclerView.setHasFixedSize(true);
+        videoRecyclerView.setItemViewCacheSize(PRELOAD_COUNT);
+        videoRecyclerView.setDrawingCacheEnabled(true);
+        videoRecyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
         
         // Set adapter
         videoRecyclerView.setAdapter(videoAdapter);
@@ -157,11 +163,28 @@ public class HomePageFragment extends Fragment {
                     }
                 }
             }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                
+                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                if (layoutManager != null) {
+                    int visibleItemCount = layoutManager.getChildCount();
+                    int totalItemCount = layoutManager.getItemCount();
+                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+                    
+                    // Load more videos when user is near the end of the list
+                    if (!isLoading && (visibleItemCount + firstVisibleItemPosition) >= totalItemCount - 2) {
+                        loadMoreVideos();
+                    }
+                }
+            }
         });
 
         // Set up search button
         searchButton.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Search clicked", Toast.LENGTH_SHORT).show();
+            // Handle search button click
         });
 
         // Load initial videos
@@ -200,34 +223,7 @@ public class HomePageFragment extends Fragment {
             gestureDetector.onTouchEvent(event);
             return false; // Allow other touch events to be processed
         });
-
-        // Add scroll listener for pagination
-        videoRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
-                
-                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                if (layoutManager != null) {
-                    int visibleItemCount = layoutManager.getChildCount();
-                    int totalItemCount = layoutManager.getItemCount();
-                    int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
-                    
-                    // Load more videos when user is near the end of the list
-                    if (!isLoading && (visibleItemCount + firstVisibleItemPosition) >= totalItemCount - 2) {
-                        loadMoreVideos();
-                    }
-                }
-            }
-        });
     }
-
-//    private void resetAndReload() {
-//        currentPage = 0;
-//        videoItems.clear();
-//        videoAdapter.notifyDataSetChanged();
-//        loadVideos();
-//    }
 
     private void loadVideos(API api) {
         if (loadingIndicator != null) {
@@ -239,35 +235,22 @@ public class HomePageFragment extends Fragment {
         videoItems.clear();
         
         try {
-            // Load JSON data first
-
             Container<JSONArray> activities = new Container<>();
-            ExecutorService executor = Executors.newSingleThreadExecutor();
-            Handler handler = new Handler(Looper.getMainLooper());
-
-            executor.execute(new Runnable() {
-                @Override
-                public void run() {
-                    api.getActivities(activities);
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (!activities.isEmpty()) {
-                                allActivities = activities.get();
-
-                                // Load first page only after JSON is loaded
-                                loadVideoPage(currentPage);
-                            } else {
-                                Log.e(TAG, "Failed to load JSON data");
-                                if (loadingIndicator != null) {
-                                    loadingIndicator.setVisibility(View.GONE);
-                                }
-                                isLoading = false;
-                                Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
-                            }
+            executorService.execute(() -> {
+                api.getActivities(activities);
+                mainHandler.post(() -> {
+                    if (!activities.isEmpty()) {
+                        allActivities = activities.get();
+                        loadVideoPage(currentPage);
+                    } else {
+                        Log.e(TAG, "Failed to load JSON data");
+                        if (loadingIndicator != null) {
+                            loadingIndicator.setVisibility(View.GONE);
                         }
-                    });
-                }
+                        isLoading = false;
+                        Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                    }
+                });
             });
         } catch (Exception e) {
             Log.e(TAG, "Error loading data", e);
@@ -302,8 +285,6 @@ public class HomePageFragment extends Fragment {
             int startIndex = page * PAGE_SIZE;
             int endIndex = Math.min(startIndex + PAGE_SIZE, allActivities.length());
 
-            // If we've reached the end of the list, don't load more
-            Log.d("API", "Length" + allActivities.length());
             if (startIndex >= allActivities.length()) {
                 isLoading = false;
                 return;
@@ -311,11 +292,6 @@ public class HomePageFragment extends Fragment {
 
             for (int i = startIndex; i < endIndex; i++) {
                 JSONObject activity = allActivities.getJSONObject(i);
-//                if (isFollowingTab && rating < 4.0) {
-//                    Log.d(TAG, "Skipping activity " + activity.getString("title") + " (rating: " + rating + ")");
-//                    continue;
-//                }
-
                 JSONObject user = activity.getJSONObject("createdBy");
                 String username = user.getString("userName");
                 
@@ -345,21 +321,17 @@ public class HomePageFragment extends Fragment {
             }
             videoAdapter.notifyDataSetChanged();
             
-            // Start playing first video if this is the first page
             if (page == 0 && !videoItems.isEmpty()) {
                 videoRecyclerView.post(() -> {
-                    // Force layout and scroll to first item
                     videoRecyclerView.scrollToPosition(0);
                     videoRecyclerView.post(() -> {
                         View firstItem = videoRecyclerView.getChildAt(0);
                         if (firstItem != null) {
-                            // Ensure the item is properly laid out
                             firstItem.requestLayout();
                             VideoView videoView = firstItem.findViewById(R.id.video_player_view);
                             if (videoView != null) {
                                 currentPosition = 0;
                                 currentVideoView = videoView;
-                                // Make sure the video is visible
                                 videoView.setVisibility(View.VISIBLE);
                                 videoView.start();
                             }
@@ -405,19 +377,7 @@ public class HomePageFragment extends Fragment {
         super.onResume();
         API api = new API();
         loadVideos(api);
-        // Re-apply system bar se
-        // ttings when fragment resumes
         if (getActivity() != null && getActivity().getWindow() != null) {
-            View decorView = getActivity().getWindow().getDecorView();
-            // Show status bar but hide navigation bar
-//            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-//                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-//                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-//                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-//                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-//            decorView.setSystemUiVisibility(flags);
-
-            // Make status bar transparent with dark icons
             getActivity().getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
         }
         if (currentVideoView != null && currentPosition != -1) {
@@ -432,6 +392,7 @@ public class HomePageFragment extends Fragment {
             currentVideoView.stopPlayback();
             currentVideoView = null;
         }
+        executorService.shutdown();
     }
 
     private void handleSwipeLeft() {
