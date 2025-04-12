@@ -48,13 +48,27 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     }
 
     @Override
-    public int getItemCount() {
-        return items.size();
+    public void onViewRecycled(@NonNull ViewHolder holder) {
+        super.onViewRecycled(holder);
+        // Clear the image when view is recycled
+        Glide.with(context).clear(holder.ivDestination);
     }
 
-    public void setItems(List<T> items) {
-        this.items = items;
-        notifyDataSetChanged();
+    @Override
+    public int getItemViewType(int position) {
+        return position; // This helps with view recycling
+    }
+
+    @Override
+    public int getItemCount() {
+        return items != null ? items.size() : 0;
+    }
+
+    public void updateItems(List<T> newItems) {
+        if (newItems != null) {
+            this.items = newItems;
+            notifyDataSetChanged();
+        }
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {
@@ -85,27 +99,33 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
         }
 
         void bind(T item) {
-            tvTitle.setText(item.getTitle());
-            tvDescription.setText(item.getDescription());
-            ratingBar.setRating((float) item.getRating());
-            tvRating.setText(String.format("%.1f", item.getRating()));
+            if (item != null) {
+                tvTitle.setText(item.getTitle());
+                tvDescription.setText(item.getDescription());
+                ratingBar.setRating((float) item.getRating());
+                tvRating.setText(String.format("%.1f", item.getRating()));
 
-            // Check item type to display appropriate price format
-            if (item instanceof ItineraryItem) {
-                // Display price range for itinerary items
-                ItineraryItem itineraryItem = (ItineraryItem) item;
-                tvPrice.setText(itineraryItem.getPriceRange());
-            } else {
-                // Display numeric price for activity items
-                tvPrice.setText(String.format("$%.2f", item.getPrice()));
+                // Check item type to display appropriate price format
+                if (item instanceof ItineraryItem) {
+                    // Display price range for itinerary items
+                    ItineraryItem itineraryItem = (ItineraryItem) item;
+                    tvPrice.setText(itineraryItem.getPriceRange());
+                } else {
+                    // Display numeric price for activity items
+                    tvPrice.setText(String.format("$%.2f", item.getPrice()));
+                }
+
+                tvAuthor.setText(item.getOwner().getUsername());
+
+                // Load image using Glide with optimizations
+                Glide.with(context)
+                        .load(item.getThumbnail())
+                        .placeholder(R.drawable.placeholder_image)
+                        .error(R.drawable.error_image)
+                        .centerCrop()
+                        .thumbnail(0.1f)
+                        .into(ivDestination);
             }
-
-            tvAuthor.setText(item.getOwner().getUsername());
-
-            // Load image using Glide directly
-            Glide.with(context)
-                    .load(item.getThumbnail())
-                    .into(ivDestination);
         }
     }
 }
