@@ -12,6 +12,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.widget.RatingBar;
+import android.widget.LinearLayout;
+
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
@@ -22,6 +24,8 @@ import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.google.android.material.button.MaterialButton;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.DataSource;
@@ -46,16 +50,18 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
     private TextView tvItineraryTitle;
     private ImageView ivItineraryHeader;
     private TextView tvLocation;
-    private ChipGroup llTagsContainer;
+    private TextView tvTagsTitle;
+    private LinearLayout llTagsContainer;
     private TextView tvDescriptionTitle;
     private ImageView[] stars = new ImageView[5];
 
     private RatingBar ratingBar;
+    private RatingBar priceRatingBar;
 
     private TextView tvPriceIndicator;
-    private ImageButton btnLike;
-    private ImageButton btnShare;
-    private ImageButton btnAdd;
+    private MaterialButton btnLike;
+    private MaterialButton btnShare;
+    private MaterialButton btnAdd;
     private ImageButton btnBack;
     private ConstraintLayout clTimelineContainer;
     private View contentContainer;
@@ -118,8 +124,9 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
     private void initViews() {
         tvItineraryTitle = findViewById(R.id.tvItineraryTitle);
         ivItineraryHeader = findViewById(R.id.ivItineraryHeader);
-        tvLocation = findViewById(R.id.tvLocation);
-        llTagsContainer = findViewById(R.id.llTagsContainer);
+//        tvLocation = findViewById(R.id.tvLocation);
+        llTagsContainer = findViewById(R.id.llTagsContainer); // Now a LinearLayout instead of ChipGroup
+        tvTagsTitle = findViewById(R.id.tvTagsTitle);
         tvDescriptionTitle = findViewById(R.id.tvDescriptionTitle);
         contentContainer = findViewById(R.id.contentContainer);
         clTimelineContainer = findViewById(R.id.clTimelineContainer);
@@ -131,8 +138,10 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
 //        stars[4] = findViewById(R.id.star_5);
         ratingBar = findViewById(R.id.ratingBar);
 
+        priceRatingBar = findViewById(R.id.priceRatingBar);
 
-        tvPriceIndicator = findViewById(R.id.tvPriceIndicator);
+
+//        tvPriceIndicator = findViewById(R.id.tvPriceIndicator);
         btnLike = findViewById(R.id.btnLike);
         btnShare = findViewById(R.id.btnShare);
         btnAdd = findViewById(R.id.btnAdd);
@@ -151,9 +160,8 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this itinerary!");
-            String shareText = String.format("I found this amazing itinerary on Wandr: %s\n%s",
-                    tvItineraryTitle.getText(),
-                    tvLocation.getText());
+            String shareText = String.format("I found this amazing itinerary on Wandr: %s",
+                    tvItineraryTitle.getText());
             shareIntent.putExtra(Intent.EXTRA_TEXT, shareText);
             startActivity(Intent.createChooser(shareIntent, "Share via"));
         });
@@ -230,16 +238,6 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
             String title = itineraryData.getString("title");
             tvItineraryTitle.setText(title);
 
-            // Set location - use the first tag as location
-            JSONArray tags = itineraryData.getJSONArray("tags");
-            if (tags.length() >= 2) {
-                String location = capitalize(tags.getString(1)) + ", " + capitalize(tags.getString(0));
-                tvLocation.setText(location);
-            } else if (tags.length() == 1) {
-                // Fallback if only one tag is available
-                tvLocation.setText(capitalize(tags.getString(0)));
-            }
-
             // Load thumbnail image
             String thumbnail = itineraryData.getString("thumbnail");
             Glide.with(this)
@@ -269,10 +267,14 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
             displayRating(rating);
 
             // Set price indicator
+//            String priceRange = itineraryData.getString("price_rage");
+//            tvPriceIndicator.setText(priceRange);
+            // Set price rating based on price_rage string
             String priceRange = itineraryData.getString("price_rage");
-            tvPriceIndicator.setText(priceRange);
+            displayPrice(priceRange);
 
             // Set tags
+            JSONArray tags = itineraryData.getJSONArray("tags");
             displayTags(tags);
 
             // Display timeline (days and activities)
@@ -289,13 +291,6 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
         }
     }
 
-    private String capitalize(String str) {
-        if (str == null || str.isEmpty()) {
-            return str;
-        }
-        return str.substring(0, 1).toUpperCase() + str.substring(1);
-    }
-
     private void displayRating(float rating) {
 //        for (int i = 0; i < 5; i++) {
 //            if (rating >= i + 1) {
@@ -308,17 +303,75 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
 //        }
         ratingBar.setRating(rating);
     }
+private void displayPrice(String priceRange) {
+    float priceRating = 1.0f; // Default to 1 (lowest price rating)
 
+    if (priceRange != null && !priceRange.isEmpty()) {
+        // Count the number of $ symbols
+        int dollarCount = priceRange.length() - priceRange.replace("$", "").length();
+
+        // Map to a 3-star rating
+        if (dollarCount <= 1) {
+            priceRating = 1.0f;
+        } else if (dollarCount == 2) {
+            priceRating = 2.0f;
+        } else { // 3 or more $ symbols
+            priceRating = 3.0f;
+        }
+    }
+
+    priceRatingBar.setRating(priceRating);
+}
+
+
+//    private void displayTags(JSONArray tags) throws JSONException {
+//        llTagsContainer.removeAllViews();
+//        for (int i = 0; i < tags.length(); i++) {
+//            String tag = tags.getString(i);
+//            Chip chip = new Chip(this);
+//            chip.setText(capitalize(tag));
+//            chip.setClickable(false);
+//            chip.setFocusable(false);
+//            llTagsContainer.addView(chip);
+//        }
+//    }
     private void displayTags(JSONArray tags) throws JSONException {
         llTagsContainer.removeAllViews();
+
         for (int i = 0; i < tags.length(); i++) {
             String tag = tags.getString(i);
-            Chip chip = new Chip(this);
-            chip.setText(capitalize(tag));
-            chip.setClickable(false);
-            chip.setFocusable(false);
-            llTagsContainer.addView(chip);
+
+            // Create a MaterialButton
+            MaterialButton button = new MaterialButton(this);
+            button.setText(capitalize(tag));
+            button.setClickable(true);
+            button.setFocusable(true);
+
+            // Set appearance
+            button.setBackgroundColor(getResources().getColor(R.color.White));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setStrokeWidth(1);
+            button.setTextColor(getResources().getColor(R.color.SecondaryText));
+
+            // Add margins
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 0, 16, 0);
+            button.setLayoutParams(params);
+
+            // Add to container
+            llTagsContainer.addView(button);
         }
+    }
+
+    // Helper method to capitalize tag text
+    private String capitalize(String str) {
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
+        return str.substring(0, 1).toUpperCase() + str.substring(1);
     }
 
    private void displayTimeline(JSONArray timeline) {
@@ -502,10 +555,29 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
         return card;
     }
 
+//    private void toggleLike() {
+//        isLiked = !isLiked;
+//        int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
+//        btnLike.setImageResource(iconRes);
+//
+//        // Add animation for like action
+//        btnLike.animate()
+//                .scaleX(1.2f)
+//                .scaleY(1.2f)
+//                .setDuration(100)
+//                .withEndAction(() -> {
+//                    btnLike.animate()
+//                            .scaleX(1f)
+//                            .scaleY(1f)
+//                            .setDuration(100)
+//                            .start();
+//                })
+//                .start();
+//    }
     private void toggleLike() {
         isLiked = !isLiked;
         int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
-        btnLike.setImageResource(iconRes);
+        btnLike.setIconResource(iconRes);  // Use setIconResource instead of setImageResource
 
         // Add animation for like action
         btnLike.animate()

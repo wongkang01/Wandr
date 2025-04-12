@@ -3,7 +3,10 @@ package com.example.Wandr.Fragments;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.nfc.Tag;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -13,8 +16,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.lang.reflect.Type;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -50,6 +56,7 @@ import com.google.android.libraries.places.api.model.Place;
 import com.google.android.libraries.places.widget.Autocomplete;
 import com.google.android.libraries.places.widget.AutocompleteActivity;
 import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.FirebaseApp;
@@ -60,6 +67,8 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageMetadata;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
@@ -436,15 +445,42 @@ public class UploadActivityFragment extends Fragment {
     }
 
     private void setupTagInput() {
-        binding.tagInput.setOnEditorActionListener((v, actionId, event) -> {
-            String tag = binding.tagInput.getText().toString().trim();
-            if (!tag.isEmpty()) {
-                addTag(tag);
-                binding.tagInput.setText("");
-                return true;
-            }
-            return false;
-        });
+        API api = new API();
+        SharedPreferences prefs = getContext().getSharedPreferences("WandrPrefs", Activity.MODE_PRIVATE);
+        ArrayList<String> predefinedTags = api.getTags(prefs);
+
+        LinearLayout tagsContainer = binding.tagsLinearLayout;
+
+        for (String tag : predefinedTags) {
+            // Inflate the custom layout
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, tagsContainer, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+
+            // Set the text
+            button.setText(tag);
+
+            // Set the click listener
+            button.setOnClickListener(v -> {
+                if (button.isSelected()) {
+                    // Deselect the button
+                    button.setSelected(false);
+                    button.setBackgroundColor(getResources().getColor(R.color.White));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    uploadContent.removeTag(tag);
+                } else {
+                    // Select the button
+                    button.setSelected(true);
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    uploadContent.addTag(tag);
+                }
+            });
+
+            // Add the button to the layout
+            tagsContainer.addView(buttonView);
+        }
     }
 
     private void setupUploadButton() {
@@ -496,18 +532,6 @@ public class UploadActivityFragment extends Fragment {
             mediaPagerAdapter.setMediaItems(selectedMedia);
             updateMediaPreviewVisibility();
         }
-    }
-
-    private void addTag(String tag) {
-        Chip chip = new Chip(requireContext());
-        chip.setText(tag);
-        chip.setCloseIconVisible(true);
-        chip.setOnCloseIconClickListener(v -> {
-            binding.tagsChipGroup.removeView(chip);
-            uploadContent.removeTag(tag);
-        });
-        binding.tagsChipGroup.addView(chip);
-        uploadContent.addTag(tag);
     }
 
     private void updateMediaPreviewVisibility() {
@@ -571,7 +595,7 @@ public class UploadActivityFragment extends Fragment {
                 API api = new API();
                 boolean isUploaded = api.uploadActivity(uploadJSON);
 
-                if(isUploaded) {
+                if (isUploaded) {
                     handler.post(new Runnable() {
                         @Override
                         public void run() {
@@ -622,7 +646,7 @@ public class UploadActivityFragment extends Fragment {
         binding = null;
     }
 
-    private static class SimpleTextWatcher implements android.text.TextWatcher {
+    private static class SimpleTextWatcher implements TextWatcher {
         private final TextChangeListener listener;
 
         SimpleTextWatcher(TextChangeListener listener) {
@@ -638,13 +662,13 @@ public class UploadActivityFragment extends Fragment {
         }
 
         @Override
-        public void afterTextChanged(android.text.Editable s) {
+        public void afterTextChanged(Editable s) {
             listener.onTextChanged(s);
         }
     }
 
     private interface TextChangeListener {
-        void onTextChanged(android.text.Editable text);
+        void onTextChanged(Editable text);
     }
 
     private static class PlaceAutocomplete {

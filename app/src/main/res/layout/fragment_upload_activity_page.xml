@@ -116,34 +116,30 @@
                         android:minLines="3" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Tags Label -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Tags"
+                    android:textColor="@color/PrimaryText"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
                 <!-- Tag Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tagInputLayout"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                <HorizontalScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    android:hint="Add tags"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:startIconDrawable="@drawable/ic_tag">
+                    android:fillViewport="true">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/tagInput"
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:id="@+id/tagsLinearLayout"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:maxLines="1" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Tags Chip Group -->
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/tagsChipGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp" />
+                        android:orientation="horizontal">
+                    </LinearLayout>
+                </HorizontalScrollView>
 
                 <!-- Location Input -->
                 <com.google.android.material.textfield.TextInputLayout

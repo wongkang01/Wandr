@@ -15,7 +15,7 @@
 
     <fragment
         android:id="@+id/exploreFilterFragment"
-        android:name="com.example.wandr.ui.explore.ExploreFilterFragment"
+        android:name="com.example.Wandr.Fragments.ExploreFilterFragment"
         android:label="ExploreFilterFragment" />
 
 </navigation> 

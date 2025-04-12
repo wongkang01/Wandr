@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,6 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/White"
     android:fitsSystemWindows="true"
+    android:paddingTop="0dp"
     tools:context=".Activities.ActPageActivity">
 
     <!-- Status Bar Space -->
@@ -21,7 +23,7 @@
         android:layout_height="wrap_content"
         android:background="@android:color/transparent"
         android:fitsSystemWindows="true"
-        app:elevation="0dp">
+        app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
             android:layout_width="match_parent"
@@ -29,79 +31,41 @@
             android:fitsSystemWindows="true"
             app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:fitsSystemWindows="true"
-                app:layout_collapseMode="parallax"
-                app:layout_collapseParallaxMultiplier="0.7">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cvImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="500dp"
-                    android:layout_marginStart="@dimen/layout_margin_medium"
-                    android:layout_marginTop="?attr/actionBarSize"
-                    android:layout_marginEnd="@dimen/layout_margin_medium"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <ImageView
-                        android:id="@+id/ivActivity"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:contentDescription="Activity Image"
-                        android:scaleType="centerCrop" />
-                </androidx.cardview.widget.CardView>
-
-                <ImageView
-                    android:id="@+id/ivUserAvatar"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_margin="16dp"
-                    android:contentDescription="User Avatar"
-                    android:padding="2dp"
-                    app:layout_constraintBottom_toBottomOf="@id/cvImage"
-                    app:layout_constraintEnd_toEndOf="@id/cvImage" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:layout_marginTop="24dp"
-                android:minHeight="?attr/actionBarSize"
-                android:fitsSystemWindows="true"
                 app:layout_collapseMode="pin">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="24dp">
+                    android:orientation="horizontal">
 
                     <ImageButton
                         android:id="@+id/btnBack"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="Back"
                         android:src="@drawable/arrow_back_24px" />
 
-                    <View
+                    <TextView
+                        android:id="@+id/tvActivityTitle"
                         android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
-
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/PrimaryText"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="Activity Title" />
                 </LinearLayout>
-
             </androidx.appcompat.widget.Toolbar>
-
         </com.google.android.material.appbar.CollapsingToolbarLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -111,19 +75,52 @@
         android:layout_height="match_parent"
         android:background="@color/White"
         android:fillViewport="true"
+        android:clipToPadding="false"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/contentContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/layout_padding_medium">
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- Activity Image -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cvImage"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginTop="8dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/ivActivity"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Activity Image"
+                    android:scaleType="centerCrop" />
+
+<!--                <ImageView-->
+<!--                    android:id="@+id/ivUserAvatar"-->
+<!--                    android:layout_width="28dp"-->
+<!--                    android:layout_height="28dp"-->
+<!--                    android:layout_gravity="end|bottom"-->
+<!--                    android:layout_margin="16dp"-->
+<!--                    android:contentDescription="User Avatar"-->
+<!--                    android:padding="2dp" />-->
+            </androidx.cardview.widget.CardView>
 
             <TextView
                 android:id="@+id/tvLocationTitle"
                 style="@style/SectionHeader"
                 android:text="Location"
-                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/cvImage"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
 
@@ -136,7 +133,9 @@
                 app:cardCornerRadius="8dp"
                 app:strokeWidth="1dp"
                 app:strokeColor="@color/SecondaryText"
-                app:layout_constraintTop_toBottomOf="@id/tvLocationTitle">
+                app:layout_constraintTop_toBottomOf="@id/tvLocationTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/tvLocation"
@@ -145,7 +144,7 @@
                     android:fontFamily="sans-serif"
                     android:padding="12dp"
                     android:drawableStart="@drawable/ic_location"
-                    app:drawableTint="@color/PrimaryRed"
+                    app:drawableTint="@color/PrimaryBlue"
                     android:drawablePadding="8dp"
                     android:text="Location"
                     android:textColor="@color/PrimaryText"
@@ -167,7 +166,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:scrollbars="none"
-                app:layout_constraintTop_toBottomOf="@id/tvTagsTitle">
+                app:layout_constraintTop_toBottomOf="@id/tvTagsTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -193,159 +194,97 @@
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <LinearLayout
-                android:id="@+id/llRatingPrice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                app:layout_constraintTop_toBottomOf="@id/hsvTags">
-
                 <LinearLayout
-                    android:id="@+id/custom_rating_bar"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/llRatingPrice"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:id="@+id/star_1"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:contentDescription="Rating Star"
-                        android:src="@drawable/star_24px"
-                        app:tint="@color/PrimaryYellow"/>
-
-                    <ImageView
-                        android:id="@+id/star_2"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="2dp"
-                        android:contentDescription="Rating Star"
-                        android:src="@drawable/star_24px"
-                        app:tint="@color/PrimaryYellow"/>
-
-                    <ImageView
-                        android:id="@+id/star_3"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="2dp"
-                        android:contentDescription="Rating Star"
-                        android:src="@drawable/star_24px"
-                        app:tint="@color/PrimaryYellow"/>
-
-                    <ImageView
-                        android:id="@+id/star_4"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="2dp"
-                        android:contentDescription="Rating Star"
-                        android:src="@drawable/star_24px"
-                        app:tint="@color/PrimaryYellow"/>
-
-                    <ImageView
-                        android:id="@+id/star_5"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="2dp"
-                        android:contentDescription="Rating Star"
-                        android:src="@drawable/star_24px"
-                        app:tint="@color/PrimaryYellow"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/price_icons_container"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_weight="1"
-                    android:layout_gravity="center_vertical"
+                    android:orientation="horizontal"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="16dp"
+                    app:layout_constraintTop_toBottomOf="@id/hsvTags"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
 
-                    <ImageView
-                        android:id="@+id/price_icon_1"
+                    <RatingBar
+                        android:id="@+id/ratingBar"
+                        style="?android:attr/ratingBarStyleSmall"
                         android:layout_width="wrap_content"
-                        android:layout_height="28dp"
-                        android:contentDescription="Price Level"
-                        android:src="@drawable/attach_money_24px" />
+                        android:layout_height="wrap_content"
+                        android:isIndicator="true"
+                        android:numStars="5"
+                        android:stepSize="0.5" />
 
-                    <ImageView
-                        android:id="@+id/price_icon_2"
+                    <RatingBar
+                        android:id="@+id/priceRatingBar"
+                        style="@style/PriceRatingBar"
                         android:layout_width="wrap_content"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="0dp"
-                        android:contentDescription="Price Level"
-                        android:src="@drawable/attach_money_24px" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:isIndicator="true" />
 
-                    <ImageView
-                        android:id="@+id/price_icon_3"
-                        android:layout_width="wrap_content"
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLikeBottom"
+                        style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+                        android:layout_width="28dp"
                         android:layout_height="28dp"
-                        android:layout_marginStart="0dp"
-                        android:contentDescription="Price Level"
-                        android:src="@drawable/attach_money_24px" />
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        app:icon="@drawable/favorite_filled_24px"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconTint="@color/PrimaryText"
+                        app:strokeWidth="0dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnShareBottom"
+                        style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="4dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:contentDescription="Share activity"
+                        app:icon="@drawable/share_24px"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconTint="@color/PrimaryText"
+                        app:strokeWidth="0dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnComment"
+                        style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="4dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:padding="0dp"
+                        android:contentDescription="Add comment"
+                        app:icon="@drawable/ic_comment"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconTint="@color/PrimaryText"
+                        app:strokeWidth="0dp" />
                 </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLikeBottom"
-                    style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_marginStart="8dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="0dp"
-                    app:icon="@drawable/favorite_filled_24px"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconTint="@color/PrimaryText"
-                    app:strokeWidth="0dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnShareBottom"
-                    style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_marginStart="4dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="0dp"
-                    android:contentDescription="Share activity"
-                    app:icon="@drawable/share_24px"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconTint="@color/PrimaryText"
-                    app:strokeWidth="0dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnComment"
-                    style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_marginStart="4dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:padding="0dp"
-                    android:contentDescription="Add comment"
-                    app:icon="@drawable/ic_comment"
-                    app:iconGravity="textStart"
-                    app:iconPadding="0dp"
-                    app:iconTint="@color/PrimaryText"
-                    app:strokeWidth="0dp" />
-
-            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvDescriptionTitle"
                 style="@style/SectionHeader"
                 android:text="Description"
+                android:layout_marginTop="16dp"
                 app:layout_constraintTop_toBottomOf="@id/llRatingPrice"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"/>
@@ -357,8 +296,10 @@
                 app:cardBackgroundColor="@color/textbox_color"
                 app:cardCornerRadius="8dp"
                 app:cardElevation="0dp"
-                android:layout_marginBottom="16dp"
-                app:layout_constraintTop_toBottomOf="@id/tvDescriptionTitle">
+                android:layout_marginTop="8dp"
+                app:layout_constraintTop_toBottomOf="@id/tvDescriptionTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
                 <TextView
                     android:id="@+id/tvDescription"
@@ -380,6 +321,7 @@
                 app:layout_constraintEnd_toEndOf="parent"/>
 
             <androidx.cardview.widget.CardView
+                android:id="@+id/commentsCardView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -388,7 +330,8 @@
                 app:cardElevation="0dp"
                 app:layout_constraintTop_toBottomOf="@id/tvCommentsTitle"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent">
 
                 <androidx.fragment.app.FragmentContainerView
                     android:id="@+id/commentsContainer"

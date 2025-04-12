@@ -1,0 +1,17 @@
+<!-- res/drawable/price_rating_item.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected/checked state (filled) -->
+    <item android:state_selected="true" android:state_window_focused="true"
+          android:drawable="@drawable/attach_money_24px"
+          android:tint="@color/PrimaryGreen" />
+    <item android:state_selected="true"
+          android:drawable="@drawable/attach_money_24px"
+          android:tint="@color/PrimaryGreen" />
+    <item android:state_checked="true"
+          android:drawable="@drawable/attach_money_24px"
+          android:tint="@color/PrimaryGreen" />
+
+    <!-- Default state (empty) -->
+    <item android:drawable="@drawable/attach_money_24px"
+          android:tint="@color/SecondaryText" />
+</selector>
