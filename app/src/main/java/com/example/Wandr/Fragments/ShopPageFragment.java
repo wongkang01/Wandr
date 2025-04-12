@@ -24,6 +24,7 @@ import com.example.Wandr.Adapters.FeaturedProductAdapter;
 import com.example.Wandr.Adapters.ProductAdapter;
 import com.example.Wandr.Adapters.CurrencyAdapter;
 import com.example.Wandr.Adapters.CartAdapter;
+import com.example.Wandr.Models.Filter;
 import com.example.Wandr.Models.Product;
 import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.R;
@@ -284,92 +285,42 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     }
 
     private void showFilterBottomSheet() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
-        View bottomSheetView = getLayoutInflater().inflate(R.layout.bottom_sheet_filter, null);
-        
-        // Initialize views
-        ChipGroup chipGroupSort = bottomSheetView.findViewById(R.id.chipGroupSort);
-        ChipGroup chipGroupType = bottomSheetView.findViewById(R.id.chipGroupType);
-        RangeSlider rangeSliderPrice = bottomSheetView.findViewById(R.id.rangeSliderPrice);
-        TextView tvMinPrice = bottomSheetView.findViewById(R.id.tvMinPrice);
-        TextView tvMaxPrice = bottomSheetView.findViewById(R.id.tvMaxPrice);
-        MaterialButton btnReset = bottomSheetView.findViewById(R.id.btnReset);
-        MaterialButton btnApply = bottomSheetView.findViewById(R.id.btnApply);
+        FilterBottomSheetFragment bottomSheet = FilterBottomSheetFragment.newInstance(new FilterBottomSheetFragment.FilterCallback() {
+            @Override
+            public void onFilterApplied(Filter filter) {
+                List<Product> filteredProducts = new ArrayList<>(products);
+                
+                // Apply price range filter
+                filteredProducts.removeIf(product -> 
+                    product.getPrice() < filter.getMinPrice() || product.getPrice() > filter.getMaxPrice());
 
-        // Set up price range slider with initial values
-        rangeSliderPrice.setValues(0f, 500f);
-        tvMinPrice.setText("$0");
-        tvMaxPrice.setText("$500");
+                // Apply rating filter
+                if (filter.getMinRating() > 0) {
+                    filteredProducts.removeIf(product -> product.getRating() < filter.getMinRating());
+                }
 
-        rangeSliderPrice.addOnChangeListener((slider, value, fromUser) -> {
-            if (fromUser) {
-                List<Float> values = slider.getValues();
-                tvMinPrice.setText(String.format("$%.0f", values.get(0)));
-                tvMaxPrice.setText(String.format("$%.0f", values.get(1)));
+                // Apply sorting
+                switch (filter.getSortBy()) {
+                    case PRICE_LOW:
+                        filteredProducts.sort((p1, p2) -> Double.compare(p1.getPrice(), p2.getPrice()));
+                        break;
+                    case PRICE_HIGH:
+                        filteredProducts.sort((p1, p2) -> Double.compare(p2.getPrice(), p1.getPrice()));
+                        break;
+                    case RATING_HIGH:
+                        filteredProducts.sort((p1, p2) -> Double.compare(p2.getRating(), p1.getRating()));
+                        break;
+                    case RATING_LOW:
+                        filteredProducts.sort((p1, p2) -> Double.compare(p1.getRating(), p2.getRating()));
+                        break;
+                }
+
+                // Update the adapter with filtered products
+                productAdapter.submitList(filteredProducts);
             }
-        });
+        }, null); // Pass null for initial filter if you don't have one
 
-        // Set up reset button
-        btnReset.setOnClickListener(v -> {
-            chipGroupSort.clearCheck();
-            chipGroupType.clearCheck();
-            rangeSliderPrice.setValues(0f, 500f);
-            tvMinPrice.setText("$0");
-            tvMaxPrice.setText("$500");
-        });
-
-        // Set up apply button
-        btnApply.setOnClickListener(v -> {
-            applyFilters(chipGroupSort, chipGroupType, rangeSliderPrice);
-            bottomSheetDialog.dismiss();
-        });
-
-        bottomSheetDialog.setContentView(bottomSheetView);
-        bottomSheetDialog.show();
-    }
-
-    private void applyFilters(ChipGroup chipGroupSort, ChipGroup chipGroupType, RangeSlider rangeSliderPrice) {
-        List<Product> filteredProducts = new ArrayList<>(products);
-        
-        // Apply type filter
-        int selectedTypeChipId = chipGroupType.getCheckedChipId();
-        if (selectedTypeChipId != View.NO_ID) {
-            Chip selectedChip = chipGroupType.findViewById(selectedTypeChipId);
-            String selectedType = selectedChip.getText().toString();
-            if (!selectedType.equals("All")) {
-                filteredProducts.removeIf(product -> !product.getType().equals(selectedType));
-            }
-        }
-
-        // Apply price range filter
-        float minPrice = rangeSliderPrice.getValues().get(0);
-        float maxPrice = rangeSliderPrice.getValues().get(1);
-        filteredProducts.removeIf(product -> 
-            product.getPrice() < minPrice || product.getPrice() > maxPrice);
-
-        // Apply sorting
-        int selectedSortChipId = chipGroupSort.getCheckedChipId();
-        if (selectedSortChipId != View.NO_ID) {
-            Chip selectedChip = chipGroupSort.findViewById(selectedSortChipId);
-            String sortType = selectedChip.getText().toString();
-            switch (sortType) {
-                case "Price: Low to High":
-                    filteredProducts.sort((p1, p2) -> Double.compare(p1.getPrice(), p2.getPrice()));
-                    break;
-                case "Price: High to Low":
-                    filteredProducts.sort((p1, p2) -> Double.compare(p2.getPrice(), p1.getPrice()));
-                    break;
-                case "Rating: High to Low":
-                    filteredProducts.sort((p1, p2) -> Double.compare(p2.getRating(), p1.getRating()));
-                    break;
-                case "Rating: Low to High":
-                    filteredProducts.sort((p1, p2) -> Double.compare(p1.getRating(), p2.getRating()));
-                    break;
-            }
-        }
-
-        // Update the adapter with filtered products
-        productAdapter.submitList(filteredProducts);
+        bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
     }
 
     private void setupCurrencyButton() {

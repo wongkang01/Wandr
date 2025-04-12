@@ -65,6 +65,7 @@ public class ExplorePageFragment extends Fragment implements
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_explore_page, container, false);
         setupSystemBars(view);
+
         // Initialize sections list
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
@@ -99,11 +100,28 @@ public class ExplorePageFragment extends Fragment implements
         // Set up toggle button with custom dropdown
         setupToggleButton(view);
 
-        // Set up filter button
+        // Set up filter button - no need to modify appearance as XML already has correct style
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
             if (getParentFragment() != null) {
-                ExploreFilterFragment filterFragment = new ExploreFilterFragment();
+                ExploreFilterFragment filterFragment = ExploreFilterFragment.newInstance(
+                    new ExploreFilterFragment.FilterCallback() {
+                        @Override
+                        public void onFilterApplied(Filter filter) {
+                            currentFilter = filter;
+                            // Save the filter state
+                            if (getActivity() != null) {
+                                Bundle bundle = new Bundle();
+                                bundle.putAll(filter.toBundle());
+                                getActivity().getSupportFragmentManager().setFragmentResult("filter_result", bundle);
+                            }
+                            // Reload and filter data with new filter settings
+                            loadDataFromJson();
+                        }
+                    },
+                    currentFilter,
+                    false
+                );
                 FragmentTransaction transaction = getParentFragment().getChildFragmentManager().beginTransaction();
                 transaction.replace(R.id.explore_container, filterFragment);
                 transaction.addToBackStack(null);
@@ -111,11 +129,25 @@ public class ExplorePageFragment extends Fragment implements
             }
         });
 
-        // Initialize filter
-        if (getArguments() != null) {
+        // Initialize filter from saved state or create new one
+        if (savedInstanceState != null) {
+            currentFilter = Filter.fromBundle(savedInstanceState);
+        } else if (getArguments() != null) {
             currentFilter = Filter.fromBundle(getArguments());
         } else {
             currentFilter = new Filter();
+        }
+
+        // Set up fragment result listener to receive filter updates
+        if (getActivity() != null) {
+            getActivity().getSupportFragmentManager().setFragmentResultListener(
+                "filter_result",
+                getViewLifecycleOwner(),
+                (requestKey, result) -> {
+                    currentFilter = Filter.fromBundle(result);
+                    loadDataFromJson();
+                }
+            );
         }
 
         // Load and filter data
@@ -126,6 +158,14 @@ public class ExplorePageFragment extends Fragment implements
         addTagButtons(tagsContainer);
 
         return view;
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (currentFilter != null) {
+            outState.putAll(currentFilter.toBundle());
+        }
     }
 
     private void loadDataFromJson() {
@@ -224,6 +264,48 @@ public class ExplorePageFragment extends Fragment implements
                 midRangeItems.add(activityItem);
             } else {
                 luxuryItems.add(activityItem);
+            }
+        }
+
+        // Sort all lists based on current filter
+        if (currentFilter != null) {
+            switch (currentFilter.getSortBy()) {
+                case PRICE_HIGH:
+                    popularItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                    budgetItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                    midRangeItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                    luxuryItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                    for (List<ActivityItem> items : continentMap.values()) {
+                        items.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                    }
+                    break;
+                case PRICE_LOW:
+                    popularItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                    budgetItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                    midRangeItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                    luxuryItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                    for (List<ActivityItem> items : continentMap.values()) {
+                        items.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                    }
+                    break;
+                case RATING_HIGH:
+                    popularItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                    budgetItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                    midRangeItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                    luxuryItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                    for (List<ActivityItem> items : continentMap.values()) {
+                        items.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                    }
+                    break;
+                case RATING_LOW:
+                    popularItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                    budgetItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                    midRangeItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                    luxuryItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                    for (List<ActivityItem> items : continentMap.values()) {
+                        items.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                    }
+                    break;
             }
         }
 
@@ -443,5 +525,57 @@ public class ExplorePageFragment extends Fragment implements
             // Add the button to the layout
             container.addView(buttonView);
         }
+    }
+
+    private void sortSections() {
+        if (currentFilter != null) {
+            switch (currentFilter.getSortBy()) {
+                case PRICE_HIGH:
+                    sections.sort((a, b) -> Double.compare(
+                        getAveragePrice(b.getItems()),
+                        getAveragePrice(a.getItems())
+                    ));
+                    break;
+                case PRICE_LOW:
+                    sections.sort((a, b) -> Double.compare(
+                        getAveragePrice(a.getItems()),
+                        getAveragePrice(b.getItems())
+                    ));
+                    break;
+                case RATING_HIGH:
+                    sections.sort((a, b) -> Double.compare(
+                        getAverageRating(b.getItems()),
+                        getAverageRating(a.getItems())
+                    ));
+                    break;
+                case RATING_LOW:
+                    sections.sort((a, b) -> Double.compare(
+                        getAverageRating(a.getItems()),
+                        getAverageRating(b.getItems())
+                    ));
+                    break;
+            }
+        }
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private double getAveragePrice(List<ActivityItem> items) {
+        if (items == null || items.isEmpty()) {
+            return 0.0;
+        }
+        return items.stream()
+                   .mapToDouble(ActivityItem::getPrice)
+                   .average()
+                   .orElse(0.0);
+    }
+
+    private double getAverageRating(List<ActivityItem> items) {
+        if (items == null || items.isEmpty()) {
+            return 0.0;
+        }
+        return items.stream()
+                   .mapToDouble(ActivityItem::getRating)
+                   .average()
+                   .orElse(0.0);
     }
 }

@@ -16,7 +16,18 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/White"
             app:title="Filter"
-            app:titleTextColor="@color/PrimaryText" />
+            app:titleTextColor="@color/PrimaryText">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/arrow_back_24px"
+                app:tint="@color/PrimaryText" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -33,29 +44,51 @@
 
             <!-- Price Range Section -->
             <TextView
-                style="@style/Text.H3"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_small"
-                android:text="Price Range" />
+                android:text="Price Range"
+                android:textColor="@color/PrimaryText"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp" />
 
-            <com.google.android.material.slider.RangeSlider
-                android:id="@+id/priceRangeSlider"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_medium"
-                android:valueFrom="0"
-                android:valueTo="1000"
-                android:stepSize="10"
-                app:labelBehavior="floating" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
 
-            <TextView
-                android:id="@+id/priceRangeText"
-                style="@style/Text.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_medium"
-                android:text="$0 - $1000" />
+                <TextView
+                    android:id="@+id/tvMinPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0"
+                    android:textColor="@color/PrimaryBlue"
+                    android:textSize="16sp"
+                    android:layout_marginEnd="16dp" />
+
+                <com.google.android.material.slider.RangeSlider
+                    android:id="@+id/priceRangeSlider"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:valueFrom="0"
+                    android:valueTo="100000"
+                    android:stepSize="10"
+                    app:thumbColor="@color/PrimaryBlue"
+                    app:trackColor="@color/PrimaryBlue"
+                    app:trackHeight="2dp"
+                    app:thumbElevation="2dp" />
+
+                <TextView
+                    android:id="@+id/tvMaxPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$100000"
+                    android:textColor="@color/PrimaryBlue"
+                    android:textSize="16sp"
+                    android:layout_marginStart="16dp" />
+            </LinearLayout>
 
             <!-- Rating Section -->
             <TextView
@@ -65,95 +98,110 @@
                 android:layout_marginBottom="@dimen/layout_margin_small"
                 android:text="Rating · at least" />
 
-            <HorizontalScrollView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_medium"
-                android:scrollbars="none">
+                android:orientation="horizontal"
+                android:layout_marginBottom="@dimen/layout_margin_medium">
 
-                <LinearLayout
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/ratingAny"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="8dp"
+                    android:text="Any" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/ratingAny"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="Any" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/rating35"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="3.5 ★" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/rating35"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="3.5 ★" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/rating40"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="4.0 ★" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/rating40"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="4.0 ★" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/rating45"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4.5 ★" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/rating45"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="4.5 ★" />
+            </LinearLayout>
 
-                </LinearLayout>
-            </HorizontalScrollView>
-
-            <!-- Hours Section -->
+            <!-- Sorting Section -->
             <TextView
                 style="@style/Text.H3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/layout_margin_small"
-                android:text="Hours" />
+                android:text="Sort by" />
 
-            <HorizontalScrollView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/layout_margin_medium"
-                android:scrollbars="none">
+                android:orientation="horizontal"
+                android:weightSum="2">
 
+                <!-- Price Sorting Column -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingEnd="@dimen/layout_margin_small">
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/hoursAny"
+                        android:id="@+id/sortPriceHighToLow"
                         style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="Any" />
+                        android:layout_marginBottom="8dp"
+                        android:text="Price: High to Low" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/hoursOpenNow"
+                        android:id="@+id/sortPriceLowToHigh"
                         style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:text="Open now" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/hoursCustom"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Custom" />
+                        android:text="Price: Low to High" />
 
                 </LinearLayout>
-            </HorizontalScrollView>
+
+                <!-- Rating Sorting Column -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/layout_margin_small">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/sortRatingHighToLow"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Rating: High to Low" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/sortRatingLowToHigh"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Rating: Low to High" />
+
+                </LinearLayout>
+
+            </LinearLayout>
 
         </LinearLayout>
 
