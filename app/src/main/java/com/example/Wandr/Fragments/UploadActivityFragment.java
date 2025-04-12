@@ -3,7 +3,10 @@ package com.example.Wandr.Fragments;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.nfc.Tag;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -16,6 +19,8 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.lang.reflect.Type;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -62,6 +67,8 @@ import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageMetadata;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
@@ -438,21 +445,19 @@ public class UploadActivityFragment extends Fragment {
     }
 
     private void setupTagInput() {
+        SharedPreferences prefs = requireContext().getSharedPreferences("WandrPrefs", Activity.MODE_PRIVATE);
+        String tagJson = prefs.getString("tags", "");
+        ArrayList<String> predefinedTags = new ArrayList<>();
+        Type type = null;
+        Gson gson = new Gson();
+        if (tagJson != null) {
+            type = new TypeToken<ArrayList<String>>() {
+            }.getType();
+            predefinedTags = gson.fromJson(tagJson, type);
+            Log.d(TAG, "Tags: " + predefinedTags.size());
+        }
+
         LinearLayout tagsContainer = binding.tagsLinearLayout;
-        List<String> predefinedTags = new ArrayList<>();
-        predefinedTags.add("Popular");
-        predefinedTags.add("Food & Drinks");
-        predefinedTags.add("Attractions");
-        predefinedTags.add("Museums");
-        predefinedTags.add("Shopping");
-        predefinedTags.add("Groceries");
-        predefinedTags.add("Hotels");
-        predefinedTags.add("America");
-        predefinedTags.add("Asia");
-        predefinedTags.add("Australia");
-        predefinedTags.add("Europe");
-        predefinedTags.add("Antarctica");
-        predefinedTags.add("Africa");
 
         for (String tag : predefinedTags) {
             // Inflate the custom layout
@@ -468,14 +473,14 @@ public class UploadActivityFragment extends Fragment {
                     // Deselect the button
                     button.setSelected(false);
                     button.setBackgroundColor(getResources().getColor(R.color.White));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
                     button.setTextColor(getResources().getColor(R.color.SecondaryText));
                     uploadContent.removeTag(tag);
                 } else {
                     // Select the button
                     button.setSelected(true);
                     button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
                     button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
                     uploadContent.addTag(tag);
                 }
@@ -598,7 +603,7 @@ public class UploadActivityFragment extends Fragment {
                 API api = new API();
                 boolean isUploaded = api.uploadActivity(uploadJSON);
 
-                if(isUploaded) {
+                if (isUploaded) {
                     handler.post(new Runnable() {
                         @Override
                         public void run() {
@@ -649,7 +654,7 @@ public class UploadActivityFragment extends Fragment {
         binding = null;
     }
 
-    private static class SimpleTextWatcher implements android.text.TextWatcher {
+    private static class SimpleTextWatcher implements TextWatcher {
         private final TextChangeListener listener;
 
         SimpleTextWatcher(TextChangeListener listener) {
@@ -665,13 +670,13 @@ public class UploadActivityFragment extends Fragment {
         }
 
         @Override
-        public void afterTextChanged(android.text.Editable s) {
+        public void afterTextChanged(Editable s) {
             listener.onTextChanged(s);
         }
     }
 
     private interface TextChangeListener {
-        void onTextChanged(android.text.Editable text);
+        void onTextChanged(Editable text);
     }
 
     private static class PlaceAutocomplete {
