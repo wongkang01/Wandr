@@ -1,12 +1,17 @@
 package com.example.Wandr.API;
 
+import static androidx.core.content.ContentProviderCompat.requireContext;
+
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.example.Wandr.Utils.Container;
 import com.example.Wandr.config.AppConfig;
 import com.google.api.HttpOrBuilder;
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -16,6 +21,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.lang.reflect.Type;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.Buffer;
@@ -131,6 +137,19 @@ public class API {
             throw new Exception("Error uploading activity", e);
         }
         return false;
+    }
+
+    public ArrayList<String> getTags(SharedPreferences prefs) {
+        String tagJson = prefs.getString("tags", "");
+        ArrayList<String> predefinedTags = new ArrayList<>();
+        Type type = null;
+        Gson gson = new Gson();
+        if (tagJson != null) {
+            type = new TypeToken<ArrayList<String>>() {
+            }.getType();
+            predefinedTags = gson.fromJson(tagJson, type);
+        }
+        return predefinedTags;
     }
 
     public enum HttpMethod {

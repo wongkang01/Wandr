@@ -445,17 +445,9 @@ public class UploadActivityFragment extends Fragment {
     }
 
     private void setupTagInput() {
-        SharedPreferences prefs = requireContext().getSharedPreferences("WandrPrefs", Activity.MODE_PRIVATE);
-        String tagJson = prefs.getString("tags", "");
-        ArrayList<String> predefinedTags = new ArrayList<>();
-        Type type = null;
-        Gson gson = new Gson();
-        if (tagJson != null) {
-            type = new TypeToken<ArrayList<String>>() {
-            }.getType();
-            predefinedTags = gson.fromJson(tagJson, type);
-            Log.d(TAG, "Tags: " + predefinedTags.size());
-        }
+        API api = new API();
+        SharedPreferences prefs = getContext().getSharedPreferences("WandrPrefs", Activity.MODE_PRIVATE);
+        ArrayList<String> predefinedTags = api.getTags(prefs);
 
         LinearLayout tagsContainer = binding.tagsLinearLayout;
 
