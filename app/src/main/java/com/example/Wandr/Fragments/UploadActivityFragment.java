@@ -13,6 +13,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -50,6 +51,7 @@ import com.google.android.libraries.places.api.model.Place;
 import com.google.android.libraries.places.widget.Autocomplete;
 import com.google.android.libraries.places.widget.AutocompleteActivity;
 import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.FirebaseApp;
@@ -436,15 +438,52 @@ public class UploadActivityFragment extends Fragment {
     }
 
     private void setupTagInput() {
-        binding.tagInput.setOnEditorActionListener((v, actionId, event) -> {
-            String tag = binding.tagInput.getText().toString().trim();
-            if (!tag.isEmpty()) {
-                addTag(tag);
-                binding.tagInput.setText("");
-                return true;
-            }
-            return false;
-        });
+        LinearLayout tagsContainer = binding.tagsLinearLayout;
+        List<String> predefinedTags = new ArrayList<>();
+        predefinedTags.add("Popular");
+        predefinedTags.add("Food & Drinks");
+        predefinedTags.add("Attractions");
+        predefinedTags.add("Museums");
+        predefinedTags.add("Shopping");
+        predefinedTags.add("Groceries");
+        predefinedTags.add("Hotels");
+        predefinedTags.add("America");
+        predefinedTags.add("Asia");
+        predefinedTags.add("Australia");
+        predefinedTags.add("Europe");
+        predefinedTags.add("Antarctica");
+        predefinedTags.add("Africa");
+
+        for (String tag : predefinedTags) {
+            // Inflate the custom layout
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, tagsContainer, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+
+            // Set the text
+            button.setText(tag);
+
+            // Set the click listener
+            button.setOnClickListener(v -> {
+                if (button.isSelected()) {
+                    // Deselect the button
+                    button.setSelected(false);
+                    button.setBackgroundColor(getResources().getColor(R.color.White));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    uploadContent.removeTag(tag);
+                } else {
+                    // Select the button
+                    button.setSelected(true);
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    uploadContent.addTag(tag);
+                }
+            });
+
+            // Add the button to the layout
+            tagsContainer.addView(buttonView);
+        }
     }
 
     private void setupUploadButton() {
@@ -496,18 +535,6 @@ public class UploadActivityFragment extends Fragment {
             mediaPagerAdapter.setMediaItems(selectedMedia);
             updateMediaPreviewVisibility();
         }
-    }
-
-    private void addTag(String tag) {
-        Chip chip = new Chip(requireContext());
-        chip.setText(tag);
-        chip.setCloseIconVisible(true);
-        chip.setOnCloseIconClickListener(v -> {
-            binding.tagsChipGroup.removeView(chip);
-            uploadContent.removeTag(tag);
-        });
-        binding.tagsChipGroup.addView(chip);
-        uploadContent.addTag(tag);
     }
 
     private void updateMediaPreviewVisibility() {

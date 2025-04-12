@@ -135,15 +135,18 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         // Create a list of predefined tags for itineraries
         List<String> predefinedTags = new ArrayList<>();
         predefinedTags.add("Popular");
-        predefinedTags.add("Budget Friendly");
-        predefinedTags.add("Mid-Range");
-        predefinedTags.add("Luxury Experiences");
+        predefinedTags.add("Food & Drinks");
+        predefinedTags.add("Attractions");
+        predefinedTags.add("Museums");
+        predefinedTags.add("Shopping");
+        predefinedTags.add("Groceries");
+        predefinedTags.add("Hotels");
+        predefinedTags.add("America");
         predefinedTags.add("Asia");
+        predefinedTags.add("Australia");
         predefinedTags.add("Europe");
-        predefinedTags.add("North America");
-        predefinedTags.add("South America");
+        predefinedTags.add("Antarctica");
         predefinedTags.add("Africa");
-        predefinedTags.add("Oceania");
 
         for (String tag : predefinedTags) {
             // Inflate the custom layout
