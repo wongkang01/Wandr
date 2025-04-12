@@ -15,6 +15,7 @@ import android.view.Gravity;
 import android.view.ViewGroup.LayoutParams;
 import android.graphics.drawable.ColorDrawable;
 import android.widget.TextView;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
@@ -26,14 +27,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Activities.ActPageActivity;
-import com.example.Wandr.Activities.UserActivity;
 import com.example.Wandr.Adapters.ExploreSectionsAdapter;
 import com.example.Wandr.Adapters.HorizontalItemAdapter;
-import com.example.Wandr.Adapters.UserSearchAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.Filter;
-import com.example.Wandr.Models.UserSearchItem;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
 
@@ -50,16 +48,12 @@ import java.util.List;
 import java.util.Map;
 
 public class ExplorePageFragment extends Fragment implements 
-        HorizontalItemAdapter.OnItemClickListener<ActivityItem>,
-        UserSearchAdapter.OnUserClickListener {
+        HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
     
     private RecyclerView rvSections;
-    private RecyclerView rvUserSearch;
     private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
-    private UserSearchAdapter userSearchAdapter;
     private List<ExploreSection<ActivityItem>> sections;
     private List<ExploreSection<ActivityItem>> allSections;
-    private List<UserSearchItem> userSearchResults;
     private EditText searchEditText;
     private MaterialButton selectedButton;
     private PopupWindow dropdownPopup;
@@ -74,21 +68,14 @@ public class ExplorePageFragment extends Fragment implements
         // Initialize sections list
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
-        userSearchResults = new ArrayList<>();
 
-        // Initialize RecyclerViews
+        // Initialize RecyclerView
         rvSections = view.findViewById(R.id.rvSections);
-        rvUserSearch = view.findViewById(R.id.rvUserSearch);
-        
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
-        rvUserSearch.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        // Set up adapters
+        // Set up adapter
         sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
-        userSearchAdapter = new UserSearchAdapter(getContext(), userSearchResults, this);
-        
         rvSections.setAdapter(sectionsAdapter);
-        rvUserSearch.setAdapter(userSearchAdapter);
 
         // Initialize EditText for search
         searchEditText = view.findViewById(R.id.searchEditText);
@@ -100,9 +87,7 @@ public class ExplorePageFragment extends Fragment implements
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                String query = s.toString();
-                filterSections(query);
-                searchUsers(query);
+                filterSections(s.toString());
             }
 
             @Override
@@ -141,115 +126,6 @@ public class ExplorePageFragment extends Fragment implements
         addTagButtons(tagsContainer);
 
         return view;
-    }
-
-    private void searchUsers(String query) {
-        if (query.isEmpty()) {
-            userSearchResults.clear();
-            userSearchAdapter.notifyDataSetChanged();
-            rvUserSearch.setVisibility(View.GONE);
-            rvSections.setVisibility(View.VISIBLE);
-            return;
-        }
-
-        try {
-            String jsonString = loadJSONFromAsset("sample_responses/users.json");
-            if (jsonString != null) {
-                JSONObject rootObject = new JSONObject(jsonString);
-                JSONArray dataArray = rootObject.getJSONArray("data");
-                
-                List<UserSearchItem> filteredUsers = new ArrayList<>();
-                
-                for (int i = 0; i < dataArray.length(); i++) {
-                    JSONObject userObject = dataArray.getJSONObject(i);
-                    String username = userObject.getString("username");
-                    
-                    if (username.toLowerCase().contains(query.toLowerCase())) {
-                        String uuid = userObject.getString("uuid");
-                        String profilePicture = userObject.getString("profile_picture");
-                        
-                        UserSearchItem user = new UserSearchItem(uuid, username, profilePicture);
-                        filteredUsers.add(user);
-                    }
-                }
-                
-                userSearchResults.clear();
-                userSearchResults.addAll(filteredUsers);
-                userSearchAdapter.notifyDataSetChanged();
-                
-                // Show/hide appropriate views
-                rvUserSearch.setVisibility(filteredUsers.isEmpty() ? View.GONE : View.VISIBLE);
-                rvSections.setVisibility(filteredUsers.isEmpty() ? View.VISIBLE : View.GONE);
-                
-            }
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void onUserClick(UserSearchItem user) {
-        Intent intent = new Intent(getContext(), UserActivity.class);
-        intent.putExtra("user_id", user.getUuid());
-        startActivity(intent);
-    }
-
-    private void addTagButtons(LinearLayout container) {
-        // Create a list of predefined tags
-        List<String> predefinedTags = new ArrayList<>();
-        predefinedTags.add("Popular");
-        predefinedTags.add("Food & Drinks");
-        predefinedTags.add("Attractions");
-        predefinedTags.add("Museums");
-        predefinedTags.add("Shopping");
-        predefinedTags.add("Groceries");
-        predefinedTags.add("Hotels");
-        predefinedTags.add("America");
-        predefinedTags.add("Asia");
-        predefinedTags.add("Australia");
-        predefinedTags.add("Europe");
-        predefinedTags.add("Antarctica");
-        predefinedTags.add("Africa");
-
-        for (String tag : predefinedTags) {
-            // Inflate the custom layout
-            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
-            MaterialButton button = buttonView.findViewById(R.id.tagButton);
-
-            // Set the text
-            button.setText(tag);
-
-            // Set the click listener
-            button.setOnClickListener(v -> {
-                if (selectedButton != null && selectedButton != button) {
-                    // Reset the previously selected button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
-                }
-
-                if (selectedButton == button) {
-                    // Deselect the button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
-                    selectedButton = null;
-                    sectionsAdapter.setFilterSelected(false);
-                    filterSections(searchEditText.getText().toString());
-                } else {
-                    // Select the button
-                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
-                    selectedButton = button;
-                    sectionsAdapter.setFilterSelected(true);
-                    filterSections(searchEditText.getText().toString());
-                }
-            });
-
-            // Add the button to the layout
-            container.addView(buttonView);
-        }
     }
 
     private void loadDataFromJson() {
@@ -425,30 +301,9 @@ public class ExplorePageFragment extends Fragment implements
         return true;
     }
 
-    private void filterByTag(String tag) {
-        sections.clear();
-        if (tag.isEmpty()) {
-            sections.addAll(allSections);
-        } else {
-            for (ExploreSection<ActivityItem> section : allSections) {
-                List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
-                    // Check if the item has the selected tag
-                    if (item.getTags().contains(tag)) {
-                        filteredItems.add(item);
-                    }
-                }
-                if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
-                }
-            }
-        }
-        sectionsAdapter.notifyDataSetChanged();
-    }
-
     private void filterSections(String query) {
         sections.clear();
-        if (query.isEmpty() && selectedButton == null) {
+        if (query.isEmpty()) {
             sections.addAll(allSections);
         } else {
             for (ExploreSection<ActivityItem> section : allSections) {
@@ -457,11 +312,7 @@ public class ExplorePageFragment extends Fragment implements
                     boolean matchesSearch = query.isEmpty() ||
                             item.getTitle().toLowerCase().contains(query.toLowerCase());
 
-                    // Check if the section title matches the selected button text
-                    boolean matchesTag = selectedButton == null ||
-                            section.getTitle().equals(selectedButton.getText().toString());
-
-                    if (matchesSearch && matchesTag) {
+                    if (matchesSearch) {
                         filteredItems.add(item);
                     }
                 }
@@ -487,7 +338,9 @@ public class ExplorePageFragment extends Fragment implements
     }
 
     private void setupToggleButton(View view) {
-        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
+        LinearLayout toggleButton = view.findViewById(R.id.toggleButton);
+        TextView toggleText = (TextView) toggleButton.getChildAt(0);
+        ImageView toggleArrow = (ImageView) toggleButton.getChildAt(1);
 
         // Create the dropdown popup window
         View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
@@ -506,15 +359,7 @@ public class ExplorePageFragment extends Fragment implements
         optionText.setText("Itineraries");
 
         optionText.setOnClickListener(v -> {
-            toggleButton.setText("Itineraries");
-            // Update button style for Itineraries
-            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
-            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
-            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
-            toggleButton.setTextSize(16);
-            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
-            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
-            toggleButton.setStrokeWidth(0);
+            toggleText.setText("Itineraries");
             dropdownPopup.dismiss();
             isDropdownVisible = false;
             switchToItineraries();
@@ -540,5 +385,63 @@ public class ExplorePageFragment extends Fragment implements
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
             return insets;
         });
+    }
+
+    private void addTagButtons(LinearLayout container) {
+        // Create a list of predefined tags
+        List<String> predefinedTags = new ArrayList<>();
+        predefinedTags.add("Popular");
+        predefinedTags.add("Food & Drinks");
+        predefinedTags.add("Attractions");
+        predefinedTags.add("Museums");
+        predefinedTags.add("Shopping");
+        predefinedTags.add("Groceries");
+        predefinedTags.add("Hotels");
+        predefinedTags.add("America");
+        predefinedTags.add("Asia");
+        predefinedTags.add("Australia");
+        predefinedTags.add("Europe");
+        predefinedTags.add("Antarctica");
+        predefinedTags.add("Africa");
+
+        for (String tag : predefinedTags) {
+            // Inflate the custom layout
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+
+            // Set the text
+            button.setText(tag);
+
+            // Set the click listener
+            button.setOnClickListener(v -> {
+                if (selectedButton != null && selectedButton != button) {
+                    // Reset the previously selected button
+                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
+                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
+                }
+
+                if (selectedButton == button) {
+                    // Deselect the button
+                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
+                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    selectedButton = null;
+                    sectionsAdapter.setFilterSelected(false);
+                    filterSections(searchEditText.getText().toString());
+                } else {
+                    // Select the button
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    selectedButton = button;
+                    sectionsAdapter.setFilterSelected(true);
+                    filterSections(searchEditText.getText().toString());
+                }
+            });
+
+            // Add the button to the layout
+            container.addView(buttonView);
+        }
     }
 }

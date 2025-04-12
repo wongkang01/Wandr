@@ -4,83 +4,101 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="@color/White">
 
+    <!-- Top Bar Layout -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginBottom="8dp"
+        android:padding="16dp"
         android:gravity="center_vertical">
 
-        <com.google.android.material.button.MaterialButton
+        <!-- Itineraries Text with Dropdown -->
+        <LinearLayout
             android:id="@+id/toggleButton"
-            style="@style/ToggleButton"
-            android:text="Itineraries"
-            app:icon="@drawable/arrow_down_24px" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Itineraries"
+                android:textSize="18sp"
+                android:textColor="@color/PrimaryText" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/arrow_down_24px"
+                app:tint="@color/PrimaryText" />
+        </LinearLayout>
+
+        <!-- Search Bar -->
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:hint="Search itineraries"
-            app:boxCornerRadiusTopStart="16dp"
-            app:boxCornerRadiusTopEnd="16dp"
-            app:boxCornerRadiusBottomStart="16dp"
-            app:boxCornerRadiusBottomEnd="16dp"
-            app:boxStrokeColor="@color/PrimaryBlue"
-            app:boxStrokeWidth="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             app:startIconDrawable="@drawable/search_24px"
             app:startIconTint="@color/SecondaryText"
-            app:endIconMode="clear_text">
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxStrokeColor="@color/textbox_color"
+            app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/searchEditText"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:padding="12dp"
-                android:textColor="@color/PrimaryText"
-                android:textColorHint="@color/SecondaryText"
+                android:layout_height="wrap_content"
+                android:hint="Search itineraries"
                 android:inputType="text"
-                android:maxLines="1" />
+                android:maxLines="1"
+                android:padding="12dp" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Filter Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/filterButton"
-            style="@style/Widget.Material3.Button.IconButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginStart="8dp"
             app:icon="@drawable/sort_24px"
             app:iconTint="@color/PrimaryText"
-            app:iconGravity="textStart"
-            app:iconPadding="0dp"
-            app:iconSize="24dp" />
+            style="@style/Widget.Material3.Button.IconButton" />
 
     </LinearLayout>
 
+    <!-- Tags ScrollView -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp">
+        android:scrollbars="none"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
 
         <LinearLayout
             android:id="@+id/tagsLinearLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+            <!-- Tags will be added here programmatically -->
         </LinearLayout>
     </HorizontalScrollView>
 
+    <!-- Content RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSections"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="8dp"
-        android:contentDescription="List of itinerary sections" />
-
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
 </LinearLayout> 

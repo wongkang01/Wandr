@@ -28,6 +28,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -110,8 +111,17 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             }
         });
 
-        // Setup toggle button with dropdown
-        setupToggleButton(view);
+        // Set up filter button
+        MaterialButton filterButton = view.findViewById(R.id.filterButton);
+        filterButton.setOnClickListener(v -> {
+            if (getParentFragment() != null) {
+                ExploreFilterFragment filterFragment = new ExploreFilterFragment();
+                FragmentTransaction transaction = getParentFragment().getChildFragmentManager().beginTransaction();
+                transaction.replace(R.id.explore_container, filterFragment);
+                transaction.addToBackStack(null);
+                transaction.commit();
+            }
+        });
 
         // Load data
         loadDataFromJson();
@@ -366,40 +376,36 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     }
 
     private void setupToggleButton(View view) {
-        MaterialButton toggleButton = view.findViewById(R.id.toggleButton);
-
+        LinearLayout toggleButton = view.findViewById(R.id.toggleButton);
+        
+        // Create a simple LinearLayout for the dropdown
+        LinearLayout dropdownLayout = new LinearLayout(getContext());
+        dropdownLayout.setOrientation(LinearLayout.VERTICAL);
+        dropdownLayout.setBackgroundResource(android.R.drawable.dialog_holo_light_frame);
+        
         // Create the dropdown popup window
-        View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
-        dropdownPopup = new PopupWindow(
-                dropdownView,
-                LayoutParams.WRAP_CONTENT,
-                LayoutParams.WRAP_CONTENT,
-                true
-        );
+        dropdownPopup = new PopupWindow(dropdownLayout, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        dropdownPopup.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        dropdownPopup.setElevation(8);
 
-        // Set background to make corners rounded
-        dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
+        // Set up dropdown menu items
+        String[] items = {"Activities", "Itineraries"};
+        for (String item : items) {
+            TextView textView = new TextView(getContext());
+            textView.setText(item);
+            textView.setTextSize(16);
+            textView.setTextColor(getResources().getColor(R.color.PrimaryText, null));
+            textView.setPadding(16, 12, 16, 12);
+            textView.setOnClickListener(v -> {
+                if (item.equals("Activities")) {
+                    switchToActivities();
+                }
+                dropdownPopup.dismiss();
+                isDropdownVisible = false;
+            });
+            dropdownLayout.addView(textView);
+        }
 
-        // Set up click listener for the single option
-        TextView optionText = dropdownView.findViewById(R.id.optionText);
-        optionText.setText("Activities");
-
-        optionText.setOnClickListener(v -> {
-            toggleButton.setText("Activities");
-            // Update button style for Itineraries
-            toggleButton.setBackgroundColor(getResources().getColor(android.R.color.transparent));
-            toggleButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
-            toggleButton.setTextColor(getResources().getColor(R.color.PrimaryText));
-            toggleButton.setTextSize(16);
-            toggleButton.setTypeface(toggleButton.getTypeface(), android.graphics.Typeface.BOLD);
-            toggleButton.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(android.R.color.transparent)));
-            toggleButton.setStrokeWidth(0);
-            dropdownPopup.dismiss();
-            isDropdownVisible = false;
-            switchToActivities();
-        });
-
-        // Set up toggle button click listener
         toggleButton.setOnClickListener(v -> {
             if (!isDropdownVisible) {
                 // Show dropdown below the toggle button
