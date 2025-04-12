@@ -2,10 +2,12 @@ package com.example.Wandr.Adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.LruCache;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,6 +39,8 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
     private OnVideoInteractionListener interactionListener;
     private final ExecutorService executorService = Executors.newFixedThreadPool(2);
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final LruCache<String, Bitmap> thumbnailCache;
+    private static final int THUMBNAIL_CACHE_SIZE = 10 * 1024 * 1024; // 10MB cache
 
     public interface OnVideoInteractionListener {
         void onCommentClick(int position);
@@ -46,12 +50,19 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
         this.context = context;
         this.videoItems = videoItems;
         this.interactionListener = listener;
+        this.thumbnailCache = new LruCache<String, Bitmap>(THUMBNAIL_CACHE_SIZE) {
+            @Override
+            protected int sizeOf(String key, Bitmap value) {
+                return value.getByteCount();
+            }
+        };
     }
 
     @Override
     public void onViewRecycled(@NonNull VideoViewHolder holder) {
         super.onViewRecycled(holder);
         holder.releaseVideo();
+        holder.releaseThumbnail();
     }
 
     @NonNull
@@ -65,11 +76,38 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
     public void onBindViewHolder(@NonNull VideoViewHolder holder, int position) {
         VideoItem item = videoItems.get(position);
         Log.d(TAG, "Binding video at position " + position + ": " + item.getVideoUrl());
+        
+        // Preload next video
+        if (position < videoItems.size() - 1) {
+            preloadVideo(position + 1);
+        }
+        
         holder.bind(item);
-
         holder.commentButton.setOnClickListener(v -> {
             if (interactionListener != null) {
                 interactionListener.onCommentClick(position);
+            }
+        });
+    }
+
+    private void preloadVideo(int position) {
+        if (position >= videoItems.size()) return;
+        
+        VideoItem nextItem = videoItems.get(position);
+        executorService.execute(() -> {
+            try {
+                // Preload thumbnail
+                Bitmap thumbnail = thumbnailCache.get(nextItem.getThumbnail());
+                if (thumbnail == null) {
+                    thumbnail = Glide.with(context)
+                            .asBitmap()
+                            .load(nextItem.getThumbnail())
+                            .submit()
+                            .get();
+                    thumbnailCache.put(nextItem.getThumbnail(), thumbnail);
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error preloading video thumbnail", e);
             }
         });
     }
@@ -80,18 +118,19 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
     }
 
     public class VideoViewHolder extends RecyclerView.ViewHolder {
-        VideoView videoView;
-        ImageView userProfileImage;
-        TextView usernameText;
-        TextView descriptionText;
-        MaterialButton expandDescriptionButton;
-        MaterialButton likeButton;
-        MaterialButton commentButton;
-        MaterialButton shareButton;
-        boolean isDescriptionExpanded = false;
+        private VideoView videoView;
+        private ImageView userProfileImage;
+        private TextView usernameText;
+        private TextView descriptionText;
+        private MaterialButton expandDescriptionButton;
+        private MaterialButton likeButton;
+        private MaterialButton commentButton;
+        private MaterialButton shareButton;
+        private boolean isDescriptionExpanded = false;
         private boolean isVideoPrepared = false;
         private String currentVideoUrl;
         private boolean isPlaying = false;
+        private Bitmap currentThumbnail;
 
         public VideoViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -142,28 +181,18 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
             });
         }
 
-        void bind(VideoItem item) {
-            if (item == null) {
-                Log.e(TAG, "Attempted to bind null VideoItem");
-                return;
-            }
-
-            // Release previous video if it's different
-            if (currentVideoUrl != null && !currentVideoUrl.equals(item.getVideoUrl())) {
-                releaseVideo();
-            }
-            currentVideoUrl = item.getVideoUrl();
-
+        public void bind(VideoItem item) {
             setupUserInterface(item);
-            loadVideoAsync(item);
+            loadVideo(item.getVideoUrl());
         }
 
-        private void loadVideoAsync(VideoItem item) {
-            String videoUrl = item.getVideoUrl();
-            if (videoUrl == null || videoUrl.isEmpty()) {
-                Log.e(TAG, "Invalid video URL");
+        private void loadVideo(String videoUrl) {
+            if (videoUrl == null || videoUrl.equals(currentVideoUrl)) {
                 return;
             }
+
+            // Release previous video resources
+            releaseVideo();
 
             executorService.execute(() -> {
                 try {
@@ -189,6 +218,10 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
                 holder.isVideoPrepared = false;
                 holder.isPlaying = false;
 
+                // Set video view properties for better performance
+                holder.videoView.setZOrderOnTop(false);
+                holder.videoView.setZOrderMediaOverlay(false);
+
                 holder.videoView.setOnPreparedListener(mp -> {
                     Log.d(TAG, "Video prepared successfully for URL: " + videoUri);
                     holder.isVideoPrepared = true;
@@ -201,7 +234,6 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
                 holder.videoView.setOnErrorListener((mp, what, extra) -> {
                     Log.e(TAG, "Video error occurred - URL: " + videoUri);
                     Log.e(TAG, "Error what: " + what + ", extra: " + extra);
-                    holder.isVideoPrepared = false;
                     holder.isPlaying = false;
                     Toast.makeText(context, "Failed to load video", Toast.LENGTH_SHORT).show();
                     return false;
@@ -223,14 +255,16 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
         }
 
         private void setupUserInterface(VideoItem item) {
-            if (item.getThumbnail() != null && !item.getThumbnail().isEmpty()) {
+            // Load thumbnail from cache or network
+            Bitmap thumbnail = thumbnailCache.get(item.getThumbnail());
+            if (thumbnail != null) {
+                userProfileImage.setImageBitmap(thumbnail);
+            } else {
                 Glide.with(context)
                         .load(item.getThumbnail())
                         .circleCrop()
                         .error(R.drawable.default_avatar)
                         .into(userProfileImage);
-            } else {
-                userProfileImage.setImageResource(R.drawable.default_avatar);
             }
 
             usernameText.setText(item.getUsername());
@@ -264,6 +298,23 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
             likeButton.setIconTint(android.content.res.ColorStateList.valueOf(tintColor));
         }
 
+        public void releaseVideo() {
+            if (videoView != null) {
+                videoView.stopPlayback();
+                videoView.setVideoURI(null);
+                currentVideoUrl = null;
+                isVideoPrepared = false;
+                isPlaying = false;
+            }
+        }
+
+        public void releaseThumbnail() {
+            if (currentThumbnail != null) {
+                currentThumbnail.recycle();
+                currentThumbnail = null;
+            }
+        }
+
         public void pauseVideo() {
             Log.d(TAG, "Pausing video playback");
             isPlaying = false;
@@ -278,17 +329,6 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
             if (videoView != null && isVideoPrepared) {
                 videoView.start();
             }
-        }
-
-        public void releaseVideo() {
-            Log.d(TAG, "Releasing video resources");
-            if (videoView != null) {
-                videoView.stopPlayback();
-                videoView.setVideoURI(null);
-            }
-            isVideoPrepared = false;
-            isPlaying = false;
-            currentVideoUrl = null;
         }
     }
 }
