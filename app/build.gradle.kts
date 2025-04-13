@@ -91,4 +91,8 @@ dependencies {
     // FlexboxLayout
     implementation("com.google.android.flexbox:flexbox:3.0.0")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.2")
+
+    // Google ML Kit for language detection and translation
+    implementation("com.google.mlkit:language-id:17.0.4")
+    implementation("com.google.mlkit:translate:17.0.1")
 }

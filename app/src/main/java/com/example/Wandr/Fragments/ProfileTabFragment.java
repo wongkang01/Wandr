@@ -27,7 +27,7 @@ import com.example.Wandr.Activities.UserPostsViewerActivity;
 import com.example.Wandr.Activities.ItineraryPageActivity;
 import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.example.Wandr.utils.JsonFileManager;
+import com.example.Wandr.Utils.JsonFileManager;
 import com.example.Wandr.Adapters.MyTripsAdapter;
 
 import org.json.JSONArray;

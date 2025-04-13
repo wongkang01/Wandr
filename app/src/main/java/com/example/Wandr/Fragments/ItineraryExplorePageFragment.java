@@ -34,7 +34,7 @@ import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.Filter;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.JsonFileManager;
+import com.example.Wandr.Utils.JsonFileManager;
 import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONArray;
@@ -161,6 +161,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         predefinedTags.add("Shopping");
         predefinedTags.add("Groceries");
         predefinedTags.add("Hotels");
+        predefinedTags.add("Green");
         predefinedTags.add("America");
         predefinedTags.add("Asia");
         predefinedTags.add("Australia");

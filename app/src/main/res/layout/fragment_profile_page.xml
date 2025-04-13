@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/White"
+    android:fitsSystemWindows="true"
     tools:context=".Fragments.ProfilePageFragment">
 
     <com.google.android.material.appbar.AppBarLayout
@@ -12,6 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/White"
+        android:fitsSystemWindows="true"
         app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
@@ -140,7 +142,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Activities"
+                            android:text="@string/activities"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -164,7 +166,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Followers"
+                            android:text="@string/followers"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -188,7 +190,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Following"
+                            android:text="@string/following"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -212,7 +214,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Likes"
+                            android:text="@string/likes"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -224,7 +226,8 @@
                 android:id="@+id/tabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/White"
+                android:background="@color/transparent"
+                app:tabBackground="@android:color/transparent"
                 app:tabTextColor="@color/SecondaryText"
                 app:tabSelectedTextColor="@color/PrimaryText"
                 app:tabIndicatorColor="@color/PrimaryBlue"
@@ -241,22 +244,22 @@
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Activities" />
+                    android:text="@string/activities" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Itineraries" />
+                    android:text="@string/itineraries" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="My Trips" />
+                    android:text="@string/my_trips" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saved" />
+                    android:text="@string/saved" />
             </com.google.android.material.tabs.TabLayout>
 
             <!-- ViewPager for Tab Content -->

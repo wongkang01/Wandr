@@ -191,7 +191,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Activities"
+                            android:text="@string/activities"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -215,7 +215,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Followers"
+                            android:text="@string/followers"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -239,7 +239,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Following"
+                            android:text="@string/following"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -263,7 +263,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Likes"
+                            android:text="@string/likes"
                             android:textColor="@color/SecondaryText"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -286,22 +286,22 @@
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Activities" />
+                    android:text="@string/activities" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Itineraries" />
+                    android:text="@string/itineraries" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="My Trips" />
+                    android:text="@string/my_trips" />
 
                 <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Saved" />
+                    android:text="@string/saved" />
             </com.google.android.material.tabs.TabLayout>
 
             <!-- ViewPager for Tab Content -->
