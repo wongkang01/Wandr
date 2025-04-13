@@ -6,6 +6,30 @@
     android:orientation="vertical"
     android:background="@color/White">
 
+    <!-- Hidden Search Bar -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/searchBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        app:startIconDrawable="@drawable/search_24px"
+        app:startIconTint="@color/SecondaryText"
+        app:boxBackgroundMode="none"
+        app:boxStrokeWidth="0dp"
+        app:hintEnabled="false">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/searchEditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Search itineraries"
+            android:inputType="text"
+            android:maxLines="1"
+            android:padding="12dp"
+            android:background="@null" />
+    </com.google.android.material.textfield.TextInputLayout>
+
     <!-- Top Bar Layout -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,8 +41,9 @@
         <!-- Activities Text with Dropdown -->
         <LinearLayout
             android:id="@+id/toggleButton"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
@@ -36,33 +61,6 @@
                 android:src="@drawable/arrow_down_24px"
                 app:tint="@color/PrimaryText" />
         </LinearLayout>
-
-        <!-- Search Bar -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="8dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:startIconDrawable="@drawable/search_24px"
-            app:startIconTint="@color/SecondaryText"
-            app:boxCornerRadiusTopStart="24dp"
-            app:boxCornerRadiusTopEnd="24dp"
-            app:boxCornerRadiusBottomStart="24dp"
-            app:boxCornerRadiusBottomEnd="24dp"
-            app:boxStrokeColor="@color/textbox_color"
-            app:hintEnabled="false">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/searchEditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Search itineraries"
-                android:inputType="text"
-                android:maxLines="1"
-                android:padding="12dp" />
-        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Filter Button -->
         <com.google.android.material.button.MaterialButton
