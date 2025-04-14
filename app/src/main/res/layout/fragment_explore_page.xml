@@ -92,7 +92,10 @@
                 app:iconPadding="0dp"
                 app:iconTint="@color/PrimaryText"
                 app:cornerRadius="8dp"
-                app:backgroundTint="@color/White" />
+                app:backgroundTint="@color/White"
+                android:background="@color/White"
+                app:strokeColor="@color/textbox_color"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 

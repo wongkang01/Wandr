@@ -54,6 +54,7 @@ import java.util.Set;
 import java.util.HashSet;
 
 import android.animation.ValueAnimator;
+import android.animation.LayoutTransition;
 
 public class ExplorePageFragment extends Fragment 
     implements HorizontalItemAdapter.OnItemClickListener<ActivityItem>, 
@@ -452,28 +453,29 @@ public class ExplorePageFragment extends Fragment
         View toggleButton = getView().findViewById(R.id.toggleButton);
         View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
         View filterButton = getView().findViewById(R.id.filterButton);
+        LinearLayout parentLayout = (LinearLayout) getView().findViewById(R.id.topBarLayout).findViewById(R.id.toggleButton).getParent();
+
+        // Create and configure LayoutTransition
+        LayoutTransition transition = new LayoutTransition();
+        transition.setDuration(300);
+        transition.enableTransitionType(LayoutTransition.CHANGING);
+        transition.enableTransitionType(LayoutTransition.APPEARING);
+        transition.enableTransitionType(LayoutTransition.DISAPPEARING);
+        parentLayout.setLayoutTransition(transition);
 
         // Ensure search bar is on top
         searchBarLayout.setElevation(4f);
         toggleButton.setElevation(1f);
         filterButton.setElevation(1f);
 
-        // Animate the toggle button and filter button
-        toggleButton.animate()
-            .translationY(-toggleButton.getHeight())
-            .setDuration(300)
-            .withEndAction(() -> toggleButton.setVisibility(View.GONE))
-            .start();
+        // Hide toggle button and filter button
+        toggleButton.setVisibility(View.GONE);
+        filterButton.setVisibility(View.GONE);
 
-        filterButton.animate()
-            .translationY(-filterButton.getHeight())
-            .setDuration(300)
-            .withEndAction(() -> filterButton.setVisibility(View.GONE))
-            .start();
-
-        // Animate search bar weight change to take up all space
+        // Animate search bar weight change
         ValueAnimator weightAnimator = ValueAnimator.ofFloat(2f, 4f);
         weightAnimator.setDuration(300);
+        weightAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
         weightAnimator.addUpdateListener(animation -> {
             float weight = (float) animation.getAnimatedValue();
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
@@ -481,40 +483,45 @@ public class ExplorePageFragment extends Fragment
             searchBarLayout.setLayoutParams(params);
         });
         weightAnimator.start();
+
+        // Animate search bar corner radius
+        ValueAnimator cornerRadiusAnimator = ValueAnimator.ofFloat(24f, 12f);
+        cornerRadiusAnimator.setDuration(300);
+        cornerRadiusAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+        cornerRadiusAnimator.addUpdateListener(animation -> {
+            float radius = (float) animation.getAnimatedValue();
+            ((TextInputLayout) searchBarLayout).setBoxCornerRadii(radius, radius, radius, radius);
+        });
+        cornerRadiusAnimator.start();
     }
 
     private void showTopBar() {
         View toggleButton = getView().findViewById(R.id.toggleButton);
         View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
         View filterButton = getView().findViewById(R.id.filterButton);
+        LinearLayout parentLayout = (LinearLayout) getView().findViewById(R.id.topBarLayout).findViewById(R.id.toggleButton).getParent();
+
+        // Create and configure LayoutTransition
+        LayoutTransition transition = new LayoutTransition();
+        transition.setDuration(300);
+        transition.enableTransitionType(LayoutTransition.CHANGING);
+        transition.enableTransitionType(LayoutTransition.APPEARING);
+        transition.enableTransitionType(LayoutTransition.DISAPPEARING);
+        parentLayout.setLayoutTransition(transition);
 
         // Keep search bar on top
         searchBarLayout.setElevation(4f);
         toggleButton.setElevation(1f);
         filterButton.setElevation(1f);
 
-        // Make views visible before animation
+        // Show toggle button and filter button
         toggleButton.setVisibility(View.VISIBLE);
         filterButton.setVisibility(View.VISIBLE);
-
-        // Reset translations before animating
-        toggleButton.setTranslationY(-toggleButton.getHeight());
-        filterButton.setTranslationY(-filterButton.getHeight());
-
-        // Animate the toggle button and filter button
-        toggleButton.animate()
-            .translationY(0)
-            .setDuration(300)
-            .start();
-
-        filterButton.animate()
-            .translationY(0)
-            .setDuration(300)
-            .start();
 
         // Animate search bar weight change back to original
         ValueAnimator weightAnimator = ValueAnimator.ofFloat(4f, 2f);
         weightAnimator.setDuration(300);
+        weightAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
         weightAnimator.addUpdateListener(animation -> {
             float weight = (float) animation.getAnimatedValue();
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
@@ -522,6 +529,16 @@ public class ExplorePageFragment extends Fragment
             searchBarLayout.setLayoutParams(params);
         });
         weightAnimator.start();
+
+        // Animate search bar corner radius back to original
+        ValueAnimator cornerRadiusAnimator = ValueAnimator.ofFloat(12f, 24f);
+        cornerRadiusAnimator.setDuration(300);
+        cornerRadiusAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+        cornerRadiusAnimator.addUpdateListener(animation -> {
+            float radius = (float) animation.getAnimatedValue();
+            ((TextInputLayout) searchBarLayout).setBoxCornerRadii(radius, radius, radius, radius);
+        });
+        cornerRadiusAnimator.start();
     }
 
     private void setupSearch(View view) {

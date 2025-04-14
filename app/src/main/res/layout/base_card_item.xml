@@ -57,16 +57,12 @@
                     android:orientation="horizontal"
                     android:gravity="center_vertical">
 
-                    <RatingBar
-                        android:id="@+id/ratingBar"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:numStars="5"
-                        android:rating="0"
-                        android:isIndicator="true"
-                        android:progressTint="@color/PrimaryYellow"
-                        android:secondaryProgressTint="@color/SecondaryText"
-                        style="?android:attr/ratingBarStyleSmall" />
+                    <ImageView
+                        android:id="@+id/ivStar"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_star"
+                        android:tint="@color/PrimaryYellow" />
 
                     <TextView
                         android:id="@+id/tvRating"

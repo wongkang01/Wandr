@@ -17,7 +17,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:animateLayoutChanges="true">
 
             <LinearLayout
                 android:id="@+id/toggleButton"
@@ -31,7 +32,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Activities"
+                    android:text="Itineraries"
                     android:textColor="@color/PrimaryText"
                     android:textSize="16sp"
                     android:textStyle="bold"/>
@@ -52,26 +53,32 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                app:boxCornerRadiusTopStart="12dp"
-                app:boxCornerRadiusTopEnd="12dp"
-                app:boxCornerRadiusBottomStart="12dp"
-                app:boxCornerRadiusBottomEnd="12dp"
-                app:boxStrokeColor="@color/textbox_color"
+                app:boxCornerRadiusTopStart="24dp"
+                app:boxCornerRadiusTopEnd="24dp"
+                app:boxCornerRadiusBottomStart="24dp"
+                app:boxCornerRadiusBottomEnd="24dp"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeColor="@color/SecondaryText"
                 app:hintTextColor="@color/SecondaryText"
                 app:boxBackgroundColor="@color/White"
                 app:startIconDrawable="@drawable/ic_search"
-                app:startIconTint="@color/SecondaryText">
+                app:startIconTint="@color/SecondaryText"
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/searchEditText"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:hint="Search itineraries..."
                     android:textColor="@color/PrimaryText"
                     android:textColorHint="@color/SecondaryText"
                     android:inputType="text"
                     android:maxLines="1"
-                    android:background="@null"/>
+                    android:background="@null"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textSize="16sp"
+                    app:iconPadding="8dp"/>
 
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -92,7 +99,10 @@
                 app:iconPadding="0dp"
                 app:iconTint="@color/PrimaryText"
                 app:cornerRadius="8dp"
-                app:backgroundTint="@color/White" />
+                app:backgroundTint="@color/White"
+                android:background="@color/White"
+                app:strokeColor="@color/textbox_color"
+                app:strokeWidth="1dp" />
 
         </LinearLayout>
 
