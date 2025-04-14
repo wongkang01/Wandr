@@ -56,7 +56,6 @@ import java.util.Map;
 import java.util.Set;
 
 import android.animation.ValueAnimator;
-import android.animation.LayoutTransition;
 
 public class ItineraryExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ItineraryItem>, FilterBottomSheetFragment.FilterCallback, ExploreSectionsAdapter.TagFilterListener {
     private RecyclerView rvSections;
@@ -118,6 +117,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
 
         // Load data
         loadDataFromJson();
+
+        // Setup tag buttons
+        setupTagButtons(view.findViewById(R.id.tagsLinearLayout));
 
         // Add scroll listener for collapsing behavior
         rvSections.addOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -245,6 +247,68 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
+    }
+
+    private void setupTagButtons(LinearLayout container) {
+        container.removeAllViews(); // Clear existing buttons
+
+        List<String> predefinedTags = new ArrayList<>();
+        predefinedTags.add("Popular");
+        predefinedTags.add("Food & Drinks");
+        predefinedTags.add("Attractions");
+        predefinedTags.add("Museums");
+        predefinedTags.add("Shopping");
+        predefinedTags.add("Groceries");
+        predefinedTags.add("Hotels");
+        predefinedTags.add("Green");
+        predefinedTags.add("America");
+        predefinedTags.add("Asia");
+        predefinedTags.add("Australia");
+        predefinedTags.add("Europe");
+        predefinedTags.add("Antarctica");
+        predefinedTags.add("Africa");
+
+        for (String tag : predefinedTags) {
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+            button.setText(tag);
+
+            button.setOnClickListener(v -> {
+                if (selectedButton != null && selectedButton != button) {
+                    resetButtonStyle(selectedButton);
+                }
+
+                if (selectedButton == button) {
+                    resetButtonStyle(button);
+                    selectedButton = null;
+                    sectionsAdapter.setFilterSelected(false);
+                    filterSections(searchEditText.getText().toString());
+                } else {
+                    setSelectedButtonStyle(button);
+                    selectedButton = button;
+                    sectionsAdapter.setFilterSelected(true);
+                    filterSectionsByTag(tag);
+                }
+            });
+
+            container.addView(buttonView);
+        }
+    }
+
+    private void resetButtonStyle(MaterialButton button) {
+        if (button != null) {
+            button.setBackgroundColor(getResources().getColor(R.color.White));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setTextColor(getResources().getColor(R.color.SecondaryText));
+        }
+    }
+
+    private void setSelectedButtonStyle(MaterialButton button) {
+        if (button != null) {
+            button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+            button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+        }
     }
 
     @Override
@@ -680,29 +744,28 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         View toggleButton = getView().findViewById(R.id.toggleButton);
         View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
         View filterButton = getView().findViewById(R.id.filterButton);
-        LinearLayout parentLayout = (LinearLayout) getView().findViewById(R.id.topBarLayout).findViewById(R.id.toggleButton).getParent();
-
-        // Create and configure LayoutTransition
-        LayoutTransition transition = new LayoutTransition();
-        transition.setDuration(300);
-        transition.enableTransitionType(LayoutTransition.CHANGING);
-        transition.enableTransitionType(LayoutTransition.APPEARING);
-        transition.enableTransitionType(LayoutTransition.DISAPPEARING);
-        parentLayout.setLayoutTransition(transition);
 
         // Ensure search bar is on top
         searchBarLayout.setElevation(4f);
         toggleButton.setElevation(1f);
         filterButton.setElevation(1f);
 
-        // Hide toggle button and filter button
-        toggleButton.setVisibility(View.GONE);
-        filterButton.setVisibility(View.GONE);
+        // Animate the toggle button and filter button
+        toggleButton.animate()
+            .translationY(-toggleButton.getHeight())
+            .setDuration(300)
+            .withEndAction(() -> toggleButton.setVisibility(View.GONE))
+            .start();
 
-        // Animate search bar weight change
+        filterButton.animate()
+            .translationY(-filterButton.getHeight())
+            .setDuration(300)
+            .withEndAction(() -> filterButton.setVisibility(View.GONE))
+            .start();
+
+        // Animate search bar weight change to take up all space
         ValueAnimator weightAnimator = ValueAnimator.ofFloat(2f, 4f);
         weightAnimator.setDuration(300);
-        weightAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
         weightAnimator.addUpdateListener(animation -> {
             float weight = (float) animation.getAnimatedValue();
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
@@ -710,45 +773,40 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             searchBarLayout.setLayoutParams(params);
         });
         weightAnimator.start();
-
-        // Animate search bar corner radius
-        ValueAnimator cornerRadiusAnimator = ValueAnimator.ofFloat(24f, 12f);
-        cornerRadiusAnimator.setDuration(300);
-        cornerRadiusAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-        cornerRadiusAnimator.addUpdateListener(animation -> {
-            float radius = (float) animation.getAnimatedValue();
-            ((TextInputLayout) searchBarLayout).setBoxCornerRadii(radius, radius, radius, radius);
-        });
-        cornerRadiusAnimator.start();
     }
 
     private void showTopBar() {
         View toggleButton = getView().findViewById(R.id.toggleButton);
         View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
         View filterButton = getView().findViewById(R.id.filterButton);
-        LinearLayout parentLayout = (LinearLayout) getView().findViewById(R.id.topBarLayout).findViewById(R.id.toggleButton).getParent();
-
-        // Create and configure LayoutTransition
-        LayoutTransition transition = new LayoutTransition();
-        transition.setDuration(300);
-        transition.enableTransitionType(LayoutTransition.CHANGING);
-        transition.enableTransitionType(LayoutTransition.APPEARING);
-        transition.enableTransitionType(LayoutTransition.DISAPPEARING);
-        parentLayout.setLayoutTransition(transition);
 
         // Keep search bar on top
         searchBarLayout.setElevation(4f);
         toggleButton.setElevation(1f);
         filterButton.setElevation(1f);
 
-        // Show toggle button and filter button
+        // Make views visible before animation
         toggleButton.setVisibility(View.VISIBLE);
         filterButton.setVisibility(View.VISIBLE);
+
+        // Reset translations before animating
+        toggleButton.setTranslationY(-toggleButton.getHeight());
+        filterButton.setTranslationY(-filterButton.getHeight());
+
+        // Animate the toggle button and filter button
+        toggleButton.animate()
+            .translationY(0)
+            .setDuration(300)
+            .start();
+
+        filterButton.animate()
+            .translationY(0)
+            .setDuration(300)
+            .start();
 
         // Animate search bar weight change back to original
         ValueAnimator weightAnimator = ValueAnimator.ofFloat(4f, 2f);
         weightAnimator.setDuration(300);
-        weightAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
         weightAnimator.addUpdateListener(animation -> {
             float weight = (float) animation.getAnimatedValue();
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
@@ -756,15 +814,5 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             searchBarLayout.setLayoutParams(params);
         });
         weightAnimator.start();
-
-        // Animate search bar corner radius back to original
-        ValueAnimator cornerRadiusAnimator = ValueAnimator.ofFloat(12f, 24f);
-        cornerRadiusAnimator.setDuration(300);
-        cornerRadiusAnimator.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-        cornerRadiusAnimator.addUpdateListener(animation -> {
-            float radius = (float) animation.getAnimatedValue();
-            ((TextInputLayout) searchBarLayout).setBoxCornerRadii(radius, radius, radius, radius);
-        });
-        cornerRadiusAnimator.start();
     }
 }

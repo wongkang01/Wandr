@@ -5,7 +5,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
+
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -72,7 +74,7 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
-        ImageView ivStar;
+        RatingBar ratingBar;
         TextView tvRating;
         TextView tvPrice;
         TextView tvAuthor;
@@ -82,7 +84,7 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
-            ivStar = itemView.findViewById(R.id.ivStar);
+            ratingBar = itemView.findViewById(R.id.ratingBar);
             tvRating = itemView.findViewById(R.id.tvRating);
             tvPrice = itemView.findViewById(R.id.tvPrice);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
@@ -100,8 +102,8 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
             if (item != null) {
                 tvTitle.setText(item.getTitle());
                 tvDescription.setText(item.getDescription());
+                ratingBar.setRating((float) item.getRating());
                 tvRating.setText(String.format("%.1f", item.getRating()));
-                ivStar.setVisibility(View.VISIBLE);
 
                 // Check item type to display appropriate price format
                 if (item instanceof ItineraryItem) {
