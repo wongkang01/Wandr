@@ -155,6 +155,9 @@ public class UploadActivityFragment extends Fragment {
         priceInput = binding.priceInput;
         currencyDropdown = binding.currencyDropdown;
 
+        binding.btnChangeMedia.setOnClickListener(v -> {
+            showMediaSelectionDialog();
+        });
 //        // Initialize Places
 //        if (!Places.isInitialized() && getContext() != null) {
 //            Places.initialize(getContext(), getString(R.string.google_maps_key));
@@ -172,6 +175,56 @@ public class UploadActivityFragment extends Fragment {
         setupCurrencyDropdown();
 
     }
+
+    private void updateMediaPreviewVisibility() {
+        binding.uploadPlaceholder.setVisibility(selectedMedia.isEmpty() ? View.VISIBLE : View.GONE);
+        binding.mediaViewPager.setVisibility(selectedMedia.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.btnChangeMedia.setVisibility(selectedMedia.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private void showMediaSelectionDialog() {
+        int currentPosition = binding.mediaViewPager.getCurrentItem();
+
+        String[] options = {"Replace with new media", "Remove this media", "Cancel"};
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Media Options")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        // Replace with new media
+                        String[] mediaOptions = {"Pick from Gallery", "Capture with Camera"};
+                        new AlertDialog.Builder(requireContext())
+                                .setTitle("Select Media")
+                                .setItems(mediaOptions, (mediaDialog, mediaOption) -> {
+                                    if (mediaOption == 0) {
+                                        // Pick from gallery
+                                        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+                                        intent.setType("image/* video/*");
+                                        mediaPickerLauncher.launch(intent);
+                                        // Add a flag to indicate we're replacing content
+                                        uploadContent.setCurrentMediaPosition(currentPosition);
+                                    } else if (mediaOption == 1) {
+                                        // Capture with camera
+                                        uploadContent.setCurrentMediaPosition(currentPosition);
+                                        openCamera();
+                                    }
+                                })
+                                .show();
+                    } else if (which == 1) {
+                        // Remove this media
+                        if (selectedMedia.size() > 0 && currentPosition < selectedMedia.size()) {
+                            selectedMedia.remove(currentPosition);
+                            mediaPagerAdapter.setMediaItems(selectedMedia);
+
+                            if (selectedMedia.isEmpty()) {
+                                updateMediaPreviewVisibility();
+                            }
+                        }
+                    }
+                })
+                .show();
+    }
+
+
 
     private void setupLocationInput() {
         // Just track text changes and update the model
@@ -191,6 +244,7 @@ public class UploadActivityFragment extends Fragment {
             }
         });
     }
+
 
 //    private void setupLocationInput() {
 //        // Create adapter with empty list (will be updated as user types)
@@ -533,12 +587,6 @@ public class UploadActivityFragment extends Fragment {
             updateMediaPreviewVisibility();
         }
     }
-
-    private void updateMediaPreviewVisibility() {
-        binding.uploadPlaceholder.setVisibility(selectedMedia.isEmpty() ? View.VISIBLE : View.GONE);
-        binding.mediaViewPager.setVisibility(selectedMedia.isEmpty() ? View.GONE : View.VISIBLE);
-    }
-
     private boolean validateInput() {
         boolean isValid = true;
 
