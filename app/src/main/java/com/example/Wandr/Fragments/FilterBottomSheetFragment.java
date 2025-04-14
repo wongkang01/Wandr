@@ -39,7 +39,7 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     public static FilterBottomSheetFragment newInstance(FilterCallback callback, Filter currentFilter) {
         FilterBottomSheetFragment fragment = new FilterBottomSheetFragment();
         fragment.callback = callback;
-        fragment.currentFilter = currentFilter;
+        fragment.currentFilter = currentFilter != null ? currentFilter : new Filter();
         return fragment;
     }
 
