@@ -97,7 +97,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_act_page);
-
+        getWindow().setStatusBarColor(getResources().getColor(R.color.white, getTheme()));
         // Set up window insets for the main container
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

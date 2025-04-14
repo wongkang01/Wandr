@@ -10,18 +10,11 @@
     android:paddingTop="0dp"
     tools:context=".Activities.ActPageActivity">
 
-    <!-- Status Bar Space -->
-    <View
-        android:id="@+id/statusBarSpace"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@android:color/transparent" />
-
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/ablHeader"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
+        android:background="@color/white"
         android:fitsSystemWindows="true"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -35,6 +28,7 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
+                android:background="@color/white"
                 app:layout_collapseMode="pin">
 
                 <LinearLayout
