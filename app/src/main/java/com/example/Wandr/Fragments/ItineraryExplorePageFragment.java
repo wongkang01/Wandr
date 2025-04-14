@@ -269,40 +269,42 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     }
 
     private void setupTagButtons(LinearLayout container) {
-        container.removeAllViews(); // Clear existing buttons
+        container.removeAllViews(); // Clear existing buttons to prevent duplications
 
+        // Create a focused list of predefined tags for itineraries without the specific tags mentioned
         List<String> predefinedTags = new ArrayList<>();
         predefinedTags.add("Popular");
-        predefinedTags.add("Food & Drinks");
-        predefinedTags.add("Attractions");
-        predefinedTags.add("Museums");
-        predefinedTags.add("Shopping");
-        predefinedTags.add("Groceries");
-        predefinedTags.add("Hotels");
-        predefinedTags.add("Green");
         predefinedTags.add("America");
         predefinedTags.add("Asia");
         predefinedTags.add("Australia");
         predefinedTags.add("Europe");
         predefinedTags.add("Antarctica");
         predefinedTags.add("Africa");
+        predefinedTags.add("Green");
 
         for (String tag : predefinedTags) {
+            // Inflate the custom layout
             View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
             MaterialButton button = buttonView.findViewById(R.id.tagButton);
+
+            // Set the text
             button.setText(tag);
 
+            // Set the click listener
             button.setOnClickListener(v -> {
                 if (selectedButton != null && selectedButton != button) {
+                    // Reset the previously selected button
                     resetButtonStyle(selectedButton);
                 }
 
                 if (selectedButton == button) {
+                    // Deselect the button
                     resetButtonStyle(button);
                     selectedButton = null;
                     sectionsAdapter.setFilterSelected(false);
                     filterSections(searchEditText.getText().toString());
                 } else {
+                    // Select the button
                     setSelectedButtonStyle(button);
                     selectedButton = button;
                     sectionsAdapter.setFilterSelected(true);
@@ -310,6 +312,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                 }
             });
 
+            // Add the button to the layout
             container.addView(buttonView);
         }
     }
