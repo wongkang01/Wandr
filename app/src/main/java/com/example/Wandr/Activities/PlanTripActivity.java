@@ -1,8 +1,12 @@
 package com.example.Wandr.Activities;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,6 +15,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -19,6 +24,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.API.API;
 import com.example.Wandr.Adapters.TimelineAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.Day;
@@ -59,6 +65,7 @@ public class PlanTripActivity extends AppCompatActivity {
     private List<String> tags;
     private MaterialButton btnDelete;
     private String currentItineraryId;
+    private Dialog dialog;
     public static final int REQUEST_CODE_ADD_ACTIVITY = 1;
 
     @Override
@@ -194,20 +201,63 @@ public class PlanTripActivity extends AppCompatActivity {
     }
 
     private void showAddTagDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
         View dialogView = getLayoutInflater().inflate(R.layout.dialog_add_tag, null);
-        EditText etTag = dialogView.findViewById(R.id.etTag);
+        builder.setView(dialogView);
+        builder.setTitle("Add Tags");
 
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("Add Tag")
-                .setView(dialogView)
-                .setPositiveButton("Add", (dialog, which) -> {
-                    String tag = etTag.getText().toString().trim();
-                    if (!TextUtils.isEmpty(tag) && !tags.contains(tag)) {
-                        addTag(tag);
-                    }
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+        LinearLayout tagsContainer = dialogView.findViewById(R.id.tagsContainer);
+        API api = new API();
+        SharedPreferences prefs = getSharedPreferences("WandrPrefs", Activity.MODE_PRIVATE);
+        ArrayList<String> predefinedTags = api.getTags(prefs);
+
+        for (String tag : predefinedTags) {
+            // Inflate the custom layout
+            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, tagsContainer, false);
+            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+
+            // Set the text
+            button.setText(tag);
+
+            // Set initial state
+            if (tags.contains(tag)) {
+                button.setSelected(true);
+                button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+            } else {
+                button.setSelected(false);
+                button.setBackgroundColor(getResources().getColor(R.color.White));
+                button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                button.setTextColor(getResources().getColor(R.color.SecondaryText));
+            }
+
+            // Set the click listener
+            button.setOnClickListener(v -> {
+                if (button.isSelected()) {
+                    // Deselect the button
+                    button.setSelected(false);
+                    button.setBackgroundColor(getResources().getColor(R.color.White));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    removeTag(tag);
+                } else {
+                    // Select the button
+                    button.setSelected(true);
+                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+                    button.setStrokeColor(ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    addTag(tag);
+                }
+            });
+
+            // Add the button to the layout
+            tagsContainer.addView(buttonView);
+        }
+
+        builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss());
+        dialog = builder.create();
+        dialog.show();
     }
 
     private void addTag(String tag) {
@@ -217,6 +267,21 @@ public class PlanTripActivity extends AppCompatActivity {
         chip.setCloseIconVisible(true);
         chip.setCheckable(true);
         cgTags.addView(chip);
+    }
+
+    private void removeTag(String tag) {
+        tags.remove(tag);
+        // Find and remove the chip with the matching text
+        for (int i = 0; i < cgTags.getChildCount(); i++) {
+            View child = cgTags.getChildAt(i);
+            if (child instanceof Chip) {
+                Chip chip = (Chip) child;
+                if (chip.getText().toString().equals(tag)) {
+                    cgTags.removeView(chip);
+                    break;
+                }
+            }
+        }
     }
 
     private void addDay() {
