@@ -3,10 +3,14 @@ package com.example.Wandr.Activities;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -27,6 +31,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import androidx.constraintlayout.widget.ConstraintLayout;
+
 public class SavedActivitiesViewerActivity extends AppCompatActivity implements UserPostsAdapter.OnBookmarkClickListener {
     private static final String TAG = "SavedActivitiesViewerActivity";
     private RecyclerView postsRecyclerView;
@@ -39,6 +45,19 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_posts_viewer);
         Log.d(TAG, "onCreate: Activity started");
+
+        // Set up window insets
+        View headerLayout = findViewById(R.id.headerLayout);
+        ViewCompat.setOnApplyWindowInsetsListener(headerLayout, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(
+                v.getPaddingLeft(),
+                systemBars.top + v.getPaddingTop(),
+                v.getPaddingRight(),
+                v.getPaddingBottom()
+            );
+            return insets;
+        });
 
         // Get user ID and initial position from intent
         userId = getIntent().getStringExtra("user_id");
@@ -56,7 +75,7 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
         // Set up back button
         backButton.setOnClickListener(v -> finish());
 
-        // Set title
+        // Set title to just "Saved Activities"
         usernameTextView.setText("Saved Activities");
 
         // Initialize empty list and adapter
@@ -75,6 +94,14 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
         // Add smooth scrolling behavior
         postsRecyclerView.setNestedScrollingEnabled(true);
         postsRecyclerView.setHasFixedSize(true);
+        postsRecyclerView.setItemAnimator(null); // Disable animations for smoother scrolling
+        
+        // Add padding to account for system bars
+        ViewCompat.setOnApplyWindowInsetsListener(postsRecyclerView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(0, 0, 0, systemBars.bottom);
+            return insets;
+        });
         
         Log.d(TAG, "Adapter initialized with empty list");
 
@@ -100,11 +127,13 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
             for (int i = 0; i < activitiesArray.length(); i++) {
                 JSONObject activityObj = activitiesArray.getJSONObject(i);
                 JSONArray savedByArray = activityObj.optJSONArray("saved_by");
+                JSONObject userObj = activityObj.getJSONObject("user");
+                String userUuid = userObj.getString("uuid");
+                String username = userObj.getString("username");
                 
                 if (savedByArray != null) {
                     for (int j = 0; j < savedByArray.length(); j++) {
-                        if (savedByArray.getString(j).equals(userId)) {
-                            JSONObject userObj = activityObj.getJSONObject("user");
+                        if (savedByArray.getString(j).equals(userUuid)) {
                             List<String> tags = new ArrayList<>();
                             JSONArray tagsArray = activityObj.getJSONArray("tags");
                             for (int k = 0; k < tagsArray.length(); k++) {
@@ -117,7 +146,7 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                                 activityObj.getString("description"),
                                 activityObj.getDouble("rating"),
                                 activityObj.getDouble("price"),
-                                userObj.getString("username"),
+                                username,
                                 activityObj.getString("thumbnail"),
                                 activityObj.getString("location"),
                                 "10:00 AM", // Default time for now

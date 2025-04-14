@@ -619,6 +619,8 @@ public class ExplorePageFragment extends Fragment implements
     private void showSearchBar() {
         if (!isSearchBarVisible) {
             isSearchBarVisible = true;
+            View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
+            searchBarContainer.setVisibility(View.VISIBLE);
             searchBarLayout.setVisibility(View.VISIBLE);
             
             // Animate the search bar with a smooth fade and slide effect
@@ -651,6 +653,8 @@ public class ExplorePageFragment extends Fragment implements
                 .withEndAction(() -> {
                     // Only hide the view after animation completes
                     searchBarLayout.setVisibility(View.GONE);
+                    View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
+                    searchBarContainer.setVisibility(View.GONE);
                     // Reset position for next appearance
                     searchBarLayout.setTranslationY(0f);
                 })
