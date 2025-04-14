@@ -1,5 +1,6 @@
 package com.example.Wandr.Activities;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.os.Bundle;
@@ -15,6 +16,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
+import com.example.Wandr.SplashActivity;
 import com.example.Wandr.core.SettingsBaseActivity;
 
 import java.util.Locale;
@@ -58,16 +60,16 @@ public class LanguageActivity extends SettingsBaseActivity {
         // Get the locale based on the selected language
         Locale locale;
         switch (language) {
-            case "Spanish":
+            case "Español":
                 locale = new Locale("es");
                 break;
-            case "French":
+            case "Français":
                 locale = new Locale("fr");
                 break;
-            case "German":
+            case "Deutsch":
                 locale = new Locale("de");
                 break;
-            case "Italian":
+            case "Italiano":
                 locale = new Locale("it");
                 break;
             default:
@@ -80,28 +82,48 @@ public class LanguageActivity extends SettingsBaseActivity {
         config.setLocale(locale);
         getResources().updateConfiguration(config, getResources().getDisplayMetrics());
 
-        // Recreate the activity to apply the changes
-        recreate();
+        // Show toast message
+        Toast.makeText(this, getString(R.string.language_changed, language), Toast.LENGTH_SHORT).show();
+
+        // Restart the app
+        Intent intent = new Intent(this, SplashActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
     }
 
-    private void loadLanguageSetting() {
+    private void loadCurrentLanguage() {
+        // Load saved language from SharedPreferences
         String savedLanguage = prefs.getString(KEY_LANGUAGE, "English");
+        selectedLanguage = savedLanguage;
+
+        // Set the appropriate radio button based on saved language
         switch (savedLanguage) {
             case "English":
                 languageRadioGroup.check(R.id.englishRadio);
                 break;
-            case "Spanish":
+            case "Español":
                 languageRadioGroup.check(R.id.spanishRadio);
                 break;
-            case "French":
+            case "Français":
                 languageRadioGroup.check(R.id.frenchRadio);
                 break;
-            case "German":
+            case "Deutsch":
                 languageRadioGroup.check(R.id.germanRadio);
                 break;
             default:
                 languageRadioGroup.check(R.id.englishRadio);
         }
+    }
+
+    private void setupRadioGroupListener() {
+        languageRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            RadioButton selectedButton = findViewById(checkedId);
+            if (selectedButton != null) {
+                String language = selectedButton.getText().toString();
+                saveLanguageSetting(language);
+            }
+        });
     }
 
     @Override
@@ -111,20 +133,5 @@ public class LanguageActivity extends SettingsBaseActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
-    }
-
-    private void setupRadioGroupListener() {
-        languageRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            RadioButton selectedButton = findViewById(checkedId);
-            if (selectedButton != null) {
-                String language = selectedButton.getText().toString();
-                saveLanguageSetting(language);
-                Toast.makeText(this, "Language changed to " + language, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-    private void loadCurrentLanguage() {
-        // Implementation of loadCurrentLanguage method
     }
 } 

@@ -18,4 +18,12 @@
     <string name="french">Francese</string>
     <string name="german">Tedesco</string>
     <string name="italian">Italiano</string>
+    <string name="language_changed">Lingua cambiata in %s</string>
+    <string name="activities">Attività</string>
+    <string name="followers">Follower</string>
+    <string name="following">Seguiti</string>
+    <string name="likes">Mi piace</string>
+    <string name="itineraries">Itinerari</string>
+    <string name="my_trips">I Miei Viaggi</string>
+    <string name="saved">Salvati</string>
 </resources> 

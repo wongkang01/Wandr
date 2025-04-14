@@ -34,8 +34,8 @@ public class EditProfileActivity extends SettingsBaseActivity {
 
         // Initialize views
         etName = findViewById(R.id.etName);
-        etEmail = findViewById(R.id.etEmail);
-        etPhone = findViewById(R.id.etPhone);
+        etEmail = findViewById(R.id.email_edit_text);
+        etPhone = findViewById(R.id.bio_edit_text);
         btnSave = findViewById(R.id.btnSave);
 
         // Load current profile data
@@ -63,7 +63,7 @@ public class EditProfileActivity extends SettingsBaseActivity {
         boolean isValid = true;
         String name = etName.getText().toString().trim();
         String email = etEmail.getText().toString().trim();
-        String phone = etPhone.getText().toString().trim();
+        String bio = etPhone.getText().toString().trim();
 
         if (name.isEmpty()) {
             etName.setError("Name is required");
@@ -82,8 +82,8 @@ public class EditProfileActivity extends SettingsBaseActivity {
             etEmail.setError(null);
         }
 
-        if (phone.isEmpty()) {
-            etPhone.setError("Phone is required");
+        if (bio.isEmpty()) {
+            etPhone.setError("Bio is required");
             isValid = false;
         } else {
             etPhone.setError(null);
@@ -97,11 +97,11 @@ public class EditProfileActivity extends SettingsBaseActivity {
         // For now, using placeholder data
         String currentName = "John Doe";
         String currentEmail = "john.doe@example.com";
-        String currentPhone = "+1 (555) 555-5555";
+        String currentBio = "Travel enthusiast and adventure seeker";
 
         etName.setText(currentName);
         etEmail.setText(currentEmail);
-        etPhone.setText(currentPhone);
+        etPhone.setText(currentBio);
     }
 
     private void setupSaveButton() {

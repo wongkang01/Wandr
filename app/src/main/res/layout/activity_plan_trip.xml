@@ -20,7 +20,6 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:layout_marginTop="24dp"
             android:background="@color/White">
 
             <ImageButton
@@ -104,7 +103,7 @@
                 app:boxCornerRadiusBottomStart="12dp"
                 app:boxCornerRadiusBottomEnd="12dp"
                 app:startIconDrawable="@drawable/ic_location"
-                app:startIconTint="@color/PrimaryPurple"
+                app:startIconTint="@color/PrimaryBlue"
                 app:layout_constraintTop_toBottomOf="@id/tilTitle">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -185,7 +184,7 @@
                     app:boxCornerRadiusBottomStart="12dp"
                     app:boxCornerRadiusBottomEnd="12dp"
                     app:startIconDrawable="@drawable/ic_attach_money"
-                    app:startIconTint="@color/PrimaryPurple">
+                    app:startIconTint="@color/PrimaryBlue">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etTotalCost"
@@ -229,7 +228,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="+ Add Tag"
-                android:textColor="@color/PrimaryPurple"
+                android:textColor="@color/PrimaryBlue"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cgTags" />
 

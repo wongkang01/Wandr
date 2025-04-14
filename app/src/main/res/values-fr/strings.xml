@@ -18,4 +18,5 @@
     <string name="french">Français</string>
     <string name="german">Allemand</string>
     <string name="italian">Italien</string>
+    <string name="language_changed">Langue changée en %s</string>
 </resources> 

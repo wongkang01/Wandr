@@ -14,17 +14,22 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
+import com.example.Wandr.Utils.LanguageUtils;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHolder> {
     private Context context;
     private List<Comment> comments;
+    private LanguageUtils languageUtils;
 
     public CommentAdapter(Context context, List<Comment> comments) {
         this.context = context;
         this.comments = comments != null ? comments : new ArrayList<>();
+        this.languageUtils = new LanguageUtils(context);
     }
 
     @NonNull
@@ -46,7 +51,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHold
     }
 
     public void addComment(Comment comment) {
-        comments.add(0, comment); // Add to beginning of list
+        comments.add(0, comment);
         notifyItemInserted(0);
     }
 
@@ -61,6 +66,9 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHold
         private TextView commentTimeTextView;
         private TextView commentTextTextView;
         private RatingBar ratingBar;
+        private MaterialButton btnTranslate;
+        private String originalText;
+        private boolean isTranslated = false;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -69,14 +77,15 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHold
             commentTimeTextView = itemView.findViewById(R.id.commentTimeTextView);
             commentTextTextView = itemView.findViewById(R.id.commentTextTextView);
             ratingBar = itemView.findViewById(R.id.commentRatingBar);
+            btnTranslate = itemView.findViewById(R.id.btnTranslate);
         }
 
         public void bind(Comment comment) {
             usernameTextView.setText(comment.getUsername());
             commentTimeTextView.setText(comment.getTimestamp());
-            commentTextTextView.setText(comment.getText());
+            originalText = comment.getText();
+            commentTextTextView.setText(originalText);
             
-            // Show rating bar only if rating is greater than 0
             if (comment.getRating() > 0) {
                 ratingBar.setVisibility(View.VISIBLE);
                 ratingBar.setRating(comment.getRating());
@@ -84,7 +93,6 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHold
                 ratingBar.setVisibility(View.GONE);
             }
 
-            // Load user avatar if available
             if (comment.getUserAvatarUrl() != null && !comment.getUserAvatarUrl().isEmpty()) {
                 Glide.with(context)
                     .load(comment.getUserAvatarUrl())
@@ -94,6 +102,30 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.ViewHold
             } else {
                 userAvatar.setImageResource(R.drawable.circle_background);
             }
+
+            // Check if translation is needed
+            languageUtils.detectLanguage(originalText)
+                .thenAccept(languageCode -> {
+                    if (languageCode != null && !languageCode.equals(languageUtils.getDeviceLanguage())) {
+                        btnTranslate.setVisibility(View.VISIBLE);
+                        btnTranslate.setOnClickListener(v -> {
+                            if (!isTranslated) {
+                                languageUtils.translateText(originalText, languageCode, languageUtils.getDeviceLanguage())
+                                    .thenAccept(translatedText -> {
+                                        commentTextTextView.setText(translatedText);
+                                        btnTranslate.setText("Show Original");
+                                        isTranslated = true;
+                                    });
+                            } else {
+                                commentTextTextView.setText(originalText);
+                                btnTranslate.setText("Translate");
+                                isTranslated = false;
+                            }
+                        });
+                    } else {
+                        btnTranslate.setVisibility(View.GONE);
+                    }
+                });
         }
     }
 }

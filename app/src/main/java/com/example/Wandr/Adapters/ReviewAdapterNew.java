@@ -14,19 +14,25 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Models.Product;
 import com.example.Wandr.R;
+import com.example.Wandr.Utils.LanguageUtils;
+import com.google.android.material.button.MaterialButton;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ReviewAdapterNew extends ListAdapter<Product.Review, ReviewAdapterNew.ReviewViewHolder> {
     private final Context context;
+    private final LanguageUtils languageUtils;
 
     public ReviewAdapterNew(Context context) {
         super(new ReviewDiffCallback());
         this.context = context;
+        this.languageUtils = new LanguageUtils(context);
     }
 
     @NonNull
     @Override
     public ReviewViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.review_item, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_review, parent, false);
         return new ReviewViewHolder(view);
     }
 
@@ -42,22 +48,53 @@ public class ReviewAdapterNew extends ListAdapter<Product.Review, ReviewAdapterN
         private final RatingBar rbRating;
         private final TextView tvComment;
         private final TextView tvVerifiedPurchase;
+        private final MaterialButton btnTranslate;
+        private String originalText;
+        private boolean isTranslated = false;
+        private final LanguageUtils languageUtils;
 
         public ReviewViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvUserName = itemView.findViewById(R.id.tvUserName);
-            tvDate = itemView.findViewById(R.id.tvDate);
-            rbRating = itemView.findViewById(R.id.rbRating);
-            tvComment = itemView.findViewById(R.id.tvComment);
+            tvUserName = itemView.findViewById(R.id.reviewerName);
+            tvDate = itemView.findViewById(R.id.reviewDate);
+            rbRating = itemView.findViewById(R.id.reviewRating);
+            tvComment = itemView.findViewById(R.id.reviewText);
             tvVerifiedPurchase = itemView.findViewById(R.id.tvVerifiedPurchase);
+            btnTranslate = itemView.findViewById(R.id.btnTranslate);
+            languageUtils = new LanguageUtils(itemView.getContext());
         }
 
         public void bind(Product.Review review) {
             tvUserName.setText(review.getUserName());
             tvDate.setText(review.getDate());
             rbRating.setRating((float) review.getRating());
-            tvComment.setText(review.getComment());
+            originalText = review.getComment();
+            tvComment.setText(originalText);
             tvVerifiedPurchase.setVisibility(review.isVerifiedPurchase() ? View.VISIBLE : View.GONE);
+
+            // Check if translation is needed
+            languageUtils.detectLanguage(originalText)
+                .thenAccept(languageCode -> {
+                    if (languageCode != null && !languageCode.equals(languageUtils.getDeviceLanguage())) {
+                        btnTranslate.setVisibility(View.VISIBLE);
+                        btnTranslate.setOnClickListener(v -> {
+                            if (!isTranslated) {
+                                languageUtils.translateText(originalText, languageCode, languageUtils.getDeviceLanguage())
+                                    .thenAccept(translatedText -> {
+                                        tvComment.setText(translatedText);
+                                        btnTranslate.setText("Show Original");
+                                        isTranslated = true;
+                                    });
+                            } else {
+                                tvComment.setText(originalText);
+                                btnTranslate.setText("Translate");
+                                isTranslated = false;
+                            }
+                        });
+                    } else {
+                        btnTranslate.setVisibility(View.GONE);
+                    }
+                });
         }
     }
 

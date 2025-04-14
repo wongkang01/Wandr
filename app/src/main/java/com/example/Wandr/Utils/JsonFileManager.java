@@ -1,4 +1,4 @@
-package com.example.Wandr.utils;
+package com.example.Wandr.Utils;
 
 import android.content.Context;
 import android.util.Log;

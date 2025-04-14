@@ -69,4 +69,12 @@
     <string name="light_theme">Light Theme</string>
     <string name="dark_theme">Dark Theme</string>
     <string name="username">Username</string>
+    <string name="language_changed">Language changed to %s</string>
+    <string name="activities">Activities</string>
+    <string name="followers">Followers</string>
+    <string name="following">Following</string>
+    <string name="likes">Likes</string>
+    <string name="itineraries">Itineraries</string>
+    <string name="my_trips">My Trips</string>
+    <string name="saved">Saved</string>
 </resources>

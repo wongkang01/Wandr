@@ -24,7 +24,7 @@ import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.Day;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.JsonFileManager;
+import com.example.Wandr.Utils.JsonFileManager;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;

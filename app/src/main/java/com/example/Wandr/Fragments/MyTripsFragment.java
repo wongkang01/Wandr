@@ -18,7 +18,7 @@ import com.example.Wandr.Activities.PlanTripActivity;
 import com.example.Wandr.Adapters.MyTripsAdapter;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
-import com.example.Wandr.utils.JsonFileManager;
+import com.example.Wandr.Utils.JsonFileManager;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -48,7 +48,7 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
         emptyStateText = view.findViewById(R.id.empty_state_text);
         
         // Set up RecyclerView with GridLayoutManager
-        GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 2);
+        GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 1);
         recyclerView.setLayoutManager(layoutManager);
         
         plannedTrips = new ArrayList<>();

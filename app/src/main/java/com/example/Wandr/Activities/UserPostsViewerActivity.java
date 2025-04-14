@@ -3,10 +3,14 @@ package com.example.Wandr.Activities;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -24,9 +28,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 public class UserPostsViewerActivity extends AppCompatActivity implements UserPostsAdapter.OnBookmarkClickListener {
     private static final String TAG = "UserPostsViewerActivity";
@@ -40,6 +45,19 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_user_posts_viewer);
         Log.d(TAG, "onCreate: Activity started");
+
+        // Set up window insets
+        View headerLayout = findViewById(R.id.headerLayout);
+        ViewCompat.setOnApplyWindowInsetsListener(headerLayout, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(
+                v.getPaddingLeft(),
+                systemBars.top + v.getPaddingTop(),
+                v.getPaddingRight(),
+                v.getPaddingBottom()
+            );
+            return insets;
+        });
 
         // Get user ID and initial position from intent
         userId = getIntent().getStringExtra("user_id");
@@ -57,6 +75,9 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
         // Set up back button
         backButton.setOnClickListener(v -> finish());
 
+        // Set title to just "Posts"
+        usernameTextView.setText("Posts");
+
         // Initialize empty list and adapter
         userPosts = new ArrayList<>();
         postsAdapter = new UserPostsAdapter(this, userPosts, this);
@@ -73,6 +94,14 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
         // Add smooth scrolling behavior
         postsRecyclerView.setNestedScrollingEnabled(true);
         postsRecyclerView.setHasFixedSize(true);
+        postsRecyclerView.setItemAnimator(null); // Disable animations for smoother scrolling
+        
+        // Add padding to account for system bars
+        ViewCompat.setOnApplyWindowInsetsListener(postsRecyclerView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(0, 0, 0, systemBars.bottom);
+            return insets;
+        });
         
         Log.d(TAG, "Adapter initialized with empty list");
 
@@ -88,6 +117,7 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
                 Log.e(TAG, "Failed to load JSON file");
                 return;
             }
+            Log.d(TAG, "Successfully loaded JSON file");
 
             JSONObject jsonObject = new JSONObject(json);
             JSONArray activitiesArray = jsonObject.getJSONArray("data");
@@ -98,6 +128,7 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
                 JSONObject activityObj = activitiesArray.getJSONObject(i);
                 JSONObject userObj = activityObj.getJSONObject("user");
                 String userUuid = userObj.getString("uuid");
+                String username = userObj.getString("username");
                 
                 // Only add activities that belong to the current user
                 if (userUuid.equals(userId)) {
@@ -115,7 +146,7 @@ public class UserPostsViewerActivity extends AppCompatActivity implements UserPo
                         activityObj.getString("description"),
                         activityObj.getDouble("rating"),
                         activityObj.getDouble("price"),
-                        userObj.getString("username"),
+                        username,
                         activityObj.getString("thumbnail"),
                         activityObj.getString("location"),
                         "10:00 AM", // Default time for now

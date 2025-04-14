@@ -29,6 +29,20 @@
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "Pro tip: Buy tickets online to skip the queue."
+        },
+        {
+          "user": {
+            "username": "traveler789",
+            "uuid": "550e8400-e29b-41d4-a716-446655440010"
+          },
+          "text": "La vue est incroyable! Je recommande vivement cette activité."
+        },
+        {
+          "user": {
+            "username": "traveler890",
+            "uuid": "550e8400-e29b-41d4-a716-446655440011"
+          },
+          "text": "景色が素晴らしいです！ぜひ訪れることをお勧めします。"
         }
       ],
       "tags": [
@@ -75,6 +89,13 @@
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "Spent 4 hours here and still didn't see everything!"
+        },
+        {
+          "user": {
+            "username": "traveler901",
+            "uuid": "550e8400-e29b-41d4-a716-446655440012"
+          },
+          "text": "博物馆的收藏令人叹为观止，我强烈推荐参观。"
         }
       ],
       "tags": [
@@ -128,6 +149,13 @@
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "Free entry but donations are appreciated."
+        },
+        {
+          "user": {
+            "username": "traveler012",
+            "uuid": "550e8400-e29b-41d4-a716-446655440013"
+          },
+          "text": "La arquitectura es impresionante. Una visita obligada en París."
         }
       ],
       "tags": [

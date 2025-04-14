@@ -88,10 +88,16 @@ public class UserActivity extends AppCompatActivity {
                 (tab, position) -> {
                     switch (position) {
                         case 0:
-                            tab.setText("Activities");
+                            tab.setText(R.string.activities);
                             break;
                         case 1:
-                            tab.setText("Itineraries");
+                            tab.setText(R.string.itineraries);
+                            break;
+                        case 2:
+                            tab.setText(R.string.my_trips);
+                            break;
+                        case 3:
+                            tab.setText(R.string.saved);
                             break;
                     }
                 }).attach();
