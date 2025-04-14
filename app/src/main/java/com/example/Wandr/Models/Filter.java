@@ -8,7 +8,7 @@ public class Filter implements Serializable {
         PRICE_HIGH,
         PRICE_LOW,
         RATING_HIGH,
-        RATING_LOW
+        NONE, RATING_LOW
     }
 
     private float minPrice;
