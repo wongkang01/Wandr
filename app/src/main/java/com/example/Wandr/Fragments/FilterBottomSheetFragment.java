@@ -62,7 +62,7 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
         } else if (getArguments() != null) {
             currentFilter = Filter.fromBundle(getArguments());
         } else {
-            currentFilter = new Filter();
+            currentFilter = null;
         }
 
         // Initialize views
@@ -81,7 +81,9 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
         setupActionButtons();
 
         // Update UI with current filter values
-        restoreFilterState(currentFilter);
+        if (currentFilter != null) {
+            restoreFilterState(currentFilter);
+        }
     }
 
     @Override
@@ -144,11 +146,37 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     }
 
     private void setupRatingButtons() {
-        // Set default state
+        // Reset all rating buttons to default state
         resetRatingButtons();
-        selectedRatingButton = ratingAny;
-        setSelectedButtonStyle(ratingAny);
-        currentFilter.setMinRating(0);
+        
+        // If filter is null or no rating filter, set Any as default
+        if (currentFilter == null || currentFilter.getMinRating() == 0) {
+            selectedRatingButton = ratingAny;
+            setSelectedButtonStyle(ratingAny);
+            if (currentFilter == null) {
+                currentFilter = new Filter();
+            }
+        } else {
+            // Restore the previous rating selection
+            switch ((int) (currentFilter.getMinRating() * 10)) {
+                case 35:
+                    selectedRatingButton = rating35;
+                    setSelectedButtonStyle(rating35);
+                    break;
+                case 40:
+                    selectedRatingButton = rating40;
+                    setSelectedButtonStyle(rating40);
+                    break;
+                case 45:
+                    selectedRatingButton = rating45;
+                    setSelectedButtonStyle(rating45);
+                    break;
+                default:
+                    selectedRatingButton = ratingAny;
+                    setSelectedButtonStyle(ratingAny);
+                    break;
+            }
+        }
 
         ratingAny.setOnClickListener(v -> {
             if (selectedRatingButton == ratingAny) {
@@ -207,115 +235,104 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
         });
     }
 
-    private void resetRatingButtons() {
-        resetButtonStyle(ratingAny);
-        resetButtonStyle(rating35);
-        resetButtonStyle(rating40);
-        resetButtonStyle(rating45);
-    }
-
     private void setupSortingButtons() {
-        // Set default state
+        // Reset all sorting buttons to default state
         resetSortingButtons();
-        selectedSortButton = sortPriceHighToLow;
-        setSelectedButtonStyle(sortPriceHighToLow);
-        currentFilter.setSortBy(Filter.SortBy.PRICE_HIGH);
+        
+        // If filter is null or no sort preference, set to none
+        if (currentFilter == null || currentFilter.getSortBy() == Filter.SortBy.NONE) {
+            selectedSortButton = null;
+            if (currentFilter == null) {
+                currentFilter = new Filter();
+                currentFilter.setSortBy(Filter.SortBy.NONE);  // Explicitly set to NONE
+            }
+        } else {
+            // Restore the previous sort selection
+            switch (currentFilter.getSortBy()) {
+                case PRICE_HIGH:
+                    selectedSortButton = sortPriceHighToLow;
+                    setSelectedButtonStyle(sortPriceHighToLow);
+                    break;
+                case PRICE_LOW:
+                    selectedSortButton = sortPriceLowToHigh;
+                    setSelectedButtonStyle(sortPriceLowToHigh);
+                    break;
+                case RATING_HIGH:
+                    selectedSortButton = sortRatingHighToLow;
+                    setSelectedButtonStyle(sortRatingHighToLow);
+                    break;
+                case RATING_LOW:
+                    selectedSortButton = sortRatingLowToHigh;
+                    setSelectedButtonStyle(sortRatingLowToHigh);
+                    break;
+                case NONE:
+                    selectedSortButton = null;
+                    break;
+            }
+        }
 
         sortPriceHighToLow.setOnClickListener(v -> {
-            if (sortPriceHighToLow.isSelected()) {
-                // If already selected, deselect it
-                resetButtonStyle(sortPriceHighToLow);
-                sortPriceHighToLow.setSelected(false);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
-                currentFilter.setSortBy(null);
+            if (selectedSortButton == sortPriceHighToLow) {
+                // If clicking the already selected button, deselect it
+                resetSortingButtons();
+                selectedSortButton = null;
+                currentFilter.setSortBy(Filter.SortBy.NONE);
             } else {
-                // If not selected, select it and deselect others
-                resetButtonStyle(sortPriceHighToLow);
-                resetButtonStyle(sortPriceLowToHigh);
-                resetButtonStyle(sortRatingHighToLow);
-                resetButtonStyle(sortRatingLowToHigh);
+                resetSortingButtons();
+                selectedSortButton = sortPriceHighToLow;
                 setSelectedButtonStyle(sortPriceHighToLow);
-                sortPriceHighToLow.setSelected(true);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
                 currentFilter.setSortBy(Filter.SortBy.PRICE_HIGH);
             }
         });
 
         sortPriceLowToHigh.setOnClickListener(v -> {
-            if (sortPriceLowToHigh.isSelected()) {
-                // If already selected, deselect it
-                resetButtonStyle(sortPriceLowToHigh);
-                sortPriceLowToHigh.setSelected(false);
-                sortPriceHighToLow.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
-                currentFilter.setSortBy(null);
+            if (selectedSortButton == sortPriceLowToHigh) {
+                // If clicking the already selected button, deselect it
+                resetSortingButtons();
+                selectedSortButton = null;
+                currentFilter.setSortBy(Filter.SortBy.NONE);
             } else {
-                // If not selected, select it and deselect others
-                resetButtonStyle(sortPriceHighToLow);
-                resetButtonStyle(sortPriceLowToHigh);
-                resetButtonStyle(sortRatingHighToLow);
-                resetButtonStyle(sortRatingLowToHigh);
+                resetSortingButtons();
+                selectedSortButton = sortPriceLowToHigh;
                 setSelectedButtonStyle(sortPriceLowToHigh);
-                sortPriceLowToHigh.setSelected(true);
-                sortPriceHighToLow.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
                 currentFilter.setSortBy(Filter.SortBy.PRICE_LOW);
             }
         });
 
         sortRatingHighToLow.setOnClickListener(v -> {
-            if (sortRatingHighToLow.isSelected()) {
-                // If already selected, deselect it
-                resetButtonStyle(sortRatingHighToLow);
-                sortRatingHighToLow.setSelected(false);
-                sortPriceHighToLow.setSelected(false);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
-                currentFilter.setSortBy(null);
+            if (selectedSortButton == sortRatingHighToLow) {
+                // If clicking the already selected button, deselect it
+                resetSortingButtons();
+                selectedSortButton = null;
+                currentFilter.setSortBy(Filter.SortBy.NONE);
             } else {
-                // If not selected, select it and deselect others
-                resetButtonStyle(sortPriceHighToLow);
-                resetButtonStyle(sortPriceLowToHigh);
-                resetButtonStyle(sortRatingHighToLow);
-                resetButtonStyle(sortRatingLowToHigh);
+                resetSortingButtons();
+                selectedSortButton = sortRatingHighToLow;
                 setSelectedButtonStyle(sortRatingHighToLow);
-                sortRatingHighToLow.setSelected(true);
-                sortPriceHighToLow.setSelected(false);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingLowToHigh.setSelected(false);
                 currentFilter.setSortBy(Filter.SortBy.RATING_HIGH);
             }
         });
 
         sortRatingLowToHigh.setOnClickListener(v -> {
-            if (sortRatingLowToHigh.isSelected()) {
-                // If already selected, deselect it
-                resetButtonStyle(sortRatingLowToHigh);
-                sortRatingLowToHigh.setSelected(false);
-                sortPriceHighToLow.setSelected(false);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
-                currentFilter.setSortBy(null);
+            if (selectedSortButton == sortRatingLowToHigh) {
+                // If clicking the already selected button, deselect it
+                resetSortingButtons();
+                selectedSortButton = null;
+                currentFilter.setSortBy(Filter.SortBy.NONE);
             } else {
-                // If not selected, select it and deselect others
-                resetButtonStyle(sortPriceHighToLow);
-                resetButtonStyle(sortPriceLowToHigh);
-                resetButtonStyle(sortRatingHighToLow);
-                resetButtonStyle(sortRatingLowToHigh);
+                resetSortingButtons();
+                selectedSortButton = sortRatingLowToHigh;
                 setSelectedButtonStyle(sortRatingLowToHigh);
-                sortRatingLowToHigh.setSelected(true);
-                sortPriceHighToLow.setSelected(false);
-                sortPriceLowToHigh.setSelected(false);
-                sortRatingHighToLow.setSelected(false);
                 currentFilter.setSortBy(Filter.SortBy.RATING_LOW);
             }
         });
+    }
+
+    private void resetRatingButtons() {
+        resetButtonStyle(ratingAny);
+        resetButtonStyle(rating35);
+        resetButtonStyle(rating40);
+        resetButtonStyle(rating45);
     }
 
     private void resetSortingButtons() {
@@ -326,42 +343,42 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     }
 
     private void resetButtonStyle(MaterialButton button) {
-        if (button != null) {
-            button.setBackgroundTintList(null);
-            button.setBackgroundColor(getResources().getColor(R.color.White));
-            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-            button.setTextColor(getResources().getColor(R.color.SecondaryText));
-            button.setStrokeWidth(1);
-        }
+        button.setBackgroundColor(getResources().getColor(R.color.White));
+        button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+        button.setTextColor(getResources().getColor(R.color.SecondaryText));
     }
 
     private void setSelectedButtonStyle(MaterialButton button) {
-        if (button != null) {
-            button.setBackgroundTintList(null);
-            button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-            button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
-            button.setStrokeWidth(1);
-        }
+        button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+        button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+        button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
     }
 
     private void setupActionButtons() {
         btnReset.setOnClickListener(v -> {
-            currentFilter = new Filter();
-            restoreFilterState(currentFilter);
+            // Reset to null filter
+            currentFilter = null;
+            // Reset all buttons to default state
+            resetRatingButtons();
+            resetSortingButtons();
+            // Set Any as default rating button
+            selectedRatingButton = ratingAny;
+            setSelectedButtonStyle(ratingAny);
+            selectedSortButton = null;
+            // Reset price range slider
+            priceRangeSlider.setValues(0f, 100000f);
+            updatePriceText();
         });
 
         btnApply.setOnClickListener(v -> {
             // Update filter with current values
+            if (currentFilter == null) {
+                currentFilter = new Filter();
+                currentFilter.setSortBy(Filter.SortBy.NONE);  // Explicitly set to NONE
+            }
             List<Float> values = priceRangeSlider.getValues();
             currentFilter.setMinPrice(values.get(0));
             currentFilter.setMaxPrice(values.get(1));
-
-            // Rating and sorting are already updated in their respective click handlers
-            // Ensure sortBy is properly handled when null
-            if (currentFilter.getSortBy() == null) {
-                currentFilter.setSortBy(Filter.SortBy.NONE);
-            }
 
             // Notify callback with updated filter
             if (filterCallback != null) {
@@ -377,9 +394,12 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
         priceRangeSlider.setValues(filter.getMinPrice(), filter.getMaxPrice());
         updatePriceText();
 
+        // Reset all buttons first
+        resetRatingButtons();
+        resetSortingButtons();
+
         // Restore rating selection
         float minRating = filter.getMinRating();
-        resetRatingButtons();
         if (minRating == 0) {
             selectedRatingButton = ratingAny;
             setSelectedButtonStyle(ratingAny);
@@ -392,10 +412,13 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
         } else if (minRating == 4.5f) {
             selectedRatingButton = rating45;
             setSelectedButtonStyle(rating45);
+        } else {
+            selectedRatingButton = ratingAny;
+            setSelectedButtonStyle(ratingAny);
+            currentFilter.setMinRating(0);
         }
 
         // Restore sorting selection
-        resetSortingButtons();
         switch (filter.getSortBy()) {
             case PRICE_HIGH:
                 selectedSortButton = sortPriceHighToLow;
@@ -412,6 +435,9 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
             case RATING_LOW:
                 selectedSortButton = sortRatingLowToHigh;
                 setSelectedButtonStyle(sortRatingLowToHigh);
+                break;
+            case NONE:
+                selectedSortButton = null;
                 break;
         }
     }

@@ -708,6 +708,10 @@ public class ExplorePageFragment extends Fragment implements
                             // If no tag is selected, show all sections with filter applied
                             loadDataFromJson();
                         }
+                        // Scroll to top of RecyclerView
+                        if (rvSections != null) {
+                            rvSections.smoothScrollToPosition(0);
+                        }
                     }
                 },
                 currentFilter
