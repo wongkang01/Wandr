@@ -3,6 +3,7 @@ package com.example.Wandr.Activities;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -43,6 +44,7 @@ import com.example.Wandr.R;
 import com.example.Wandr.Utils.Container;
 import com.example.Wandr.config.AppConfig;
 import com.example.Wandr.Utils.SwipeGestureListener;
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
 
 import org.json.JSONArray;
@@ -98,12 +100,28 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_act_page);
 
-        // Set up window insets for the main container
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            // Set up window insets for the main container
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        } else {
+            Log.d(TAG, "Setting up window insets for pre-Vanilla Ice Cream devices");
+            CollapsingToolbarLayout appbar = findViewById(R.id.ctlHeader);
+            ViewGroup.LayoutParams params = appbar.getLayoutParams();
+            params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+            int appBarColor = ContextCompat.getColor(this, R.color.White); // Replace with your AppBarLayout color
+            getWindow().setStatusBarColor(appBarColor);
+            // Set up window insets for the main container
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
+
 
         // Set up window insets for the AppBarLayout
 //        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.ablHeader), (v, insets) -> {
