@@ -112,7 +112,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         loadDataFromJson();
 
         // Setup tag buttons
-        setupTagButtons(view.findViewById(R.id.tagsLinearLayout));
+        addTagButtons(view.findViewById(R.id.tagsLinearLayout));
 
         return view;
     }
@@ -146,7 +146,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                     if (layoutManager != null) {
                         int firstVisiblePosition = layoutManager.findFirstVisibleItemPosition();
                         View firstVisibleView = layoutManager.findViewByPosition(firstVisiblePosition);
-                        
+
                         if (firstVisibleView != null && (firstVisiblePosition > 0 || firstVisibleView.getTop() < 0)) {
                             if (isSearchBarVisible) {
                                 hideSearchBar();
@@ -165,46 +165,42 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     private void showSearchBar() {
         if (!isSearchBarVisible) {
             isSearchBarVisible = true;
-            View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-            searchBarContainer.setVisibility(View.VISIBLE);
             searchBarLayout.setVisibility(View.VISIBLE);
-            
+
             // Animate the search bar with a smooth fade and slide effect
             searchBarLayout.setAlpha(0f);
             searchBarLayout.setTranslationY(-20f);
-            
+
             searchBarLayout.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withStartAction(() -> {
-                    // Ensure the search bar is visible before starting animation
-                    searchBarLayout.setVisibility(View.VISIBLE);
-                })
-                .start();
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(300)
+                    .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
+                    .withStartAction(() -> {
+                        // Ensure the search bar is visible before starting animation
+                        searchBarLayout.setVisibility(View.VISIBLE);
+                    })
+                    .start();
         }
     }
 
     private void hideSearchBar() {
         if (isSearchBarVisible) {
             isSearchBarVisible = false;
-            
+
             // Animate the search bar with a smooth fade and slide effect
             searchBarLayout.animate()
-                .alpha(0f)
-                .translationY(-20f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withEndAction(() -> {
-                    // Only hide the view after animation completes
-                    searchBarLayout.setVisibility(View.GONE);
-                    View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-                    searchBarContainer.setVisibility(View.GONE);
-                    // Reset position for next appearance
-                    searchBarLayout.setTranslationY(0f);
-                })
-                .start();
+                    .alpha(0f)
+                    .translationY(-20f)
+                    .setDuration(300)
+                    .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
+                    .withEndAction(() -> {
+                        // Only hide the view after animation completes
+                        searchBarLayout.setVisibility(View.GONE);
+                        // Reset position for next appearance
+                        searchBarLayout.setTranslationY(0f);
+                    })
+                    .start();
         }
     }
 
@@ -212,38 +208,73 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         searchBarLayout = view.findViewById(R.id.searchBarLayout);
         searchEditText = view.findViewById(R.id.searchEditText);
         
-        // Set up modern search bar styling
-        searchBarLayout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        searchBarLayout.setBoxCornerRadii(12f, 12f, 12f, 12f);
-        searchBarLayout.setHint("Search itineraries...");
-        searchBarLayout.setStartIconDrawable(R.drawable.ic_search);
-        searchBarLayout.setStartIconTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.SecondaryText)));
+        // Set up search bar styling and behavior
+        setupSearchBar();
         
-        // Set up the search EditText
+        // Set up text change listener
+        setupSearchTextWatcher();
+
+        // Add click listener to root layout to handle unselecting search bar
+        view.findViewById(R.id.rvSections).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+
+        // Add click listener to tags container
+        view.findViewById(R.id.tagsLinearLayout).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+
+        // Add click listener to top bar
+        view.findViewById(R.id.topBar).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+    }
+
+    private void setupSearchBar() {
+        // Set up EditText properties
         searchEditText.setBackground(null);
         searchEditText.setTextSize(16f);
         searchEditText.setHintTextColor(getResources().getColor(R.color.SecondaryText));
         searchEditText.setTextColor(getResources().getColor(R.color.PrimaryText));
         
-        searchEditText.addTextChangedListener(new TextWatcher() {
-            private final android.os.Handler handler = new android.os.Handler();
-            private Runnable runnable;
+        // Set up focus change listener
+        searchEditText.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                searchBarLayout.setBoxStrokeColor(getResources().getColor(R.color.PrimaryBlue));
+                searchBarLayout.setStartIconTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+            } else {
+                searchBarLayout.setBoxStrokeColor(getResources().getColor(R.color.textbox_color));
+                searchBarLayout.setStartIconTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.SecondaryText)));
+            }
+        });
+    }
 
+    private void setupSearchTextWatcher() {
+        final android.os.Handler handler = new android.os.Handler();
+        final Runnable[] runnableHolder = new Runnable[1];
+
+        searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (runnable != null) {
-                    handler.removeCallbacks(runnable);
+                if (runnableHolder[0] != null) {
+                    handler.removeCallbacks(runnableHolder[0]);
                 }
 
-                runnable = () -> {
+                runnableHolder[0] = () -> {
                     if (getActivity() != null) {
                         getActivity().runOnUiThread(() -> filterSections(s.toString()));
                     }
                 };
-                handler.postDelayed(runnable, 300);
+                handler.postDelayed(runnableHolder[0], 300);
             }
 
             @Override
@@ -255,32 +286,35 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
             FilterBottomSheetFragment bottomSheet = FilterBottomSheetFragment.newInstance(
-                new FilterBottomSheetFragment.FilterCallback() {
-                    @Override
-                    public void onFilterApplied(Filter filter) {
-                        currentFilter = filter;
-                        loadDataFromJson();
-                    }
-                },
-                currentFilter
+                    new FilterBottomSheetFragment.FilterCallback() {
+                        @Override
+                        public void onFilterApplied(Filter filter) {
+                            currentFilter = filter;
+                            loadDataFromJson();
+                        }
+                    },
+                    currentFilter
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
     }
 
-    private void setupTagButtons(LinearLayout container) {
-        container.removeAllViews(); // Clear existing buttons to prevent duplications
-
-        // Create a focused list of predefined tags for itineraries without the specific tags mentioned
+    private void addTagButtons(LinearLayout container) {
+        // Create a list of predefined tags
         List<String> predefinedTags = new ArrayList<>();
         predefinedTags.add("Popular");
+        predefinedTags.add("Food & Drinks");
+        predefinedTags.add("Attractions");
+        predefinedTags.add("Museums");
+        predefinedTags.add("Shopping");
+        predefinedTags.add("Groceries");
+        predefinedTags.add("Hotels");
         predefinedTags.add("America");
         predefinedTags.add("Asia");
         predefinedTags.add("Australia");
         predefinedTags.add("Europe");
         predefinedTags.add("Antarctica");
         predefinedTags.add("Africa");
-        predefinedTags.add("Green");
 
         for (String tag : predefinedTags) {
             // Inflate the custom layout
@@ -333,55 +367,108 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         }
     }
 
-    private void filterSectionsByTag(String tag) {
+    private void filterSections(String query) {
         sections.clear();
+        Set<String> addedItemIds = new HashSet<>();
 
-        // Handle special tags (Popular and continents)
-        if (tag.equals("Popular") ||
-                tag.equals("Europe") ||
-                tag.equals("Asia") ||
-                tag.equals("America") ||
-                tag.equals("Australia") ||
-                tag.equals("Antarctica") ||
-                tag.equals("Africa")) {
-
-            // Find and add only the matching section
-            for (ExploreSection<ItineraryItem> section : allSections) {
-                String sectionTitle = section.getTitle();
-                if (sectionTitle.equals(tag) ||
-                        (tag.equals("Europe") && sectionTitle.equals("Europe Adventures")) ||
-                        (tag.equals("Asia") && sectionTitle.equals("Asia Adventures")) ||
-                        (tag.equals("America") && sectionTitle.contains("America Adventures")) ||
-                        (tag.equals("Australia") && sectionTitle.equals("Australia Adventures")) ||
-                        (tag.equals("Antarctica") && sectionTitle.equals("Antarctica Adventures")) ||
-                        (tag.equals("Africa") && sectionTitle.equals("Africa Adventures"))) {
-
-                    // Create a new section instance to avoid duplication
-                    sections.add(new ExploreSection<>(section.getTitle(),
-                            new ArrayList<>(section.getItems())));
-                }
-            }
-        } else {
-            // For other tags, filter items within each section
-            Set<String> processedIds = new HashSet<>();
-
+        if (query.isEmpty() && selectedButton == null) {
+            // If no search query and no selected button, show all sections
             for (ExploreSection<ItineraryItem> section : allSections) {
                 List<ItineraryItem> filteredItems = new ArrayList<>();
-
                 for (ItineraryItem item : section.getItems()) {
-                    if (item.getTags().contains(tag) && processedIds.add(item.getId())) {
+                    if (passesFilters(item) && addedItemIds.add(item.getId())) {
                         filteredItems.add(item);
                     }
                 }
-
                 if (!filteredItems.isEmpty()) {
-                    // Create a new section to avoid references to allSections
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+                }
+            }
+        } else if (query.isEmpty() && selectedButton != null) {
+            // If no search query but has selected button, maintain the current filter
+            filterSectionsByTag(selectedButton.getText().toString());
+        } else {
+            // If there's a search query, filter based on both search and selected button
+            for (ExploreSection<ItineraryItem> section : allSections) {
+                List<ItineraryItem> filteredItems = new ArrayList<>();
+                for (ItineraryItem item : section.getItems()) {
+                    boolean matchesSearch = item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getLocation().toLowerCase().contains(query.toLowerCase());
+                    boolean matchesTag = selectedButton == null || 
+                                      item.getTags().contains(selectedButton.getText().toString());
+                    
+                    if (matchesSearch && matchesTag && addedItemIds.add(item.getId()) && passesFilters(item)) {
+                        filteredItems.add(item);
+                    }
+                }
+                if (!filteredItems.isEmpty()) {
                     sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
                 }
             }
         }
-
         sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void filterSectionsByTag(String tag) {
+        sections.clear();
+        Set<String> addedItemIds = new HashSet<>();
+
+        // Filter items that match the selected tag AND current filters
+        for (ExploreSection<ItineraryItem> section : allSections) {
+            List<ItineraryItem> filteredItems = new ArrayList<>();
+            for (ItineraryItem item : section.getItems()) {
+                if (item.getTags().contains(tag) && passesFilters(item) && addedItemIds.add(item.getId())) {
+                    filteredItems.add(item);
+                }
+            }
+            if (!filteredItems.isEmpty()) {
+                sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+            }
+        }
+        
+        // Apply sorting based on current filter settings
+        sortSections();
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private boolean passesFilters(ItineraryItem item) {
+        if (currentFilter == null) {
+            return true;
+        }
+
+        // Check rating filter
+        if (item.getRating() < currentFilter.getMinRating()) {
+            return false;
+        }
+
+        // For itineraries, we check price range as a string
+        String priceRange = item.getPriceRange().toLowerCase();
+        int priceLevel = 1; // Default to lowest
+
+        if (priceRange.contains("$$$") || priceRange.contains("luxury") || priceRange.contains("expensive")) {
+            priceLevel = 3;
+        } else if (priceRange.contains("$$") || priceRange.contains("mid")) {
+            priceLevel = 2;
+        }
+
+        // Convert filter prices to levels
+        int minPriceLevel = 1;
+        int maxPriceLevel = 3;
+
+        if (currentFilter.getMinPrice() > 50) {
+            minPriceLevel = 3;
+        } else if (currentFilter.getMinPrice() > 20) {
+            minPriceLevel = 2;
+        }
+
+        if (currentFilter.getMaxPrice() < 20) {
+            maxPriceLevel = 1;
+        } else if (currentFilter.getMaxPrice() < 50) {
+            maxPriceLevel = 2;
+        }
+
+        return priceLevel >= minPriceLevel && priceLevel <= maxPriceLevel;
     }
 
     private void loadDataFromJson() {
@@ -548,88 +635,12 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         sectionsAdapter.notifyDataSetChanged();
     }
 
-    private boolean passesFilters(ItineraryItem item) {
-        if (currentFilter == null) {
-            return true;
-        }
-
-        // Check rating filter
-        if (item.getRating() < currentFilter.getMinRating()) {
-            return false;
-        }
-
-        // For itineraries, we check price range as a string
-        String priceRange = item.getPriceRange().toLowerCase();
-        int priceLevel = 1; // Default to lowest
-
-        if (priceRange.contains("$$$") || priceRange.contains("luxury") || priceRange.contains("expensive")) {
-            priceLevel = 3;
-        } else if (priceRange.contains("$$") || priceRange.contains("mid")) {
-            priceLevel = 2;
-        }
-
-        // Convert filter prices to levels
-        int minPriceLevel = 1;
-        int maxPriceLevel = 3;
-
-        if (currentFilter.getMinPrice() > 50) {
-            minPriceLevel = 3;
-        } else if (currentFilter.getMinPrice() > 20) {
-            minPriceLevel = 2;
-        }
-
-        if (currentFilter.getMaxPrice() < 20) {
-            maxPriceLevel = 1;
-        } else if (currentFilter.getMaxPrice() < 50) {
-            maxPriceLevel = 2;
-        }
-
-        return priceLevel >= minPriceLevel && priceLevel <= maxPriceLevel;
-    }
-
-    private void filterSections(String query) {
-        sections.clear();
-
-        if (query.isEmpty() && selectedButton == null) {
-            // Copy all sections using new instances to avoid reference issues
-            for (ExploreSection<ItineraryItem> section : allSections) {
-                sections.add(new ExploreSection<>(section.getTitle(), new ArrayList<>(section.getItems())));
-            }
-            sectionsAdapter.setFilterSelected(false);
-        } else {
-            // Search through sections and create new filtered sections
-            Set<String> addedItemIds = new HashSet<>();
-
-            for (ExploreSection<ItineraryItem> section : allSections) {
-                List<ItineraryItem> filteredItems = new ArrayList<>();
-
-                for (ItineraryItem item : section.getItems()) {
-                    boolean matchesSearch = query.isEmpty() ||
-                            item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
-                            item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
-                            item.getLocation().toLowerCase().contains(query.toLowerCase());
-
-                    // Only add if it matches search and hasn't been added to another section
-                    if (matchesSearch && addedItemIds.add(item.getId())) {
-                        filteredItems.add(item);
-                    }
-                }
-
-                if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
-                }
-            }
-        }
-
-        sectionsAdapter.notifyDataSetChanged();
-    }
-
     private void setupToggleButton(View view) {
         LinearLayout toggleButton = view.findViewById(R.id.toggleButton);
         TextView toggleText = (TextView) toggleButton.getChildAt(0);
         ImageView toggleArrow = (ImageView) toggleButton.getChildAt(1);
 
-        // Create dropdown view
+        // Create the dropdown popup window
         View dropdownView = getLayoutInflater().inflate(R.layout.dropdown_menu, null);
         dropdownPopup = new PopupWindow(
                 dropdownView,
@@ -638,23 +649,33 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                 true
         );
 
+        // Set background to make corners rounded
         dropdownPopup.setBackgroundDrawable(new ColorDrawable(getResources().getColor(android.R.color.transparent)));
 
+        // Set up click listener for the single option
         TextView optionText = dropdownView.findViewById(R.id.optionText);
         optionText.setText("Activities");
 
         optionText.setOnClickListener(v -> {
-            toggleText.setText("Activities");
+            // Navigate to ExplorePageFragment
+            if (getActivity() != null) {
+                getActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.frameLayout, new ExplorePageFragment())
+                    .addToBackStack(null)
+                    .commit();
+            }
             dropdownPopup.dismiss();
             isDropdownVisible = false;
-            switchToActivities();
         });
 
+        // Set up toggle button click listener
         toggleButton.setOnClickListener(v -> {
             if (!isDropdownVisible) {
+                // Show dropdown below the toggle button
                 dropdownPopup.showAsDropDown(toggleButton, 0, 0, Gravity.BOTTOM);
                 isDropdownVisible = true;
             } else {
+                // Hide dropdown if already visible
                 dropdownPopup.dismiss();
                 isDropdownVisible = false;
             }
@@ -683,73 +704,43 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
 
     private void sortSections() {
         if (currentFilter != null) {
-            switch (currentFilter.getSortBy()) {
-                case PRICE_HIGH:
-                    allSections.sort((a, b) -> Double.compare(
-                            getAveragePrice(b.getItems()),
-                            getAveragePrice(a.getItems())
-                    ));
-                    break;
-                case PRICE_LOW:
-                    allSections.sort((a, b) -> Double.compare(
-                            getAveragePrice(a.getItems()),
-                            getAveragePrice(b.getItems())
-                    ));
-                    break;
-                case RATING_HIGH:
-                    allSections.sort((a, b) -> Double.compare(
-                            getAverageRating(b.getItems()),
-                            getAverageRating(a.getItems())
-                    ));
-                    break;
-                case RATING_LOW:
-                    allSections.sort((a, b) -> Double.compare(
-                            getAverageRating(a.getItems()),
-                            getAverageRating(b.getItems())
-                    ));
-                    break;
+            for (ExploreSection<ItineraryItem> section : sections) {
+                List<ItineraryItem> items = section.getItems();
+                switch (currentFilter.getSortBy()) {
+                    case PRICE_HIGH:
+                        items.sort((a, b) -> {
+                            int priceA = getPriceLevel(a.getPriceRange());
+                            int priceB = getPriceLevel(b.getPriceRange());
+                            return Integer.compare(priceB, priceA);
+                        });
+                        break;
+                    case PRICE_LOW:
+                        items.sort((a, b) -> {
+                            int priceA = getPriceLevel(a.getPriceRange());
+                            int priceB = getPriceLevel(b.getPriceRange());
+                            return Integer.compare(priceA, priceB);
+                        });
+                        break;
+                    case RATING_HIGH:
+                        items.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                        break;
+                    case RATING_LOW:
+                        items.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                        break;
+                }
             }
         }
     }
 
-    private double getAveragePrice(List<ItineraryItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
+    private int getPriceLevel(String priceRange) {
+        priceRange = priceRange.toLowerCase();
+        if (priceRange.contains("$$$") || priceRange.contains("luxury") || priceRange.contains("expensive")) {
+            return 3;
+        } else if (priceRange.contains("$$") || priceRange.contains("mid")) {
+            return 2;
+        } else {
+            return 1;
         }
-
-        double total = 0;
-        int count = 0;
-
-        for (ItineraryItem item : items) {
-            String priceRange = item.getPriceRange().toLowerCase();
-            int price = 0;
-
-            if (priceRange.contains("$$$")) {
-                price = 3;
-            } else if (priceRange.contains("$$")) {
-                price = 2;
-            } else if (priceRange.contains("$")) {
-                price = 1;
-            }
-
-            total += price;
-            count++;
-        }
-
-        return count > 0 ? total / count : 0;
-    }
-
-    private double getAverageRating(List<ItineraryItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
-        }
-
-        double total = 0;
-        for (ItineraryItem item : items) {
-            total += item.getRating();
-        }
-
-        return total / items.size();
     }
 
     protected void setupSystemBars(View view) {

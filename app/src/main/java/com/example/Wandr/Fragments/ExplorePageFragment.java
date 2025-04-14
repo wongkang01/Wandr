@@ -8,24 +8,25 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.TranslateAnimation;
+import android.view.Gravity;
+import android.view.ViewGroup.LayoutParams;
+import android.graphics.drawable.ColorDrawable;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import android.widget.PopupWindow;
-import android.view.Gravity;
-import android.view.ViewGroup.LayoutParams;
-import android.graphics.drawable.ColorDrawable;
 import android.widget.TextView;
 import android.widget.ImageView;
+import android.view.ViewTreeObserver;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
 
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,8 +49,10 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ExplorePageFragment extends Fragment implements 
         HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
@@ -63,10 +66,9 @@ public class ExplorePageFragment extends Fragment implements
     private MaterialButton selectedButton;
     private PopupWindow dropdownPopup;
     private boolean isDropdownVisible = false;
-    private boolean isSearchBarVisible = false;
     private float initialY = 0;
-    private static final float PULL_DOWN_THRESHOLD = 50; // Reduced from 100 to make it more sensitive
-    private static final float PULL_UP_THRESHOLD = -25; // Reduced from -50 to make it more sensitive
+    private static final float PULL_DOWN_THRESHOLD = 50;
+    private static final float PULL_UP_THRESHOLD = -25;
     private Filter currentFilter;
 
     @Override
@@ -89,19 +91,8 @@ public class ExplorePageFragment extends Fragment implements
         }
 
         // Initialize RecyclerView
-        rvSections = view.findViewById(R.id.rvSections);
-        LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
-        rvSections.setLayoutManager(layoutManager);
-        
-        // Enable item caching and view recycling
-        rvSections.setItemViewCacheSize(20);
-        rvSections.setDrawingCacheEnabled(true);
-        rvSections.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-        
-        // Set up adapter with initial empty list
-        sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
-        rvSections.setAdapter(sectionsAdapter);
-        
+        setupRecyclerView(view);
+
         // Initialize search
         setupSearch(view);
 
@@ -125,9 +116,6 @@ public class ExplorePageFragment extends Fragment implements
                 }
             );
         }
-
-        // Setup pull-down gesture detection
-        setupPullDownGesture(view);
 
         // Dynamically add tag buttons based on tags
         LinearLayout tagsContainer = view.findViewById(R.id.tagsLinearLayout);
@@ -180,122 +168,158 @@ public class ExplorePageFragment extends Fragment implements
         // Create lists to store all items for different sections
         List<ActivityItem> allItems = new ArrayList<>();
         List<ActivityItem> popularItems = new ArrayList<>();
-        Map<String, List<ActivityItem>> continentMap = new HashMap<>();
-        List<ActivityItem> budgetItems = new ArrayList<>();
+        Map<String, List<ActivityItem>> tagMap = new HashMap<>();
 
         // Process all activities
         for (int i = 0; i < dataArray.length(); i++) {
             JSONObject activityObject = dataArray.getJSONObject(i);
-
-            // Extract data
-            String id = activityObject.getString("activity_id");
-            String title = activityObject.getString("title");
-            String description = activityObject.getString("description");
-            double rating = activityObject.getDouble("rating");
-            double price = activityObject.getDouble("price");
-            String username = activityObject.getJSONObject("user").getString("username");
-            String thumbnail = activityObject.getString("thumbnail");
-            String location = activityObject.getString("location");
-
-            // Apply filters
-            if (!passesFilters(rating, price)) {
-                continue;
-            }
-
-            // Create activity item and add to appropriate lists
-            List<String> tags = new ArrayList<>();
-            JSONArray tagsArray = activityObject.getJSONArray("tags");
-            for (int j = 0; j < tagsArray.length(); j++) {
-                tags.add(tagsArray.getString(j));
-            }
-
-            ActivityItem activityItem = new ActivityItem(id, title, description, rating, price, username, thumbnail, location, "10:00 AM", tags);
+            ActivityItem activityItem = createActivityItemFromJson(activityObject);
+            
+            if (activityItem == null) continue;
+            
             allItems.add(activityItem);
 
             // Add to sections based on criteria
-            if (rating >= 4.5) {
+            if (activityItem.getRating() >= 4.5) {
                 popularItems.add(activityItem);
             }
 
-            // Add to continent sections
-            for (String tag : tags) {
-                switch (tag.toLowerCase()) {
-                    case "asia":
-                    case "europe":
-                    case "north america":
-                    case "south america":
-                    case "africa":
-                    case "oceania":
-                        continentMap.computeIfAbsent(tag, k -> new ArrayList<>()).add(activityItem);
-                        break;
+            // Add to tag sections - use exact predefined tag names
+            for (String tag : activityItem.getTags()) {
+                // Find matching predefined tag
+                String matchingTag = findMatchingPredefinedTag(tag);
+                if (!matchingTag.isEmpty()) {
+                    tagMap.computeIfAbsent(matchingTag, k -> new ArrayList<>()).add(activityItem);
                 }
-            }
-
-            // Add to price sections
-            if (price < 20) {
-                budgetItems.add(activityItem);
             }
         }
 
         // Sort all lists based on current filter
-        if (currentFilter != null) {
-            switch (currentFilter.getSortBy()) {
-                case PRICE_HIGH:
-                    popularItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
-                    budgetItems.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
-                    for (List<ActivityItem> items : continentMap.values()) {
-                        items.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
-                    }
-                    break;
-                case PRICE_LOW:
-                    popularItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
-                    budgetItems.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
-                    for (List<ActivityItem> items : continentMap.values()) {
-                        items.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
-                    }
-                    break;
-                case RATING_HIGH:
-                    popularItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
-                    budgetItems.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
-                    for (List<ActivityItem> items : continentMap.values()) {
-                        items.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
-                    }
-                    break;
-                case RATING_LOW:
-                    popularItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
-                    budgetItems.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
-                    for (List<ActivityItem> items : continentMap.values()) {
-                        items.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
-                    }
-                    break;
-            }
-        }
+        sortItemsByFilter(popularItems, tagMap);
 
         // Create sections
+        createAndAddSections(popularItems, tagMap);
+    }
+
+    private ActivityItem createActivityItemFromJson(JSONObject activityObject) throws JSONException {
+        // Extract data
+        String id = activityObject.getString("activity_id");
+        String title = activityObject.getString("title");
+        String description = activityObject.getString("description");
+        double rating = activityObject.getDouble("rating");
+        double price = activityObject.getDouble("price");
+        String username = activityObject.getJSONObject("user").getString("username");
+        String thumbnail = activityObject.getString("thumbnail");
+        String location = activityObject.getString("location");
+
+        // Apply filters
+        if (!passesFilters(rating, price)) {
+            return null;
+        }
+
+        // Create activity item
+        List<String> tags = new ArrayList<>();
+        JSONArray tagsArray = activityObject.getJSONArray("tags");
+        for (int j = 0; j < tagsArray.length(); j++) {
+            tags.add(tagsArray.getString(j));
+        }
+
+        return new ActivityItem(id, title, description, rating, price, username, thumbnail, location, "10:00 AM", tags);
+    }
+
+    private boolean passesFilters(double rating, double price) {
+        if (currentFilter == null) {
+            return true; // If no filter is set, pass all items
+        }
+        
+        // Check price filter
+        if (price < currentFilter.getMinPrice() || price > currentFilter.getMaxPrice()) {
+            return false;
+        }
+
+        // Check rating filter
+        if (rating < currentFilter.getMinRating()) {
+            return false;
+        }
+
+        return true;
+    }
+
+    private void sortItemsByFilter(List<ActivityItem> popularItems, 
+                                 Map<String, List<ActivityItem>> tagMap) {
+        if (currentFilter == null) return;
+
+        switch (currentFilter.getSortBy()) {
+            case PRICE_HIGH:
+                sortItemsByPrice(popularItems, tagMap, true);
+                break;
+            case PRICE_LOW:
+                sortItemsByPrice(popularItems, tagMap, false);
+                break;
+            case RATING_HIGH:
+                sortItemsByRating(popularItems, tagMap, true);
+                break;
+            case RATING_LOW:
+                sortItemsByRating(popularItems, tagMap, false);
+                break;
+        }
+    }
+
+    private void sortItemsByPrice(List<ActivityItem> popularItems,
+                                Map<String, List<ActivityItem>> tagMap, boolean descending) {
+        popularItems.sort((a, b) -> descending ? 
+            Double.compare(b.getPrice(), a.getPrice()) : 
+            Double.compare(a.getPrice(), b.getPrice()));
+        
+        for (List<ActivityItem> items : tagMap.values()) {
+            items.sort((a, b) -> descending ? 
+                Double.compare(b.getPrice(), a.getPrice()) : 
+                Double.compare(a.getPrice(), b.getPrice()));
+        }
+    }
+
+    private void sortItemsByRating(List<ActivityItem> popularItems,
+                                 Map<String, List<ActivityItem>> tagMap, boolean descending) {
+        popularItems.sort((a, b) -> descending ? 
+            Double.compare(b.getRating(), a.getRating()) : 
+            Double.compare(a.getRating(), b.getRating()));
+        
+        for (List<ActivityItem> items : tagMap.values()) {
+            items.sort((a, b) -> descending ? 
+                Double.compare(b.getRating(), a.getRating()) : 
+                Double.compare(a.getRating(), b.getRating()));
+        }
+    }
+
+    private void createAndAddSections(List<ActivityItem> popularItems, 
+                                    Map<String, List<ActivityItem>> tagMap) {
         sections.clear();
         allSections.clear();
 
+        // Add Popular section if there are popular items
         if (!popularItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Popular", popularItems));
-            allSections.add(new ExploreSection<>("Popular", popularItems));
+            addSection("Popular", popularItems);
         }
 
-        for (Map.Entry<String, List<ActivityItem>> entry : continentMap.entrySet()) {
-            if (!entry.getValue().isEmpty()) {
-                // Capitalize continent names
-                String sectionTitle = capitalizeWords(entry.getKey());
-                sections.add(new ExploreSection<>(sectionTitle, entry.getValue()));
-                allSections.add(new ExploreSection<>(sectionTitle, entry.getValue()));
+        // Add sections for predefined tags
+        for (String tag : predefinedTags) {
+            if (tag.equals("Popular")) continue; // Skip Popular as it's already handled
+            
+            List<ActivityItem> tagItems = tagMap.get(tag);
+            if (tagItems != null && !tagItems.isEmpty()) {
+                addSection(tag, tagItems);
             }
         }
 
-        if (!budgetItems.isEmpty()) {
-            sections.add(new ExploreSection<>("Budget Friendly", budgetItems));
-            allSections.add(new ExploreSection<>("Budget Friendly", budgetItems));
-        }
-
-        // Notify adapter
+        // Copy all sections to allSections
+        allSections.addAll(sections);
         sectionsAdapter.notifyDataSetChanged();
+    }
+
+    private void addSection(String title, List<ActivityItem> items) {
+        ExploreSection<ActivityItem> section = new ExploreSection<>(title, items);
+        sections.add(section);
+        allSections.add(section);
     }
 
     private String capitalizeWords(String input) {
@@ -314,65 +338,89 @@ public class ExplorePageFragment extends Fragment implements
         return result.toString().trim();
     }
 
-    private boolean passesFilters(double rating, double price) {
-        if (currentFilter == null) {
-            return true; // If no filter is set, pass all items
-        }
-        
-        // Check price filter
-        if (price < currentFilter.getMinPrice() || price > currentFilter.getMaxPrice()) {
-            return false;
-        }
-
-        // Check rating filter
-        if (rating < currentFilter.getMinRating()) {
-            return false;
-        }
-
-        // Check hours filter (if implemented)
-        String hours = currentFilter.getHours();
-        if (!hours.equals("Any")) {
-            // TODO: Implement hours filtering when the data is available
-            // For now, we'll skip hours filtering
-        }
-
-        return true;
-    }
-
     private void filterSections(String query) {
         sections.clear();
-        if (query.isEmpty()) {
-            sections.addAll(allSections);
+        Set<String> addedItemIds = new HashSet<>();
+
+        if (query.isEmpty() && selectedButton == null) {
+            // If no search query and no selected button, show sections based on predefined tags
+            for (String tag : predefinedTags) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+                for (ExploreSection<ActivityItem> section : allSections) {
+                    for (ActivityItem item : section.getItems()) {
+                        // Special handling for Popular tag
+                        if (tag.equals("Popular")) {
+                            if (item.getRating() >= 4.5 && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
+                                filteredItems.add(item);
+                            }
+                        } else {
+                            // For other tags, check if item has matching tag
+                            boolean hasMatchingTag = false;
+                            for (String itemTag : item.getTags()) {
+                                if (itemTag.equalsIgnoreCase(tag)) {
+                                    hasMatchingTag = true;
+                                    break;
+                                }
+                            }
+                            
+                            if (hasMatchingTag && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
+                                filteredItems.add(item);
+                            }
+                        }
+                    }
+                }
+                if (!filteredItems.isEmpty()) {
+                    sections.add(new ExploreSection<>(tag, filteredItems));
+                }
+            }
+        } else if (query.isEmpty() && selectedButton != null) {
+            // If no search query but has selected button, maintain the current filter
+            filterSectionsByTag(selectedButton.getText().toString());
         } else {
+            // If there's a search query, filter based on both search and selected button
             for (ExploreSection<ActivityItem> section : allSections) {
                 List<ActivityItem> filteredItems = new ArrayList<>();
                 for (ActivityItem item : section.getItems()) {
-                    boolean matchesSearch = query.isEmpty() ||
-                            item.getTitle().toLowerCase().contains(query.toLowerCase());
-
-                    if (matchesSearch) {
+                    boolean matchesSearch = item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getLocation().toLowerCase().contains(query.toLowerCase());
+                    boolean matchesTag = selectedButton == null || 
+                                      item.getTags().contains(selectedButton.getText().toString());
+                    
+                    if (matchesSearch && matchesTag && addedItemIds.add(item.getId()) && passesFilters(item.getRating(), item.getPrice())) {
                         filteredItems.add(item);
                     }
                 }
                 if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+                    sections.add(new ExploreSection<>("", filteredItems));
                 }
             }
         }
         sectionsAdapter.notifyDataSetChanged();
     }
 
+    // List of predefined tags
+    private String[] predefinedTags = {
+        "Popular",
+        "Food & Drinks",
+        "Attractions",
+        "Museums",
+        "Shopping",
+        "Groceries",
+        "Hotels",
+        "America",
+        "Asia",
+        "Australia",
+        "Europe",
+        "Antarctica",
+        "Africa"
+    };
+
     @Override
     public void onItemClick(ActivityItem item) {
         Intent intent = new Intent(getContext(), ActPageActivity.class);
         intent.putExtra("activity_id", item.getId());
         startActivity(intent);
-    }
-
-    public void switchToItineraries() {
-        if (getParentFragment() instanceof ExploreContainerFragment) {
-            ((ExploreContainerFragment) getParentFragment()).switchToItineraries();
-        }
     }
 
     private void setupToggleButton(View view) {
@@ -397,10 +445,15 @@ public class ExplorePageFragment extends Fragment implements
         optionText.setText("Itineraries");
 
         optionText.setOnClickListener(v -> {
-            toggleText.setText("Itineraries");
+            // Navigate to ItineraryExplorePageFragment
+            if (getActivity() != null) {
+                getActivity().getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.frameLayout, new ItineraryExplorePageFragment())
+                    .addToBackStack(null)
+                    .commit();
+            }
             dropdownPopup.dismiss();
             isDropdownVisible = false;
-            switchToItineraries();
         });
 
         // Set up toggle button click listener
@@ -454,24 +507,19 @@ public class ExplorePageFragment extends Fragment implements
             button.setOnClickListener(v -> {
                 if (selectedButton != null && selectedButton != button) {
                     // Reset the previously selected button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    resetButtonStyle(selectedButton);
                 }
 
                 if (selectedButton == button) {
                     // Deselect the button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
+                    resetButtonStyle(button);
                     selectedButton = null;
                     sectionsAdapter.setFilterSelected(false);
-                    filterSections(searchEditText.getText().toString());
+                    // When no tag is selected, reload data like in onCreateView
+                    loadDataFromJson();
                 } else {
                     // Select the button
-                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
+                    setSelectedButtonStyle(button);
                     selectedButton = button;
                     sectionsAdapter.setFilterSelected(true);
                     filterSectionsByTag(tag);
@@ -485,96 +533,62 @@ public class ExplorePageFragment extends Fragment implements
 
     private void filterSectionsByTag(String tag) {
         sections.clear();
-        // Handle special tags (Popular and continents)
-        if (tag.equals("Popular") || 
-            tag.equals("Europe") || 
-            tag.equals("Asia") || 
-            tag.equals("America") || 
-            tag.equals("Australia") || 
-            tag.equals("Antarctica") || 
-            tag.equals("Africa")) {
-            
-            // Find and add only the matching section
+        Set<String> addedItemIds = new HashSet<>();
+        String lowercaseTag = tag.toLowerCase();
+
+        // For "Popular" tag, handle differently
+        if (tag.equals("Popular")) {
+            List<ActivityItem> popularItems = new ArrayList<>();
             for (ExploreSection<ActivityItem> section : allSections) {
-                if (section.getTitle().equals(tag) || 
-                    (tag.equals("Popular") && section.getTitle().equals("Popular")) ||
-                    (tag.equals("Europe") && section.getTitle().equals("Europe")) ||
-                    (tag.equals("Asia") && section.getTitle().equals("Asia")) ||
-                    (tag.equals("America") && section.getTitle().equals("America")) ||
-                    (tag.equals("Australia") && section.getTitle().equals("Australia")) ||
-                    (tag.equals("Antarctica") && section.getTitle().equals("Antarctica")) ||
-                    (tag.equals("Africa") && section.getTitle().equals("Africa"))) {
-                    sections.add(section);
-                    break;
-                }
-            }
-        } else {
-            // For other tags, filter items within each section
-            for (ExploreSection<ActivityItem> section : allSections) {
-                List<ActivityItem> filteredItems = new ArrayList<>();
                 for (ActivityItem item : section.getItems()) {
-                    if (item.getTags().contains(tag)) {
-                        filteredItems.add(item);
+                    if (item.getRating() >= 4.5 && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
+                        popularItems.add(item);
                     }
                 }
-                if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+            }
+            if (!popularItems.isEmpty()) {
+                // Sort items based on current filter
+                sortItems(popularItems);
+                sections.add(new ExploreSection<>("", popularItems));
+            }
+        } else {
+            // For other tags, combine all items into one section without a title
+            List<ActivityItem> allItems = new ArrayList<>();
+            for (ExploreSection<ActivityItem> section : allSections) {
+                for (ActivityItem item : section.getItems()) {
+                    boolean hasMatchingTag = false;
+                    for (String itemTag : item.getTags()) {
+                        if (itemTag.toLowerCase().equals(lowercaseTag)) {
+                            hasMatchingTag = true;
+                            break;
+                        }
+                    }
+                    
+                    if (hasMatchingTag && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
+                        allItems.add(item);
+                    }
                 }
             }
-        }
-        sectionsAdapter.notifyDataSetChanged();
-    }
-
-    private void sortSections() {
-        if (currentFilter != null) {
-            switch (currentFilter.getSortBy()) {
-                case PRICE_HIGH:
-                    sections.sort((a, b) -> Double.compare(
-                        getAveragePrice(b.getItems()),
-                        getAveragePrice(a.getItems())
-                    ));
-                    break;
-                case PRICE_LOW:
-                    sections.sort((a, b) -> Double.compare(
-                        getAveragePrice(a.getItems()),
-                        getAveragePrice(b.getItems())
-                    ));
-                    break;
-                case RATING_HIGH:
-                    sections.sort((a, b) -> Double.compare(
-                        getAverageRating(b.getItems()),
-                        getAverageRating(a.getItems())
-                    ));
-                    break;
-                case RATING_LOW:
-                    sections.sort((a, b) -> Double.compare(
-                        getAverageRating(a.getItems()),
-                        getAverageRating(b.getItems())
-                    ));
-                    break;
+            if (!allItems.isEmpty()) {
+                // Sort items based on current filter
+                sortItems(allItems);
+                sections.add(new ExploreSection<>("", allItems));
             }
         }
-        sectionsAdapter.notifyDataSetChanged();
+
+        // Notify adapter of changes
+        if (sectionsAdapter != null) {
+            sectionsAdapter.notifyDataSetChanged();
+        }
     }
 
-    private double getAveragePrice(List<ActivityItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
+    private String findMatchingPredefinedTag(String tag) {
+        for (String predefinedTag : predefinedTags) {
+            if (predefinedTag.equalsIgnoreCase(tag)) {
+                return predefinedTag; // Return the exact predefined tag name
+            }
         }
-        return items.stream()
-                   .mapToDouble(ActivityItem::getPrice)
-                   .average()
-                   .orElse(0.0);
-    }
-
-    private double getAverageRating(List<ActivityItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
-        }
-        return items.stream()
-                   .mapToDouble(ActivityItem::getRating)
-                   .average()
-                   .orElse(0.0);
+        return "";
     }
 
     private void setupPullDownGesture(View view) {
@@ -582,122 +596,96 @@ public class ExplorePageFragment extends Fragment implements
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
                     initialY = event.getY();
-                    return false; // Let the RecyclerView handle the touch event
+                    return false;
                 case MotionEvent.ACTION_MOVE:
                     float currentY = event.getY();
                     float deltaY = currentY - initialY;
 
-                    // Only handle pull-down gesture when at the top
                     if (rvSections.computeVerticalScrollOffset() == 0) {
-                        if (deltaY > PULL_DOWN_THRESHOLD && !isSearchBarVisible) {
-                            showSearchBar();
-                            return true; // Consume the event to prevent scrolling
+                        if (deltaY > PULL_DOWN_THRESHOLD) {
+                            return true;
                         }
                     }
-
-                    // Hide search bar when first section header disappears
-                    LinearLayoutManager layoutManager = (LinearLayoutManager) rvSections.getLayoutManager();
-                    if (layoutManager != null) {
-                        int firstVisiblePosition = layoutManager.findFirstVisibleItemPosition();
-                        View firstVisibleView = layoutManager.findViewByPosition(firstVisiblePosition);
-                        
-                        if (firstVisibleView != null && (firstVisiblePosition > 0 || firstVisibleView.getTop() < 0)) {
-                            if (isSearchBarVisible) {
-                                hideSearchBar();
-                            }
-                        }
-                    }
-                    return false; // Let the RecyclerView handle the touch event
+                    return false;
                 case MotionEvent.ACTION_UP:
                     initialY = 0;
-                    return false; // Let the RecyclerView handle the touch event
+                    return false;
             }
-            return false; // Let the RecyclerView handle the touch event
+            return false;
         });
-    }
-
-    private void showSearchBar() {
-        if (!isSearchBarVisible) {
-            isSearchBarVisible = true;
-            View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-            searchBarContainer.setVisibility(View.VISIBLE);
-            searchBarLayout.setVisibility(View.VISIBLE);
-            
-            // Animate the search bar with a smooth fade and slide effect
-            searchBarLayout.setAlpha(0f);
-            searchBarLayout.setTranslationY(-20f);
-            
-            searchBarLayout.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withStartAction(() -> {
-                    // Ensure the search bar is visible before starting animation
-                    searchBarLayout.setVisibility(View.VISIBLE);
-                })
-                .start();
-        }
-    }
-
-    private void hideSearchBar() {
-        if (isSearchBarVisible) {
-            isSearchBarVisible = false;
-            
-            // Animate the search bar with a smooth fade and slide effect
-            searchBarLayout.animate()
-                .alpha(0f)
-                .translationY(-20f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withEndAction(() -> {
-                    // Only hide the view after animation completes
-                    searchBarLayout.setVisibility(View.GONE);
-                    View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-                    searchBarContainer.setVisibility(View.GONE);
-                    // Reset position for next appearance
-                    searchBarLayout.setTranslationY(0f);
-                })
-                .start();
-        }
     }
 
     private void setupSearch(View view) {
         searchBarLayout = view.findViewById(R.id.searchBarLayout);
         searchEditText = view.findViewById(R.id.searchEditText);
         
-        // Set up modern search bar styling
-        searchBarLayout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        searchBarLayout.setBoxCornerRadii(12f, 12f, 12f, 12f);
-        searchBarLayout.setHint("Search activities...");
-        searchBarLayout.setStartIconDrawable(R.drawable.ic_search);
-        searchBarLayout.setStartIconTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.SecondaryText)));
+        // Set up search bar styling and behavior
+        setupSearchBar();
         
-        // Set up the search EditText
+        // Set up text change listener
+        setupSearchTextWatcher();
+
+        // Add click listener to root layout to handle unselecting search bar
+        view.findViewById(R.id.rvSections).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+
+        // Add click listener to tags container
+        view.findViewById(R.id.tagsLinearLayout).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+
+        // Add click listener to top bar
+        view.findViewById(R.id.topBar).setOnClickListener(v -> {
+            if (searchEditText.hasFocus()) {
+                searchEditText.clearFocus();
+            }
+        });
+    }
+
+    private void setupSearchBar() {
+        // Set up EditText properties
         searchEditText.setBackground(null);
         searchEditText.setTextSize(16f);
         searchEditText.setHintTextColor(getResources().getColor(R.color.SecondaryText));
         searchEditText.setTextColor(getResources().getColor(R.color.PrimaryText));
         
-        searchEditText.addTextChangedListener(new TextWatcher() {
-            private final android.os.Handler handler = new android.os.Handler();
-            private Runnable runnable;
+        // Set up focus change listener
+        searchEditText.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) {
+                searchBarLayout.setBoxStrokeColor(getResources().getColor(R.color.PrimaryBlue));
+                searchBarLayout.setStartIconTintList(ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+            } else {
+                searchBarLayout.setBoxStrokeColor(getResources().getColor(R.color.textbox_color));
+                searchBarLayout.setStartIconTintList(ColorStateList.valueOf(getResources().getColor(R.color.SecondaryText)));
+            }
+        });
+    }
 
+    private void setupSearchTextWatcher() {
+        final android.os.Handler handler = new android.os.Handler();
+        final Runnable[] runnableHolder = new Runnable[1];
+
+        searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (runnable != null) {
-                    handler.removeCallbacks(runnable);
+                if (runnableHolder[0] != null) {
+                    handler.removeCallbacks(runnableHolder[0]);
                 }
 
-                runnable = () -> {
+                runnableHolder[0] = () -> {
                     if (getActivity() != null) {
                         getActivity().runOnUiThread(() -> filterSections(s.toString()));
                     }
                 };
-                handler.postDelayed(runnable, 300);
+                handler.postDelayed(runnableHolder[0], 300);
             }
 
             @Override
@@ -713,12 +701,63 @@ public class ExplorePageFragment extends Fragment implements
                     @Override
                     public void onFilterApplied(Filter filter) {
                         currentFilter = filter;
-                        loadDataFromJson();
+                        if (selectedButton != null) {
+                            // If a tag is selected, filter by that tag first
+                            filterSectionsByTag(selectedButton.getText().toString());
+                        } else {
+                            // If no tag is selected, show all sections with filter applied
+                            loadDataFromJson();
+                        }
                     }
                 },
                 currentFilter
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
+    }
+
+    private void sortItems(List<ActivityItem> items) {
+        if (currentFilter == null) return;
+
+        switch (currentFilter.getSortBy()) {
+            case PRICE_HIGH:
+                items.sort((a, b) -> Double.compare(b.getPrice(), a.getPrice()));
+                break;
+            case PRICE_LOW:
+                items.sort((a, b) -> Double.compare(a.getPrice(), b.getPrice()));
+                break;
+            case RATING_HIGH:
+                items.sort((a, b) -> Double.compare(b.getRating(), a.getRating()));
+                break;
+            case RATING_LOW:
+                items.sort((a, b) -> Double.compare(a.getRating(), b.getRating()));
+                break;
+        }
+    }
+
+    private void setupRecyclerView(View view) {
+        rvSections = view.findViewById(R.id.rvSections);
+        sections = new ArrayList<>();
+        allSections = new ArrayList<>();
+        
+        // Set up RecyclerView
+        rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
+        sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this::onItemClick);
+        rvSections.setAdapter(sectionsAdapter);
+        
+        // Enable nested scrolling
+        rvSections.setNestedScrollingEnabled(true);
+    }
+
+    private void resetButtonStyle(MaterialButton button) {
+        button.setBackgroundColor(getResources().getColor(R.color.White));
+        button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+        button.setTextColor(getResources().getColor(R.color.SecondaryText));
+    }
+
+    private void setSelectedButtonStyle(MaterialButton button) {
+        button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+        button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
+        button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
     }
 }
