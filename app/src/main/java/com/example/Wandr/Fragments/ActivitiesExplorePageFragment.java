@@ -15,17 +15,24 @@ import com.example.Wandr.Adapters.ExploreSectionsAdapter;
 import com.example.Wandr.Adapters.HorizontalItemAdapter;
 import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.Filter;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-public class ActivitiesExplorePageFragment extends Fragment implements HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
+public class ActivitiesExplorePageFragment extends Fragment 
+    implements HorizontalItemAdapter.OnItemClickListener<ActivityItem>, 
+    FilterBottomSheetFragment.FilterCallback,
+    ExploreSectionsAdapter.TagFilterListener {
     private RecyclerView rvSections;
     private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
     private final List<ExploreSection<ActivityItem>> sections = new ArrayList<>();
     private MaterialButton selectedButton;
+    private Filter currentFilter;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -37,16 +44,26 @@ public class ActivitiesExplorePageFragment extends Fragment implements Horizonta
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
         
         // Set up adapter
-        sectionsAdapter = new ExploreSectionsAdapter<ActivityItem>(getContext(), sections, this);
-        rvSections.setAdapter(sectionsAdapter);
-
-        // Setup sections
-        setupSections();
+        setupRecyclerView();
 
         // Setup tag buttons
         setupTagButtons(view.findViewById(R.id.tagsLinearLayout));
 
         return view;
+    }
+
+    private void setupRecyclerView() {
+        rvSections = getView().findViewById(R.id.rvSections);
+        rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
+        
+        sectionsAdapter = new ExploreSectionsAdapter<>(
+            getContext(),
+            this, // Pass the fragment as the TagFilterListener
+            sections,
+            this::onItemClick
+        );
+        
+        rvSections.setAdapter(sectionsAdapter);
     }
 
     private void setupSections() {
@@ -126,13 +143,101 @@ public class ActivitiesExplorePageFragment extends Fragment implements Horizonta
         }
     }
 
-    private void filterSectionsByTag(String tag) {
-        // Implementation for filtering sections by tag
+    @Override
+    public void filterSections(String query) {
+        sections.clear();
+
+        if (query.isEmpty() && selectedButton == null) {
+            // Copy all sections using new instances to avoid reference issues
+            for (ExploreSection<ActivityItem> section : sections) {
+                sections.add(new ExploreSection<>(section.getTitle(), new ArrayList<>(section.getItems())));
+            }
+            sectionsAdapter.setFilterSelected(false);
+        } else {
+            // Search through sections and create new filtered sections
+            Set<String> addedItemIds = new HashSet<>();
+
+            for (ExploreSection<ActivityItem> section : sections) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+
+                for (ActivityItem item : section.getItems()) {
+                    boolean matchesSearch = query.isEmpty() ||
+                            item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getLocation().toLowerCase().contains(query.toLowerCase());
+
+                    // Only add if it matches search and hasn't been added to another section
+                    if (matchesSearch && addedItemIds.add(item.getId())) {
+                        filteredItems.add(item);
+                    }
+                }
+
+                if (!filteredItems.isEmpty()) {
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+                }
+            }
+        }
+
         sectionsAdapter.notifyDataSetChanged();
     }
 
-    private void filterSections(String query) {
-        // Implementation for filtering sections by search query
+    @Override
+    public void filterSectionsByTag(String tag) {
+        sections.clear();
+
+        // Handle special tags (Popular and continents)
+        if (tag.equals("Popular") ||
+                tag.equals("Europe") ||
+                tag.equals("Asia") ||
+                tag.equals("America") ||
+                tag.equals("Australia") ||
+                tag.equals("Antarctica") ||
+                tag.equals("Africa")) {
+
+            // Find and add only the matching section
+            for (ExploreSection<ActivityItem> section : sections) {
+                String sectionTitle = section.getTitle();
+                if (sectionTitle.equals(tag) ||
+                        (tag.equals("Europe") && sectionTitle.equals("Europe Adventures")) ||
+                        (tag.equals("Asia") && sectionTitle.equals("Asia Adventures")) ||
+                        (tag.equals("America") && sectionTitle.contains("America Adventures")) ||
+                        (tag.equals("Australia") && sectionTitle.equals("Australia Adventures")) ||
+                        (tag.equals("Antarctica") && sectionTitle.equals("Antarctica Adventures")) ||
+                        (tag.equals("Africa") && sectionTitle.equals("Africa Adventures"))) {
+
+                    // Create a new section instance to avoid duplication
+                    sections.add(new ExploreSection<>(section.getTitle(),
+                            new ArrayList<>(section.getItems())));
+                }
+            }
+        } else {
+            // For other tags, filter items within each section
+            Set<String> processedIds = new HashSet<>();
+
+            for (ExploreSection<ActivityItem> section : sections) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+
+                for (ActivityItem item : section.getItems()) {
+                    if (item.getTags().contains(tag) && processedIds.add(item.getId())) {
+                        filteredItems.add(item);
+                    }
+                }
+
+                if (!filteredItems.isEmpty()) {
+                    // Create a new section to avoid references to sections
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+                }
+            }
+        }
+
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onFilterApplied(Filter filter) {
+        currentFilter = filter;
+        // TODO: Apply the filter to the sections
+        // For now, just update the adapter
         sectionsAdapter.notifyDataSetChanged();
     }
 } 

@@ -50,9 +50,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.HashSet;
 
-public class ExplorePageFragment extends Fragment implements 
-        HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
+import android.animation.ValueAnimator;
+
+public class ExplorePageFragment extends Fragment 
+    implements HorizontalItemAdapter.OnItemClickListener<ActivityItem>, 
+    FilterBottomSheetFragment.FilterCallback,
+    ExploreSectionsAdapter.TagFilterListener {
     
     private RecyclerView rvSections;
     private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
@@ -89,21 +95,7 @@ public class ExplorePageFragment extends Fragment implements
         }
 
         // Initialize RecyclerView
-        rvSections = view.findViewById(R.id.rvSections);
-        LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
-        rvSections.setLayoutManager(layoutManager);
-        
-        // Enable item caching and view recycling
-        rvSections.setItemViewCacheSize(20);
-        rvSections.setDrawingCacheEnabled(true);
-        rvSections.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-        
-        // Set up adapter with initial empty list
-        sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this);
-        rvSections.setAdapter(sectionsAdapter);
-        
-        // Initialize search
-        setupSearch(view);
+        setupRecyclerView(view);
 
         // Load data after adapter is set up
         loadDataFromJson();
@@ -126,12 +118,52 @@ public class ExplorePageFragment extends Fragment implements
             );
         }
 
-        // Setup pull-down gesture detection
-        setupPullDownGesture(view);
+        // Add scroll listener for collapsing behavior
+        rvSections.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            private boolean isVisible = true;
+            private static final float HIDE_THRESHOLD = 20;
+            private static final float SHOW_THRESHOLD = -20;
 
-        // Dynamically add tag buttons based on tags
-        LinearLayout tagsContainer = view.findViewById(R.id.tagsLinearLayout);
-        addTagButtons(tagsContainer);
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                // Get the first visible item position
+                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                int firstVisibleItemPosition = layoutManager != null ? 
+                    layoutManager.findFirstVisibleItemPosition() : 0;
+
+                if (isVisible && (dy > HIDE_THRESHOLD || firstVisibleItemPosition > 0)) {
+                    // Hide the toggle button
+                    hideTopBar();
+                    isVisible = false;
+                } else if (!isVisible && dy < SHOW_THRESHOLD && firstVisibleItemPosition == 0) {
+                    // Show the toggle button only when at the top
+                    showTopBar();
+                    isVisible = true;
+                }
+            }
+
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+                
+                // When scrolling stops, check position to ensure correct state
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) {
+                    LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                    int firstVisibleItemPosition = layoutManager != null ? 
+                        layoutManager.findFirstVisibleItemPosition() : 0;
+                    
+                    if (firstVisibleItemPosition > 0 && isVisible) {
+                        hideTopBar();
+                        isVisible = false;
+                    } else if (firstVisibleItemPosition == 0 && !isVisible) {
+                        showTopBar();
+                        isVisible = true;
+                    }
+                }
+            }
+        });
 
         return view;
     }
@@ -339,27 +371,18 @@ public class ExplorePageFragment extends Fragment implements
         return true;
     }
 
-    private void filterSections(String query) {
-        sections.clear();
-        if (query.isEmpty()) {
-            sections.addAll(allSections);
-        } else {
-            for (ExploreSection<ActivityItem> section : allSections) {
-                List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
-                    boolean matchesSearch = query.isEmpty() ||
-                            item.getTitle().toLowerCase().contains(query.toLowerCase());
-
-                    if (matchesSearch) {
-                        filteredItems.add(item);
-                    }
-                }
-                if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
-                }
-            }
-        }
-        sectionsAdapter.notifyDataSetChanged();
+    private void setupRecyclerView(View view) {
+        rvSections = view.findViewById(R.id.rvSections);
+        rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
+        
+        sectionsAdapter = new ExploreSectionsAdapter<>(
+            getContext(),
+            this, // Pass the fragment as the TagFilterListener
+            sections,
+            this::onItemClick
+        );
+        
+        rvSections.setAdapter(sectionsAdapter);
     }
 
     @Override
@@ -425,241 +448,80 @@ public class ExplorePageFragment extends Fragment implements
         });
     }
 
-    private void addTagButtons(LinearLayout container) {
-        // Create a list of predefined tags
-        List<String> predefinedTags = new ArrayList<>();
-        predefinedTags.add("Popular");
-        predefinedTags.add("Food & Drinks");
-        predefinedTags.add("Attractions");
-        predefinedTags.add("Museums");
-        predefinedTags.add("Shopping");
-        predefinedTags.add("Groceries");
-        predefinedTags.add("Hotels");
-        predefinedTags.add("America");
-        predefinedTags.add("Asia");
-        predefinedTags.add("Australia");
-        predefinedTags.add("Europe");
-        predefinedTags.add("Antarctica");
-        predefinedTags.add("Africa");
+    private void hideTopBar() {
+        View toggleButton = getView().findViewById(R.id.toggleButton);
+        View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
+        View filterButton = getView().findViewById(R.id.filterButton);
 
-        for (String tag : predefinedTags) {
-            // Inflate the custom layout
-            View buttonView = getLayoutInflater().inflate(R.layout.item_tag_button, container, false);
-            MaterialButton button = buttonView.findViewById(R.id.tagButton);
+        // Ensure search bar is on top
+        searchBarLayout.setElevation(4f);
+        toggleButton.setElevation(1f);
+        filterButton.setElevation(1f);
 
-            // Set the text
-            button.setText(tag);
+        // Animate the toggle button and filter button
+        toggleButton.animate()
+            .translationY(-toggleButton.getHeight())
+            .setDuration(300)
+            .withEndAction(() -> toggleButton.setVisibility(View.GONE))
+            .start();
 
-            // Set the click listener
-            button.setOnClickListener(v -> {
-                if (selectedButton != null && selectedButton != button) {
-                    // Reset the previously selected button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
-                }
+        filterButton.animate()
+            .translationY(-filterButton.getHeight())
+            .setDuration(300)
+            .withEndAction(() -> filterButton.setVisibility(View.GONE))
+            .start();
 
-                if (selectedButton == button) {
-                    // Deselect the button
-                    selectedButton.setBackgroundColor(getResources().getColor(R.color.White));
-                    selectedButton.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    selectedButton.setTextColor(getResources().getColor(R.color.SecondaryText));
-                    selectedButton = null;
-                    sectionsAdapter.setFilterSelected(false);
-                    filterSections(searchEditText.getText().toString());
-                } else {
-                    // Select the button
-                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
-                    selectedButton = button;
-                    sectionsAdapter.setFilterSelected(true);
-                    filterSectionsByTag(tag);
-                }
-            });
-
-            // Add the button to the layout
-            container.addView(buttonView);
-        }
-    }
-
-    private void filterSectionsByTag(String tag) {
-        sections.clear();
-        // Handle special tags (Popular and continents)
-        if (tag.equals("Popular") || 
-            tag.equals("Europe") || 
-            tag.equals("Asia") || 
-            tag.equals("America") || 
-            tag.equals("Australia") || 
-            tag.equals("Antarctica") || 
-            tag.equals("Africa")) {
-            
-            // Find and add only the matching section
-            for (ExploreSection<ActivityItem> section : allSections) {
-                if (section.getTitle().equals(tag) || 
-                    (tag.equals("Popular") && section.getTitle().equals("Popular")) ||
-                    (tag.equals("Europe") && section.getTitle().equals("Europe")) ||
-                    (tag.equals("Asia") && section.getTitle().equals("Asia")) ||
-                    (tag.equals("America") && section.getTitle().equals("America")) ||
-                    (tag.equals("Australia") && section.getTitle().equals("Australia")) ||
-                    (tag.equals("Antarctica") && section.getTitle().equals("Antarctica")) ||
-                    (tag.equals("Africa") && section.getTitle().equals("Africa"))) {
-                    sections.add(section);
-                    break;
-                }
-            }
-        } else {
-            // For other tags, filter items within each section
-            for (ExploreSection<ActivityItem> section : allSections) {
-                List<ActivityItem> filteredItems = new ArrayList<>();
-                for (ActivityItem item : section.getItems()) {
-                    if (item.getTags().contains(tag)) {
-                        filteredItems.add(item);
-                    }
-                }
-                if (!filteredItems.isEmpty()) {
-                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
-                }
-            }
-        }
-        sectionsAdapter.notifyDataSetChanged();
-    }
-
-    private void sortSections() {
-        if (currentFilter != null) {
-            switch (currentFilter.getSortBy()) {
-                case PRICE_HIGH:
-                    sections.sort((a, b) -> Double.compare(
-                        getAveragePrice(b.getItems()),
-                        getAveragePrice(a.getItems())
-                    ));
-                    break;
-                case PRICE_LOW:
-                    sections.sort((a, b) -> Double.compare(
-                        getAveragePrice(a.getItems()),
-                        getAveragePrice(b.getItems())
-                    ));
-                    break;
-                case RATING_HIGH:
-                    sections.sort((a, b) -> Double.compare(
-                        getAverageRating(b.getItems()),
-                        getAverageRating(a.getItems())
-                    ));
-                    break;
-                case RATING_LOW:
-                    sections.sort((a, b) -> Double.compare(
-                        getAverageRating(a.getItems()),
-                        getAverageRating(b.getItems())
-                    ));
-                    break;
-            }
-        }
-        sectionsAdapter.notifyDataSetChanged();
-    }
-
-    private double getAveragePrice(List<ActivityItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
-        }
-        return items.stream()
-                   .mapToDouble(ActivityItem::getPrice)
-                   .average()
-                   .orElse(0.0);
-    }
-
-    private double getAverageRating(List<ActivityItem> items) {
-        if (items == null || items.isEmpty()) {
-            return 0.0;
-        }
-        return items.stream()
-                   .mapToDouble(ActivityItem::getRating)
-                   .average()
-                   .orElse(0.0);
-    }
-
-    private void setupPullDownGesture(View view) {
-        rvSections.setOnTouchListener((v, event) -> {
-            switch (event.getAction()) {
-                case MotionEvent.ACTION_DOWN:
-                    initialY = event.getY();
-                    return false; // Let the RecyclerView handle the touch event
-                case MotionEvent.ACTION_MOVE:
-                    float currentY = event.getY();
-                    float deltaY = currentY - initialY;
-
-                    // Only handle pull-down gesture when at the top
-                    if (rvSections.computeVerticalScrollOffset() == 0) {
-                        if (deltaY > PULL_DOWN_THRESHOLD && !isSearchBarVisible) {
-                            showSearchBar();
-                            return true; // Consume the event to prevent scrolling
-                        }
-                    }
-
-                    // Hide search bar when first section header disappears
-                    LinearLayoutManager layoutManager = (LinearLayoutManager) rvSections.getLayoutManager();
-                    if (layoutManager != null) {
-                        int firstVisiblePosition = layoutManager.findFirstVisibleItemPosition();
-                        View firstVisibleView = layoutManager.findViewByPosition(firstVisiblePosition);
-                        
-                        if (firstVisibleView != null && (firstVisiblePosition > 0 || firstVisibleView.getTop() < 0)) {
-                            if (isSearchBarVisible) {
-                                hideSearchBar();
-                            }
-                        }
-                    }
-                    return false; // Let the RecyclerView handle the touch event
-                case MotionEvent.ACTION_UP:
-                    initialY = 0;
-                    return false; // Let the RecyclerView handle the touch event
-            }
-            return false; // Let the RecyclerView handle the touch event
+        // Animate search bar weight change to take up all space
+        ValueAnimator weightAnimator = ValueAnimator.ofFloat(2f, 4f);
+        weightAnimator.setDuration(300);
+        weightAnimator.addUpdateListener(animation -> {
+            float weight = (float) animation.getAnimatedValue();
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
+            params.weight = weight;
+            searchBarLayout.setLayoutParams(params);
         });
+        weightAnimator.start();
     }
 
-    private void showSearchBar() {
-        if (!isSearchBarVisible) {
-            isSearchBarVisible = true;
-            View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-            searchBarContainer.setVisibility(View.VISIBLE);
-            searchBarLayout.setVisibility(View.VISIBLE);
-            
-            // Animate the search bar with a smooth fade and slide effect
-            searchBarLayout.setAlpha(0f);
-            searchBarLayout.setTranslationY(-20f);
-            
-            searchBarLayout.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withStartAction(() -> {
-                    // Ensure the search bar is visible before starting animation
-                    searchBarLayout.setVisibility(View.VISIBLE);
-                })
-                .start();
-        }
-    }
+    private void showTopBar() {
+        View toggleButton = getView().findViewById(R.id.toggleButton);
+        View searchBarLayout = getView().findViewById(R.id.searchBarLayout);
+        View filterButton = getView().findViewById(R.id.filterButton);
 
-    private void hideSearchBar() {
-        if (isSearchBarVisible) {
-            isSearchBarVisible = false;
-            
-            // Animate the search bar with a smooth fade and slide effect
-            searchBarLayout.animate()
-                .alpha(0f)
-                .translationY(-20f)
-                .setDuration(300)
-                .setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator())
-                .withEndAction(() -> {
-                    // Only hide the view after animation completes
-                    searchBarLayout.setVisibility(View.GONE);
-                    View searchBarContainer = getView().findViewById(R.id.searchBarContainer);
-                    searchBarContainer.setVisibility(View.GONE);
-                    // Reset position for next appearance
-                    searchBarLayout.setTranslationY(0f);
-                })
-                .start();
-        }
+        // Keep search bar on top
+        searchBarLayout.setElevation(4f);
+        toggleButton.setElevation(1f);
+        filterButton.setElevation(1f);
+
+        // Make views visible before animation
+        toggleButton.setVisibility(View.VISIBLE);
+        filterButton.setVisibility(View.VISIBLE);
+
+        // Reset translations before animating
+        toggleButton.setTranslationY(-toggleButton.getHeight());
+        filterButton.setTranslationY(-filterButton.getHeight());
+
+        // Animate the toggle button and filter button
+        toggleButton.animate()
+            .translationY(0)
+            .setDuration(300)
+            .start();
+
+        filterButton.animate()
+            .translationY(0)
+            .setDuration(300)
+            .start();
+
+        // Animate search bar weight change back to original
+        ValueAnimator weightAnimator = ValueAnimator.ofFloat(4f, 2f);
+        weightAnimator.setDuration(300);
+        weightAnimator.addUpdateListener(animation -> {
+            float weight = (float) animation.getAnimatedValue();
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) searchBarLayout.getLayoutParams();
+            params.weight = weight;
+            searchBarLayout.setLayoutParams(params);
+        });
+        weightAnimator.start();
     }
 
     private void setupSearch(View view) {
@@ -709,16 +571,58 @@ public class ExplorePageFragment extends Fragment implements
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
             FilterBottomSheetFragment bottomSheet = FilterBottomSheetFragment.newInstance(
-                new FilterBottomSheetFragment.FilterCallback() {
-                    @Override
-                    public void onFilterApplied(Filter filter) {
-                        currentFilter = filter;
-                        loadDataFromJson();
-                    }
-                },
+                this,
                 currentFilter
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
+    }
+
+    @Override
+    public void onFilterApplied(Filter filter) {
+        currentFilter = filter;
+        loadDataFromJson();
+    }
+
+    @Override
+    public void filterSections(String query) {
+        sections.clear();
+
+        if (query.isEmpty()) {
+            // Copy all sections using new instances to avoid reference issues
+            for (ExploreSection<ActivityItem> section : allSections) {
+                sections.add(new ExploreSection<>(section.getTitle(), new ArrayList<>(section.getItems())));
+            }
+        } else {
+            // Search through sections and create new filtered sections
+            Set<String> addedItemIds = new HashSet<>();
+
+            for (ExploreSection<ActivityItem> section : allSections) {
+                List<ActivityItem> filteredItems = new ArrayList<>();
+
+                for (ActivityItem item : section.getItems()) {
+                    boolean matchesSearch = item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
+                            item.getLocation().toLowerCase().contains(query.toLowerCase());
+
+                    // Only add if it matches search and hasn't been added to another section
+                    if (matchesSearch && addedItemIds.add(item.getId())) {
+                        filteredItems.add(item);
+                    }
+                }
+
+                if (!filteredItems.isEmpty()) {
+                    sections.add(new ExploreSection<>(section.getTitle(), filteredItems));
+                }
+            }
+        }
+
+        sectionsAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void filterSectionsByTag(String tag) {
+        // This method is required by the interface but not used since we removed tags
+        // We can keep it empty or implement it if needed in the future
     }
 }
