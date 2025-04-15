@@ -30,9 +30,12 @@ import java.util.concurrent.ExecutorService;
 
 public class API {
     private final String baseUrl;
+
+    private final String token;
     private final String TAG = "API";
     public API() {
         baseUrl = AppConfig.getApiUrl();
+        token = AppConfig.getToken();
     }
 
     private HttpURLConnection getConnection(String endpoint, HttpMethod method, boolean isJson) {
@@ -44,6 +47,7 @@ public class API {
             if (isJson) {
                 connection.setRequestProperty("Content-Type", "application/json");
                 connection.setRequestProperty("Accept", "application/json");
+                connection.setRequestProperty("Authorization", "Bearer " + token);
             }
             return connection;
         } catch (Exception e) {

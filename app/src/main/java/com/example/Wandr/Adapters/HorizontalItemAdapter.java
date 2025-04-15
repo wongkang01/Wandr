@@ -5,7 +5,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
+
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,6 +23,7 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     private Context context;
     private List<T> items;
     private OnItemClickListener<T> listener;
+    private boolean useMatchParentWidth = false;
 
     public interface OnItemClickListener<T> {
         void onItemClick(T item);
@@ -30,6 +33,11 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
         this.context = context;
         this.items = items;
         this.listener = listener;
+    }
+
+    public void setUseMatchParentWidth(boolean useMatchParentWidth) {
+        this.useMatchParentWidth = useMatchParentWidth;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -43,6 +51,12 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         T item = items.get(position);
         holder.bind(item);
+        
+        // Update card width based on layout type
+        ViewGroup.LayoutParams params = holder.itemView.getLayoutParams();
+        params.width = useMatchParentWidth ? ViewGroup.LayoutParams.MATCH_PARENT : 
+            context.getResources().getDimensionPixelSize(R.dimen.card_width);
+        holder.itemView.setLayoutParams(params);
     }
 
     @Override
@@ -72,7 +86,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
-        ImageView ivStar;
         TextView tvRating;
         TextView tvPrice;
         TextView tvAuthor;
@@ -82,7 +95,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
-            ivStar = itemView.findViewById(R.id.ivStar);
             tvRating = itemView.findViewById(R.id.tvRating);
             tvPrice = itemView.findViewById(R.id.tvPrice);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
@@ -101,7 +113,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
                 tvTitle.setText(item.getTitle());
                 tvDescription.setText(item.getDescription());
                 tvRating.setText(String.format("%.1f", item.getRating()));
-                ivStar.setVisibility(View.VISIBLE);
 
                 // Check item type to display appropriate price format
                 if (item instanceof ItineraryItem) {

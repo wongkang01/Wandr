@@ -8,7 +8,7 @@ public class Filter implements Serializable {
         PRICE_HIGH,
         PRICE_LOW,
         RATING_HIGH,
-        RATING_LOW
+        NONE, RATING_LOW
     }
 
     private float minPrice;
@@ -23,7 +23,7 @@ public class Filter implements Serializable {
         this.maxPrice = 100000;
         this.minRating = 0;
         this.hours = "Any";
-        this.sortBy = SortBy.PRICE_HIGH; // Default sorting
+        this.sortBy = SortBy.NONE; // Default to no sorting
     }
 
     public float getMinPrice() {
@@ -73,11 +73,11 @@ public class Filter implements Serializable {
         filter.setMinRating(bundle.getFloat("minRating", 0));
         filter.setHours(bundle.getString("hours", "Any"));
         
-        String sortBy = bundle.getString("sortBy", "PRICE_HIGH");
+        String sortBy = bundle.getString("sortBy", "NONE");
         try {
             filter.setSortBy(SortBy.valueOf(sortBy));
         } catch (IllegalArgumentException e) {
-            filter.setSortBy(SortBy.PRICE_HIGH);
+            filter.setSortBy(SortBy.NONE);
         }
         
         return filter;

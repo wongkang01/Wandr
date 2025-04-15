@@ -241,6 +241,7 @@ public class HomePageFragment extends Fragment {
                 mainHandler.post(() -> {
                     if (!activities.isEmpty()) {
                         allActivities = activities.get();
+                        Log.d(TAG, "Loading videos from API" + allActivities.length());
                         loadVideoPage(currentPage);
                     } else {
                         Log.e(TAG, "Failed to load JSON data");
@@ -248,10 +249,15 @@ public class HomePageFragment extends Fragment {
                             loadingIndicator.setVisibility(View.GONE);
                         }
                         isLoading = false;
+                        Fragment errorFragment = new ErrorHandlingFragment();
+                        getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.frameLayout, errorFragment).commit();
+
                         Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                     }
                 });
             });
+
+            executorService.shutdown();
         } catch (Exception e) {
             Log.e(TAG, "Error loading data", e);
             if (loadingIndicator != null) {
