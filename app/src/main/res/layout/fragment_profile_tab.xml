@@ -33,6 +33,8 @@
         android:layout_margin="16dp"
         android:contentDescription="Plan a trip"
         android:src="@drawable/ic_add"
-        android:elevation="8dp" />
+        android:elevation="8dp"
+        app:backgroundTint="@color/PrimaryBlue"
+        app:tint="@color/White" />
 
 </FrameLayout> 
