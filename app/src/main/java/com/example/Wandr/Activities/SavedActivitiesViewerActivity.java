@@ -133,13 +133,16 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                 
                 if (savedByArray != null) {
                     for (int j = 0; j < savedByArray.length(); j++) {
-                        if (savedByArray.getString(j).equals(userUuid)) {
+                        if (savedByArray.getString(j).equals(userId)) {
                             List<String> tags = new ArrayList<>();
                             JSONArray tagsArray = activityObj.getJSONArray("tags");
                             for (int k = 0; k < tagsArray.length(); k++) {
                                 tags.add(tagsArray.getString(k));
                             }
 
+                            String thumbnailUrl = activityObj.getString("thumbnail");
+                            Log.d(TAG, "Creating activity with thumbnail URL: " + thumbnailUrl);
+                            
                             ActivityItem activity = new ActivityItem(
                                 activityObj.getString("activity_id"),
                                 activityObj.getString("title"),
@@ -147,7 +150,7 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                                 activityObj.getDouble("rating"),
                                 activityObj.getDouble("price"),
                                 username,
-                                activityObj.getString("thumbnail"),
+                                thumbnailUrl,  // Using the extracted thumbnail URL
                                 activityObj.getString("location"),
                                 "10:00 AM", // Default time for now
                                 tags
@@ -177,7 +180,6 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                             
                             loadedActivities.add(activity);
                             Log.d(TAG, "Added saved activity: " + activity.getTitle());
-                            break;
                         }
                     }
                 }
@@ -189,6 +191,10 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
             if (loadedActivities.isEmpty()) {
                 Log.w(TAG, "No saved activities found for user " + userId);
             } else {
+                for (ActivityItem activity : loadedActivities) {
+                    Log.d(TAG, String.format("Activity: title=%s, thumbnail=%s", 
+                        activity.getTitle(), activity.getThumbnail()));
+                }
                 postsAdapter.updatePosts(loadedActivities);
                 Log.d(TAG, "Adapter updated with " + loadedActivities.size() + " activities");
                 

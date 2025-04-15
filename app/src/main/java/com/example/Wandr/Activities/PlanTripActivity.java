@@ -64,6 +64,7 @@ public class PlanTripActivity extends AppCompatActivity {
     private List<Day> days;
     private List<String> tags;
     private MaterialButton btnDelete;
+    private MaterialButton btnPublish;
     private String currentItineraryId;
     private Dialog dialog;
     public static final int REQUEST_CODE_ADD_ACTIVITY = 1;
@@ -150,6 +151,7 @@ public class PlanTripActivity extends AppCompatActivity {
         cgTags = findViewById(R.id.cgTags);
         rvTimeline = findViewById(R.id.rvTimeline);
         btnDelete = findViewById(R.id.btnDelete);
+        btnPublish = findViewById(R.id.btnPublish);
 
         Log.d("PlanTripActivity", "Views initialized: " +
             "etTitle=" + (etTitle != null) +
@@ -159,7 +161,8 @@ public class PlanTripActivity extends AppCompatActivity {
             ", etTotalCost=" + (etTotalCost != null) +
             ", cgTags=" + (cgTags != null) +
             ", rvTimeline=" + (rvTimeline != null) +
-            ", btnDelete=" + (btnDelete != null));
+            ", btnDelete=" + (btnDelete != null) +
+            ", btnPublish=" + (btnPublish != null));
 
         ImageButton btnBack = findViewById(R.id.btnBack);
         MaterialButton btnAddTag = findViewById(R.id.btnAddTag);
@@ -171,12 +174,14 @@ public class PlanTripActivity extends AppCompatActivity {
             ", btnAddTag=" + (btnAddTag != null) +
             ", btnAddDay=" + (btnAddDay != null) +
             ", btnSave=" + (btnSave != null) +
-            ", btnDelete=" + (btnDelete != null));
+            ", btnDelete=" + (btnDelete != null) +
+            ", btnPublish=" + (btnPublish != null));
 
         btnBack.setOnClickListener(v -> finish());
         btnAddTag.setOnClickListener(v -> showAddTagDialog());
         btnAddDay.setOnClickListener(v -> addDay());
         btnSave.setOnClickListener(v -> saveItinerary());
+        btnPublish.setOnClickListener(v -> publishItinerary());
         btnDelete.setOnClickListener(v -> {
             new MaterialAlertDialogBuilder(this)
                 .setTitle("Delete Trip")
@@ -307,7 +312,7 @@ public class PlanTripActivity extends AppCompatActivity {
         return totalCost;
     }
 
-    private void updateTotalCost() {
+    public void updateTotalCost() {
         double totalCost = calculateTotalCost();
         etTotalCost.setText(String.format("$%.2f", totalCost));
     }
@@ -629,6 +634,17 @@ public class PlanTripActivity extends AppCompatActivity {
             e.printStackTrace();
             Toast.makeText(this, "Error deleting trip", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void publishItinerary() {
+        // First save the itinerary
+        saveItinerary();
+        
+        // Show success message
+        Toast.makeText(this, "Itinerary published successfully!", Toast.LENGTH_SHORT).show();
+        
+        // Return to previous screen
+        finish();
     }
 
     @Override
