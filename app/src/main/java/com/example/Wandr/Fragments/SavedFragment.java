@@ -106,13 +106,14 @@ public class SavedFragment extends Fragment {
                     updateUIOnMainThread(null, new IOException("Failed to load JSON data"));
                     return;
                 }
-                
+
                 JSONObject jsonObject = new JSONObject(jsonData);
                 JSONArray activities = jsonObject.getJSONArray("data");
                 List<ActivityItem> loadedActivities = new ArrayList<>();
-                
+
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
+
                     
                     // Check if this activity is saved by the current user
                     JSONArray savedByArray = activity.optJSONArray("saved_by");
