@@ -233,7 +233,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                                 i.putExtra("errorMessage", "404");
                                 startActivity(i);
                                 finish();
-                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+//                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });

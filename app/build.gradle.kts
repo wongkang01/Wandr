@@ -95,4 +95,7 @@ dependencies {
     // Google ML Kit for language detection and translation
     implementation("com.google.mlkit:language-id:17.0.4")
     implementation("com.google.mlkit:translate:17.0.1")
+
+    implementation("androidx.media3:media3-ui:1.6.0")
+    implementation("androidx.media3:media3-exoplayer:1.6.0")
 }

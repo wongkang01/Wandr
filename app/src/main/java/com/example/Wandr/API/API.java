@@ -83,6 +83,39 @@ public class API {
         }
     }
 
+    public boolean createUser(JSONObject jsonObject) {
+        try {
+            HttpURLConnection connection = getConnection("/users", HttpMethod.POST, true);
+            if (connection != null) {
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json");
+                connection.setRequestProperty("Accept", "application/json");
+
+                // Write the JSON data to the output stream
+                OutputStream os = connection.getOutputStream();
+                Log.d(TAG, "Creating user: " + jsonObject.toString());
+                os.write(jsonObject.toString().getBytes());
+                os.flush();
+                os.close();
+
+                int responseCode = connection.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_CREATED) {
+                    InputStream in = connection.getInputStream();
+                    String res = convertStreamToString(in);
+                    in.close();
+                    Log.d("API", "Response: " + res);
+                    return true;
+                } else {
+                    throw new IOException("HTTP error code: " + responseCode);
+                }
+            }
+        } catch(Exception e) {
+            Log.e("API", "Error creating user: ", e);
+            return false;
+        }
+        return false;
+    }
+
     public void getActivityById(Container<JSONObject> activity, String id) {
         try {
             HttpURLConnection connection = getConnection("/activities/" + id, HttpMethod.GET, true);

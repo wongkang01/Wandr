@@ -4,18 +4,30 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.example.Wandr.API.API;
 import com.example.Wandr.R;
 
+import com.example.Wandr.Utils.Container;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class SignupActivity extends AppCompatActivity {
+    private final String TAG = "SignupActivity";
 
     SharedPreferences mPreferences;
 
@@ -26,7 +38,6 @@ public class SignupActivity extends AppCompatActivity {
     private EditText passwordField;
     private Button signUpButton;
     private TextView existingAccountTextView;
-
     private FirebaseAuth mAuth;
 
     @Override
@@ -109,36 +120,90 @@ public class SignupActivity extends AppCompatActivity {
     private void createAccount() {
         String email = emailField.getText().toString().trim();
         String password = passwordField.getText().toString().trim();
+        String userName = lastNameField.getText().toString().trim() + " " + firstNameField.getText().toString().trim();
+        Container<String> userUid = new Container<>();
 
         mAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
                         // Sign in success, update UI with the signed-in user's information
                         FirebaseUser user = mAuth.getCurrentUser();
+                        userUid.set(user.getUid());
+                        Toast.makeText(this, "Account created firebase", Toast.LENGTH_SHORT).show();
 
-                        SharedPreferences.Editor preferencesEditor = mPreferences.edit();
-                        preferencesEditor.putString("firstName", firstNameField.getText().toString());
-                        preferencesEditor.putString("lastName", lastNameField.getText().toString());
-                        preferencesEditor.putString("email", user.getEmail());
-                        preferencesEditor.putString("uid", user.getUid());
-                        preferencesEditor.apply();
-                        Toast.makeText(SignupActivity.this, "Account created successfully!", Toast.LENGTH_LONG).show();
+                        JSONObject jsonObjectInner = new JSONObject();
+                        JSONObject jsonOb = new JSONObject();
+                        try {
+                            jsonObjectInner.put("userUid", user.getUid());
+                            jsonObjectInner.put("userName", userName);
+                            jsonObjectInner.put("email", email);
+                            jsonObjectInner.put("bio", "");
+                            jsonObjectInner.put("status", new JSONObject().put("statusId", 62));
+                            jsonOb.put("data", jsonObjectInner);
+                        }catch (Exception e) {
+                            Log.d("Failed to create JSON", e.toString());
+                        }
+
+                        Log.d(TAG, "Payload: " + jsonOb.toString());
+
+                        API api = new API();
+                        ExecutorService executor = Executors.newSingleThreadExecutor();
+                        Handler handler = new Handler(Looper.getMainLooper());
+
+                        executor.execute(new Runnable() {
+                            @Override
+                            public void run() {
+                                boolean is_created = api.createUser(jsonOb);
+                                if (!is_created) {
+                                    Log.d(TAG, "User creation failed");
+                                    FirebaseUser user = mAuth.getCurrentUser();
+                                    user.delete().addOnCompleteListener(task -> {
+                                        if(task.isSuccessful()) {
+                                            handler.post(new Runnable() {
+                                                @Override
+                                                public void run() {
+                                                    Log.d(TAG, "User account deleted successfully");
+                                                    Toast.makeText(getBaseContext(), "Success", Toast.LENGTH_LONG).show();
+                                                    Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
+                                                    startActivity(intent);
+                                                    finish();
+                                                }
+                                            });
+                                        }
+                                    });
+                                } else {
+                                    handler.post(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            Log.d("User created successfully", "User created successfully");
+                                            Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
+                                            startActivity(intent);
+                                            finish();
+                                        }
+                                    });
+                                }
+                            }
+                        });
                     } else {
                         // If sign in fails, display a message to the user.
                         Toast.makeText(SignupActivity.this, "Authentication failed.",
                                 Toast.LENGTH_SHORT).show();
 
                         Log.e("SignupActivity", "createUserWithEmail:failure", task.getException());
-
+                        Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
+                        startActivity(intent);
+                        finish();
                     }
                 });
 
         // Display success message
-        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_LONG).show();
-
         // Navigate to login screen
-        Intent intent = new Intent(SignupActivity.this, AuthActivity.class);
-        startActivity(intent);
-        finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+//        executor.shutdown();
+        // Clean up resources if needed
     }
 }

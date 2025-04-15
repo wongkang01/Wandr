@@ -28,6 +28,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.Wandr.API.API;
 import com.example.Wandr.Activities.ActPageActivity;
 import com.example.Wandr.Adapters.VideoAdapter;
+import com.example.Wandr.Adapters.VideoPlayerAdapter;
 import com.example.Wandr.Models.VideoItem;
 import com.example.Wandr.R;
 import com.example.Wandr.Utils.Container;
@@ -57,6 +58,8 @@ public class HomePageFragment extends Fragment {
     private ImageButton searchButton;
     private RecyclerView videoRecyclerView;
     private VideoAdapter videoAdapter;
+
+    private VideoPlayerAdapter videoPlayerAdapter;
     private ArrayList<VideoItem> videoItems;
     private GestureDetector gestureDetector;
     private int currentPosition = -1;
@@ -66,7 +69,7 @@ public class HomePageFragment extends Fragment {
     private JSONArray allActivities;
     private int currentPage = 0;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final ExecutorService executorService = Executors.newFixedThreadPool(2);
+    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
 
     @Nullable
     @Override
@@ -96,6 +99,8 @@ public class HomePageFragment extends Fragment {
         // Set up RecyclerView
         videoItems = new ArrayList<>();
         videoAdapter = new VideoAdapter(requireContext(), videoItems, this::showCommentPage);
+
+        videoPlayerAdapter = new VideoPlayerAdapter(requireContext(), videoItems, this::showCommentPage);
 
         // Use ViewPager2-like behavior for RecyclerView with custom layout manager
         LinearLayoutManager layoutManager = new LinearLayoutManager(requireContext()) {
@@ -236,28 +241,52 @@ public class HomePageFragment extends Fragment {
         
         try {
             Container<JSONArray> activities = new Container<>();
-            executorService.execute(() -> {
-                api.getActivities(activities);
-                mainHandler.post(() -> {
-                    if (!activities.isEmpty()) {
-                        allActivities = activities.get();
-                        Log.d(TAG, "Loading videos from API" + allActivities.length());
-                        loadVideoPage(currentPage);
-                    } else {
-                        Log.e(TAG, "Failed to load JSON data");
-                        if (loadingIndicator != null) {
-                            loadingIndicator.setVisibility(View.GONE);
-                        }
-                        isLoading = false;
-                        Fragment errorFragment = new ErrorHandlingFragment();
-                        getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.frameLayout, errorFragment).commit();
+            executorService.execute(new Runnable() {
+                @Override
+                public void run() {
+                    api.getActivities(activities);
+                    mainHandler.post(() -> {
+                        if (!activities.isEmpty()) {
+                            allActivities = activities.get();
+                            Log.d(TAG, "Loading videos from API" + allActivities.length());
+                            loadVideoPage(currentPage);
+                        } else {
+                            Log.e(TAG, "Failed to load JSON data");
+                            if (loadingIndicator != null) {
+                                loadingIndicator.setVisibility(View.GONE);
+                            }
+                            isLoading = false;
+                            Fragment errorFragment = new ErrorHandlingFragment();
+                            getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.frameLayout, errorFragment).commit();
 
-                        Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
-                    }
-                });
+                            Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
             });
 
-            executorService.shutdown();
+//            executorService.execute(() -> {
+//                api.getActivities(activities);
+//                mainHandler.post(() -> {
+//                    if (!activities.isEmpty()) {
+//                        allActivities = activities.get();
+//                        Log.d(TAG, "Loading videos from API" + allActivities.length());
+//                        loadVideoPage(currentPage);
+//                    } else {
+//                        Log.e(TAG, "Failed to load JSON data");
+//                        if (loadingIndicator != null) {
+//                            loadingIndicator.setVisibility(View.GONE);
+//                        }
+//                        isLoading = false;
+//                        Fragment errorFragment = new ErrorHandlingFragment();
+//                        getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.frameLayout, errorFragment).commit();
+//
+//                        Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+//                    }
+//                });
+//            });
+
+//            executorService.shutdown();
         } catch (Exception e) {
             Log.e(TAG, "Error loading data", e);
             if (loadingIndicator != null) {
