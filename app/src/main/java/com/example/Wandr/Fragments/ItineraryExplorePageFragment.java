@@ -71,13 +71,13 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     private static final float PULL_UP_THRESHOLD = -25; // Reduced from -50 to make it more sensitive
     private Filter currentFilter;
     private String[] predefinedTags = {
-        "Popular",
-        "America",
-        "Asia",
-        "Australia",
-        "Europe",
-        "Antarctica",
-        "Africa"
+            "Popular",
+            "America",
+            "Asia",
+            "Australia",
+            "Europe",
+            "Antarctica",
+            "Africa"
     };
 
     @Override
@@ -159,10 +159,10 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
     private void setupSearch(View view) {
         searchBarLayout = view.findViewById(R.id.searchBarLayout);
         searchEditText = view.findViewById(R.id.searchEditText);
-        
+
         // Set up search bar styling and behavior
         setupSearchBar();
-        
+
         // Set up text change listener
         setupSearchTextWatcher();
 
@@ -194,7 +194,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         searchEditText.setTextSize(16f);
         searchEditText.setHintTextColor(getResources().getColor(R.color.SecondaryText));
         searchEditText.setTextColor(getResources().getColor(R.color.PrimaryText));
-        
+
         // Set up focus change listener
         searchEditText.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
@@ -213,7 +213,8 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
 
         searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -230,7 +231,8 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             }
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+            }
         });
     }
 
@@ -238,24 +240,24 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
             FilterBottomSheetFragment bottomSheet = FilterBottomSheetFragment.newInstance(
-                new FilterBottomSheetFragment.FilterCallback() {
-                    @Override
-                    public void onFilterApplied(Filter filter) {
-                        currentFilter = filter;
-                        if (selectedButton != null) {
-                            // If a tag is selected, filter by that tag first
-                            filterSectionsByTag(selectedButton.getText().toString());
-                        } else {
-                            // If no tag is selected, show all sections with filter applied
-                            loadDataFromJson();
+                    new FilterBottomSheetFragment.FilterCallback() {
+                        @Override
+                        public void onFilterApplied(Filter filter) {
+                            currentFilter = filter;
+                            if (selectedButton != null) {
+                                // If a tag is selected, filter by that tag first
+                                filterSectionsByTag(selectedButton.getText().toString());
+                            } else {
+                                // If no tag is selected, show all sections with filter applied
+                                loadDataFromJson();
+                            }
+                            // Scroll to top of RecyclerView
+                            if (rvSections != null) {
+                                rvSections.smoothScrollToPosition(0);
+                            }
                         }
-                        // Scroll to top of RecyclerView
-                        if (rvSections != null) {
-                            rvSections.smoothScrollToPosition(0);
-                        }
-                    }
-                },
-                currentFilter
+                    },
+                    currentFilter
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
@@ -338,9 +340,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                     boolean matchesSearch = item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
                             item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
                             item.getLocation().toLowerCase().contains(query.toLowerCase());
-                    boolean matchesTag = selectedButton == null || 
-                                      item.getTags().contains(selectedButton.getText().toString());
-                    
+                    boolean matchesTag = selectedButton == null ||
+                            item.getTags().contains(selectedButton.getText().toString());
+
                     if (matchesSearch && matchesTag && addedItemIds.add(item.getId())) {
                         filteredItems.add(item);
                     }
@@ -383,7 +385,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
                             break;
                         }
                     }
-                    
+
                     if (hasMatchingTag && addedItemIds.add(item.getId())) {
                         allItems.add(item);
                     }
@@ -511,7 +513,7 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
         // Add sections for predefined tags
         for (String tag : predefinedTags) {
             if (tag.equals("Popular")) continue; // Skip Popular as it's already handled
-            
+
             List<ItineraryItem> tagItems = tagMap.get(tag);
             if (tagItems != null && !tagItems.isEmpty()) {
                 addSection(tag, tagItems);
@@ -567,9 +569,9 @@ public class ItineraryExplorePageFragment extends Fragment implements Horizontal
             // Navigate to ExplorePageFragment
             if (getActivity() != null) {
                 getActivity().getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.frameLayout, new ExplorePageFragment())
-                    .addToBackStack(null)
-                    .commit();
+                        .replace(R.id.frameLayout, new ExplorePageFragment())
+                        .addToBackStack(null)
+                        .commit();
             }
             dropdownPopup.dismiss();
             isDropdownVisible = false;

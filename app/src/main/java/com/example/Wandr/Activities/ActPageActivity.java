@@ -229,6 +229,10 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                                 contentContainer.setVisibility(View.VISIBLE);
                             } else {
                                 Log.e(TAG, "Failed to load JSON data");
+                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
+                                i.putExtra("errorMessage", "404");
+                                startActivity(i);
+                                finish();
                                 Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                             }
                         }

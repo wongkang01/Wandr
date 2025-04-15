@@ -14,6 +14,12 @@ public class AppConfig {
         initializeIcons();
     }
 
+    private static final String token = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJLRTFwdDJhcVlZaHRYb05QeE9HVUxYM2ZuNVgyIiwiZW1haWwiOiJ3b25uYXR1bjEwQGdtYWlsLmNvbSJ9.Vetno3kTuQxE_ZxvlVD3qWPYo-iWl0GQ_A9gguacb00";
+
+    public static String getToken() {
+        return token;
+    }
+
     private static final String API_URL = "http://34.87.159.201:8080";
 
     private static void initializeIcons() {
