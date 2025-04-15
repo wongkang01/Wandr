@@ -21,6 +21,8 @@ import com.example.Wandr.Activities.PlanTripActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
+import com.bumptech.glide.Glide;
+import de.hdodenhof.circleimageview.CircleImageView;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -175,5 +177,13 @@ public class ProfilePageFragment extends Fragment {
         tvFollowersCount.setText("1.2K");
         tvFollowingCount.setText("348");
         tvLikesCount.setText("5.7K");
+
+        // Load profile picture from assets
+        CircleImageView ivProfilePicture = requireView().findViewById(R.id.ivProfilePicture);
+        Glide.with(this)
+            .load("file:///android_asset/photo_2025-04-16_01-05-33.jpg")
+            .placeholder(R.drawable.ic_profile_placeholder)
+            .error(R.drawable.ic_profile_placeholder)
+            .into(ivProfilePicture);
     }
 }
