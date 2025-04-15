@@ -1,6 +1,7 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -307,25 +308,12 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             String tag = tags.get(i);
             MaterialButton button = new MaterialButton(this);
             button.setText(tag);
-            button.setClickable(true);
-            button.setFocusable(true);
+            button.setClickable(false);
+            button.setFocusable(false);
             button.setBackgroundColor(getResources().getColor(R.color.White));
-            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E0E0E0")));
+            button.setStrokeWidth(1);
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
-
-            button.setOnClickListener(v -> {
-                if (button.isSelected()) {
-                    button.setBackgroundColor(getResources().getColor(R.color.White));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
-                    button.setSelected(false);
-                } else {
-                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
-                    button.setSelected(true);
-                }
-            });
 
             llTagsContainer.addView(button);
         }
