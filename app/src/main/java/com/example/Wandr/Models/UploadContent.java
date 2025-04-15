@@ -176,6 +176,7 @@ public class UploadContent {
         }
     }
 
+
     private JSONArray convertMediasToJsonArray() {
         JSONArray jsonArray = new JSONArray();
         for (Media media : medias) {
