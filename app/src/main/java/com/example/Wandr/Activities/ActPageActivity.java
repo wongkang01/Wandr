@@ -263,7 +263,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            float rating = (float) activityData.getDouble("rating");
+            float rating = (float) activityData.getDouble("ratings");
             ratingBar.setRating(rating);
             ratingBar.setProgressTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryYellow)));
 
