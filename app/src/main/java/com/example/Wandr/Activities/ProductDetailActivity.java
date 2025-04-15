@@ -60,6 +60,7 @@ public class ProductDetailActivity extends SettingsBaseActivity {
 
         // Get product ID from intent
         String productId = getIntent().getStringExtra("product_id");
+        android.util.Log.d("ProductDetailActivity", "Received product ID: " + productId);
         if (productId == null) {
             Toast.makeText(this, "Product not found", Toast.LENGTH_SHORT).show();
             finish();
@@ -89,15 +90,21 @@ public class ProductDetailActivity extends SettingsBaseActivity {
             JsonObject jsonObject = gson.fromJson(jsonString, JsonObject.class);
             Product[] products = gson.fromJson(jsonObject.getAsJsonArray("products"), Product[].class);
             
+            android.util.Log.d("ProductDetailActivity", "Searching for product with ID: " + productId);
+            android.util.Log.d("ProductDetailActivity", "Total products loaded: " + products.length);
+            
             // Find the product with matching ID
             for (Product p : products) {
+                android.util.Log.d("ProductDetailActivity", "Checking product: " + p.getId() + " - " + p.getName());
                 if (p.getId().equals(productId)) {
                     product = p;
+                    android.util.Log.d("ProductDetailActivity", "Found matching product: " + p.getName());
                     break;
                 }
             }
 
             if (product == null) {
+                android.util.Log.e("ProductDetailActivity", "Product not found with ID: " + productId);
                 Toast.makeText(this, "Product not found", Toast.LENGTH_SHORT).show();
                 finish();
                 return;

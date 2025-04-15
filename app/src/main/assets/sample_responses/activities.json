@@ -3,7 +3,7 @@
   "data": [
     {
       "activity_id": "2",
-      "title": "Ocean Exploring",
+      "title": "Eiffel Tower Climb",
       "user": {
         "username": "Kipper McGarahanoooooo",
         "uuid": "df6e8134-359a-429a-8e96-f795d944ab95"
@@ -55,15 +55,15 @@
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
       "rating": 4.8,
       "price": 25,
-      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Ocean%20Exploring%203.jpg?alt=media&token=0789f85d-6887-4bb2-92ec-624338c4952f",
+      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Eiffel%20Tower%20Thumbnail.jpg?alt=media&token=9bf46408-cfd0-4c8d-afb3-b95654663117",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Eiffel%20Tower%202.jpg?alt=media&token=4992c1d6-1320-4ef8-b5fb-10b29c7ec4cf"
         },
         {
           "type": "video",
-          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Swiss.mp4?alt=media&token=546ac2d7-88ef-436e-9ef8-59394c4c1d96"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Eiffel%20Tower%20Video.mp4?alt=media&token=a3b60a6d-18bc-4ce2-b36e-493c2eb356f7"
         }
       ],
       "likes": 856

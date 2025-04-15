@@ -187,7 +187,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             Collections.sort(featuredProducts, (p1, p2) -> Integer.compare(p2.getPurchaseCount(), p1.getPurchaseCount()));
             featuredProducts = featuredProducts.subList(0, Math.min(7, featuredProducts.size()));
             
-            // Set up adapters
+            // Set up adapters with click listeners
             productAdapter = new ProductAdapter(getContext(), filteredProducts, this);
             featuredProductAdapter = new FeaturedProductAdapter(getContext(), featuredProducts, this);
             
@@ -526,6 +526,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
 
     @Override
     public void onProductClick(Product product) {
+        android.util.Log.d("ShopPageFragment", "Product clicked: " + product.getId() + " - " + product.getName());
         Intent intent = new Intent(requireContext(), ProductDetailActivity.class);
         intent.putExtra("product_id", product.getId());
         intent.putExtra("current_currency", currentCurrency);
