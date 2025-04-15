@@ -302,19 +302,31 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private void displayTags(ArrayList<String> tags) throws JSONException {
+    private void displayTags(ArrayList<String> tags) {
         llTagsContainer.removeAllViews();
-        for (int i = 0; i < tags.size(); i++) {
-            String tag = tags.get(i);
+
+        for (String tag : tags) {
+            // Create a MaterialButton
             MaterialButton button = new MaterialButton(this);
             button.setText(tag);
             button.setClickable(false);
             button.setFocusable(false);
+
+            // Set appearance
             button.setBackgroundColor(getResources().getColor(R.color.White));
             button.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E0E0E0")));
             button.setStrokeWidth(1);
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
 
+            // Add margins
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 0, 16, 0);
+            button.setLayoutParams(params);
+
+            // Add to container
             llTagsContainer.addView(button);
         }
     }
