@@ -5,56 +5,55 @@
       "activity_id": "2",
       "title": "Eiffel Tower Climb",
       "user": {
-        "username": "Kipper McGarahanoooooo",
+        "username": "Michael Johnson",
         "uuid": "df6e8134-359a-429a-8e96-f795d944ab95"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler234",
+            "username": "Sarah Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "Amazing view from the top! Definitely worth the wait in line."
         },
         {
           "user": {
-            "username": "traveler345",
+            "username": "David Brown",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "The night lights show was spectacular!"
         },
         {
           "user": {
-            "username": "traveler456",
+            "username": "Emily Davis",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "Pro tip: Buy tickets online to skip the queue."
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Sophie Martin",
             "uuid": "550e8400-e29b-41d4-a716-446655440010"
           },
           "text": "La vue est incroyable! Je recommande vivement cette activité."
         },
         {
           "user": {
-            "username": "traveler890",
+            "username": "Yuki Tanaka",
             "uuid": "550e8400-e29b-41d4-a716-446655440011"
           },
           "text": "景色が素晴らしいです！ぜひ訪れることをお勧めします。"
         }
       ],
       "tags": [
-        "paris",
-        "france",
-        "europe"
+        "Attractions",
+        "Europe"
       ],
       "description": "Join us for an exciting scuba diving adventure",
       "location": "South Sea",
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
       "rating": 4.8,
-      "price": 25,
+      "price": 28,
       "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Eiffel%20Tower%20Thumbnail.jpg?alt=media&token=9bf46408-cfd0-4c8d-afb3-b95654663117",
       "media": [
         {
@@ -72,42 +71,41 @@
       "activity_id": "activity_2",
       "title": "Louvre Museum",
       "user": {
-        "username": "traveler234",
+        "username": "James Wilson",
         "uuid": "550e8400-e29b-41d4-a716-446655440001"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler234",
+            "username": "Sarah Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "The Mona Lisa was smaller than I expected but still impressive."
         },
         {
           "user": {
-            "username": "traveler567",
+            "username": "Robert Taylor",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "Spent 4 hours here and still didn't see everything!"
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Wei Zhang",
             "uuid": "550e8400-e29b-41d4-a716-446655440012"
           },
           "text": "博物馆的收藏令人叹为观止，我强烈推荐参观。"
         }
       ],
       "tags": [
-        "paris",
-        "france",
-        "europe"
+        "Museums",
+        "Europe"
       ],
       "description": "The Louvre, or the Louvre Museum, is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the 1st arrondissement.",
       "location": "Rue de Rivoli, 75001 Paris, France",
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-      "rating": 1.7,
-      "price": 20,
+      "rating": 4.7,
+      "price": 17,
       "thumbnail": "https://www.oxfordshiremind.org.uk/app/uploads/2020/06/WFW-2-1024x682-1.jpg",
       "media": [
         {
@@ -125,49 +123,48 @@
       "activity_id": "activity_3",
       "title": "Notre-Dame Cathedral",
       "user": {
-        "username": "traveler345",
+        "username": "David Brown",
         "uuid": "550e8400-e29b-41d4-a716-446655440002"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Thomas Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The architecture is breathtaking. A must-visit in Paris."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "The stained glass windows are absolutely stunning."
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Sophie Martin",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "Free entry but donations are appreciated."
         },
         {
           "user": {
-            "username": "traveler012",
+            "username": "Carlos Rodriguez",
             "uuid": "550e8400-e29b-41d4-a716-446655440013"
           },
           "text": "La arquitectura es impresionante. Una visita obligada en París."
         }
       ],
       "tags": [
-        "paris",
-        "france",
-        "europe"
+        "Attractions",
+        "Europe"
       ],
       "description": "Notre-Dame de Paris, referred to simply as Notre-Dame, is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris.",
       "location": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, France",
       "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
-      "rating": 2.6,
-      "price": 15,
+      "rating": 4.6,
+      "price": 0,
       "thumbnail": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop",
       "media": [
         {
@@ -185,29 +182,28 @@
       "activity_id": "activity_4",
       "title": "Colosseum",
       "user": {
-        "username": "traveler456",
+        "username": "Emily Davis",
         "uuid": "550e8400-e29b-41d4-a716-446655440003"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Yuki Tanaka",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "The guided tour was worth every penny."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Walking through history. Unforgettable experience."
         }
       ],
       "tags": [
-        "rome",
-        "italy",
-        "europe"
+        "Attractions",
+        "Europe"
       ],
       "description": "The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today.",
       "location": "Piazza del Colosseo, 1, 00184 Roma RM, Italy",
@@ -231,44 +227,42 @@
       "activity_id": "activity_5",
       "title": "Vatican Museums",
       "user": {
-        "username": "traveler567",
+        "username": "Robert Taylor",
         "uuid": "550e8400-e29b-41d4-a716-446655440004"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler901",
+            "username": "Wei Zhang",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "The Sistine Chapel ceiling is even more impressive in person."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Book tickets in advance to avoid long lines."
         },
         {
           "user": {
-            "username": "traveler012",
+            "username": "Carlos Rodriguez",
             "uuid": "550e8400-e29b-41d4-a716-446655440009"
           },
           "text": "The spiral staircase is a work of art itself."
         }
       ],
       "tags": [
-        "vatican",
-        "rome",
-        "italy",
-        "europe"
+        "Museums",
+        "Europe"
       ],
       "description": "The Vatican Museums are the public art and sculpture museums in the Vatican City. They display works from the immense collection amassed by the Catholic Church and the papacy throughout the centuries.",
       "location": "00120 Vatican City",
       "location_link": "https://goo.gl/maps/VyJvCHBJQFcmrwzq7",
-      "rating": 3.6,
-      "price": 17,
-      "thumbnail": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop",
+      "rating": 4.6,
+      "price": 21,
+      "thumbnail": "https://i0.wp.com/oldworldvoyages.com/wp-content/uploads/2023/12/Vatican-Museums-82.jpg?resize=683%2C1024&ssl=1",
       "media": [
         {
           "type": "image",
@@ -285,41 +279,40 @@
       "activity_id": "activity_6",
       "title": "Sagrada Familia",
       "user": {
-        "username": "traveler678",
+        "username": "Thomas Anderson",
         "uuid": "550e8400-e29b-41d4-a716-446655440005"
       },
       "comments": [
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Gaudi's masterpiece is even more impressive in person. The details are incredible!"
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Wei Zhang",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "Book tickets in advance to avoid the long lines. The audio guide is worth it."
         },
         {
           "user": {
-            "username": "traveler234",
+            "username": "Sarah Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "The stained glass windows create the most beautiful light patterns."
         }
       ],
       "tags": [
-        "barcelona",
-        "spain",
-        "europe"
+        "Attractions",
+        "Europe"
       ],
       "description": "The Basílica de la Sagrada Família is a large unfinished Roman Catholic minor basilica in Barcelona, designed by Catalan architect Antoni Gaudí.",
       "location": "Carrer de Mallorca, 401, 08013 Barcelona, Spain",
       "location_link": "https://goo.gl/maps/L5AoFVLkRrCZ6jYo8",
-      "rating": 3.2,
+      "rating": 4.8,
       "price": 26,
       "thumbnail": "https://cdn-imgix.headout.com/mircobrands-content/image/b299bd25f75c1e299c877fed458576fa-Sagrada%20Familia%20-%20Facades.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&fit=crop&ar=16%3A9&crop=faces?q=80&w=1000&auto=format&fit=crop",
       "media": [
@@ -338,29 +331,28 @@
       "activity_id": "activity_7",
       "title": "British Museum",
       "user": {
-        "username": "traveler789",
+        "username": "Sophie Martin",
         "uuid": "550e8400-e29b-41d4-a716-446655440006"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler345",
+            "username": "David Brown",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "The Rosetta Stone exhibit is fascinating. So much history in one place!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Free entry but donations are appreciated. The Egyptian collection is amazing."
         }
       ],
       "tags": [
-        "london",
-        "uk",
-        "europe"
+        "Museums",
+        "Europe"
       ],
       "description": "The British Museum, in the Bloomsbury area of London, United Kingdom, is a public institution dedicated to human history, art and culture.",
       "location": "Great Russell St, Bloomsbury, London WC1B 3DG, UK",
@@ -384,36 +376,35 @@
       "activity_id": "activity_8",
       "title": "Tokyo Skytree",
       "user": {
-        "username": "traveler890",
+        "username": "Yuki Tanaka",
         "uuid": "550e8400-e29b-41d4-a716-446655440007"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "Emily Davis",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "The view at sunset is absolutely breathtaking!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Fastest elevator I've ever been in. The observation deck is worth the price."
         },
         {
           "user": {
-            "username": "traveler567",
+            "username": "Robert Taylor",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "Try to go on a clear day for the best views of Mount Fuji."
         }
       ],
       "tags": [
-        "tokyo",
-        "japan",
-        "asia"
+        "Attractions",
+        "Asia"
       ],
       "description": "Tokyo Skytree is a broadcasting and observation tower in Sumida, Tokyo. It became the tallest structure in Japan in 2010 and reached its full height of 634 meters in March 2011.",
       "location": "1 Chome-1-2 Oshiage, Sumida City, Tokyo 131-0045, Japan",
@@ -437,29 +428,28 @@
       "activity_id": "activity_9",
       "title": "Statue of Liberty",
       "user": {
-        "username": "traveler901",
+        "username": "Wei Zhang",
         "uuid": "550e8400-e29b-41d4-a716-446655440008"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Thomas Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The ferry ride offers great photo opportunities of the statue."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Book tickets early for the crown access - it's a unique experience."
         }
       ],
       "tags": [
-        "new york",
-        "usa",
-        "north america"
+        "Attractions",
+        "America"
       ],
       "description": "The Statue of Liberty is a colossal neoclassical sculpture on Liberty Island in New York Harbor in New York City, in the United States.",
       "location": "New York, NY 10004, USA",
@@ -483,36 +473,35 @@
       "activity_id": "activity_10",
       "title": "Sydney Opera House",
       "user": {
-        "username": "traveler012",
+        "username": "Carlos Rodriguez",
         "uuid": "550e8400-e29b-41d4-a716-446655440009"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler789",
+            "username": "Sophie Martin",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "The architecture is even more impressive up close. A must-see in Sydney!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "The guided tour gives great insight into the building's history."
         },
         {
           "user": {
-            "username": "traveler234",
+            "username": "Sarah Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "Try to catch a performance if you can - the acoustics are amazing."
         }
       ],
       "tags": [
-        "sydney",
-        "australia",
-        "oceania"
+        "Attractions",
+        "Australia"
       ],
       "description": "The Sydney Opera House is a multi-venue performing arts centre at Sydney Harbour. It is one of the 20th century's most famous and distinctive buildings.",
       "location": "Bennelong Point, Sydney NSW 2000, Australia",
@@ -536,29 +525,28 @@
       "activity_id": "activity_11",
       "title": "Great Wall of China",
       "user": {
-        "username": "traveler123",
+        "username": "Li Chen",
         "uuid": "550e8400-e29b-41d4-a716-446655440010"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Yuki Tanaka",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "Hiking the wall is challenging but the views are worth every step."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Visit early in the morning to avoid crowds and the heat."
         }
       ],
       "tags": [
-        "beijing",
-        "china",
-        "asia"
+        "Attractions",
+        "Asia"
       ],
       "description": "The Great Wall of China is a series of fortifications that were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups.",
       "location": "Huairou District, China",
@@ -582,43 +570,42 @@
       "activity_id": "activity_12",
       "title": "Christ the Redeemer",
       "user": {
-        "username": "traveler234",
+        "username": "Sarah Williams",
         "uuid": "550e8400-e29b-41d4-a716-446655440011"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler901",
+            "username": "Wei Zhang",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "The view of Rio from the top is absolutely stunning!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Take the train up - it's part of the experience."
         },
         {
           "user": {
-            "username": "traveler345",
+            "username": "David Brown",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "Go early to avoid the crowds and get the best photos."
         }
       ],
       "tags": [
-        "rio de janeiro",
-        "brazil",
-        "south america"
+        "Attractions",
+        "America"
       ],
       "description": "Christ the Redeemer is an Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, created by French sculptor Paul Landowski and built by Brazilian engineer Heitor da Silva Costa.",
       "location": "Parque Nacional da Tijuca - Alto da Boa Vista, Rio de Janeiro - RJ, Brazil",
       "location_link": "https://goo.gl/maps/W5hYhK7Lw7JwuQ1N6",
       "rating": 4.8,
       "price": 22,
-      "thumbnail": "https://images.unsplash.com/photo-1544989164-22f9a9337481?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://travel.usnews.com/images/Christ_the_Redeemer_Rio_Getty_Christian_Adams.jpg",
       "media": [
         {
           "type": "image",
@@ -635,29 +622,28 @@
       "activity_id": "activity_13",
       "title": "Acropolis of Athens",
       "user": {
-        "username": "traveler345",
+        "username": "David Brown",
         "uuid": "550e8400-e29b-41d4-a716-446655440012"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "Emily Davis",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "The Parthenon is even more impressive in person than in photos."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Wear comfortable shoes - lots of walking on uneven surfaces."
         }
       ],
       "tags": [
-        "athens",
-        "greece",
-        "europe"
+        "Attractions",
+        "Europe"
       ],
       "description": "The Acropolis of Athens is an ancient citadel located on a rocky outcrop above the city of Athens and contains the remains of several ancient buildings of great architectural and historic significance.",
       "location": "Athens 105 58, Greece",
@@ -681,36 +667,35 @@
       "activity_id": "activity_14",
       "title": "Chichen Itza",
       "user": {
-        "username": "traveler456",
+        "username": "Emily Davis",
         "uuid": "550e8400-e29b-41d4-a716-446655440013"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler567",
+            "username": "Robert Taylor",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "The acoustics of the ball court are amazing - try clapping!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Hire a guide to learn about the fascinating Mayan history."
         },
         {
           "user": {
-            "username": "traveler678",
+            "username": "Thomas Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "Bring plenty of water and sunscreen - it gets very hot."
         }
       ],
       "tags": [
-        "yucatan",
-        "mexico",
-        "north america"
+        "Attractions",
+        "America"
       ],
       "description": "Chichen Itza was a large pre-Columbian city built by the Maya people of the Terminal Classic period. The archaeological site is located in Tinúm Municipality, Yucatán State, Mexico.",
       "location": "Yucatan, Mexico",
@@ -734,35 +719,35 @@
       "activity_id": "activity_15",
       "title": "Taj Mahal",
       "user": {
-        "username": "traveler567",
+        "username": "Isabella Rodriguez",
         "uuid": "550e8400-e29b-41d4-a716-446655440014"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler789",
+            "username": "Ethan Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "The marble changes color with the sunlight - magical!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Visit at sunrise for the best experience and photos."
         }
       ],
       "tags": [
-        "agra",
-        "india",
-        "asia"
+        "Attractions",
+        "Asia",
+        "Popular"
       ],
       "description": "The Taj Mahal is an ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal.",
       "location": "Agra, Uttar Pradesh, India",
       "location_link": "https://goo.gl/maps/jfFQNg7JxTKtdQr77",
-      "rating": 4.8,
-      "price": 14,
+      "rating": 4.9,
+      "price": 18,
       "thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop",
       "media": [
         {
@@ -780,42 +765,42 @@
       "activity_id": "activity_16",
       "title": "Local Food Tour",
       "user": {
-        "username": "foodie001",
+        "username": "Mia Garcia",
         "uuid": "550e8400-e29b-41d4-a716-446655440015"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Noah Martinez",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "The street food was amazing! Our guide knew all the best spots."
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Great way to experience local culture through food."
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Oliver Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "Came hungry, left stuffed! So many delicious dishes to try."
         }
       ],
       "tags": [
-        "food",
-        "local",
-        "culture"
+        "Food & Drinks",
+        "Popular",
+        "Culture"
       ],
       "description": "Explore local cuisine and hidden food spots in the city.",
       "location": "Downtown, Cityville",
       "location_link": "https://goo.gl/maps/example1",
-      "rating": 3.2,
-      "price": 30,
+      "rating": 4.2,
+      "price": 45,
       "thumbnail": "https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1000&auto=format&fit=crop",
       "media": [
         {
@@ -833,36 +818,36 @@
       "activity_id": "activity_17",
       "title": "Mountain Hiking Adventure",
       "user": {
-        "username": "adventureGuy",
+        "username": "William Thomas",
         "uuid": "550e8400-e29b-41d4-a716-446655440016"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler012",
+            "username": "Sophia Moore",
             "uuid": "550e8400-e29b-41d4-a716-446655440009"
           },
           "text": "The views from the summit were absolutely worth the climb!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Our guide was very knowledgeable about the local flora and fauna."
         }
       ],
       "tags": [
-        "hiking",
-        "adventure",
-        "nature"
+        "Attractions",
+        "America",
+        "Popular"
       ],
       "description": "Join us for a thrilling hike through scenic mountain trails.",
       "location": "Rocky Mountains, USA",
       "location_link": "https://goo.gl/maps/example2",
-      "rating": 4.0,
-      "price": 50,
-      "thumbnail": "https://images.unsplash.com/photo-1516569421603-93c01061c7e8?q=80&w=1000&auto=format&fit=crop",
+      "rating": 4.5,
+      "price": 60,
+      "thumbnail": "https://www.aitnemed.com/wp-content/uploads/2024/03/IMG_6077-1-1-scaled.jpg",
       "media": [
         {
           "type": "image",
@@ -879,41 +864,41 @@
       "activity_id": "activity_18",
       "title": "Street Art Walk",
       "user": {
-        "username": "artLover",
+        "username": "Ava Jackson",
         "uuid": "550e8400-e29b-41d4-a716-446655440017"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler123",
+            "username": "James White",
             "uuid": "550e8400-e29b-41d4-a716-446655440010"
           },
           "text": "So many hidden gems in the back alleys. Our guide was amazing!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Great way to see a different side of the city. The murals are stunning."
         },
         {
           "user": {
-            "username": "traveler234",
+            "username": "Benjamin Harris",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "Loved learning about the artists and their stories behind the art."
         }
       ],
       "tags": [
-        "art",
-        "culture",
-        "urban"
+        "Attractions",
+        "America",
+        "Culture"
       ],
       "description": "Discover vibrant street art and murals in the urban landscape.",
       "location": "Brooklyn, New York, USA",
       "location_link": "https://goo.gl/maps/example3",
-      "rating": 2.8,
+      "rating": 3.8,
       "price": 0,
       "thumbnail": "https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1000&auto=format&fit=crop",
       "media": [
@@ -932,36 +917,36 @@
       "activity_id": "activity_19",
       "title": "City Nightlife Tour",
       "user": {
-        "username": "nightOwl",
+        "username": "Charlotte Martin",
         "uuid": "550e8400-e29b-41d4-a716-446655440018"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler345",
+            "username": "Daniel Thompson",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "Great mix of bars and clubs. Our guide knew all the best spots!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "Perfect way to experience the city's nightlife safely."
         }
       ],
       "tags": [
-        "nightlife",
-        "city",
-        "entertainment"
+        "Popular",
+        "Food & Drinks",
+        "Attractions"
       ],
       "description": "Experience the best bars, clubs, and live music scenes in the city.",
       "location": "Metropolis, USA",
       "location_link": "https://goo.gl/maps/example4",
-      "rating": 3.7,
-      "price": 45,
-      "thumbnail": "https://images.unsplash.com/photo-1507919989-345eb2d6d4e2?q=80&w=1000&auto=format&fit=crop",
+      "rating": 4.1,
+      "price": 55,
+      "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/1_times_square_night_2013.jpg/1200px-1_times_square_night_2013.jpg",
       "media": [
         {
           "type": "image",
@@ -978,43 +963,39 @@
       "activity_id": "activity_20",
       "title": "Historical Museum Visit",
       "user": {
-        "username": "historyBuff",
+        "username": "Evelyn Garcia",
         "uuid": "550e8400-e29b-41d4-a716-446655440019"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "David Walker",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "The exhibits are incredibly well-curated. So much to learn!"
         },
         {
           "user": {
-            "username": "johndoe",
+            "username": "John Doe",
             "uuid": "550e8400-e29b-41d4-a716-446655440000"
           },
           "text": "The audio guide really enhanced the experience."
         },
         {
-          "user": {
-            "username": "traveler567",
-            "uuid": "550e8400-e29b-41d4-a716-446655440004"
-          },
           "text": "Spent hours here and still didn't see everything. Will be back!"
         }
       ],
       "tags": [
-        "museum",
-        "history",
-        "education"
+        "Museums",
+        "Europe",
+        "Attractions"
       ],
       "description": "Explore ancient artifacts and exhibits in a renowned historical museum.",
       "location": "London, UK",
       "location_link": "https://goo.gl/maps/example5",
-      "rating": 5.0,
-      "price": 18,
-      "thumbnail": "https://images.unsplash.com/photo-1571168546733-cd3d4313f3bb?q=80&w=1000&auto=format&fit=crop",
+      "rating": 4.7,
+      "price": 22,
+      "thumbnail": "https://upgradedpoints.com/wp-content/uploads/2023/12/Borghese-Gallery-and-Museum-1.jpg?auto=webp&disable=upscale&width=1200",
       "media": [
         {
           "type": "image",
@@ -1031,24 +1012,24 @@
       "activity_id": "act17",
       "title": "Sunset Yoga at Bondi Beach",
       "description": "Experience the magic of sunset while practicing yoga on the iconic Bondi Beach. Perfect for all levels.",
-      "rating": 4.8,
-      "price": 25.00,
+      "rating": 4.6,
+      "price": 30,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Olivia Wilson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The sunset view during the session was absolutely magical!"
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Ethan Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "Great instructor and perfect location. Will definitely come back."
@@ -1056,31 +1037,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Bondi Beach, Sydney",
-      "tags": ["yoga", "beach", "sunset", "wellness"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 856
     },
     {
       "activity_id": "act18",
       "title": "Hidden Waterfalls Hike",
       "description": "Discover secret waterfalls in the Blue Mountains. Includes picnic lunch and swimming spots.",
-      "rating": 4.9,
-      "price": 35.00,
+      "rating": 4.8,
+      "price": 40,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Noah Martinez",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "The waterfalls were breathtaking! The hike was challenging but worth it."
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Oliver Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "Our guide was very knowledgeable about the local flora and fauna."
@@ -1088,31 +1073,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Blue Mountains, NSW",
-      "tags": ["hiking", "waterfalls", "nature", "adventure"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 876
     },
     {
       "activity_id": "act19",
       "title": "Sydney Harbour Bridge Climb",
       "description": "Climb to the top of the Sydney Harbour Bridge for breathtaking 360-degree views of the city.",
-      "rating": 4.7,
-      "price": 198.00,
+      "rating": 4.5,
+      "price": 220,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler012",
+            "username": "Sophia Moore",
             "uuid": "550e8400-e29b-41d4-a716-446655440009"
           },
           "text": "The view from the top was absolutely worth the climb!"
         },
         {
           "user": {
-            "username": "traveler123",
+            "username": "James White",
             "uuid": "550e8400-e29b-41d4-a716-446655440010"
           },
           "text": "Our guide was very informative and made us feel safe throughout."
@@ -1120,31 +1109,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Harbour Bridge",
-      "tags": ["adventure", "views", "landmark", "city"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 654
     },
     {
       "activity_id": "act20",
       "title": "Surfing Lesson at Manly Beach",
       "description": "Learn to surf with professional instructors at one of Sydney's most famous beaches.",
-      "rating": 4.6,
-      "price": 75.00,
+      "rating": 4.4,
+      "price": 85,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler234",
+            "username": "Benjamin Harris",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "The instructors were patient and made learning fun!"
         },
         {
           "user": {
-            "username": "traveler345",
+            "username": "Daniel Thompson",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "Caught my first wave! Such an amazing experience."
@@ -1152,63 +1145,71 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Manly Beach, Sydney",
-      "tags": ["surfing", "beach", "sports", "ocean"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 432
     },
     {
       "activity_id": "act21",
       "title": "Wine Tasting in Hunter Valley",
       "description": "Tour the famous Hunter Valley wine region with tastings at 4 premium wineries.",
-      "rating": 4.8,
-      "price": 120.00,
+      "rating": 4.6,
+      "price": 130,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "David Walker",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "The wine selection was excellent and the scenery was beautiful."
         },
         {
           "user": {
-            "username": "traveler567",
+            "username": "Isabella Rodriguez",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "Our guide was very knowledgeable about the local wines."
         }
       ],
-      "thumbnail": "https://images.unsplash.com/photo-1510812431401-41d2bd5fb8ed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "thumbnail": "https://www.wienscellars.com/wp-content/uploads/2024/06/960x0-1.jpg",
       "location": "Hunter Valley, NSW",
-      "tags": ["wine", "food", "tasting", "countryside"],
+      "tags": [
+        "Food & Drinks",
+        "Australia",
+        "Popular"
+      ],
       "likes": 567
     },
     {
       "activity_id": "act22",
       "title": "Coastal Walk from Bondi to Coogee",
       "description": "Scenic coastal walk with stunning ocean views, passing several beautiful beaches.",
-      "rating": 4.9,
-      "price": 0.00,
+      "rating": 4.8,
+      "price": 0,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Olivia Wilson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The views were absolutely stunning! Perfect for photography."
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Ethan Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "Great way to see multiple beaches in one walk."
@@ -1216,31 +1217,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Bondi to Coogee, Sydney",
-      "tags": ["walking", "coastal", "scenic", "free"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 876
     },
     {
       "activity_id": "act23",
       "title": "Sydney Opera House Backstage Tour",
       "description": "Exclusive behind-the-scenes tour of the iconic Sydney Opera House.",
-      "rating": 4.7,
-      "price": 175.00,
+      "rating": 4.5,
+      "price": 190,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Noah Martinez",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "Fascinating to see the inner workings of this iconic building."
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Oliver Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "Our guide shared so many interesting stories about the Opera House."
@@ -1248,31 +1253,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1528072164453-f4e8ef0d475a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Opera House",
-      "tags": ["culture", "architecture", "landmark", "tour"],
+      "tags": [
+        "Attractions",
+        "Australia",
+        "Popular"
+      ],
       "likes": 654
     },
     {
       "activity_id": "act24",
       "title": "Kayaking in Pittwater",
       "description": "Paddle through the calm waters of Pittwater, exploring hidden beaches and coves.",
-      "rating": 4.6,
-      "price": 45.00,
+      "rating": 4.4,
+      "price": 50,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler012",
+            "username": "Sophia Moore",
             "uuid": "550e8400-e29b-41d4-a716-446655440009"
           },
           "text": "The water was so clear and calm. Perfect for beginners."
         },
         {
           "user": {
-            "username": "traveler123",
+            "username": "James White",
             "uuid": "550e8400-e29b-41d4-a716-446655440010"
           },
           "text": "We saw dolphins! Such an amazing experience."
@@ -1280,31 +1289,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Pittwater, NSW",
-      "tags": ["kayaking", "water", "nature", "adventure"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 432
     },
     {
       "activity_id": "act25",
       "title": "Aboriginal Cultural Experience",
       "description": "Learn about Aboriginal culture through traditional dance, art, and storytelling.",
-      "rating": 4.8,
-      "price": 85.00,
+      "rating": 4.6,
+      "price": 95,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler234",
+            "username": "Benjamin Harris",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "The storytelling session was incredibly moving."
         },
         {
           "user": {
-            "username": "traveler345",
+            "username": "Daniel Thompson",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "Learned so much about Aboriginal culture and history."
@@ -1312,31 +1325,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Royal Botanic Garden, Sydney",
-      "tags": ["culture", "indigenous", "art", "education"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Culture"
+      ],
       "likes": 567
     },
     {
       "activity_id": "act26",
       "title": "Whale Watching Cruise",
       "description": "Spot humpback whales on their annual migration along the NSW coast.",
-      "rating": 4.7,
-      "price": 95.00,
+      "rating": 4.5,
+      "price": 110,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "David Walker",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "Saw multiple whales breaching! Absolutely incredible."
         },
         {
           "user": {
-            "username": "traveler567",
+            "username": "Isabella Rodriguez",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "The crew was very knowledgeable about marine life."
@@ -1344,31 +1361,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Harbour",
-      "tags": ["wildlife", "ocean", "cruise", "nature"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 432
     },
     {
       "activity_id": "act27",
       "title": "Sydney Tower Skywalk",
       "description": "Walk on the edge of Sydney's tallest building with 360-degree views of the city.",
-      "rating": 4.6,
-      "price": 75.00,
+      "rating": 4.4,
+      "price": 85,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Olivia Wilson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The view was absolutely breathtaking! Worth every penny."
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Ethan Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "The safety briefing was thorough and made us feel secure."
@@ -1376,63 +1397,71 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Tower Eye",
-      "tags": ["adventure", "views", "city", "thrill"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 567
     },
     {
       "activity_id": "act28",
       "title": "Bush Tucker Food Tour",
       "description": "Experience traditional Australian bush foods and learn about native ingredients.",
-      "rating": 4.8,
-      "price": 120.00,
+      "rating": 4.6,
+      "price": 130,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler890",
+            "username": "Noah Martinez",
             "uuid": "550e8400-e29b-41d4-a716-446655440007"
           },
           "text": "The flavors were unique and delicious. Great learning experience."
         },
         {
           "user": {
-            "username": "traveler901",
+            "username": "Oliver Anderson",
             "uuid": "550e8400-e29b-41d4-a716-446655440008"
           },
           "text": "Our guide was very knowledgeable about native ingredients."
         }
       ],
-      "thumbnail": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTm3ERpOXzMNNgo8NsPQq46mPvcRWiAmqiJPQ&s",
       "location": "Various locations, Sydney",
-      "tags": ["food", "culture", "indigenous", "tasting"],
+      "tags": [
+        "Food & Drinks",
+        "Australia",
+        "Popular"
+      ],
       "likes": 432
     },
     {
       "activity_id": "act29",
       "title": "Scuba Diving at Shelly Beach",
       "description": "Discover the underwater world of Shelly Beach Marine Reserve.",
-      "rating": 4.7,
-      "price": 150.00,
+      "rating": 4.5,
+      "price": 170,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler012",
+            "username": "Sophia Moore",
             "uuid": "550e8400-e29b-41d4-a716-446655440009"
           },
           "text": "The marine life was incredible! Saw so many colorful fish."
         },
         {
           "user": {
-            "username": "traveler123",
+            "username": "James White",
             "uuid": "550e8400-e29b-41d4-a716-446655440010"
           },
           "text": "The instructors were very professional and made us feel safe."
@@ -1440,31 +1469,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Shelly Beach, Manly",
-      "tags": ["diving", "ocean", "wildlife", "adventure"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 567
     },
     {
       "activity_id": "act30",
       "title": "Sydney Fish Market Tour",
       "description": "Tour Australia's largest working fish market and enjoy a seafood breakfast.",
-      "rating": 4.6,
-      "price": 65.00,
+      "rating": 4.4,
+      "price": 75,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler234",
+            "username": "Benjamin Harris",
             "uuid": "550e8400-e29b-41d4-a716-446655440001"
           },
           "text": "The seafood was incredibly fresh and delicious!"
         },
         {
           "user": {
-            "username": "traveler345",
+            "username": "Daniel Thompson",
             "uuid": "550e8400-e29b-41d4-a716-446655440002"
           },
           "text": "Learned so much about the fishing industry in Australia."
@@ -1472,31 +1505,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Fish Market",
-      "tags": ["food", "market", "seafood", "tour"],
+      "tags": [
+        "Food & Drinks",
+        "Australia",
+        "Popular"
+      ],
       "likes": 432
     },
     {
       "activity_id": "act31",
       "title": "Luna Park Night Out",
       "description": "Experience the iconic Luna Park amusement park at night with unlimited rides.",
-      "rating": 4.5,
-      "price": 55.00,
+      "rating": 4.3,
+      "price": 65,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler456",
+            "username": "David Walker",
             "uuid": "550e8400-e29b-41d4-a716-446655440003"
           },
           "text": "The park looks magical at night! Great atmosphere."
         },
         {
           "user": {
-            "username": "traveler567",
+            "username": "Isabella Rodriguez",
             "uuid": "550e8400-e29b-41d4-a716-446655440004"
           },
           "text": "The unlimited rides pass was definitely worth it."
@@ -1504,31 +1541,35 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Luna Park, Sydney",
-      "tags": ["amusement", "night", "family", "fun"],
+      "tags": [
+        "Attractions",
+        "Australia",
+        "Popular"
+      ],
       "likes": 567
     },
     {
       "activity_id": "act32",
       "title": "Sydney Harbour Sunset Cruise",
       "description": "Relax on a luxury yacht while watching the sunset over Sydney Harbour.",
-      "rating": 4.9,
-      "price": 95.00,
+      "rating": 4.7,
+      "price": 110,
       "user": {
         "user_id": "550e8400-e29b-41d4-a716-446655440000",
-        "username": "johndoe",
+        "username": "John Doe",
         "uuid": "550e8400-e29b-41d4-a716-446655440000"
       },
       "comments": [
         {
           "user": {
-            "username": "traveler678",
+            "username": "Olivia Wilson",
             "uuid": "550e8400-e29b-41d4-a716-446655440005"
           },
           "text": "The sunset views were absolutely stunning!"
         },
         {
           "user": {
-            "username": "traveler789",
+            "username": "Ethan Williams",
             "uuid": "550e8400-e29b-41d4-a716-446655440006"
           },
           "text": "Perfect way to end the day. The yacht was luxurious."
@@ -1536,7 +1577,11 @@
       ],
       "thumbnail": "https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
       "location": "Sydney Harbour",
-      "tags": ["cruise", "sunset", "luxury", "views"],
+      "tags": [
+        "Popular",
+        "Australia",
+        "Attractions"
+      ],
       "likes": 432
     }
   ]

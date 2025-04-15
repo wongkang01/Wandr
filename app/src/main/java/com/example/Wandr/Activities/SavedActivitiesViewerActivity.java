@@ -133,7 +133,7 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                 
                 if (savedByArray != null) {
                     for (int j = 0; j < savedByArray.length(); j++) {
-                        if (savedByArray.getString(j).equals(userUuid)) {
+                        if (savedByArray.getString(j).equals(userId)) {
                             List<String> tags = new ArrayList<>();
                             JSONArray tagsArray = activityObj.getJSONArray("tags");
                             for (int k = 0; k < tagsArray.length(); k++) {
@@ -177,7 +177,6 @@ public class SavedActivitiesViewerActivity extends AppCompatActivity implements 
                             
                             loadedActivities.add(activity);
                             Log.d(TAG, "Added saved activity: " + activity.getTitle());
-                            break;
                         }
                     }
                 }
