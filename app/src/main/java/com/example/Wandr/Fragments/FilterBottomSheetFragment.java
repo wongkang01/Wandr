@@ -44,6 +44,7 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setStyle(STYLE_NORMAL, R.style.CustomBottomSheetDialog);
     }
 
     @Nullable
@@ -343,13 +344,13 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     }
 
     private void resetButtonStyle(MaterialButton button) {
-        button.setBackgroundColor(getResources().getColor(R.color.White));
+        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.White)));
         button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
         button.setTextColor(getResources().getColor(R.color.SecondaryText));
     }
 
     private void setSelectedButtonStyle(MaterialButton button) {
-        button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
+        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.SecondaryBlue)));
         button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
         button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
     }
