@@ -30,6 +30,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class UsersPageFragment extends Fragment {
     private static final String TAG = "UsersPageFragment";
@@ -125,16 +127,28 @@ public class UsersPageFragment extends Fragment {
             Log.d(TAG, "Total activities in JSON: " + activities.length());
 
             userActivities.clear(); // Clear existing activities
+            Set<String> addedActivityIds = new HashSet<>();
+
             for (int i = 0; i < activities.length(); i++) {
                 JSONObject activity = activities.getJSONObject(i);
                 JSONObject user = activity.getJSONObject("user");
                 String userUuid = user.getString("uuid");
-                
-                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s", 
+
+                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s",
                     i, userUuid, userId));
 
                 if (userId.equals(userUuid)) {
+                    String activityId = activity.getString("activity_id");
+
+                    // Skip if we've already added this activity
+                    if (addedActivityIds.contains(activityId)) {
+                        Log.d(TAG, "Skipping duplicate activity ID: " + activityId);
+                        continue;
+                    }
+
+                    addedActivityIds.add(activityId);
                     Log.d(TAG, "Found matching activity: " + activity.getString("title"));
+
                     List<String> tags = new ArrayList<>();
                     JSONArray tagsArray = activity.getJSONArray("tags");
                     for (int j = 0; j < tagsArray.length(); j++) {
@@ -142,7 +156,7 @@ public class UsersPageFragment extends Fragment {
                     }
 
                     ActivityItem activityItem = new ActivityItem(
-                        activity.getString("activity_id"),
+                        activityId,
                         activity.getString("title"),
                         activity.getString("description"),
                         activity.getDouble("rating"),
@@ -157,7 +171,7 @@ public class UsersPageFragment extends Fragment {
                 }
             }
 
-            Log.d(TAG, "Total matching activities found: " + userActivities.size());
+            Log.d(TAG, "Total unique matching activities found: " + userActivities.size());
             if (userActivities.isEmpty()) {
                 Log.w(TAG, "No activities found for user: " + userId);
                 Toast.makeText(getContext(), "No activities found", Toast.LENGTH_SHORT).show();

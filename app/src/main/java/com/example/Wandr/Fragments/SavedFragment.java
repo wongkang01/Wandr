@@ -106,13 +106,34 @@ public class SavedFragment extends Fragment {
                     updateUIOnMainThread(null, new IOException("Failed to load JSON data"));
                     return;
                 }
-                
+
                 JSONObject jsonObject = new JSONObject(jsonData);
                 JSONArray activities = jsonObject.getJSONArray("data");
                 List<ActivityItem> loadedActivities = new ArrayList<>();
-                
+
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
+
+                    // Check if this activity is saved by the current user
+                    if (activity.has("saved_by")) {
+                        JSONArray savedByArray = activity.getJSONArray("saved_by");
+                        boolean isSavedByCurrentUser = false;
+
+                        for (int k = 0; k < savedByArray.length(); k++) {
+                            String savedByUserId = savedByArray.getString(k);
+                            if (userId.equals(savedByUserId)) {
+                                isSavedByCurrentUser = true;
+                                break;
+                            }
+                        }
+
+                        if (!isSavedByCurrentUser) {
+                            continue; // Skip this activity if not saved by current user
+                        }
+                    } else {
+                        continue; // Skip if no saved_by array
+                    }
+
                     List<String> tags = new ArrayList<>();
                     JSONArray tagsArray = activity.getJSONArray("tags");
                     for (int j = 0; j < tagsArray.length(); j++) {
