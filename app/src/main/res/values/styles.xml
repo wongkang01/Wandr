@@ -310,4 +310,12 @@
         <item name="android:backgroundTint">@color/White</item>
         <item name="android:stateListAnimator">@null</item>
     </style>
+
+    <style name="NoRippleBottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/Black</item>
+        <item name="itemRippleColor">@null</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="android:selectableItemBackground">@null</item>
+        <item name="android:selectableItemBackgroundBorderless">@null</item>
+    </style>
 </resources>
