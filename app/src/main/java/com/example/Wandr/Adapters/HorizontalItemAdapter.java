@@ -23,6 +23,7 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     private Context context;
     private List<T> items;
     private OnItemClickListener<T> listener;
+    private boolean useMatchParentWidth = false;
 
     public interface OnItemClickListener<T> {
         void onItemClick(T item);
@@ -32,6 +33,11 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
         this.context = context;
         this.items = items;
         this.listener = listener;
+    }
+
+    public void setUseMatchParentWidth(boolean useMatchParentWidth) {
+        this.useMatchParentWidth = useMatchParentWidth;
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -45,6 +51,12 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         T item = items.get(position);
         holder.bind(item);
+        
+        // Update card width based on layout type
+        ViewGroup.LayoutParams params = holder.itemView.getLayoutParams();
+        params.width = useMatchParentWidth ? ViewGroup.LayoutParams.MATCH_PARENT : 
+            context.getResources().getDimensionPixelSize(R.dimen.card_width);
+        holder.itemView.setLayoutParams(params);
     }
 
     @Override
