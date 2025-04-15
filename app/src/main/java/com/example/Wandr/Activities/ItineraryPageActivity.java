@@ -389,12 +389,12 @@ private void displayPrice(String priceRange) {
             // Create a MaterialButton
             MaterialButton button = new MaterialButton(this);
             button.setText(capitalize(tag));
-            button.setClickable(true);
-            button.setFocusable(true);
+            button.setClickable(false);
+            button.setFocusable(false);
 
             // Set appearance
             button.setBackgroundColor(getResources().getColor(R.color.White));
-            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E0E0E0")));
             button.setStrokeWidth(1);
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
 
