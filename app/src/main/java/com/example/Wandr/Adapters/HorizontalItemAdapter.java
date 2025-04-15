@@ -86,7 +86,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
     class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle;
         TextView tvDescription;
-        RatingBar ratingBar;
         TextView tvRating;
         TextView tvPrice;
         TextView tvAuthor;
@@ -96,7 +95,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
-            ratingBar = itemView.findViewById(R.id.ratingBar);
             tvRating = itemView.findViewById(R.id.tvRating);
             tvPrice = itemView.findViewById(R.id.tvPrice);
             tvAuthor = itemView.findViewById(R.id.tvAuthor);
@@ -114,7 +112,6 @@ public class HorizontalItemAdapter<T extends ItemInterface> extends RecyclerView
             if (item != null) {
                 tvTitle.setText(item.getTitle());
                 tvDescription.setText(item.getDescription());
-                ratingBar.setRating((float) item.getRating());
                 tvRating.setText(String.format("%.1f", item.getRating()));
 
                 // Check item type to display appropriate price format
