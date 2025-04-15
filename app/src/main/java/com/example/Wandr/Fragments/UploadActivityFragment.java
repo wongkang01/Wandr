@@ -565,7 +565,7 @@ public class UploadActivityFragment extends Fragment {
                             @Override
                             public void run() {
                                 uploadContent.addMediaUrl(type, uri.toString());
-                                Toast.makeText(getContext(), "Upload successful", Toast.LENGTH_LONG).show();
+//                                Toast.makeText(getContext(), "Upload successful", Toast.LENGTH_LONG).show();
                                 Log.d("Firebase", "File uploaded successfully: " + uri.toString());
                             }
                         });
