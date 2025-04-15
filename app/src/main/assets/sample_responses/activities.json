@@ -214,15 +214,15 @@
       "location_link": "https://goo.gl/maps/hGtb53v9yeCJ9g8V7",
       "rating": 4.7,
       "price": 16,
-      "thumbnail": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Colosseum%20thumbnail.jpg?alt=media&token=26338fe7-4e0f-4478-9cb7-0fa43cf1f7e4",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Colosseum%201.jpg?alt=media&token=b4a39785-f4a2-4219-b27c-49d67604dd3a"
         },
         {
           "type": "video",
-          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-10.mp4?alt=media&token=9bd75b9e-4432-4fcc-bbc7-0f4e74716c51"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Colosseum%20video.mp4?alt=media&token=df38e06f-4625-4761-a6a8-402f65b075e1"
         }
       ],
       "likes": 1023
@@ -367,15 +367,15 @@
       "location_link": "https://goo.gl/maps/NM7JcgCjY5XwuMLJ8",
       "rating": 4.7,
       "price": 0,
-      "thumbnail": "https://images.unsplash.com/photo-1605367177286-f3d4345218a1?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/British%20Museum%20Thumbnail.jpg?alt=media&token=d76b2e99-2f6b-40a3-980d-fd2970e6b00c",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/British%20Musem%201.jpg?alt=media&token=bacbe9e5-a345-419b-9b48-fc42dbf743a5"
         },
         {
           "type": "video",
-          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-13.mp4?alt=media&token=84125c09-c03e-42c7-a436-a864501de3fd"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/British%20Museum%20Video.mp4?alt=media&token=90da0a34-640a-46ff-869d-65fefbe917e7"
         }
       ],
       "likes": 876
@@ -420,15 +420,15 @@
       "location_link": "https://goo.gl/maps/Ec7V9aLYmQTygYDa7",
       "rating": 4.5,
       "price": 18,
-      "thumbnail": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop",
+      "thumbnail": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Tokyo%20Skytree%20Thumbnail.jpg?alt=media&token=46953168-f68e-4279-8c71-f4575cf59289",
       "media": [
         {
           "type": "image",
-          "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Tokyo%20Skytree%201.jpg?alt=media&token=7a9c575c-0d35-4147-acbe-b3702d1c9841"
         },
         {
           "type": "video",
-          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Download-2.mp4?alt=media&token=2a0431c2-cd74-4481-80fe-760cecaed609"
+          "url": "https://firebasestorage.googleapis.com/v0/b/travmith-309c4.firebasestorage.app/o/Tokyo%20skytree%20video.mp4?alt=media&token=3b5ae315-02e8-4174-ae86-f77685614691"
         }
       ],
       "likes": 654
