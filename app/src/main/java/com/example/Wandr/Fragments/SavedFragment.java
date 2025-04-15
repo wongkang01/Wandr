@@ -114,45 +114,42 @@ public class SavedFragment extends Fragment {
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
 
+                    
                     // Check if this activity is saved by the current user
-                    if (activity.has("saved_by")) {
-                        JSONArray savedByArray = activity.getJSONArray("saved_by");
-                        boolean isSavedByCurrentUser = false;
-
-                        for (int k = 0; k < savedByArray.length(); k++) {
-                            String savedByUserId = savedByArray.getString(k);
-                            if (userId.equals(savedByUserId)) {
-                                isSavedByCurrentUser = true;
+                    JSONArray savedByArray = activity.optJSONArray("saved_by");
+                    boolean isSavedByUser = false;
+                    if (savedByArray != null) {
+                        for (int j = 0; j < savedByArray.length(); j++) {
+                            if (savedByArray.getString(j).equals(userId)) {
+                                isSavedByUser = true;
                                 break;
                             }
                         }
-
-                        if (!isSavedByCurrentUser) {
-                            continue; // Skip this activity if not saved by current user
+                    }
+                    
+                    // Only add the activity if it's saved by the current user
+                    if (isSavedByUser) {
+                        List<String> tags = new ArrayList<>();
+                        JSONArray tagsArray = activity.getJSONArray("tags");
+                        for (int j = 0; j < tagsArray.length(); j++) {
+                            tags.add(tagsArray.getString(j));
                         }
-                    } else {
-                        continue; // Skip if no saved_by array
-                    }
 
-                    List<String> tags = new ArrayList<>();
-                    JSONArray tagsArray = activity.getJSONArray("tags");
-                    for (int j = 0; j < tagsArray.length(); j++) {
-                        tags.add(tagsArray.getString(j));
+                        ActivityItem activityItem = new ActivityItem(
+                            activity.getString("activity_id"),
+                            activity.getString("title"),
+                            activity.getString("description"),
+                            activity.getDouble("rating"),
+                            activity.getDouble("price"),
+                            activity.getJSONObject("user").getString("username"),
+                            activity.getString("thumbnail"),
+                            activity.getString("location"),
+                            "10:00 AM",
+                            tags
+                        );
+                        loadedActivities.add(activityItem);
+                        Log.d(TAG, "Added saved activity: " + activityItem.getTitle());
                     }
-
-                    ActivityItem activityItem = new ActivityItem(
-                        activity.getString("activity_id"),
-                        activity.getString("title"),
-                        activity.getString("description"),
-                        activity.getDouble("rating"),
-                        activity.getDouble("price"),
-                        activity.getJSONObject("user").getString("username"),
-                        activity.getString("thumbnail"),
-                        activity.getString("location"),
-                        "10:00 AM",
-                        tags
-                    );
-                    loadedActivities.add(activityItem);
                 }
 
                 updateUIOnMainThread(loadedActivities, null);
