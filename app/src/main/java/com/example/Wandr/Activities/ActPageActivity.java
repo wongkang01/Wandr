@@ -229,18 +229,16 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                                 contentContainer.setVisibility(View.VISIBLE);
                             } else {
                                 Log.e(TAG, "Failed to load JSON data");
+                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
+                                i.putExtra("errorMessage", "404");
+                                startActivity(i);
+                                finish();
+                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });
                 }
             });
-            executor.shutdown();
-            if (activity.isEmpty()) {
-                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
-                i.putExtra("errorMessage", "404");
-                startActivity(i);
-                finish();
-            }
         } catch (Exception e) {
             e.printStackTrace();
             Log.e(TAG, "Error loading activity data: " + e.getMessage());
@@ -270,12 +268,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             tvDescription.setText(description);
 
             float rating = (float) activityData.getDouble("ratings");
-            Log.d(TAG, "Rating: " + rating);
-            if (rating < 0) {
-                rating = 0;
-            } else if (rating == 0) {
-                rating = 3.5f;
-            }
             ratingBar.setRating(rating);
             ratingBar.setProgressTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryYellow)));
 
