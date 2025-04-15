@@ -2,7 +2,9 @@ package com.example.Wandr.Adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,10 +15,15 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
@@ -81,9 +88,26 @@ public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.Post
         ActivityItem post = posts.get(position);
 
         // Load post image
+        String thumbnailUrl = post.getThumbnail();
+        Log.d("UserPostsAdapter", "Loading thumbnail for position " + position + ": " + thumbnailUrl);
+        
         Glide.with(context)
-                .load(post.getThumbnail())
+                .load(thumbnailUrl)
                 .placeholder(R.drawable.placeholder_image)
+                .error(R.drawable.placeholder_image)
+                .listener(new RequestListener<Drawable>() {
+                    @Override
+                    public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                        Log.e("UserPostsAdapter", "Failed to load image: " + thumbnailUrl + ", error: " + (e != null ? e.getMessage() : "unknown"));
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                        Log.d("UserPostsAdapter", "Successfully loaded image: " + thumbnailUrl);
+                        return false;
+                    }
+                })
                 .into(holder.postImage);
 
         // Set username and location

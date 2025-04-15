@@ -113,25 +113,42 @@ public class SavedFragment extends Fragment {
                 
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
-                    List<String> tags = new ArrayList<>();
-                    JSONArray tagsArray = activity.getJSONArray("tags");
-                    for (int j = 0; j < tagsArray.length(); j++) {
-                        tags.add(tagsArray.getString(j));
+                    
+                    // Check if this activity is saved by the current user
+                    JSONArray savedByArray = activity.optJSONArray("saved_by");
+                    boolean isSavedByUser = false;
+                    if (savedByArray != null) {
+                        for (int j = 0; j < savedByArray.length(); j++) {
+                            if (savedByArray.getString(j).equals(userId)) {
+                                isSavedByUser = true;
+                                break;
+                            }
+                        }
                     }
+                    
+                    // Only add the activity if it's saved by the current user
+                    if (isSavedByUser) {
+                        List<String> tags = new ArrayList<>();
+                        JSONArray tagsArray = activity.getJSONArray("tags");
+                        for (int j = 0; j < tagsArray.length(); j++) {
+                            tags.add(tagsArray.getString(j));
+                        }
 
-                    ActivityItem activityItem = new ActivityItem(
-                        activity.getString("activity_id"),
-                        activity.getString("title"),
-                        activity.getString("description"),
-                        activity.getDouble("rating"),
-                        activity.getDouble("price"),
-                        activity.getJSONObject("user").getString("username"),
-                        activity.getString("thumbnail"),
-                        activity.getString("location"),
-                        "10:00 AM",
-                        tags
-                    );
-                    loadedActivities.add(activityItem);
+                        ActivityItem activityItem = new ActivityItem(
+                            activity.getString("activity_id"),
+                            activity.getString("title"),
+                            activity.getString("description"),
+                            activity.getDouble("rating"),
+                            activity.getDouble("price"),
+                            activity.getJSONObject("user").getString("username"),
+                            activity.getString("thumbnail"),
+                            activity.getString("location"),
+                            "10:00 AM",
+                            tags
+                        );
+                        loadedActivities.add(activityItem);
+                        Log.d(TAG, "Added saved activity: " + activityItem.getTitle());
+                    }
                 }
 
                 updateUIOnMainThread(loadedActivities, null);
