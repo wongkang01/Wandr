@@ -1,12 +1,17 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -15,16 +20,19 @@ import android.widget.RatingBar;
 import android.widget.LinearLayout;
 
 
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
 
 import com.bumptech.glide.Glide;
@@ -46,6 +54,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 public class ItineraryPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
+    private static final String TAG = "ItineraryPageActivity";
 
     private TextView tvItineraryTitle;
     private ImageView ivItineraryHeader;
@@ -73,13 +82,49 @@ public class ItineraryPageActivity extends AppCompatActivity implements SwipeGes
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_itinerary_page);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
-            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+//        // Set status bar color to white
+//        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+//        getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+//        getWindow().setStatusBarColor(Color.WHITE);
+//        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+//
+//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
+//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+//            v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
+//            return insets;
+//        });
+
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        } else {
+            Log.d(TAG, "Setting up window insets for pre-Vanilla Ice Cream devices");
+            CollapsingToolbarLayout appbar = findViewById(R.id.ctlHeader);
+            ViewGroup.LayoutParams params = appbar.getLayoutParams();
+            params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+            int appBarColor = ContextCompat.getColor(this, R.color.White);
+            getWindow().setStatusBarColor(appBarColor);
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
+
+        View toolbarContent = ((androidx.appcompat.widget.Toolbar) findViewById(R.id.toolbar)).getChildAt(0);
+        if (toolbarContent != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(toolbarContent, (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(0, systemBars.top, 0, 0);
+                return insets;
+            });
+        }
 
         itineraryId = getIntent().getStringExtra("itinerary_id");
         if (itineraryId == null) {

@@ -1,8 +1,6 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -21,59 +19,37 @@ import android.widget.RatingBar;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
-
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.DataSource;
-import com.bumptech.glide.load.engine.GlideException;
-import com.bumptech.glide.request.RequestListener;
-import com.bumptech.glide.request.target.Target;
 import com.example.Wandr.API.API;
-import com.example.Wandr.Adapters.CommentAdapter;
 import com.example.Wandr.Fragments.CommentPageFragment;
-import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
 import com.example.Wandr.Utils.Container;
-import com.example.Wandr.config.AppConfig;
 import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private static final String TAG = "ActPageActivity";
     private TextView tvActivityTitle;
-
     private ImageView ivActivity;
     private ImageButton btnBack;
     private MaterialButton btnLikeBottom;
     private MaterialButton btnShareBottom;
     private MaterialButton btnComment;
-    private ImageView ivUserAvatar;
     private TextView tvDescription;
     private TextView tvLocation;
     private LinearLayout llTagsContainer;
@@ -81,16 +57,9 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
     private View contentContainer;
     private RatingBar ratingBar;
     private RatingBar priceRatingBar;
-
-
-    //    private ImageView[] stars = new ImageView[5];
-    private ImageView[] priceIcons = new ImageView[3];
     private String activityId;
     private String locationLink;
     private boolean isLiked = false;
-    private static final int DOUBLE_TAP_TIMEOUT = 300;
-    private long lastTapTime = 0;
-
     private GestureDetector gestureDetector;
     private GestureDetector doubleTapDetector;
 
@@ -101,7 +70,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         setContentView(R.layout.activity_act_page);
 
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            // Set up window insets for the main container
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
                 v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -112,9 +80,8 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             CollapsingToolbarLayout appbar = findViewById(R.id.ctlHeader);
             ViewGroup.LayoutParams params = appbar.getLayoutParams();
             params.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-            int appBarColor = ContextCompat.getColor(this, R.color.White); // Replace with your AppBarLayout color
+            int appBarColor = ContextCompat.getColor(this, R.color.White);
             getWindow().setStatusBarColor(appBarColor);
-            // Set up window insets for the main container
             ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.clMain), (v, insets) -> {
                 Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
                 v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom);
@@ -122,15 +89,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             });
         }
 
-
-        // Set up window insets for the AppBarLayout
-//        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.ablHeader), (v, insets) -> {
-//            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-//            v.setPadding(0, systemBars.top, 0, 0);
-//            return insets;
-//        });
-
-        // Set up window insets for the toolbar's content
         View toolbarContent = ((androidx.appcompat.widget.Toolbar) findViewById(R.id.toolbar)).getChildAt(0);
         if (toolbarContent != null) {
             ViewCompat.setOnApplyWindowInsetsListener(toolbarContent, (v, insets) -> {
@@ -149,7 +107,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
         initViews();
 
-        // Load comments fragment
         if (savedInstanceState == null) {
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(activityId);
             getSupportFragmentManager()
@@ -196,7 +153,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
     @Override
     public void onSwipeLeft() {
-        // Not needed for this implementation
+        // Intentionally left empty as per design
     }
 
     @Override
@@ -207,34 +164,18 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
     private void initViews() {
         ivActivity = findViewById(R.id.ivActivity);
-//        ivUserAvatar = findViewById(R.id.ivUserAvatar);
         tvActivityTitle = findViewById(R.id.tvActivityTitle);
         tvLocation = findViewById(R.id.tvLocation);
         llTagsContainer = findViewById(R.id.llTagsContainer);
         contentContainer = findViewById(R.id.contentContainer);
         ratingBar = findViewById(R.id.ratingBar);
         priceRatingBar = findViewById(R.id.priceRatingBar);
-
-
-
-//        stars[0] = findViewById(R.id.star_1);
-//        stars[1] = findViewById(R.id.star_2);
-//        stars[2] = findViewById(R.id.star_3);
-//        stars[3] = findViewById(R.id.star_4);
-//        stars[4] = findViewById(R.id.star_5);
-
-//        priceIcons[0] = findViewById(R.id.price_icon_1);
-//        priceIcons[1] = findViewById(R.id.price_icon_2);
-//        priceIcons[2] = findViewById(R.id.price_icon_3);
-
         tvDescription = findViewById(R.id.tvDescription);
         btnBack = findViewById(R.id.btnBack);
         btnLikeBottom = findViewById(R.id.btnLikeBottom);
         btnShareBottom = findViewById(R.id.btnShareBottom);
         btnComment = findViewById(R.id.btnComment);
         tvTagsLabel = findViewById(R.id.tvTagsLabel);
-
-        setupListeners();
     }
 
     private void setupListeners() {
@@ -268,8 +209,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             }
         });
 
-        // Add comment button click listener
-        btnComment.setVisibility(View.GONE); // Hide comment button since comments are shown directly
+        btnComment.setVisibility(View.GONE);
     }
 
     private void loadActivityData(API api, String activityId) {
@@ -289,6 +229,10 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                                 contentContainer.setVisibility(View.VISIBLE);
                             } else {
                                 Log.e(TAG, "Failed to load JSON data");
+                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
+                                i.putExtra("errorMessage", "404");
+                                startActivity(i);
+                                finish();
                                 Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                             }
                         }
@@ -311,42 +255,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private JSONObject loadActivityFromJson() {
-        try {
-            String jsonData = loadJSONFromAsset("sample_responses/activity_by_id.json");
-            if (jsonData != null) {
-                JSONObject json = new JSONObject(jsonData);
-                JSONArray activities = json.getJSONArray("data");
-
-                for (int i = 0; i < activities.length(); i++) {
-                    JSONObject activity = activities.getJSONObject(i);
-                    if (activityId.equals(activity.getString("activity_id"))) {
-                        return activity;
-                    }
-                }
-            }
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    private String loadJSONFromAsset(String filename) {
-        String json;
-        try {
-            InputStream is = getAssets().open(filename);
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, StandardCharsets.UTF_8);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-        return json;
-    }
-
     private void displayActivityData(JSONObject activityData) {
         try {
             String title = activityData.getString("title");
@@ -359,11 +267,20 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            float rating = (float) 4.9;
-            displayRating(rating);
+            float rating = (float) activityData.getDouble("ratings");
+            ratingBar.setRating(rating);
+            ratingBar.setProgressTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryYellow)));
 
             double price = activityData.getDouble("price");
-            displayPrice(price);
+            float priceRating = 1.0f;
+            if (price > 0 && price <= 30) {
+                priceRating = 1.0f;
+            } else if (price > 30 && price <= 60) {
+                priceRating = 2.0f;
+            } else if (price > 60) {
+                priceRating = 3.0f;
+            }
+            priceRatingBar.setRating(priceRating);
 
             String thumbnail = activityData.getString("thumbnail");
             Glide.with(this)
@@ -372,23 +289,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                     .error(R.drawable.placeholder_image)
                     .into(ivActivity);
 
-            JSONObject user = activityData.getJSONObject("createdBy");
-            String username = user.getString("userName");
-//            String userAvatar = user.optString("avatar", "");
-//            if (!userAvatar.isEmpty()) {
-//                Glide.with(this)
-//                        .load(userAvatar)
-//                        .circleCrop()
-//                        .error(R.drawable.person_48px)
-//                        .into(ivUserAvatar);
-//            } else {
-//                ivUserAvatar.setImageResource(R.drawable.person_48px);
-//            }
-//            setCircularBackground(ivUserAvatar);
-
-//            JSONArray tags = activityData.getJSONArray("tags");
             ArrayList<String> tags = new ArrayList<>(List.of("Adventure", "Nature", "Culture"));
-
             displayTags(tags);
 
             contentContainer.setVisibility(View.VISIBLE);
@@ -400,60 +301,25 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private void displayRating(float rating) {
-        ratingBar.setRating(rating);
-//        for (int i = 0; i < 5; i++) {
-//            if (rating >= i + 1) {
-//                stars[i].setImageResource(R.drawable.star_filled_24px);
-//            } else if (rating > i && rating < i + 1) {
-//                stars[i].setImageResource(R.drawable.star_half_24px);
-//            } else {
-//                stars[i].setImageResource(R.drawable.star_24px);
-//            }
-//        }
-    }
-
-    private void displayPrice(double price) {
-        // Convert price to rating (1-3)
-        float priceRating = 1.0f; // Default to 1
-
-        if (price > 0 && price <= 30) {
-            priceRating = 1.0f;
-        } else if (price > 30 && price <= 60) {
-            priceRating = 2.0f;
-        } else if (price > 60) {
-            priceRating = 3.0f;
-        }
-
-        priceRatingBar.setRating(priceRating);
-    }
-
     private void displayTags(ArrayList<String> tags) throws JSONException {
         llTagsContainer.removeAllViews();
         for (int i = 0; i < tags.size(); i++) {
             String tag = tags.get(i);
-
-            // Create a MaterialButton instead of a Chip
             MaterialButton button = new MaterialButton(this);
             button.setText(tag);
             button.setClickable(true);
             button.setFocusable(true);
-
-            // Set initial appearance
             button.setBackgroundColor(getResources().getColor(R.color.White));
             button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
 
-            // Add click listener
             button.setOnClickListener(v -> {
                 if (button.isSelected()) {
-                    // Deselect the button
                     button.setBackgroundColor(getResources().getColor(R.color.White));
                     button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
                     button.setTextColor(getResources().getColor(R.color.SecondaryText));
                     button.setSelected(false);
                 } else {
-                    // Select the button
                     button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
                     button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
                     button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
@@ -465,20 +331,11 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private void setCircularBackground(ImageView imageView) {
-        GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.OVAL);
-        shape.setColor(ContextCompat.getColor(this, R.color.White));
-        imageView.setBackground(shape);
-        imageView.setClipToOutline(true);
-    }
-
     private void toggleLike() {
         isLiked = !isLiked;
         int iconRes = isLiked ? R.drawable.favorite_filled_24px : R.drawable.favorite_24px;
         btnLikeBottom.setIconResource(iconRes);
 
-        // Add animation for like action
         btnLikeBottom.animate()
                 .scaleX(1.2f)
                 .scaleY(1.2f)

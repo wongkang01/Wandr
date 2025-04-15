@@ -226,27 +226,27 @@
                 </LinearLayout>
 
 
-<!--                &lt;!&ndash; Music Input &ndash;&gt;-->
-<!--                <com.google.android.material.textfield.TextInputLayout-->
-<!--                    android:id="@+id/musicInputLayout"-->
-<!--                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="12dp"-->
-<!--                    android:hint="Add music"-->
-<!--                    app:boxCornerRadiusTopStart="12dp"-->
-<!--                    app:boxCornerRadiusTopEnd="12dp"-->
-<!--                    app:boxCornerRadiusBottomStart="12dp"-->
-<!--                    app:boxCornerRadiusBottomEnd="12dp"-->
-<!--                    app:startIconDrawable="@drawable/music_note_48px">-->
+                <!--                &lt;!&ndash; Music Input &ndash;&gt;-->
+                <!--                <com.google.android.material.textfield.TextInputLayout-->
+                <!--                    android:id="@+id/musicInputLayout"-->
+                <!--                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"-->
+                <!--                    android:layout_width="match_parent"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginTop="12dp"-->
+                <!--                    android:hint="Add music"-->
+                <!--                    app:boxCornerRadiusTopStart="12dp"-->
+                <!--                    app:boxCornerRadiusTopEnd="12dp"-->
+                <!--                    app:boxCornerRadiusBottomStart="12dp"-->
+                <!--                    app:boxCornerRadiusBottomEnd="12dp"-->
+                <!--                    app:startIconDrawable="@drawable/music_note_48px">-->
 
-<!--                    <com.google.android.material.textfield.TextInputEditText-->
-<!--                        android:id="@+id/musicInput"-->
-<!--                        android:layout_width="match_parent"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:inputType="text"-->
-<!--                        android:maxLines="1" />-->
-<!--                </com.google.android.material.textfield.TextInputLayout>-->
+                <!--                    <com.google.android.material.textfield.TextInputEditText-->
+                <!--                        android:id="@+id/musicInput"-->
+                <!--                        android:layout_width="match_parent"-->
+                <!--                        android:layout_height="wrap_content"-->
+                <!--                        android:inputType="text"-->
+                <!--                        android:maxLines="1" />-->
+                <!--                </com.google.android.material.textfield.TextInputLayout>-->
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -18,6 +18,7 @@
     <dimen name="item_margin">8dp</dimen>
     <dimen name="item_padding">8dp</dimen>
     <dimen name="item_spacing">5dp</dimen>
+    <dimen name="card_width">160dp</dimen>
 
     <!-- Grid dimensions -->
     <dimen name="grid_spacing">12dp</dimen>
