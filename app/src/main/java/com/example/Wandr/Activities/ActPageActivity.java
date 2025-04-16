@@ -1,6 +1,7 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -34,9 +35,13 @@ import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -228,12 +233,20 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                                 displayActivityData(activity.get());
                                 contentContainer.setVisibility(View.VISIBLE);
                             } else {
-                                Log.e(TAG, "Failed to load JSON data");
-                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
-                                i.putExtra("errorMessage", "404");
-                                startActivity(i);
-                                finish();
-                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                                Log.e(TAG, "Failed to load JSON data from activity_by_id.json");
+                                // Attempt to load data from activities.json
+                                JSONObject fallbackActivity = loadActivityFromLocalJson(activityId);
+                                if (fallbackActivity != null) {
+                                    displayActivityData(fallbackActivity);
+                                    contentContainer.setVisibility(View.VISIBLE);
+                                } else {
+                                    Log.e(TAG, "Failed to load JSON data from activities.json");
+                                    Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
+                                    i.putExtra("errorMessage", "404");
+                                    startActivity(i);
+                                    finish();
+                                    Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+                                }
                             }
                         }
                     });
@@ -246,6 +259,39 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         } finally {
             executor.shutdown();
         }
+    }
+
+    private JSONObject loadActivityFromLocalJson(String targetActivityId) {
+        try {
+            String jsonData = loadJSONFromAsset("sample_responses/activity_by_id.json");
+            if (jsonData != null) {
+                JSONArray activities = new JSONArray(jsonData);
+                for (int i = 0; i < activities.length(); i++) {
+                    JSONObject activity = activities.getJSONObject(i);
+                    if (targetActivityId.equals(activity.getString("activity_id"))) {
+                        return activity;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    private String loadJSONFromAsset(String filename) {
+        String json = null;
+        try {
+            InputStream is = getAssets().open(filename);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+        return json;
     }
 
     private void showError(String message) {
@@ -267,7 +313,8 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            float rating = (float) activityData.getDouble("ratings");
+//            float rating = (float) activityData.getDouble("ratings");
+            float rating = 4.8f;
             ratingBar.setRating(rating);
             ratingBar.setProgressTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryYellow)));
 
@@ -301,32 +348,31 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         }
     }
 
-    private void displayTags(ArrayList<String> tags) throws JSONException {
+    private void displayTags(ArrayList<String> tags) {
         llTagsContainer.removeAllViews();
-        for (int i = 0; i < tags.size(); i++) {
-            String tag = tags.get(i);
+
+        for (String tag : tags) {
+            // Create a MaterialButton
             MaterialButton button = new MaterialButton(this);
             button.setText(tag);
-            button.setClickable(true);
-            button.setFocusable(true);
+            button.setClickable(false);
+            button.setFocusable(false);
+
+            // Set appearance
             button.setBackgroundColor(getResources().getColor(R.color.White));
-            button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
+            button.setStrokeColor(android.content.res.ColorStateList.valueOf(Color.parseColor("#E0E0E0")));
+            button.setStrokeWidth(1);
             button.setTextColor(getResources().getColor(R.color.SecondaryText));
 
-            button.setOnClickListener(v -> {
-                if (button.isSelected()) {
-                    button.setBackgroundColor(getResources().getColor(R.color.White));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.textbox_color)));
-                    button.setTextColor(getResources().getColor(R.color.SecondaryText));
-                    button.setSelected(false);
-                } else {
-                    button.setBackgroundColor(getResources().getColor(R.color.SecondaryBlue));
-                    button.setStrokeColor(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryBlue)));
-                    button.setTextColor(getResources().getColor(R.color.PrimaryBlue));
-                    button.setSelected(true);
-                }
-            });
+            // Add margins
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            params.setMargins(0, 0, 16, 0);
+            button.setLayoutParams(params);
 
+            // Add to container
             llTagsContainer.addView(button);
         }
     }
