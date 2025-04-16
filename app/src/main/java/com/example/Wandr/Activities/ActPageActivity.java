@@ -42,6 +42,13 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONArray;
+
+
+
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private static final String TAG = "ActPageActivity";
     private TextView tvActivityTitle;
@@ -212,40 +219,138 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         btnComment.setVisibility(View.GONE);
     }
 
+//    private void loadActivityData(API api, String activityId) {
+//        Container<JSONObject> activity = new Container<>();
+//        ExecutorService executor = Executors.newSingleThreadExecutor();
+//        Handler handler = new Handler(Looper.getMainLooper());
+//        try {
+//            executor.execute(new Runnable() {
+//                @Override
+//                public void run() {
+//                    api.getActivityById(activity, activityId);
+//                    handler.post(new Runnable() {
+//                        @Override
+//                        public void run() {
+//                            if (!activity.isEmpty()) {
+//                                displayActivityData(activity.get());
+//                                contentContainer.setVisibility(View.VISIBLE);
+//                            } else {
+//                                Log.e(TAG, "Failed to load JSON data");
+//                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
+//                                i.putExtra("errorMessage", "404");
+//                                startActivity(i);
+//                                finish();
+//                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
+//                            }
+//                        }
+//                    });
+//                }
+//            });
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            Log.e(TAG, "Error loading activity data: " + e.getMessage());
+//            showError("Error loading activity data");
+//        } finally {
+//            executor.shutdown();
+//        }
+//    }
+
     private void loadActivityData(API api, String activityId) {
         Container<JSONObject> activity = new Container<>();
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Handler handler = new Handler(Looper.getMainLooper());
-        try {
-            executor.execute(new Runnable() {
-                @Override
-                public void run() {
-                    api.getActivityById(activity, activityId);
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (!activity.isEmpty()) {
-                                displayActivityData(activity.get());
+
+        executor.execute(() -> {
+            // First try to get data from API
+            try {
+                api.getActivityById(activity, activityId);
+
+                handler.post(() -> {
+                    if (!activity.isEmpty()) {
+                        // API call successful, display the data
+                        displayActivityData(activity.get());
+                        contentContainer.setVisibility(View.VISIBLE);
+                    } else {
+                        // API call failed, try loading from local JSON
+                        try {
+                            JSONObject localData = loadActivityFromLocalJson(activityId);
+                            if (localData != null) {
+                                displayActivityData(localData);
                                 contentContainer.setVisibility(View.VISIBLE);
                             } else {
-                                Log.e(TAG, "Failed to load JSON data");
+                                Log.e(TAG, "Failed to load activity data from both API and local JSON");
                                 Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
                                 i.putExtra("errorMessage", "404");
                                 startActivity(i);
                                 finish();
                                 Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
                             }
+                        } catch (Exception ex) {
+                            ex.printStackTrace();
+                            Log.e(TAG, "Error loading from local JSON: " + ex.getMessage());
+                            showError("Error loading activity data");
                         }
-                    });
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Log.e(TAG, "Error loading from API: " + e.getMessage());
+
+                // API exception, try fallback to local JSON
+                handler.post(() -> {
+                    try {
+                        JSONObject localData = loadActivityFromLocalJson(activityId);
+                        if (localData != null) {
+                            displayActivityData(localData);
+                            contentContainer.setVisibility(View.VISIBLE);
+                        } else {
+                            showError("Activity not found");
+                        }
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                        showError("Error loading activity data");
+                    }
+                });
+            }
+        });
+
+        executor.shutdown();
+    }
+
+    private JSONObject loadActivityFromLocalJson(String targetActivityId) {
+        try {
+            String jsonData = loadJSONFromAsset("sample_responses/activity_by_id.json");
+            if (jsonData != null) {
+                JSONObject json = new JSONObject(jsonData);
+                JSONArray activities = json.getJSONArray("data");
+
+                for (int i = 0; i < activities.length(); i++) {
+                    JSONObject activity = activities.getJSONObject(i);
+                    if (targetActivityId.equals(activity.getString("activity_id"))) {
+                        return activity;
+                    }
                 }
-            });
-        } catch (Exception e) {
+            }
+        } catch (JSONException e) {
             e.printStackTrace();
-            Log.e(TAG, "Error loading activity data: " + e.getMessage());
-            showError("Error loading activity data");
-        } finally {
-            executor.shutdown();
         }
+        return null;
+    }
+
+    private String loadJSONFromAsset(String filename) {
+        String json = null;
+        try {
+            InputStream is = getAssets().open(filename);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            return null;
+        }
+        return json;
     }
 
     private void showError(String message) {
@@ -262,12 +367,12 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
 
             String location = activityData.getString("location");
             tvLocation.setText(location);
-            locationLink = activityData.getString("locationLink");
+            locationLink = activityData.getString("location_link");
 
             String description = activityData.getString("description");
             tvDescription.setText(description);
 
-            float rating = (float) activityData.getDouble("ratings");
+            float rating = (float) activityData.getDouble("rating");
             ratingBar.setRating(rating);
             ratingBar.setProgressTintList(android.content.res.ColorStateList.valueOf(getResources().getColor(R.color.PrimaryYellow)));
 
@@ -289,7 +394,12 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                     .error(R.drawable.placeholder_image)
                     .into(ivActivity);
 
-            ArrayList<String> tags = new ArrayList<>(List.of("Adventure", "Nature", "Culture"));
+            // Get tags from JSON
+            JSONArray tagsArray = activityData.getJSONArray("tags");
+            ArrayList<String> tags = new ArrayList<>();
+            for (int i = 0; i < tagsArray.length(); i++) {
+                tags.add(tagsArray.getString(i));
+            }
             displayTags(tags);
 
             contentContainer.setVisibility(View.VISIBLE);
