@@ -103,11 +103,6 @@ public class MainActivity extends BaseActivity implements NavigationListener {
         });
     }
 
-    @Override
-    public void onFragmentChanged(int newFragmentIndex) {
-        currentItem = NavigationItem.fromIndex(newFragmentIndex);
-    }
-
     /**
      * Creates a fragment based on the provided index
      * @param index The index of the fragment to create
