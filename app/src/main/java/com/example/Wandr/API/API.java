@@ -1,16 +1,12 @@
 package com.example.Wandr.API;
 
-import static androidx.core.content.ContentProviderCompat.requireContext;
-
-import android.app.Activity;
 import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.example.Wandr.Utils.Container;
 import com.example.Wandr.config.AppConfig;
-import com.google.api.HttpOrBuilder;
+import com.google.common.annotations.Beta;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONArray;
@@ -24,10 +20,9 @@ import java.io.OutputStream;
 import java.lang.reflect.Type;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.Buffer;
 import java.util.ArrayList;
-import java.util.concurrent.ExecutorService;
 
+@Beta
 public class API {
     private final String baseUrl;
 

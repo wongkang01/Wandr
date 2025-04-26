@@ -2,9 +2,11 @@ package com.example.Wandr.config;
 
 import android.content.Context;
 import android.util.TypedValue;
+
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.Wandr.R;
 
 public class RecyclerViewConfig {

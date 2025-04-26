@@ -1,12 +1,9 @@
 package com.example.Wandr.Activities;
 
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;

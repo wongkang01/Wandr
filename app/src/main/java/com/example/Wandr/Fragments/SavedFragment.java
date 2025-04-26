@@ -22,7 +22,6 @@ import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.R;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
@@ -54,21 +53,21 @@ public class SavedFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_profile_tab, container, false);
-        
+
         recyclerView = view.findViewById(R.id.recyclerView);
         emptyStateText = view.findViewById(R.id.emptyStateText);
-        
+
         if (recyclerView == null || emptyStateText == null) {
             Log.e(TAG, "Failed to initialize views");
             return view;
         }
 
         setupSavedActivitiesGrid();
-        
+
         if (savedActivities.isEmpty() && !isLoading) {
             loadSavedActivities();
         }
-        
+
         return view;
     }
 
@@ -76,13 +75,13 @@ public class SavedFragment extends Fragment {
         Log.d(TAG, "Setting up saved activities grid");
         GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 3);
         recyclerView.setLayoutManager(layoutManager);
-        
+
         // Enable view recycling
         recyclerView.setRecycledViewPool(new RecyclerView.RecycledViewPool());
         recyclerView.setItemViewCacheSize(20);
         recyclerView.setDrawingCacheEnabled(true);
         recyclerView.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-        
+
         savedActivitiesAdapter = new UserMediaGridAdapter(getContext(), savedActivities, position -> {
             Intent intent = new Intent(getContext(), SavedActivitiesViewerActivity.class);
             intent.putExtra("user_id", userId);
@@ -90,7 +89,7 @@ public class SavedFragment extends Fragment {
             startActivity(intent);
         });
         recyclerView.setAdapter(savedActivitiesAdapter);
-        
+
         updateEmptyState(savedActivities.isEmpty());
     }
 
@@ -114,7 +113,7 @@ public class SavedFragment extends Fragment {
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
 
-                    
+
                     // Check if this activity is saved by the current user
                     JSONArray savedByArray = activity.optJSONArray("saved_by");
                     boolean isSavedByUser = false;
@@ -126,7 +125,7 @@ public class SavedFragment extends Fragment {
                             }
                         }
                     }
-                    
+
                     // Only add the activity if it's saved by the current user
                     if (isSavedByUser) {
                         List<String> tags = new ArrayList<>();
@@ -136,16 +135,16 @@ public class SavedFragment extends Fragment {
                         }
 
                         ActivityItem activityItem = new ActivityItem(
-                            activity.getString("activity_id"),
-                            activity.getString("title"),
-                            activity.getString("description"),
-                            activity.getDouble("rating"),
-                            activity.getDouble("price"),
-                            activity.getJSONObject("user").getString("username"),
-                            activity.getString("thumbnail"),
-                            activity.getString("location"),
-                            "10:00 AM",
-                            tags
+                                activity.getString("activity_id"),
+                                activity.getString("title"),
+                                activity.getString("description"),
+                                activity.getDouble("rating"),
+                                activity.getDouble("price"),
+                                activity.getJSONObject("user").getString("username"),
+                                activity.getString("thumbnail"),
+                                activity.getString("location"),
+                                "10:00 AM",
+                                tags
                         );
                         loadedActivities.add(activityItem);
                         Log.d(TAG, "Added saved activity: " + activityItem.getTitle());
@@ -164,7 +163,7 @@ public class SavedFragment extends Fragment {
     private void updateUIOnMainThread(final List<ActivityItem> loadedActivities, final Exception error) {
         mainHandler.post(() -> {
             isLoading = false;
-            
+
             if (error != null) {
                 updateEmptyState(true);
                 return;
@@ -181,7 +180,7 @@ public class SavedFragment extends Fragment {
 
     private void updateEmptyState(boolean showEmpty) {
         if (!isAdded() || emptyStateText == null || recyclerView == null) return;
-        
+
         if (showEmpty) {
             recyclerView.setVisibility(View.GONE);
             emptyStateText.setVisibility(View.VISIBLE);
@@ -194,7 +193,7 @@ public class SavedFragment extends Fragment {
 
     private String loadJSONFromAsset(String filename) {
         if (getContext() == null) return null;
-        
+
         try {
             InputStream is = getContext().getAssets().open(filename);
             byte[] buffer = new byte[is.available()];

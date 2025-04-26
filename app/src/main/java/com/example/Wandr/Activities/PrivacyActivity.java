@@ -1,10 +1,7 @@
 package com.example.Wandr.Activities;
 
 import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;

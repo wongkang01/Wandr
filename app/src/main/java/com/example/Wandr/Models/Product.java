@@ -1,8 +1,9 @@
 package com.example.Wandr.Models;
 
 import java.util.List;
+import java.util.Objects;
 
-public class Product {
+public class Product implements Comparable<Product> {
     private String id;
     private String name;
     private String description;
@@ -180,5 +181,23 @@ public class Product {
         public void setVerifiedPurchase(boolean verifiedPurchase) {
             this.verifiedPurchase = verifiedPurchase;
         }
+    }
+
+    @Override
+    public int compareTo(Product other) {
+        // Compare products based on price.
+        return Double.compare(this.price, other.price);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return Double.compare(product.price, price) == 0 &&
+                Objects.equals(id, product.id) &&
+                Objects.equals(name, product.name) &&
+                Objects.equals(description, product.description);
+        // add other fields as necessary
     }
 } 

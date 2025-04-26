@@ -12,8 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.Wandr.Activities.AuthActivity;
 import com.example.Wandr.Activities.MainActivity;
-import com.example.Wandr.R;
-import com.example.Wandr.Utils.Container;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;

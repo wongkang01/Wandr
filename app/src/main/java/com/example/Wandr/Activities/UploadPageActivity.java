@@ -1,6 +1,5 @@
 package com.example.Wandr.Activities;
 
-import android.os.Bundle;
 import android.view.View;
 
 import androidx.core.graphics.Insets;

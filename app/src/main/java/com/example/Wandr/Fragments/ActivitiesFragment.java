@@ -6,7 +6,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,7 +30,6 @@ import java.util.List;
 public class ActivitiesFragment extends Fragment {
     private static final String TAG = "ActivitiesFragment";
     private RecyclerView recyclerView;
-    private TextView emptyStateText;
     private List<ActivityItem> userActivities = new ArrayList<>();
     private UserMediaGridAdapter mediaGridAdapter;
     private String userId = "550e8400-e29b-41d4-a716-446655440000"; // Default user ID

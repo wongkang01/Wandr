@@ -1,12 +1,10 @@
 package com.example.Wandr.Activities;
 
-import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
@@ -46,7 +44,6 @@ public class EditProfileActivity extends SettingsBaseActivity {
     }
 
     public void onChangePhotoClick(View view) {
-        // TODO: Implement image picker
         Toast.makeText(this, "Image picker will be implemented", Toast.LENGTH_SHORT).show();
     }
 
@@ -93,7 +90,6 @@ public class EditProfileActivity extends SettingsBaseActivity {
     }
 
     private void loadProfileData() {
-        // TODO: Implement loading profile data from backend or SharedPreferences
         // For now, using placeholder data
         String currentName = "John Doe";
         String currentEmail = "john.doe@example.com";
@@ -107,7 +103,6 @@ public class EditProfileActivity extends SettingsBaseActivity {
     private void setupSaveButton() {
         btnSave.setOnClickListener(v -> {
             if (validateInputs()) {
-                // TODO: Implement profile update logic
                 Toast.makeText(this, "Profile updated successfully", Toast.LENGTH_SHORT).show();
                 finish();
             }

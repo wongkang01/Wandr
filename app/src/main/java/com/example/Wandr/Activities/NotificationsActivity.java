@@ -1,12 +1,8 @@
 package com.example.Wandr.Activities;
 
 import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.CompoundButton;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;

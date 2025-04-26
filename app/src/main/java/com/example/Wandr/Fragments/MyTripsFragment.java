@@ -20,17 +20,11 @@ import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
 import com.example.Wandr.Utils.JsonFileManager;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
 import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripClickListener {
     private static final String TAG = "MyTripsFragment";
@@ -43,20 +37,20 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_my_trips, container, false);
-        
+
         recyclerView = view.findViewById(R.id.my_trips_recycler_view);
         emptyStateText = view.findViewById(R.id.empty_state_text);
-        
+
         // Set up RecyclerView with GridLayoutManager
         GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 1);
         recyclerView.setLayoutManager(layoutManager);
-        
+
         plannedTrips = new ArrayList<>();
         adapter = new MyTripsAdapter(plannedTrips, this, requireContext());
         recyclerView.setAdapter(adapter);
-        
+
         loadPlannedTrips();
-        
+
         return view;
     }
 
@@ -64,14 +58,14 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
         if (getContext() != null) {
             Log.d(TAG, "Loading planned trips...");
             plannedTrips.clear();
-            
+
             try {
                 // Load trips from internal storage using JsonFileManager
                 List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(getContext());
                 Log.d(TAG, "Loaded " + trips.size() + " trips from storage");
-                
+
                 plannedTrips.addAll(trips);
-                
+
                 // Update UI
                 if (plannedTrips.isEmpty()) {
                     emptyStateText.setVisibility(View.VISIBLE);
@@ -89,7 +83,7 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
             }
         }
     }
-    
+
     private List<String> jsonArrayToList(JSONArray jsonArray) throws JSONException {
         List<String> list = new ArrayList<>();
         for (int i = 0; i < jsonArray.length(); i++) {
@@ -103,7 +97,7 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
         try {
             // Get all planned trips
             List<ItineraryItem> trips = JsonFileManager.loadPlannedTrips(getContext());
-            
+
             // Find the specific trip by ID
             ItineraryItem selectedTrip = null;
             for (ItineraryItem t : trips) {
@@ -112,10 +106,10 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
                     break;
                 }
             }
-            
+
             if (selectedTrip != null) {
                 Log.d(TAG, "Found trip: " + selectedTrip.getTitle());
-                
+
                 Intent intent = new Intent(getContext(), PlanTripActivity.class);
                 intent.putExtra("itinerary_id", selectedTrip.getId());
                 intent.putExtra("trip_title", selectedTrip.getTitle());
@@ -123,19 +117,19 @@ public class MyTripsFragment extends Fragment implements MyTripsAdapter.OnTripCl
                 intent.putExtra("trip_location", selectedTrip.getLocation());
                 intent.putExtra("trip_duration", selectedTrip.getDuration());
                 intent.putExtra("trip_price_range", selectedTrip.getPriceRange());
-                
+
                 // Handle tags
                 String[] tags = selectedTrip.getTags().toArray(new String[0]);
                 intent.putExtra("trip_tags", tags);
-                
+
                 Log.d(TAG, "Starting PlanTripActivity with data: " +
-                    "id=" + selectedTrip.getId() +
-                    ", title=" + selectedTrip.getTitle() +
-                    ", description=" + selectedTrip.getDescription() +
-                    ", location=" + selectedTrip.getLocation() +
-                    ", duration=" + selectedTrip.getDuration() +
-                    ", price_range=" + selectedTrip.getPriceRange());
-                
+                        "id=" + selectedTrip.getId() +
+                        ", title=" + selectedTrip.getTitle() +
+                        ", description=" + selectedTrip.getDescription() +
+                        ", location=" + selectedTrip.getLocation() +
+                        ", duration=" + selectedTrip.getDuration() +
+                        ", price_range=" + selectedTrip.getPriceRange());
+
                 startActivity(intent);
             } else {
                 Log.e(TAG, "Trip not found with ID: " + trip.getId());

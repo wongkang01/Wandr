@@ -2,19 +2,15 @@ package com.example.Wandr.Activities;
 
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.Wandr.R;
 import com.example.Wandr.core.SettingsBaseActivity;
 
 public class HelpActivity extends SettingsBaseActivity {
-    private Toolbar toolbar;
     private TextView faqText;
     private TextView contactText;
     private TextView reportText;
@@ -54,8 +50,6 @@ public class HelpActivity extends SettingsBaseActivity {
         // Set up click listeners
         faqText.setOnClickListener(v -> {
             // TODO: Implement FAQ section
-            // For now, just show a message
-            // You can create a separate FAQActivity later
         });
 
         contactText.setOnClickListener(v -> {

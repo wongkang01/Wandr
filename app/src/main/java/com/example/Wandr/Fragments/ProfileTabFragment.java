@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,19 +15,18 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.Wandr.Activities.ItineraryPageActivity;
 import com.example.Wandr.Activities.PlanTripActivity;
-import com.example.Wandr.Adapters.UserMediaGridAdapter;
+import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
+import com.example.Wandr.Activities.UserPostsViewerActivity;
+import com.example.Wandr.Adapters.MyTripsAdapter;
 import com.example.Wandr.Adapters.UserItineraryGridAdapter;
-import com.example.Wandr.Adapters.ItineraryAdapter;
+import com.example.Wandr.Adapters.UserMediaGridAdapter;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.ItineraryItem;
 import com.example.Wandr.R;
-import com.example.Wandr.Activities.UserPostsViewerActivity;
-import com.example.Wandr.Activities.ItineraryPageActivity;
-import com.example.Wandr.Activities.SavedActivitiesViewerActivity;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.Wandr.Utils.JsonFileManager;
-import com.example.Wandr.Adapters.MyTripsAdapter;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -189,11 +187,11 @@ public class ProfileTabFragment extends Fragment {
         LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
         recyclerView.setLayoutManager(layoutManager);
-        
+
         // Load planned trips
         List<ItineraryItem> plannedTrips = JsonFileManager.loadPlannedTrips(getContext());
         Log.d(TAG, "Loaded " + plannedTrips.size() + " planned trips");
-        
+
         if (plannedTrips.isEmpty()) {
             if (emptyStateText != null) {
                 emptyStateText.setVisibility(View.VISIBLE);
@@ -204,7 +202,7 @@ public class ProfileTabFragment extends Fragment {
             if (emptyStateText != null) {
                 emptyStateText.setVisibility(View.GONE);
             }
-            
+
             // Create and set up adapter for planned trips using MyTripsAdapter
             MyTripsAdapter adapter = new MyTripsAdapter(plannedTrips, trip -> {
                 Intent intent = new Intent(getActivity(), PlanTripActivity.class);
@@ -245,9 +243,9 @@ public class ProfileTabFragment extends Fragment {
                 JSONObject activity = activities.getJSONObject(i);
                 JSONObject user = activity.getJSONObject("user");
                 String userUuid = user.getString("uuid");
-                
-                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s", 
-                    i, userUuid, userId));
+
+                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s",
+                        i, userUuid, userId));
 
                 if (userId.equals(userUuid)) {
                     Log.d(TAG, "Found matching activity: " + activity.getString("title"));
@@ -258,16 +256,16 @@ public class ProfileTabFragment extends Fragment {
                     }
 
                     ActivityItem activityItem = new ActivityItem(
-                        activity.getString("activity_id"),
-                        activity.getString("title"),
-                        activity.getString("description"),
-                        activity.getDouble("rating"),
-                        activity.getDouble("price"),
-                        activity.getString("location"),
-                        activity.getString("thumbnail"),
-                        activity.getString("username"),
-                        activity.getString("price_range"),
-                        tags
+                            activity.getString("activity_id"),
+                            activity.getString("title"),
+                            activity.getString("description"),
+                            activity.getDouble("rating"),
+                            activity.getDouble("price"),
+                            activity.getString("location"),
+                            activity.getString("thumbnail"),
+                            activity.getString("username"),
+                            activity.getString("price_range"),
+                            tags
                     );
                     userActivities.add(activityItem);
                 }
@@ -310,7 +308,7 @@ public class ProfileTabFragment extends Fragment {
                     JSONObject itineraryObject = dataArray.getJSONObject(i);
                     JSONObject userObject = itineraryObject.getJSONObject("user");
                     String itineraryUserId = userObject.getString("uuid");
-                    
+
                     // Only add itineraries that belong to the current user
                     if (itineraryUserId.equals(this.userId)) {
                         ItineraryItem itineraryItem = createItineraryItemFromJson(itineraryObject);
@@ -377,12 +375,12 @@ public class ProfileTabFragment extends Fragment {
                 JSONObject jsonObject = new JSONObject(jsonData);
                 JSONArray activities = jsonObject.getJSONArray("data");
                 Log.d(TAG, "Total activities in JSON: " + activities.length());
-                
+
                 List<ActivityItem> newSavedActivities = new ArrayList<>();
-                
+
                 for (int i = 0; i < activities.length(); i++) {
                     JSONObject activity = activities.getJSONObject(i);
-                    
+
                     // Check if the activity has been saved by the current user
                     if (activity.has("saved_by")) {
                         JSONArray savedBy = activity.getJSONArray("saved_by");
@@ -403,16 +401,16 @@ public class ProfileTabFragment extends Fragment {
                             }
 
                             ActivityItem activityItem = new ActivityItem(
-                                activity.getString("activity_id"),
-                                activity.getString("title"),
-                                activity.getString("description"),
-                                activity.getDouble("rating"),
-                                activity.getDouble("price"),
-                                user.getString("username"),
-                                activity.getString("thumbnail"),
-                                activity.getString("location"),
-                                "10:00 AM", // Default time for now
-                                tags
+                                    activity.getString("activity_id"),
+                                    activity.getString("title"),
+                                    activity.getString("description"),
+                                    activity.getDouble("rating"),
+                                    activity.getDouble("price"),
+                                    user.getString("username"),
+                                    activity.getString("thumbnail"),
+                                    activity.getString("location"),
+                                    "10:00 AM", // Default time for now
+                                    tags
                             );
                             newSavedActivities.add(activityItem);
                         }
@@ -420,13 +418,13 @@ public class ProfileTabFragment extends Fragment {
                 }
 
                 Log.d(TAG, "Total saved activities found: " + newSavedActivities.size());
-                
+
                 // Update UI on the main thread
                 if (getActivity() != null) {
                     getActivity().runOnUiThread(() -> {
                         savedActivities.clear();
                         savedActivities.addAll(newSavedActivities);
-                        
+
                         if (savedActivities.isEmpty()) {
                             Log.w(TAG, "No saved activities found for user: " + userId);
                             if (emptyStateText != null) {

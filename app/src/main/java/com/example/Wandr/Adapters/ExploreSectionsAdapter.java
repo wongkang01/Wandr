@@ -1,7 +1,6 @@
 package com.example.Wandr.Adapters;
 
 import android.content.Context;
-import android.graphics.Rect;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -82,7 +81,7 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
             super(itemView);
             tvSectionTitle = itemView.findViewById(R.id.tvSectionTitle);
             rvItems = itemView.findViewById(R.id.rvHorizontalItems);
-            
+
             // Initialize adapter once
             adapter = new HorizontalItemAdapter<>(context, new ArrayList<>(), itemClickListener);
             rvItems.setAdapter(adapter);
@@ -102,63 +101,30 @@ public class ExploreSectionsAdapter<T extends ItemInterface> extends RecyclerVie
                     }
                 });
                 rvItems.setLayoutManager(layoutManager);
-                
+
                 // Set width to match_parent for grid layout
                 ViewGroup.LayoutParams params = rvItems.getLayoutParams();
                 params.width = ViewGroup.LayoutParams.MATCH_PARENT;
                 rvItems.setLayoutParams(params);
-                
+
                 // Update adapter to use match_parent width
                 adapter.setUseMatchParentWidth(true);
             } else {
                 // Use horizontal layout when no filter is selected
                 LinearLayoutManager layoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
                 rvItems.setLayoutManager(layoutManager);
-                
+
                 // Set fixed width for horizontal layout
                 ViewGroup.LayoutParams params = rvItems.getLayoutParams();
                 params.width = ViewGroup.LayoutParams.WRAP_CONTENT;
                 rvItems.setLayoutParams(params);
-                
+
                 // Update adapter to use fixed width
                 adapter.setUseMatchParentWidth(false);
             }
 
             // Update adapter data instead of creating new adapter
             adapter.updateItems(section.getItems());
-        }
-    }
-
-    private static class GridSpacingItemDecoration extends RecyclerView.ItemDecoration {
-        private int spanCount;
-        private int spacing;
-        private boolean includeEdge;
-
-        public GridSpacingItemDecoration(int spanCount, int spacing, boolean includeEdge) {
-            this.spanCount = spanCount;
-            this.spacing = spacing;
-            this.includeEdge = includeEdge;
-        }
-
-        @Override
-        public void getItemOffsets(Rect outRect, View view, RecyclerView parent, RecyclerView.State state) {
-            int position = parent.getChildAdapterPosition(view);
-            int column = position % spanCount;
-
-            if (includeEdge) {
-                outRect.left = spacing - column * spacing / spanCount;
-                outRect.right = (column + 1) * spacing / spanCount;
-                if (position < spanCount) {
-                    outRect.top = spacing;
-                }
-                outRect.bottom = spacing;
-            } else {
-                outRect.left = column * spacing / spanCount;
-                outRect.right = spacing - (column + 1) * spacing / spanCount;
-                if (position >= spanCount) {
-                    outRect.top = spacing;
-                }
-            }
         }
     }
 }

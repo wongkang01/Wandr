@@ -17,8 +17,6 @@ import com.example.Wandr.R;
 import com.example.Wandr.Utils.LanguageUtils;
 import com.google.android.material.button.MaterialButton;
 
-import java.util.concurrent.CompletableFuture;
-
 public class ReviewAdapterNew extends ListAdapter<Product.Review, ReviewAdapterNew.ReviewViewHolder> {
     private final Context context;
     private final LanguageUtils languageUtils;

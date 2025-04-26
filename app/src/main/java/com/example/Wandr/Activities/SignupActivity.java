@@ -1,8 +1,6 @@
 package com.example.Wandr.Activities;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -13,14 +11,14 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.example.Wandr.API.API;
 import com.example.Wandr.R;
-
 import com.example.Wandr.Utils.Container;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.concurrent.ExecutorService;
@@ -28,9 +26,6 @@ import java.util.concurrent.Executors;
 
 public class SignupActivity extends AppCompatActivity {
     private final String TAG = "SignupActivity";
-
-    SharedPreferences mPreferences;
-
     private EditText firstNameField;
     private EditText lastNameField;
     private EditText phoneField;
@@ -195,15 +190,10 @@ public class SignupActivity extends AppCompatActivity {
                         finish();
                     }
                 });
-
-        // Display success message
-        // Navigate to login screen
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-//        executor.shutdown();
-        // Clean up resources if needed
     }
 }

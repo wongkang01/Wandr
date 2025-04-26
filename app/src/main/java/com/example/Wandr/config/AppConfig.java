@@ -2,7 +2,7 @@ package com.example.Wandr.config;
 
 import com.example.Wandr.R;
 import com.example.Wandr.navigation.NavigationItem;
-import java.util.Arrays;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,7 +27,7 @@ public class AppConfig {
         SELECTED_ICONS.put(NavigationItem.HOME.getMenuItemId(), R.drawable.home_48px_filled);
         UNSELECTED_ICONS.put(NavigationItem.HOME.getMenuItemId(), R.drawable.home_48px);
         
-        // Activity
+        // Activit
         SELECTED_ICONS.put(NavigationItem.EXPLORE.getMenuItemId(), R.drawable.search_48px_filled);
         UNSELECTED_ICONS.put(NavigationItem.EXPLORE.getMenuItemId(), R.drawable.search_48px);
         

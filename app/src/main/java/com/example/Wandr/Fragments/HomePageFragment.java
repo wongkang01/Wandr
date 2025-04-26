@@ -26,12 +26,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.API.API;
 import com.example.Wandr.Activities.ActPageActivity;
-import com.example.Wandr.Adapters.VideoAdapter;
 import com.example.Wandr.Adapters.VideoPlayerAdapter;
 import com.example.Wandr.Models.VideoItem;
 import com.example.Wandr.R;
 import com.example.Wandr.Utils.Container;
-import com.google.android.material.tabs.TabLayout;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -46,19 +44,15 @@ import java.util.concurrent.Executors;
 
 public class HomePageFragment extends Fragment {
     private static final String TAG = "HomePageFragment";
-    private static final String KEY_TAB_POSITION = "tab_position";
     private static final String KEY_CURRENT_POSITION = "current_position";
     private static final int PAGE_SIZE = 5; // Number of videos to load at once
     private static final int PRELOAD_COUNT = 2; // Number of videos to preload
 
-    private TabLayout tabLayout;
     private ImageButton searchButton;
     private RecyclerView videoRecyclerView;
-    private VideoAdapter videoAdapter;
 
     private VideoPlayerAdapter videoPlayerAdapter;
     private ArrayList<VideoItem> videoItems;
-    private GestureDetector gestureDetector;
     private int currentPosition = -1;
     private VideoView currentVideoView;
     private ProgressBar loadingIndicator;
@@ -95,8 +89,6 @@ public class HomePageFragment extends Fragment {
 
         // Set up RecyclerView
         videoItems = new ArrayList<>();
-        videoAdapter = new VideoAdapter(requireContext(), videoItems, this::showCommentPage);
-
         videoPlayerAdapter = new VideoPlayerAdapter(requireContext(), videoItems, this::showCommentPage);
 
         // Use ViewPager2-like behavior for RecyclerView with custom layout manager
@@ -144,24 +136,17 @@ public class HomePageFragment extends Fragment {
         videoRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                Log.d(TAG, "Scroll state changed: " + newState);
+                Log.d(TAG, "current position: " + layoutManager.getPosition(snapHelper.findSnapView(layoutManager)));
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     View centerView = snapHelper.findSnapView(layoutManager);
                     if (centerView != null) {
                         int position = layoutManager.getPosition(centerView);
                         if (position != currentPosition) {
-                            // Stop previous video
                             videoPlayerAdapter.changeVideo(position);
-//                            if (currentVideoView != null) {
-////                                currentVideoView.pause();
-//                            }
-                            // Start new video
                             PlayerView videoView = centerView.findViewById(R.id.video_player_view);
-                            if (videoView != null) {
-                                currentPosition = position;
-//                                currentVideoView = videoView;
-                                videoView.setVisibility(View.VISIBLE);
-//                                videoView.start();
-                            }
+                            currentPosition = position;
+                            videoView.setVisibility(View.VISIBLE);
                         }
                     }
                 }
@@ -196,33 +181,6 @@ public class HomePageFragment extends Fragment {
         loadVideos();
         Log.d(TAG, "Loading videos from local JSON file" + videoItems.toString());
 
-//        // Add gesture detection for horizontal swipes
-//        gestureDetector = new GestureDetector(requireContext(),
-//            new GestureDetector.SimpleOnGestureListener() {
-//                private static final int SWIPE_THRESHOLD = 100;
-//                private static final int SWIPE_VELOCITY_THRESHOLD = 100;
-//
-//                @Override
-//                public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-//                    float diffX = e2.getX() - e1.getX();
-//                    float diffY = e2.getY() - e1.getY();
-//
-//                    if (Math.abs(diffX) > Math.abs(diffY) &&
-//                        Math.abs(diffX) > SWIPE_THRESHOLD &&
-//                        Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
-//
-//                        if (diffX < 0) { // Swipe Left
-//                            handleSwipeLeft();
-//                            return true;
-//                        } else { // Swipe Right
-//                            onSwipeRight();
-//                            return true;
-//                        }
-//                    }
-//                    return false;
-//                }
-//        });
-
         GestureDetector gestureDetector = new GestureDetector(
                 requireContext(),
                 new GestureDetector.SimpleOnGestureListener() {
@@ -256,20 +214,18 @@ public class HomePageFragment extends Fragment {
         videoRecyclerView.addOnItemTouchListener(new RecyclerView.OnItemTouchListener() {
             @Override
             public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
-                // feed *every* event into the detector
                 gestureDetector.onTouchEvent(e);
-                // but never actually intercept—return false so RV can still scroll
                 return false;
             }
 
             @Override
             public void onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
-                // feed moves/up into the detector too
                 gestureDetector.onTouchEvent(e);
             }
 
             @Override
-            public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) { }
+            public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) {
+            }
         });
     }
 
@@ -307,29 +263,6 @@ public class HomePageFragment extends Fragment {
                     });
                 }
             });
-
-//            executorService.execute(() -> {
-//                api.getActivities(activities);
-//                mainHandler.post(() -> {
-//                    if (!activities.isEmpty()) {
-//                        allActivities = activities.get();
-//                        Log.d(TAG, "Loading videos from API" + allActivities.length());
-//                        loadVideoPage(currentPage);
-//                    } else {
-//                        Log.e(TAG, "Failed to load JSON data");
-//                        if (loadingIndicator != null) {
-//                            loadingIndicator.setVisibility(View.GONE);
-//                        }
-//                        isLoading = false;
-//                        Fragment errorFragment = new ErrorHandlingFragment();
-//                        getActivity().getSupportFragmentManager().beginTransaction().replace(R.id.frameLayout, errorFragment).commit();
-//
-//                        Toast.makeText(requireContext(), "Error loading content", Toast.LENGTH_SHORT).show();
-//                    }
-//                });
-//            });
-
-//            executorService.shutdown();
         } catch (Exception e) {
             Log.e(TAG, "Error loading data", e);
             if (loadingIndicator != null) {
@@ -433,7 +366,7 @@ public class HomePageFragment extends Fragment {
                     Log.d(TAG, "Added video: " + videoItem.getTitle());
                 }
             }
-            videoAdapter.notifyDataSetChanged();
+            videoPlayerAdapter.notifyDataSetChanged();
 
             if (page == 0 && !videoItems.isEmpty()) {
                 videoRecyclerView.post(() -> {
@@ -456,7 +389,6 @@ public class HomePageFragment extends Fragment {
 
         } catch (JSONException e) {
             Log.e(TAG, "Error loading video page", e);
-            e.printStackTrace();
         } finally {
             isLoading = false;
             if (loadingIndicator != null) {
@@ -468,22 +400,17 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-//        outState.putInt(KEY_TAB_POSITION, tabLayout.getSelectedTabPosition());
         outState.putInt(KEY_CURRENT_POSITION, currentPosition);
     }
 
     private void restoreState(Bundle savedInstanceState) {
-        int savedTabPosition = savedInstanceState.getInt(KEY_TAB_POSITION, 0);
-//        tabLayout.selectTab(tabLayout.getTabAt(savedInstanceState.getInt(KEY_TAB_POSITION, 0)));
         currentPosition = savedInstanceState.getInt(KEY_CURRENT_POSITION, -1);
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        if (currentVideoView != null) {
-            currentVideoView.pause();
-        }
+        videoPlayerAdapter.pauseVideo();
     }
 
     @Override
@@ -512,6 +439,7 @@ public class HomePageFragment extends Fragment {
 
     private void handleSwipeLeft() {
         if (currentPosition != -1 && currentPosition < videoItems.size()) {
+            videoPlayerAdapter.pauseVideo();
             VideoItem currentVideo = videoItems.get(currentPosition);
             Intent intent = new Intent(getActivity(), ActPageActivity.class);
             intent.putExtra("activity_id", currentVideo.getId());
@@ -540,38 +468,23 @@ public class HomePageFragment extends Fragment {
         return json;
     }
 
-    public void onSwipeRight() {
-        // Handle swipe right gesture
-        if (tabLayout.getSelectedTabPosition() == 1) {
-            tabLayout.selectTab(tabLayout.getTabAt(0));
-        }
-    }
-
     private void showCommentPage(int position) {
         if (position != RecyclerView.NO_POSITION && position < videoItems.size()) {
             VideoItem currentVideo = videoItems.get(position);
             RecyclerView.ViewHolder holder = videoRecyclerView.findViewHolderForAdapterPosition(position);
-            VideoAdapter.VideoViewHolder currentHolder = null;
+            VideoPlayerAdapter.VideoViewHolder currentHolder = null;
 
-            if (holder instanceof VideoAdapter.VideoViewHolder) {
-                currentHolder = (VideoAdapter.VideoViewHolder) holder;
-                currentHolder.pauseVideo();
+            if (holder instanceof VideoPlayerAdapter.VideoViewHolder) {
+                currentHolder = (VideoPlayerAdapter.VideoViewHolder) holder;
             }
 
-            final VideoAdapter.VideoViewHolder finalHolder = currentHolder;
-
             CommentPageFragment commentPageFragment = CommentPageFragment.newInstance(currentVideo.getId());
-            commentPageFragment.setOnDismissListener(() -> {
-                if (finalHolder != null) {
-                    finalHolder.resumeVideo();
-                }
-            });
             commentPageFragment.setOnCommentAddedListener(comment -> {
                 // Update the comments in the current video item
                 if (currentVideo != null) {
                     currentVideo.addComment(comment);
                     // Notify adapter of the change to refresh the view
-                    videoAdapter.notifyItemChanged(position);
+                    videoPlayerAdapter.notifyItemChanged(position);
                 }
             });
             commentPageFragment.show(getChildFragmentManager(), "CommentBottomSheet");

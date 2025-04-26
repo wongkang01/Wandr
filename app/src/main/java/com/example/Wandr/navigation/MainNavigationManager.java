@@ -2,12 +2,15 @@ package com.example.Wandr.navigation;
 
 import android.graphics.drawable.Drawable;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
+
 import com.example.Wandr.R;
 import com.google.android.material.navigation.NavigationBarView;
+
 import java.util.Map;
 
 public class MainNavigationManager implements NavigationManager {
@@ -16,7 +19,6 @@ public class MainNavigationManager implements NavigationManager {
     private final Map<Integer, Integer> selectedIcons;
     private final Map<Integer, Integer> unselectedIcons;
     private NavigationListener navigationListener;
-    private boolean isOnUsersPage;
     private boolean doubleBackToExitPressedOnce;
     private final Runnable resetDoubleBackToExit;
 

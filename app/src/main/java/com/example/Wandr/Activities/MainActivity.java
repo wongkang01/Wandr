@@ -1,27 +1,28 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
-import android.os.Bundle;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+
 import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
+
+import com.example.Wandr.Fragments.ExploreContainerFragment;
+import com.example.Wandr.Fragments.HomePageFragment;
+import com.example.Wandr.Fragments.ProfilePageFragment;
+import com.example.Wandr.Fragments.ShopPageFragment;
+import com.example.Wandr.Fragments.UploadActivityFragment;
 import com.example.Wandr.R;
 import com.example.Wandr.config.AppConfig;
 import com.example.Wandr.core.BaseActivity;
-import com.example.Wandr.Fragments.*;
+import com.example.Wandr.databinding.ActivityMainBinding;
 import com.example.Wandr.navigation.MainNavigationManager;
 import com.example.Wandr.navigation.NavigationItem;
 import com.example.Wandr.navigation.NavigationListener;
 import com.example.Wandr.navigation.NavigationManager;
-import com.example.Wandr.Utils.SwipeGestureListener;
-import com.example.Wandr.databinding.ActivityMainBinding;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends BaseActivity implements NavigationListener {
     private ActivityMainBinding binding;
     private NavigationManager navigationManager;
-    private GestureDetector gestureDetector;
     private NavigationItem currentItem;
 
     @Override

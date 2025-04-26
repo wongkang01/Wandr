@@ -6,21 +6,23 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.net.Uri;
-import android.nfc.Tag;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import java.lang.reflect.Type;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -30,51 +32,24 @@ import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
-import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-
 import com.example.Wandr.API.API;
 import com.example.Wandr.Activities.MainActivity;
-import com.google.android.gms.common.api.ApiException;
-import com.google.android.libraries.places.api.model.AutocompletePrediction;
-import com.google.android.libraries.places.api.model.AutocompleteSessionToken;
-import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest;
-import com.google.android.libraries.places.api.net.FetchPlaceRequest;
-import com.google.android.libraries.places.api.net.PlacesClient;
-
 import com.example.Wandr.Adapters.MediaPagerAdapter;
 import com.example.Wandr.Models.UploadContent;
 import com.example.Wandr.R;
 import com.example.Wandr.databinding.FragmentUploadActivityPageBinding;
-import com.example.Wandr.databinding.FragmentUploadActivityPageBinding;
-import com.google.android.gms.common.api.Status;
-import com.google.android.libraries.places.api.Places;
-import com.google.android.libraries.places.api.model.Place;
-import com.google.android.libraries.places.widget.Autocomplete;
-import com.google.android.libraries.places.widget.AutocompleteActivity;
-import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.FirebaseApp;
-import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageMetadata;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 
 import org.json.JSONObject;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -82,23 +57,13 @@ import java.util.concurrent.Executors;
 public class UploadActivityFragment extends Fragment {
     private static final String TAG = "UploadActivityFragment";
     private FragmentUploadActivityPageBinding binding;
-
     private static final int MAX_MEDIA_COUNT = 10;
     private final List<Uri> selectedMedia = new ArrayList<>();
     private MediaPagerAdapter mediaPagerAdapter;
     private UploadContent uploadContent;
-
     private ActivityResultLauncher<Intent> mediaPickerLauncher, cameraLauncher;
-
     private Uri capturedMediaUri;
 
-    private static final int AUTOCOMPLETE_REQUEST_CODE = 1001;
-    private Place selectedPlace;
-
-    // Add these as class member variables
-    private PlacesClient placesClient;
-    private ArrayAdapter<PlaceAutocomplete> placesAdapter;
-    private List<PlaceAutocomplete> placeAutocompleteList = new ArrayList<>();
     private TextView selectedLocationText;
     private EditText locationInput;
     private TextInputEditText priceInput;
@@ -158,12 +123,6 @@ public class UploadActivityFragment extends Fragment {
         binding.btnChangeMedia.setOnClickListener(v -> {
             showMediaSelectionDialog();
         });
-//        // Initialize Places
-//        if (!Places.isInitialized() && getContext() != null) {
-//            Places.initialize(getContext(), getString(R.string.google_maps_key));
-//        }
-//        placesClient = Places.createClient(requireContext());
-
 
         setupMediaPicker();
         setupViewPager();
@@ -225,7 +184,6 @@ public class UploadActivityFragment extends Fragment {
     }
 
 
-
     private void setupLocationInput() {
         // Just track text changes and update the model
         locationInput.addTextChangedListener(new TextWatcher() {
@@ -244,148 +202,6 @@ public class UploadActivityFragment extends Fragment {
             }
         });
     }
-
-
-//    private void setupLocationInput() {
-//        // Create adapter with empty list (will be updated as user types)
-//        placesAdapter = new ArrayAdapter<>(
-//                requireContext(),
-//                android.R.layout.simple_dropdown_item_1line,
-//                placeAutocompleteList
-//        );
-//
-//        locationInput.setAdapter(placesAdapter);
-//        locationInput.setThreshold(2); // Show suggestions after 3 characters
-//
-//        // Force display dropdown when clicking on input
-//        locationInput.setOnClickListener(v -> {
-//            if (locationInput.getText().length() >= 3 && !placeAutocompleteList.isEmpty()) {
-//                locationInput.showDropDown();
-//            }
-//        });
-//
-//        // Make sure dropdown appears above keyboard
-//        locationInput.setDropDownHeight(ViewGroup.LayoutParams.WRAP_CONTENT);
-//        // Ensure dropdown is displayed when typing
-//        locationInput.setOnFocusChangeListener((v, hasFocus) -> {
-//            if (hasFocus && locationInput.getText().length() >= 3) {
-//                locationInput.showDropDown();
-//            }
-//        });
-//        // Add text change listener for location input
-//        locationInput.addTextChangedListener(new TextWatcher() {
-//            private final Handler handler = new Handler(Looper.getMainLooper());
-//            private Runnable runnable;
-//
-//            @Override
-//            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-//
-//            @Override
-//            public void onTextChanged(CharSequence s, int start, int before, int count) {
-//                handler.removeCallbacks(runnable);
-//            }
-//
-//            @Override
-//            public void afterTextChanged(Editable s) {
-//                String query = s.toString();
-//                selectedLocationText.setVisibility(View.GONE);
-//                selectedPlace = null;
-//
-//                if (query.length() >= 3) {
-//                    // Delay network call to avoid too many requests while typing
-//                    runnable = () -> fetchPlacePredictions(query);
-//                    handler.postDelayed(runnable, 300);
-//                } else {
-//                    placeAutocompleteList.clear();
-//                    placesAdapter.notifyDataSetChanged();
-//                }
-//            }
-//        });
-//
-//        // Handle item selection
-//        locationInput.setOnItemClickListener((parent, view, position, id) -> {
-//            PlaceAutocomplete placeAutocomplete = placesAdapter.getItem(position);
-//            if (placeAutocomplete != null) {
-//                locationInput.setText(placeAutocomplete.getPrimaryText());
-//                fetchPlaceDetails(placeAutocomplete.getPlaceId());
-//            }
-//        });
-//    }
-
-    //    private void fetchPlacePredictions(String query) {
-//        Log.d("Places", "Fetching predictions for: " + query);
-//
-//        // Create a session token to group related requests
-//        AutocompleteSessionToken token = AutocompleteSessionToken.newInstance();
-//
-//        FindAutocompletePredictionsRequest request = FindAutocompletePredictionsRequest.builder()
-//                .setQuery(query)
-//                .setSessionToken(token)
-//                .build();
-//
-//        placesClient.findAutocompletePredictions(request)
-//                .addOnSuccessListener(response -> {
-//                    Log.d("Places", "SUCCESS - Got " + response.getAutocompletePredictions().size() + " predictions");
-//
-//                    placeAutocompleteList.clear();
-//                    for (AutocompletePrediction prediction : response.getAutocompletePredictions()) {
-//                        Log.d("Places", "Prediction: " + prediction.getPrimaryText(null));
-//                        placeAutocompleteList.add(new PlaceAutocomplete(
-//                                prediction.getPlaceId(),
-//                                prediction.getPrimaryText(null).toString(),
-//                                prediction.getSecondaryText(null).toString()
-//                        ));
-//                    }
-//
-//                    placesAdapter.notifyDataSetChanged();
-//
-//                    // Force dropdown to show
-//                    if (locationInput.hasFocus() && !placeAutocompleteList.isEmpty()) {
-//                        locationInput.showDropDown();
-//                    }
-//                })
-//                .addOnFailureListener(exception -> {
-//                    if (exception instanceof ApiException) {
-//                        ApiException apiException = (ApiException) exception;
-//                        Log.e("Places", "ERROR - API exception: " + apiException.getStatusCode() +
-//                               " - " + apiException.getMessage());
-//                    } else {
-//                        Log.e("Places", "ERROR - Unknown exception: " + exception.getMessage());
-//                        exception.printStackTrace();
-//                    }
-//                });
-//    }
-//
-//    private void fetchPlaceDetails(String placeId) {
-//        // Specify the fields to return
-//        List<Place.Field> placeFields = Arrays.asList(
-//                Place.Field.ID,
-//                Place.Field.NAME,
-//                Place.Field.ADDRESS,
-//                Place.Field.LAT_LNG
-//        );
-//
-//        // Construct a request object, passing the place ID and fields array
-//        FetchPlaceRequest request = FetchPlaceRequest.builder(placeId, placeFields).build();
-//
-//        // Add a listener to handle the response
-//        placesClient.fetchPlace(request)
-//                .addOnSuccessListener(response -> {
-//                    Place place = response.getPlace();
-//                    selectedPlace = place;
-//                    selectedLocationText.setText(place.getAddress());
-//                    selectedLocationText.setVisibility(View.VISIBLE);
-//                    uploadContent.setLocation(place.getName());
-//                    uploadContent.setLatLng(place.getLatLng());
-//                })
-//                .addOnFailureListener(exception -> {
-//                    if (exception instanceof ApiException) {
-//                        ApiException apiException = (ApiException) exception;
-//                        Log.e("Places", "Place not found: " + apiException.getStatusCode());
-//                        Toast.makeText(getContext(), "Error fetching place details", Toast.LENGTH_SHORT).show();
-//                    }
-//                });
-//    }
     private void setupPriceInput() {
         priceInput.addTextChangedListener(new TextWatcher() {
             @Override
@@ -587,6 +403,7 @@ public class UploadActivityFragment extends Fragment {
             updateMediaPreviewVisibility();
         }
     }
+
     private boolean validateInput() {
         boolean isValid = true;
 
@@ -665,12 +482,6 @@ public class UploadActivityFragment extends Fragment {
     }
 
     private void prepareUploadContent() {
-        // gmaps api implementation
-//        if (selectedPlace != null) {
-//            uploadContent.setLocation(selectedPlace.getName());
-//            uploadContent.setLatLng(selectedPlace.getLatLng());
-//        }
-
         // normal location implementation
         String location = locationInput.getText().toString().trim();
         uploadContent.setLocation(location);

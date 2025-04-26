@@ -1,26 +1,23 @@
 package com.example.Wandr.Fragments;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Gravity;
 import android.view.ViewGroup.LayoutParams;
-import android.graphics.drawable.ColorDrawable;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Toast;
 import android.widget.PopupWindow;
 import android.widget.TextView;
-import android.widget.ImageView;
-import android.view.ViewTreeObserver;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.animation.ValueAnimator;
-import android.content.res.ColorStateList;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
@@ -54,9 +51,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class ExplorePageFragment extends Fragment implements 
+public class ExplorePageFragment extends Fragment implements
         HorizontalItemAdapter.OnItemClickListener<ActivityItem> {
-    
+
     private RecyclerView rvSections;
     private ExploreSectionsAdapter<ActivityItem> sectionsAdapter;
     private List<ExploreSection<ActivityItem>> sections;
@@ -108,12 +105,12 @@ public class ExplorePageFragment extends Fragment implements
         // Set up fragment result listener to receive filter updates
         if (getActivity() != null) {
             getActivity().getSupportFragmentManager().setFragmentResultListener(
-                "filter_result",
-                getViewLifecycleOwner(),
-                (requestKey, result) -> {
-                    currentFilter = Filter.fromBundle(result);
-                    loadDataFromJson();
-                }
+                    "filter_result",
+                    getViewLifecycleOwner(),
+                    (requestKey, result) -> {
+                        currentFilter = Filter.fromBundle(result);
+                        loadDataFromJson();
+                    }
             );
         }
 
@@ -174,9 +171,9 @@ public class ExplorePageFragment extends Fragment implements
         for (int i = 0; i < dataArray.length(); i++) {
             JSONObject activityObject = dataArray.getJSONObject(i);
             ActivityItem activityItem = createActivityItemFromJson(activityObject);
-            
+
             if (activityItem == null) continue;
-            
+
             allItems.add(activityItem);
 
             // Add to sections based on criteria
@@ -231,7 +228,7 @@ public class ExplorePageFragment extends Fragment implements
         if (currentFilter == null) {
             return true; // If no filter is set, pass all items
         }
-        
+
         // Check price filter
         if (price < currentFilter.getMinPrice() || price > currentFilter.getMaxPrice()) {
             return false;
@@ -245,8 +242,8 @@ public class ExplorePageFragment extends Fragment implements
         return true;
     }
 
-    private void sortItemsByFilter(List<ActivityItem> popularItems, 
-                                 Map<String, List<ActivityItem>> tagMap) {
+    private void sortItemsByFilter(List<ActivityItem> popularItems,
+                                   Map<String, List<ActivityItem>> tagMap) {
         if (currentFilter == null) return;
 
         switch (currentFilter.getSortBy()) {
@@ -266,33 +263,33 @@ public class ExplorePageFragment extends Fragment implements
     }
 
     private void sortItemsByPrice(List<ActivityItem> popularItems,
-                                Map<String, List<ActivityItem>> tagMap, boolean descending) {
-        popularItems.sort((a, b) -> descending ? 
-            Double.compare(b.getPrice(), a.getPrice()) : 
-            Double.compare(a.getPrice(), b.getPrice()));
-        
-        for (List<ActivityItem> items : tagMap.values()) {
-            items.sort((a, b) -> descending ? 
-                Double.compare(b.getPrice(), a.getPrice()) : 
+                                  Map<String, List<ActivityItem>> tagMap, boolean descending) {
+        popularItems.sort((a, b) -> descending ?
+                Double.compare(b.getPrice(), a.getPrice()) :
                 Double.compare(a.getPrice(), b.getPrice()));
+
+        for (List<ActivityItem> items : tagMap.values()) {
+            items.sort((a, b) -> descending ?
+                    Double.compare(b.getPrice(), a.getPrice()) :
+                    Double.compare(a.getPrice(), b.getPrice()));
         }
     }
 
     private void sortItemsByRating(List<ActivityItem> popularItems,
-                                 Map<String, List<ActivityItem>> tagMap, boolean descending) {
-        popularItems.sort((a, b) -> descending ? 
-            Double.compare(b.getRating(), a.getRating()) : 
-            Double.compare(a.getRating(), b.getRating()));
-        
-        for (List<ActivityItem> items : tagMap.values()) {
-            items.sort((a, b) -> descending ? 
-                Double.compare(b.getRating(), a.getRating()) : 
+                                   Map<String, List<ActivityItem>> tagMap, boolean descending) {
+        popularItems.sort((a, b) -> descending ?
+                Double.compare(b.getRating(), a.getRating()) :
                 Double.compare(a.getRating(), b.getRating()));
+
+        for (List<ActivityItem> items : tagMap.values()) {
+            items.sort((a, b) -> descending ?
+                    Double.compare(b.getRating(), a.getRating()) :
+                    Double.compare(a.getRating(), b.getRating()));
         }
     }
 
-    private void createAndAddSections(List<ActivityItem> popularItems, 
-                                    Map<String, List<ActivityItem>> tagMap) {
+    private void createAndAddSections(List<ActivityItem> popularItems,
+                                      Map<String, List<ActivityItem>> tagMap) {
         sections.clear();
         allSections.clear();
 
@@ -304,7 +301,7 @@ public class ExplorePageFragment extends Fragment implements
         // Add sections for predefined tags
         for (String tag : predefinedTags) {
             if (tag.equals("Popular")) continue; // Skip Popular as it's already handled
-            
+
             List<ActivityItem> tagItems = tagMap.get(tag);
             if (tagItems != null && !tagItems.isEmpty()) {
                 addSection(tag, tagItems);
@@ -331,8 +328,8 @@ public class ExplorePageFragment extends Fragment implements
         for (String word : words) {
             if (!word.isEmpty()) {
                 result.append(Character.toUpperCase(word.charAt(0)))
-                      .append(word.substring(1).toLowerCase())
-                      .append(" ");
+                        .append(word.substring(1).toLowerCase())
+                        .append(" ");
             }
         }
         return result.toString().trim();
@@ -362,7 +359,7 @@ public class ExplorePageFragment extends Fragment implements
                                     break;
                                 }
                             }
-                            
+
                             if (hasMatchingTag && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
                                 filteredItems.add(item);
                             }
@@ -384,9 +381,9 @@ public class ExplorePageFragment extends Fragment implements
                     boolean matchesSearch = item.getTitle().toLowerCase().contains(query.toLowerCase()) ||
                             item.getDescription().toLowerCase().contains(query.toLowerCase()) ||
                             item.getLocation().toLowerCase().contains(query.toLowerCase());
-                    boolean matchesTag = selectedButton == null || 
-                                      item.getTags().contains(selectedButton.getText().toString());
-                    
+                    boolean matchesTag = selectedButton == null ||
+                            item.getTags().contains(selectedButton.getText().toString());
+
                     if (matchesSearch && matchesTag && addedItemIds.add(item.getId()) && passesFilters(item.getRating(), item.getPrice())) {
                         filteredItems.add(item);
                     }
@@ -401,19 +398,19 @@ public class ExplorePageFragment extends Fragment implements
 
     // List of predefined tags
     private String[] predefinedTags = {
-        "Popular",
-        "Food & Drinks",
-        "Attractions",
-        "Museums",
-        "Shopping",
-        "Groceries",
-        "Hotels",
-        "America",
-        "Asia",
-        "Australia",
-        "Europe",
-        "Antarctica",
-        "Africa"
+            "Popular",
+            "Food & Drinks",
+            "Attractions",
+            "Museums",
+            "Shopping",
+            "Groceries",
+            "Hotels",
+            "America",
+            "Asia",
+            "Australia",
+            "Europe",
+            "Antarctica",
+            "Africa"
     };
 
     @Override
@@ -448,9 +445,9 @@ public class ExplorePageFragment extends Fragment implements
             // Navigate to ItineraryExplorePageFragment
             if (getActivity() != null) {
                 getActivity().getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.frameLayout, new ItineraryExplorePageFragment())
-                    .addToBackStack(null)
-                    .commit();
+                        .replace(R.id.frameLayout, new ItineraryExplorePageFragment())
+                        .addToBackStack(null)
+                        .commit();
             }
             dropdownPopup.dismiss();
             isDropdownVisible = false;
@@ -563,7 +560,7 @@ public class ExplorePageFragment extends Fragment implements
                             break;
                         }
                     }
-                    
+
                     if (hasMatchingTag && passesFilters(item.getRating(), item.getPrice()) && addedItemIds.add(item.getId())) {
                         allItems.add(item);
                     }
@@ -618,10 +615,10 @@ public class ExplorePageFragment extends Fragment implements
     private void setupSearch(View view) {
         searchBarLayout = view.findViewById(R.id.searchBarLayout);
         searchEditText = view.findViewById(R.id.searchEditText);
-        
+
         // Set up search bar styling and behavior
         setupSearchBar();
-        
+
         // Set up text change listener
         setupSearchTextWatcher();
 
@@ -653,7 +650,7 @@ public class ExplorePageFragment extends Fragment implements
         searchEditText.setTextSize(16f);
         searchEditText.setHintTextColor(getResources().getColor(R.color.SecondaryText));
         searchEditText.setTextColor(getResources().getColor(R.color.PrimaryText));
-        
+
         // Set up focus change listener
         searchEditText.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
@@ -672,7 +669,8 @@ public class ExplorePageFragment extends Fragment implements
 
         searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -689,7 +687,8 @@ public class ExplorePageFragment extends Fragment implements
             }
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+            }
         });
     }
 
@@ -697,24 +696,24 @@ public class ExplorePageFragment extends Fragment implements
         MaterialButton filterButton = view.findViewById(R.id.filterButton);
         filterButton.setOnClickListener(v -> {
             FilterBottomSheetFragment bottomSheet = FilterBottomSheetFragment.newInstance(
-                new FilterBottomSheetFragment.FilterCallback() {
-                    @Override
-                    public void onFilterApplied(Filter filter) {
-                        currentFilter = filter;
-                        if (selectedButton != null) {
-                            // If a tag is selected, filter by that tag first
-                            filterSectionsByTag(selectedButton.getText().toString());
-                        } else {
-                            // If no tag is selected, show all sections with filter applied
-                            loadDataFromJson();
+                    new FilterBottomSheetFragment.FilterCallback() {
+                        @Override
+                        public void onFilterApplied(Filter filter) {
+                            currentFilter = filter;
+                            if (selectedButton != null) {
+                                // If a tag is selected, filter by that tag first
+                                filterSectionsByTag(selectedButton.getText().toString());
+                            } else {
+                                // If no tag is selected, show all sections with filter applied
+                                loadDataFromJson();
+                            }
+                            // Scroll to top of RecyclerView
+                            if (rvSections != null) {
+                                rvSections.smoothScrollToPosition(0);
+                            }
                         }
-                        // Scroll to top of RecyclerView
-                        if (rvSections != null) {
-                            rvSections.smoothScrollToPosition(0);
-                        }
-                    }
-                },
-                currentFilter
+                    },
+                    currentFilter
             );
             bottomSheet.show(getChildFragmentManager(), "FilterBottomSheet");
         });
@@ -743,12 +742,12 @@ public class ExplorePageFragment extends Fragment implements
         rvSections = view.findViewById(R.id.rvSections);
         sections = new ArrayList<>();
         allSections = new ArrayList<>();
-        
+
         // Set up RecyclerView
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
         sectionsAdapter = new ExploreSectionsAdapter<>(getContext(), sections, this::onItemClick);
         rvSections.setAdapter(sectionsAdapter);
-        
+
         // Enable nested scrolling
         rvSections.setNestedScrollingEnabled(true);
     }

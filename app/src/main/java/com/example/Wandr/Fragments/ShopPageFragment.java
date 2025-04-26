@@ -7,33 +7,31 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
-import android.widget.TextView;
 import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.LinearSnapHelper;
+import androidx.recyclerview.widget.PagerSnapHelper;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Activities.CartActivity;
+import com.example.Wandr.Activities.ProductDetailActivity;
+import com.example.Wandr.Adapters.CartAdapter;
+import com.example.Wandr.Adapters.CurrencyAdapter;
 import com.example.Wandr.Adapters.FeaturedProductAdapter;
 import com.example.Wandr.Adapters.ProductAdapter;
-import com.example.Wandr.Adapters.CurrencyAdapter;
-import com.example.Wandr.Adapters.CartAdapter;
+import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.Models.Filter;
 import com.example.Wandr.Models.Product;
-import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.R;
 import com.example.Wandr.databinding.FragmentShopPageBinding;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -53,8 +51,6 @@ import okhttp3.Callback;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-
-import com.example.Wandr.Activities.ProductDetailActivity;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -136,7 +132,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        
+
         // Initialize cart manager
         cartManager = CartManager.getInstance();
         cartManager.addListener(this);
@@ -148,7 +144,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
         // Add snapping behavior
         PagerSnapHelper featuredSnapHelper = new PagerSnapHelper();
         featuredSnapHelper.attachToRecyclerView(binding.rvFeatured);
-        
+
         LinearSnapHelper productsSnapHelper = new LinearSnapHelper();
         productsSnapHelper.attachToRecyclerView(binding.rvProducts);
 
@@ -178,19 +174,19 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             Gson gson = new Gson();
             JsonObject jsonObject = gson.fromJson(jsonString, JsonObject.class);
             Product[] productsArray = gson.fromJson(jsonObject.getAsJsonArray("products"), Product[].class);
-            
+
             products = new ArrayList<>(Arrays.asList(productsArray));
             filteredProducts = new ArrayList<>(products);
-            
+
             // Sort products by purchase count and get top 7 for featured section
             featuredProducts = new ArrayList<>(products);
             Collections.sort(featuredProducts, (p1, p2) -> Integer.compare(p2.getPurchaseCount(), p1.getPurchaseCount()));
             featuredProducts = featuredProducts.subList(0, Math.min(7, featuredProducts.size()));
-            
+
             // Set up adapters with click listeners
             productAdapter = new ProductAdapter(getContext(), filteredProducts, this);
             featuredProductAdapter = new FeaturedProductAdapter(getContext(), featuredProducts, this);
-            
+
             binding.rvProducts.setAdapter(productAdapter);
             binding.rvFeatured.setAdapter(featuredProductAdapter);
         } catch (Exception e) {
@@ -221,62 +217,62 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
                 filteredProducts.add(product);
             }
         }
-        
+
         // Update UI based on search results
         if (filteredProducts.isEmpty() && !query.isEmpty()) {
             // No products found - show message and hide other sections
             binding.tvNoProducts.setVisibility(View.VISIBLE);
             binding.rvProducts.setVisibility(View.GONE);
             binding.allProductsHeader.setVisibility(View.GONE);
-            
+
             // Hide featured section with animation
             binding.tvFeaturedTitle.animate()
-                .alpha(0f)
-                .setDuration(300)
-                .withEndAction(() -> binding.tvFeaturedTitle.setVisibility(View.GONE))
-                .start();
-
-            binding.featuredSection.animate()
-                .alpha(0f)
-                .setDuration(300)
-                .withEndAction(() -> binding.featuredSection.setVisibility(View.GONE))
-                .start();
-        } else {
-            // Products found or empty query - restore normal view
-            binding.tvNoProducts.setVisibility(View.GONE);
-            binding.rvProducts.setVisibility(View.VISIBLE);
-            binding.allProductsHeader.setVisibility(View.VISIBLE);
-            
-            // Handle featured section visibility based on query
-            if (query.isEmpty()) {
-                binding.tvFeaturedTitle.setVisibility(View.VISIBLE);
-                binding.tvFeaturedTitle.setAlpha(0f);
-                binding.tvFeaturedTitle.animate()
-                    .alpha(1f)
-                    .setDuration(300)
-                    .start();
-
-                binding.featuredSection.setVisibility(View.VISIBLE);
-                binding.featuredSection.setAlpha(0f);
-                binding.featuredSection.animate()
-                    .alpha(1f)
-                    .setDuration(300)
-                    .start();
-            } else {
-                binding.tvFeaturedTitle.animate()
                     .alpha(0f)
                     .setDuration(300)
                     .withEndAction(() -> binding.tvFeaturedTitle.setVisibility(View.GONE))
                     .start();
 
-                binding.featuredSection.animate()
+            binding.featuredSection.animate()
                     .alpha(0f)
                     .setDuration(300)
                     .withEndAction(() -> binding.featuredSection.setVisibility(View.GONE))
                     .start();
+        } else {
+            // Products found or empty query - restore normal view
+            binding.tvNoProducts.setVisibility(View.GONE);
+            binding.rvProducts.setVisibility(View.VISIBLE);
+            binding.allProductsHeader.setVisibility(View.VISIBLE);
+
+            // Handle featured section visibility based on query
+            if (query.isEmpty()) {
+                binding.tvFeaturedTitle.setVisibility(View.VISIBLE);
+                binding.tvFeaturedTitle.setAlpha(0f);
+                binding.tvFeaturedTitle.animate()
+                        .alpha(1f)
+                        .setDuration(300)
+                        .start();
+
+                binding.featuredSection.setVisibility(View.VISIBLE);
+                binding.featuredSection.setAlpha(0f);
+                binding.featuredSection.animate()
+                        .alpha(1f)
+                        .setDuration(300)
+                        .start();
+            } else {
+                binding.tvFeaturedTitle.animate()
+                        .alpha(0f)
+                        .setDuration(300)
+                        .withEndAction(() -> binding.tvFeaturedTitle.setVisibility(View.GONE))
+                        .start();
+
+                binding.featuredSection.animate()
+                        .alpha(0f)
+                        .setDuration(300)
+                        .withEndAction(() -> binding.featuredSection.setVisibility(View.GONE))
+                        .start();
             }
         }
-        
+
         productAdapter.submitList(filteredProducts);
     }
 
@@ -289,10 +285,10 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             @Override
             public void onFilterApplied(Filter filter) {
                 List<Product> filteredProducts = new ArrayList<>(products);
-                
+
                 // Apply price range filter
-                filteredProducts.removeIf(product -> 
-                    product.getPrice() < filter.getMinPrice() || product.getPrice() > filter.getMaxPrice());
+                filteredProducts.removeIf(product ->
+                        product.getPrice() < filter.getMinPrice() || product.getPrice() > filter.getMaxPrice());
 
                 // Apply rating filter
                 if (filter.getMinRating() > 0) {
@@ -331,13 +327,13 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
     private void showCurrencySelector() {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(requireContext());
         View bottomSheetView = getLayoutInflater().inflate(R.layout.bottom_sheet_currency_selection, null);
-        
+
         RecyclerView rvCurrencies = bottomSheetView.findViewById(R.id.rvCurrencies);
         rvCurrencies.setLayoutManager(new LinearLayoutManager(getContext()));
-        
+
         CurrencyAdapter adapter = new CurrencyAdapter(currencies, currentCurrency, this);
         rvCurrencies.setAdapter(adapter);
-        
+
         bottomSheetDialog.setContentView(bottomSheetView);
         bottomSheetDialog.show();
     }
@@ -347,7 +343,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
         if (!currency.equals(currentCurrency)) {
             currentCurrency = currency;
             binding.btnCurrency.setText(currency.trim());
-            
+
             if (exchangeRates != null) {
                 updatePrices();
             } else {
@@ -388,7 +384,7 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
                     String responseBody = response.body().string();
                     exchangeRates = gson.fromJson(responseBody, JsonObject.class)
                             .getAsJsonObject("rates");
-                    
+
                     getActivity().runOnUiThread(() -> {
                         if (isAdded() && getActivity() != null) {
                             updatePrices();
@@ -442,22 +438,32 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
 
     private Locale getLocaleForCurrency(String currencyCode) {
         switch (currencyCode) {
-            case "USD": return Locale.US;
-            case "EUR": return Locale.GERMANY;
-            case "GBP": return Locale.UK;
-            case "JPY": return Locale.JAPAN;
-            case "AUD": return new Locale("en", "AU");
-            case "CAD": return new Locale("en", "CA");
-            case "CHF": return new Locale("de", "CH");
-            case "CNY": return Locale.CHINA;
-            default: return Locale.US;
+            case "USD":
+                return Locale.US;
+            case "EUR":
+                return Locale.GERMANY;
+            case "GBP":
+                return Locale.UK;
+            case "JPY":
+                return Locale.JAPAN;
+            case "AUD":
+                return new Locale("en", "AU");
+            case "CAD":
+                return new Locale("en", "CA");
+            case "CHF":
+                return new Locale("de", "CH");
+            case "CNY":
+                return Locale.CHINA;
+            default:
+                return Locale.US;
         }
     }
 
     private void setupSearchFunctionality() {
         binding.searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -466,7 +472,8 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             }
 
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+            }
         });
     }
 
@@ -492,26 +499,26 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
         if (cartBottomSheet == null) {
             cartBottomSheet = new BottomSheetDialog(requireContext());
             View bottomSheetView = getLayoutInflater().inflate(R.layout.bottom_sheet_cart, null);
-            
+
             RecyclerView rvCartItems = bottomSheetView.findViewById(R.id.rvCartItems);
             rvCartItems.setLayoutManager(new LinearLayoutManager(getContext()));
-            
+
             cartAdapter = new CartAdapter(getContext(), this);
             rvCartItems.setAdapter(cartAdapter);
-            
+
             tvTotalPrice = bottomSheetView.findViewById(R.id.tvTotalPrice);
             ImageButton btnClose = bottomSheetView.findViewById(R.id.btnClose);
             MaterialButton btnCheckout = bottomSheetView.findViewById(R.id.btnCheckout);
-            
+
             btnClose.setOnClickListener(v -> cartBottomSheet.dismiss());
             btnCheckout.setOnClickListener(v -> {
                 // TODO: Implement checkout functionality
                 Toast.makeText(getContext(), "Checkout functionality coming soon!", Toast.LENGTH_SHORT).show();
             });
-            
+
             cartBottomSheet.setContentView(bottomSheetView);
         }
-        
+
         cartAdapter.submitList(cartManager.getCartItems());
         updateCartTotal();
         cartBottomSheet.show();
@@ -556,13 +563,5 @@ public class ShopPageFragment extends Fragment implements ProductAdapter.OnProdu
             cartManager.removeListener(this);
         }
         binding = null;
-    }
-
-    private void setupProductCard(Product product, View view) {
-        view.setOnClickListener(v -> {
-            Intent intent = new Intent(requireContext(), ProductDetailActivity.class);
-            intent.putExtra("product_id", product.getId());
-            startActivity(intent);
-        });
     }
 }

@@ -1,9 +1,8 @@
 package com.example.Wandr.Activities;
 
 import android.content.pm.PackageManager;
-import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,6 +12,7 @@ import com.example.Wandr.R;
 import com.example.Wandr.core.SettingsBaseActivity;
 
 public class AboutActivity extends SettingsBaseActivity {
+    private static final String TAG = "AboutActivity";
     private Toolbar toolbar;
     private TextView versionText;
     private TextView descriptionText;
@@ -42,7 +42,7 @@ public class AboutActivity extends SettingsBaseActivity {
             String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             versionText.setText(getString(R.string.version_format, versionName));
         } catch (PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error getting version name", e);
             versionText.setText(R.string.version_format);
         }
 

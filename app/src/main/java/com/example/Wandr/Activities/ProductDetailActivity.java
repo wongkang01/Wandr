@@ -1,9 +1,9 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
-import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
@@ -16,27 +16,26 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.airbnb.lottie.LottieAnimationView;
 import com.bumptech.glide.Glide;
 import com.example.Wandr.Adapters.ReviewAdapterNew;
 import com.example.Wandr.Models.CartManager;
 import com.example.Wandr.Models.Product;
 import com.example.Wandr.R;
 import com.example.Wandr.core.SettingsBaseActivity;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.airbnb.lottie.LottieAnimationView;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.NumberFormat;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Locale;
 
 public class ProductDetailActivity extends SettingsBaseActivity {
+    private static final String TAG = "ProductDetailActivity";
     private Product product;
     private TextView tvQuantity;
     private int currentQuantity = 1;
@@ -119,7 +118,7 @@ public class ProductDetailActivity extends SettingsBaseActivity {
             // Update UI with product details
             updateUI();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error loading product details", e);
             Toast.makeText(this, "Error loading product details", Toast.LENGTH_SHORT).show();
             finish();
         }
@@ -257,7 +256,7 @@ public class ProductDetailActivity extends SettingsBaseActivity {
             is.close();
             json = new String(buffer, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error loading JSON from asset", e);
         }
         return json;
     }

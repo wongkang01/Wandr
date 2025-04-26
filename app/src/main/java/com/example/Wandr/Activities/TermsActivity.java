@@ -1,8 +1,6 @@
 package com.example.Wandr.Activities;
 
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,7 +10,6 @@ import com.example.Wandr.R;
 import com.example.Wandr.core.SettingsBaseActivity;
 
 public class TermsActivity extends SettingsBaseActivity {
-    private Toolbar toolbar;
     private TextView termsText;
 
     @Override

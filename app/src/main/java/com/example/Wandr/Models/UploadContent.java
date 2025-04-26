@@ -1,10 +1,7 @@
 package com.example.Wandr.Models;
 
 import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.android.gms.maps.model.LatLng;
 
 import org.json.JSONArray;
@@ -15,11 +12,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class UploadContent {
     private List<Media> medias;

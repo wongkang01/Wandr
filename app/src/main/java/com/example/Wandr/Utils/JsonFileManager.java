@@ -16,7 +16,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +25,6 @@ public class JsonFileManager {
     private static final String TAG = "JsonFileManager";
     private static final String PLANNED_TRIPS_FILE = "planned_trips.json";
     private static final String SAVED_ITINERARIES_FILE = "saved_itineraries.json";
-    private static final String USER_ID = "550e8400-e29b-41d4-a716-446655440000"; // Default user ID
 
     public static void savePlannedTrip(Context context, ItineraryItem itinerary) {
         try {
@@ -305,20 +303,5 @@ public class JsonFileManager {
         }
         
         return itineraries;
-    }
-
-    private static String getAvailableAssets(Context context) {
-        try {
-            StringBuilder sb = new StringBuilder();
-            String[] assets = context.getAssets().list("");
-            if (assets != null) {
-                for (String asset : assets) {
-                    sb.append(asset).append(", ");
-                }
-            }
-            return sb.toString();
-        } catch (IOException e) {
-            return "Error listing assets: " + e.getMessage();
-        }
     }
 } 

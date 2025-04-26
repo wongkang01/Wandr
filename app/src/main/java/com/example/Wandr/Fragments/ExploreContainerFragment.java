@@ -46,9 +46,6 @@ public class ExploreContainerFragment extends Fragment {
         setFragment(new ExplorePageFragment());
     }
 
-    public void switchToItineraries() {
-        setFragment(new ItineraryExplorePageFragment());
-    }
 
     private void setFragment(Fragment fragment) {
         FragmentTransaction transaction = getChildFragmentManager().beginTransaction();

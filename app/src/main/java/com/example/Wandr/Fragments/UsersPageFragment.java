@@ -54,7 +54,7 @@ public class UsersPageFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                           @Nullable Bundle savedInstanceState) {
+                             @Nullable Bundle savedInstanceState) {
         Log.d(TAG, "onCreateView called");
         View view = inflater.inflate(R.layout.fragment_user_media_grid, container, false);
 
@@ -86,7 +86,7 @@ public class UsersPageFragment extends Fragment {
         Log.d(TAG, "Initializing views");
         rvMediaGrid = view.findViewById(R.id.rvMediaGrid);
         fabPlanTrip = view.findViewById(R.id.fabPlanTrip);
-        
+
         if (rvMediaGrid == null) {
             Log.e(TAG, "RecyclerView not found in layout");
             return;
@@ -129,9 +129,9 @@ public class UsersPageFragment extends Fragment {
                 JSONObject activity = activities.getJSONObject(i);
                 JSONObject user = activity.getJSONObject("user");
                 String userUuid = user.getString("uuid");
-                
-                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s", 
-                    i, userUuid, userId));
+
+                Log.d(TAG, String.format("Checking activity %d: userUuid=%s, targetUuid=%s",
+                        i, userUuid, userId));
 
                 if (userId.equals(userUuid)) {
                     Log.d(TAG, "Found matching activity: " + activity.getString("title"));
@@ -142,16 +142,16 @@ public class UsersPageFragment extends Fragment {
                     }
 
                     ActivityItem activityItem = new ActivityItem(
-                        activity.getString("activity_id"),
-                        activity.getString("title"),
-                        activity.getString("description"),
-                        activity.getDouble("rating"),
-                        activity.getDouble("price"),
-                        user.getString("username"),
-                        activity.getString("thumbnail"),
-                        activity.getString("location"),
-                        "10:00 AM", // Default time for now
-                        tags
+                            activity.getString("activity_id"),
+                            activity.getString("title"),
+                            activity.getString("description"),
+                            activity.getDouble("rating"),
+                            activity.getDouble("price"),
+                            user.getString("username"),
+                            activity.getString("thumbnail"),
+                            activity.getString("location"),
+                            "10:00 AM", // Default time for now
+                            tags
                     );
                     userActivities.add(activityItem);
                 }

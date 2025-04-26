@@ -3,20 +3,14 @@ package com.example.Wandr.Adapters;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.media.MediaPlayer;
-import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.LruCache;
 import android.util.Log;
+import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.VideoView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.media3.common.MediaItem;
@@ -27,13 +21,9 @@ import com.bumptech.glide.Glide;
 import com.example.Wandr.Models.VideoItem;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.VideoViewHolder> {
     private static final String TAG = "VideoPlayerAdapter";
@@ -42,12 +32,15 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
     private final List<ExoPlayer> players = new ArrayList<>();
     private static final int MAX_LINES_COLLAPSED = 2;
     private OnVideoInteractionListener interactionListener;
-    private final ExecutorService executorService = Executors.newSingleThreadExecutor();
-    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final LruCache<String, Bitmap> thumbnailCache;
     private static final int THUMBNAIL_CACHE_SIZE = 10 * 1024 * 1024; // 10MB cache
     private ExoPlayer currentPlayingPlayer;
     private int currentPlayingPosition = -1;
+
+    public void pauseVideo() {
+        currentPlayingPlayer.pause();
+        currentPlayingPlayer.seekTo(0);
+    }
 
     public interface OnVideoInteractionListener {
         void onCommentClick(int position);
@@ -61,7 +54,7 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
             }
             currentPlayingPosition = position;
             ExoPlayer player = players.get(position);
-            player.setPlayWhenReady(true);
+            player.setPlayWhenReady(false);
             currentPlayingPlayer = player;
         }
     }
@@ -125,9 +118,6 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
         private ExoPlayer exoPlayer;
         private ImageButton playButton;
         private androidx.media3.ui.PlayerView playerView;
-
-
-
         public VideoViewHolder(@NonNull View itemView) {
             super(itemView);
             initializeViews(itemView);
@@ -255,8 +245,6 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
             ));
             likeButton.setIconTint(android.content.res.ColorStateList.valueOf(tintColor));
         }
-
-
 
         public void releasePlayers() {
             for (ExoPlayer player : players) {

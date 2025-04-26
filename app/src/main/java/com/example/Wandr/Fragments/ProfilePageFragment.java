@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -14,14 +13,15 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.example.Wandr.R;
-import com.example.Wandr.Adapters.ProfileTabAdapter;
-import com.example.Wandr.Activities.SettingsActivity;
+import com.bumptech.glide.Glide;
 import com.example.Wandr.Activities.PlanTripActivity;
+import com.example.Wandr.Activities.SettingsActivity;
+import com.example.Wandr.Adapters.ProfileTabAdapter;
+import com.example.Wandr.R;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.bumptech.glide.Glide;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 
 /**

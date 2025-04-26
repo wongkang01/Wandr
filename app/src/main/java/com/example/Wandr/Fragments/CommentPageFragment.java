@@ -26,11 +26,11 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
-import java.util.ArrayList;
 
 public class CommentPageFragment extends BottomSheetDialogFragment {
     private static final String TAG = "CommentPageFragment";

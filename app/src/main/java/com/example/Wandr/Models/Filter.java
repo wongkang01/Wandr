@@ -1,6 +1,7 @@
 package com.example.Wandr.Models;
 
 import android.os.Bundle;
+
 import java.io.Serializable;
 
 public class Filter implements Serializable {

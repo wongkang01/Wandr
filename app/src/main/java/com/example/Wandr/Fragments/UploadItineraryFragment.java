@@ -9,7 +9,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.example.Wandr.R;
 import com.example.Wandr.databinding.FragmentUploadItineraryBinding;
 
 public class UploadItineraryFragment extends Fragment {

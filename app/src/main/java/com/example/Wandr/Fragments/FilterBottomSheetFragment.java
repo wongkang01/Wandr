@@ -5,13 +5,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.example.Wandr.Models.Filter;
+import com.example.Wandr.R;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.slider.RangeSlider;
-import com.example.Wandr.R;
+
 import java.util.List;
 
 public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
@@ -149,7 +152,7 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     private void setupRatingButtons() {
         // Reset all rating buttons to default state
         resetRatingButtons();
-        
+
         // If filter is null or no rating filter, set Any as default
         if (currentFilter == null || currentFilter.getMinRating() == 0) {
             selectedRatingButton = ratingAny;
@@ -239,7 +242,7 @@ public class FilterBottomSheetFragment extends BottomSheetDialogFragment {
     private void setupSortingButtons() {
         // Reset all sorting buttons to default state
         resetSortingButtons();
-        
+
         // If filter is null or no sort preference, set to none
         if (currentFilter == null || currentFilter.getSortBy() == Filter.SortBy.NONE) {
             selectedSortButton = null;

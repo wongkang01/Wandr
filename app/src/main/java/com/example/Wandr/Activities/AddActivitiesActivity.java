@@ -3,7 +3,6 @@ package com.example.Wandr.Activities;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.View;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
@@ -158,7 +157,6 @@ public class AddActivitiesActivity extends AppCompatActivity {
             activitiesAdapter.notifyDataSetChanged();
 
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
             Toast.makeText(this, "Error loading activities", Toast.LENGTH_SHORT).show();
         }
     }

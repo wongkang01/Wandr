@@ -39,10 +39,10 @@ public class ItinerariesFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_grid_list, container, false);
-        
+
         recyclerView = view.findViewById(R.id.recyclerView);
         setupItineraryGrid();
-        
+
         return view;
     }
 
@@ -74,7 +74,7 @@ public class ItinerariesFragment extends Fragment {
             for (int i = 0; i < itineraries.length(); i++) {
                 JSONObject itineraryObject = itineraries.getJSONObject(i);
                 JSONObject user = itineraryObject.getJSONObject("user");
-                
+
                 if (userId.equals(user.getString("uuid"))) {
                     ItineraryItem item = createItineraryItemFromJson(itineraryObject);
                     userItineraries.add(item);
@@ -87,7 +87,6 @@ public class ItinerariesFragment extends Fragment {
 
         } catch (Exception e) {
             Log.e(TAG, "Error loading itineraries: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 

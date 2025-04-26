@@ -1,6 +1,5 @@
 package com.example.Wandr.Activities;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -30,8 +29,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import androidx.constraintlayout.widget.ConstraintLayout;
 
 public class UserPostsViewerActivity extends AppCompatActivity implements UserPostsAdapter.OnBookmarkClickListener {
     private static final String TAG = "UserPostsViewerActivity";

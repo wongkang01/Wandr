@@ -15,12 +15,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.example.Wandr.Models.Day;
-import com.example.Wandr.Models.ActivityItem;
-import com.example.Wandr.R;
 import com.example.Wandr.Activities.ActPageActivity;
 import com.example.Wandr.Activities.AddActivitiesActivity;
 import com.example.Wandr.Activities.PlanTripActivity;
+import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.Day;
+import com.example.Wandr.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;

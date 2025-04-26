@@ -13,9 +13,9 @@ import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.RatingBar;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -34,20 +34,16 @@ import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-
-import org.json.JSONArray;
-
+import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ActPageActivity extends AppCompatActivity implements SwipeGestureListener.SwipeCallback {
     private static final String TAG = "ActPageActivity";
@@ -228,42 +224,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         btnComment.setVisibility(View.GONE);
     }
 
-//    private void loadActivityData(API api, String activityId) {
-//        Container<JSONObject> activity = new Container<>();
-//        ExecutorService executor = Executors.newSingleThreadExecutor();
-//        Handler handler = new Handler(Looper.getMainLooper());
-//        try {
-//            executor.execute(new Runnable() {
-//                @Override
-//                public void run() {
-//                    api.getActivityById(activity, activityId);
-//                    handler.post(new Runnable() {
-//                        @Override
-//                        public void run() {
-//                            if (!activity.isEmpty()) {
-//                                displayActivityData(activity.get());
-//                                contentContainer.setVisibility(View.VISIBLE);
-//                            } else {
-//                                Log.e(TAG, "Failed to load JSON data");
-//                                Intent i = new Intent(ActPageActivity.this, ErrorHandlingPage.class);
-//                                i.putExtra("errorMessage", "404");
-//                                startActivity(i);
-//                                finish();
-//                                Toast.makeText(getBaseContext(), "Error loading content", Toast.LENGTH_SHORT).show();
-//                            }
-//                        }
-//                    });
-//                }
-//            });
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            Log.e(TAG, "Error loading activity data: " + e.getMessage());
-//            showError("Error loading activity data");
-//        } finally {
-//            executor.shutdown();
-//        }
-//    }
-
     private void loadActivityData(API api, String activityId) {
         Container<JSONObject> activity = new Container<>();
         ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -302,7 +262,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                     }
                 });
             } catch (Exception e) {
-                e.printStackTrace();
                 Log.e(TAG, "Error loading from API: " + e.getMessage());
 
                 // API exception, try fallback to local JSON
@@ -316,7 +275,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                             showError("Activity not found");
                         }
                     } catch (Exception ex) {
-                        ex.printStackTrace();
                         showError("Error loading activity data");
                     }
                 });
@@ -341,7 +299,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                 }
             }
         } catch (JSONException e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error parsing local JSON: " + e.getMessage());
         }
         return null;
     }
@@ -414,7 +372,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
             contentContainer.setVisibility(View.VISIBLE);
 
         } catch (JSONException e) {
-            e.printStackTrace();
             Log.e(TAG, "Error parsing activity data: " + e.getMessage());
             showError("Error parsing activity data");
         }
@@ -445,7 +402,6 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
                     button.setSelected(true);
                 }
             });
-
             llTagsContainer.addView(button);
         }
     }

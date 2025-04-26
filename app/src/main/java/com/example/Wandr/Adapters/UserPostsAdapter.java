@@ -27,24 +27,18 @@ import com.bumptech.glide.request.target.Target;
 import com.example.Wandr.Models.ActivityItem;
 import com.example.Wandr.Models.Comment;
 import com.example.Wandr.R;
-import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.flexbox.FlexboxLayout;
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.MapView;
-import com.google.android.gms.maps.OnMapReadyCallback;
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
 
 public class UserPostsAdapter extends RecyclerView.Adapter<UserPostsAdapter.PostViewHolder> {
     private Context context;

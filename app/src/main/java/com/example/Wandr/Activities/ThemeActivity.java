@@ -1,14 +1,11 @@
 package com.example.Wandr.Activities;
 
 import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.view.MenuItem;
-import android.view.View;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 
@@ -76,7 +73,7 @@ public class ThemeActivity extends SettingsBaseActivity {
     }
 
     private void loadCurrentTheme() {
-        SharedPreferences prefs = getSharedPreferences("WandrPrefs", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         String savedTheme = prefs.getString("theme", "Light");
         radioGroup.check(savedTheme.equals("Dark") ? R.id.dark_mode : R.id.light_mode);
     }

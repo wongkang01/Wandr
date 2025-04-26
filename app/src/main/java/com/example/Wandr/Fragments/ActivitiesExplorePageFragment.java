@@ -1,6 +1,5 @@
 package com.example.Wandr.Fragments;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,8 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.Wandr.Adapters.ExploreSectionsAdapter;
 import com.example.Wandr.Adapters.HorizontalItemAdapter;
-import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.Models.ActivityItem;
+import com.example.Wandr.Models.ExploreSection;
 import com.example.Wandr.R;
 import com.google.android.material.button.MaterialButton;
 
@@ -35,7 +34,7 @@ public class ActivitiesExplorePageFragment extends Fragment implements Horizonta
         // Initialize RecyclerView
         rvSections = view.findViewById(R.id.rvSections);
         rvSections.setLayoutManager(new LinearLayoutManager(getContext()));
-        
+
         // Set up adapter
         sectionsAdapter = new ExploreSectionsAdapter<ActivityItem>(getContext(), sections, this);
         rvSections.setAdapter(sectionsAdapter);
@@ -56,7 +55,7 @@ public class ActivitiesExplorePageFragment extends Fragment implements Horizonta
         sections.add(new ExploreSection<ActivityItem>("Museums", new ArrayList<ActivityItem>()));
         sections.add(new ExploreSection<ActivityItem>("Shopping", new ArrayList<ActivityItem>()));
         sections.add(new ExploreSection<ActivityItem>("Green", new ArrayList<ActivityItem>()));
-        
+
         sectionsAdapter.notifyDataSetChanged();
     }
 
