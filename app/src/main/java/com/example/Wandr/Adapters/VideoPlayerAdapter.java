@@ -38,8 +38,10 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
     private int currentPlayingPosition = -1;
 
     public void pauseVideo() {
-        currentPlayingPlayer.pause();
-        currentPlayingPlayer.seekTo(0);
+        if (currentPlayingPlayer != null) {
+            currentPlayingPlayer.pause();
+            currentPlayingPlayer.seekTo(0);
+        }
     }
 
     public interface OnVideoInteractionListener {
@@ -70,13 +72,6 @@ public class VideoPlayerAdapter extends RecyclerView.Adapter<VideoPlayerAdapter.
             }
         };
     }
-
-//    @Override
-//    public void onViewRecycled(@NonNull VideoViewHolder holder) {
-//        super.onViewRecycled(holder);
-//        Log.d(TAG, "onViewRecycled: Releasing player for position");
-//        holder.releaseVideo();
-//    }
 
     @NonNull
     @Override

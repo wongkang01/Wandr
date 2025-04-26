@@ -1,6 +1,7 @@
 package com.example.Wandr.Activities;
 
 import android.content.Intent;
+import android.view.GestureDetector;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
@@ -101,6 +102,11 @@ public class MainActivity extends BaseActivity implements NavigationListener {
             }
             return true;
         });
+    }
+
+    @Override
+    public void onFragmentChanged(int newFragmentIndex) {
+        currentItem = NavigationItem.fromIndex(newFragmentIndex);
     }
 
     /**

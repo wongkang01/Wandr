@@ -410,7 +410,9 @@ public class HomePageFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        videoPlayerAdapter.pauseVideo();
+        if(videoPlayerAdapter != null) {
+            videoPlayerAdapter.pauseVideo();
+        }
     }
 
     @Override
