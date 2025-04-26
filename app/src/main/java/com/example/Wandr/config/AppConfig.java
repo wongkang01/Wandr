@@ -6,6 +6,7 @@ import com.example.Wandr.navigation.NavigationItem;
 import java.util.HashMap;
 import java.util.Map;
 
+@Deprecated
 public class AppConfig {
     private static final Map<Integer, Integer> SELECTED_ICONS = new HashMap<>();
     private static final Map<Integer, Integer> UNSELECTED_ICONS = new HashMap<>();

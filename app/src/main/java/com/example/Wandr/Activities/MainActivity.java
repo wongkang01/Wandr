@@ -13,6 +13,7 @@ import com.example.Wandr.Fragments.ShopPageFragment;
 import com.example.Wandr.Fragments.UploadActivityFragment;
 import com.example.Wandr.R;
 import com.example.Wandr.config.AppConfig;
+import com.example.Wandr.config.AppConfigNew;
 import com.example.Wandr.core.BaseActivity;
 import com.example.Wandr.databinding.ActivityMainBinding;
 import com.example.Wandr.navigation.MainNavigationManager;
@@ -25,6 +26,7 @@ public class MainActivity extends BaseActivity implements NavigationListener {
     private ActivityMainBinding binding;
     private NavigationManager navigationManager;
     private NavigationItem currentItem;
+    private final AppConfigNew appConfig = AppConfigNew.builder().initDefaults().build();
 
     @Override
     protected void initializeViews() {
@@ -62,8 +64,8 @@ public class MainActivity extends BaseActivity implements NavigationListener {
         navigationManager = new MainNavigationManager(
             this,
             binding.bottomNavigationView,
-            AppConfig.getSelectedIcons(),
-            AppConfig.getUnselectedIcons()
+            appConfig.getSelectedIcons(),
+            appConfig.getUnselectedIcons()
         );
         navigationManager.setOnNavigationListener(this);
         currentItem = NavigationItem.HOME;

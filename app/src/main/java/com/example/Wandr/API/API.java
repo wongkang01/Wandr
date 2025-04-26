@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 import com.example.Wandr.Utils.Container;
-import com.example.Wandr.config.AppConfig;
+import com.example.Wandr.config.AppConfigNew;
 import com.google.common.annotations.Beta;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -29,8 +29,9 @@ public class API {
     private final String token;
     private final String TAG = "API";
     public API() {
-        baseUrl = AppConfig.getApiUrl();
-        token = AppConfig.getToken();
+        AppConfigNew appConfig = AppConfigNew.builder().initDefaults().build();
+        baseUrl = appConfig.getApiUrl();
+        token = appConfig.getToken();
     }
 
     private HttpURLConnection getConnection(String endpoint, HttpMethod method, boolean isJson) {
