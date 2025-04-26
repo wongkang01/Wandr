@@ -7,6 +7,7 @@ import android.os.Looper;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
@@ -222,11 +223,54 @@ public class HomePageFragment extends Fragment {
 //                }
 //        });
 
-        // Attach the gesture detector to the VideoView
-//        videoRecyclerView.setOnTouchListener((v, event) -> {
-//            gestureDetector.onTouchEvent(event);
-//            return false; // Allow other touch events to be processed
-//        });
+        GestureDetector gestureDetector = new GestureDetector(
+                requireContext(),
+                new GestureDetector.SimpleOnGestureListener() {
+                    private static final int SWIPE_THRESHOLD = 100;
+                    private static final int SWIPE_VELOCITY_THRESHOLD = 100;
+
+                    @Override
+                    public boolean onFling(MotionEvent e1, MotionEvent e2,
+                                           float velocityX, float velocityY) {
+                        if (e1 == null || e2 == null) return false;
+
+                        float diffX = e2.getX() - e1.getX();
+                        float diffY = e2.getY() - e1.getY();
+
+                        // only horizontal swipes
+                        if (Math.abs(diffX) > Math.abs(diffY)
+                                && Math.abs(diffX) > SWIPE_THRESHOLD
+                                && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
+
+                            if (diffX < 0) {
+                                handleSwipeLeft();
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                }
+        );
+
+
+        videoRecyclerView.addOnItemTouchListener(new RecyclerView.OnItemTouchListener() {
+            @Override
+            public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                // feed *every* event into the detector
+                gestureDetector.onTouchEvent(e);
+                // but never actually intercept—return false so RV can still scroll
+                return false;
+            }
+
+            @Override
+            public void onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e) {
+                // feed moves/up into the detector too
+                gestureDetector.onTouchEvent(e);
+            }
+
+            @Override
+            public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) { }
+        });
     }
 
     private void loadVideosAPI(API api) {
