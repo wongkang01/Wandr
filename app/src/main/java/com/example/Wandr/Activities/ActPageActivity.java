@@ -33,6 +33,7 @@ import com.example.Wandr.Utils.Container;
 import com.example.Wandr.Utils.SwipeGestureListener;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.button.MaterialButton;
+import com.google.common.annotations.Beta;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -224,6 +225,7 @@ public class ActPageActivity extends AppCompatActivity implements SwipeGestureLi
         btnComment.setVisibility(View.GONE);
     }
 
+    @Beta
     private void loadActivityData(API api, String activityId) {
         Container<JSONObject> activity = new Container<>();
         ExecutorService executor = Executors.newSingleThreadExecutor();
