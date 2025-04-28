@@ -1,0 +1,29 @@
+{
+    "data": {
+        "user": {
+            "username": "traveler123",
+            "uuid": "550e8400-e29b-41d4-a716-446655440000"
+        },
+        "title (optional)": "Visit the Eiffel Tower",
+        "tags (optional)": [
+            "paris",
+            "france",
+            "europe"
+        ],
+        "description (optional)": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+        "thumbnail (optional)": "https://cdn.travelapp.com/media/eiffel_tower.jpg",
+        "price (optional)": 25.0,
+        "location (optional)": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+        "location_link (optional)": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+        "media (optional)": [
+            {
+                "type": "image",
+                "url": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+            },
+            {
+                "type": "video",
+                "url": "https://www.youtube.com/watch?v=123456"
+            }
+        ]
+    }
+}

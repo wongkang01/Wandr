@@ -1,15 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/PrimaryGreen"
+    android:clickable="true"
+    android:focusable="true"
+    android:fitsSystemWindows="false"
     tools:context=".Fragments.HomePageFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <!-- Video RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/video_recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="Home Page" />
+        android:clipToPadding="false"/>
 
-</FrameLayout>
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center|top"
+        android:layout_marginTop="40dp"
+        android:padding="10dp"
+        >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Following"
+            android:layout_marginEnd="10dp"
+            android:textColor="@color/White" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="For You"
+            android:layout_marginStart="10dp"
+            android:textColor="#686363"
+            app:layout_anchor="@+id/video_recycler_view"
+            app:layout_anchorGravity="top|center" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/search_button"
+        android:backgroundTint="@color/white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:background="@drawable/ic_search"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="50dp"/>
+
+    <ProgressBar
+        android:id="@+id/loading_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,19 @@
+{
+    "data": [
+        {
+            "uuid": "550e8400-e29b-41d4-a716-446655440000",
+            "username": "janedoe",
+            "profile_picture": "https://cdn.travelapp.com/media/profile_picture.jpg"
+        },
+        {
+            "uuid": "550e8400-e29b-41d4-a716-446655440001",
+            "username": "traveler456",
+            "profile_picture": "https://cdn.travelapp.com/media/profile_picture.jpg"
+        },
+        {
+            "uuid":"550e8400-e29b-41d4-a716-446655440000",
+            "username":"traveler222",
+            "profile_picture":"https://cdn.travelapp.com/media/profile_picture.jpg"
+        }
+    ]
+}

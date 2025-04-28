@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Card.Explore">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/item_padding">
+
+        <ImageView
+            android:id="@+id/item_image"
+            style="@style/BaseImage"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:contentDescription="Item image"/>
+
+        <TextView
+            android:id="@+id/item_title"
+            style="@style/BaseTitle"/>
+
+        <TextView
+            android:id="@+id/item_description"
+            style="@style/BaseDescription"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView> 

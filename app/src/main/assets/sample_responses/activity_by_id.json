@@ -1,0 +1,606 @@
+{
+  "_comment": "This is sample response for activity page. It contains details of an activity.",
+  "data": [
+    {
+      "user": {
+        "username": "traveler123",
+        "uuid": "550e8400-e29b-41d4-a716-446655440000"
+      },
+      "activity_id": "2",
+      "title": "Visit the Eiffel Tower",
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "The Eiffel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower.",
+      "location": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 4.8,
+      "price": 25,
+      "thumbnail": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Visit the Eiffel Tower."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler234",
+        "uuid": "550e8400-e29b-41d4-a716-446655440001"
+      },
+      "activity_id": "3",
+      "title": "Louvre Museum",
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "The Louvre, or the Louvre Museum, is the world's largest art museum and a historic monument in Paris, France. A central landmark of the city, it is located on the Right Bank of the Seine in the 1st arrondissement.",
+      "location": "Rue de Rivoli, 75001 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 4.7,
+      "price": 20,
+      "thumbnail": "https://www.oxfordshiremind.org.uk/app/uploads/2020/06/WFW-2-1024x682-1.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://www.oxfordshiremind.org.uk/app/uploads/2020/06/WFW-2-1024x682-1.jpg"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Louvre Museum."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler345",
+        "uuid": "550e8400-e29b-41d4-a716-446655440002"
+      },
+      "activity_id": "4",
+      "title": "Notre-Dame Cathedral",
+      "tags": [
+        "paris",
+        "france",
+        "europe"
+      ],
+      "description": "Notre-Dame de Paris, referred to simply as Notre-Dame, is a medieval Catholic cathedral on the Île de la Cité in the 4th arrondissement of Paris.",
+      "location": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, France",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 4.6,
+      "price": 15,
+      "thumbnail": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1549310786-a634d453e653?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Notre-Dame Cathedral."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler456",
+        "uuid": "550e8400-e29b-41d4-a716-446655440003"
+      },
+      "activity_id": "5",
+      "title": "Colosseum",
+      "tags": [
+        "rome",
+        "italy",
+        "europe"
+      ],
+      "description": "The Colosseum is an oval amphitheatre in the centre of the city of Rome, Italy. It is the largest ancient amphitheatre ever built, and is still the largest standing amphitheatre in the world today.",
+      "location": "Piazza del Colosseo, 1, 00184 Roma RM, Italy",
+      "location_link": "https://goo.gl/maps/hGtb53v9yeCJ9g8V7",
+      "rating": 4.7,
+      "price": 16,
+      "thumbnail": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1552432552-04d30b83d525?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Colosseum."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler567",
+        "uuid": "550e8400-e29b-41d4-a716-446655440004"
+      },
+      "activity_id": "6",
+      "title": "Vatican Museums",
+      "tags": [
+        "vatican",
+        "rome",
+        "italy",
+        "europe"
+      ],
+      "description": "The Vatican Museums are the public art and sculpture museums in the Vatican City. They display works from the immense collection amassed by the Catholic Church and the papacy throughout the centuries.",
+      "location": "00120 Vatican City",
+      "location_link": "https://goo.gl/maps/VyJvCHBJQFcmrwzq7",
+      "rating": 4.6,
+      "price": 17,
+      "thumbnail": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1591792111137-5b8040299424?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Vatican Museums."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler678",
+        "uuid": "550e8400-e29b-41d4-a716-446655440005"
+      },
+      "activity_id": "7",
+      "title": "Sagrada Familia",
+      "tags": [
+        "barcelona",
+        "spain",
+        "europe"
+      ],
+      "description": "The Basílica de la Sagrada Família is a large unfinished Roman Catholic minor basilica in Barcelona, designed by Catalan architect Antoni Gaudí.",
+      "location": "Carrer de Mallorca, 401, 08013 Barcelona, Spain",
+      "location_link": "https://goo.gl/maps/L5AoFVLkRrCZ6jYo8",
+      "rating": 4.7,
+      "price": 26,
+      "thumbnail": "https://cdn-imgix.headout.com/mircobrands-content/image/b299bd25f75c1e299c877fed458576fa-Sagrada%20Familia%20-%20Facades.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&fit=crop&ar=16%3A9&crop=faces?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://cdn-imgix.headout.com/mircobrands-content/image/b299bd25f75c1e299c877fed458576fa-Sagrada%20Familia%20-%20Facades.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&fit=crop&ar=16%3A9&crop=faces?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Sagrada Familia."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler789",
+        "uuid": "550e8400-e29b-41d4-a716-446655440006"
+      },
+      "activity_id": "8",
+      "title": "British Museum",
+      "tags": [
+        "london",
+        "uk",
+        "europe"
+      ],
+      "description": "The British Museum is a public museum dedicated to human history, art and culture located in the Bloomsbury area of London.",
+      "location": "Great Russell St, London WC1B 3DG, UK",
+      "location_link": "https://goo.gl/maps/1q2w3e4r5t6y7u8i9o",
+      "rating": 4.6,
+      "price": 0,
+      "thumbnail": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1583779457106-faa77d6b1356?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the British Museum."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler890",
+        "uuid": "550e8400-e29b-41d4-a716-446655440007"
+      },
+      "activity_id": "9",
+      "title": "Tokyo Skytree",
+      "tags": [
+        "tokyo",
+        "japan",
+        "asia"
+      ],
+      "description": "Tokyo Skytree is a broadcasting and observation tower in Sumida, Tokyo. It became the tallest structure in Japan in 2010 and reached its full height of 634 meters in March 2011.",
+      "location": "1 Chome-1-2 Oshiage, Sumida City, Tokyo 131-0045, Japan",
+      "location_link": "https://goo.gl/maps/Ec7V9aLYmQTygYDa7",
+      "rating": 4.5,
+      "price": 18,
+      "thumbnail": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1537153960513-df9ac9eb5c2c?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Tokyo Skytree."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler901",
+        "uuid": "550e8400-e29b-41d4-a716-446655440008"
+      },
+      "activity_id": "10",
+      "title": "Statue of Liberty",
+      "tags": [
+        "new york",
+        "usa",
+        "north america"
+      ],
+      "description": "The Statue of Liberty is a colossal neoclassical sculpture on Liberty Island in New York Harbor in New York City, in the United States.",
+      "location": "New York, NY 10004, USA",
+      "location_link": "https://goo.gl/maps/AfuDzckjWPCPWBSw9",
+      "rating": 4.7,
+      "price": 23,
+      "thumbnail": "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1605130284535-11dd9eedc58a?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Statue of Liberty."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler012",
+        "uuid": "550e8400-e29b-41d4-a716-446655440009"
+      },
+      "activity_id": "11",
+      "title": "Sydney Opera House",
+      "tags": [
+        "sydney",
+        "australia",
+        "oceania"
+      ],
+      "description": "The Sydney Opera House is a multi-venue performing arts centre at Sydney Harbour. It is one of the 20th century's most famous and distinctive buildings.",
+      "location": "Bennelong Point, Sydney NSW 2000, Australia",
+      "location_link": "https://goo.gl/maps/2yV3ZvPZ3bJwCQe97",
+      "rating": 4.7,
+      "price": 40,
+      "thumbnail": "https://images.unsplash.com/photo-1599352318279-b31286b88bcf?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1599352318279-b31286b88bcf?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Sydney Opera House."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler123",
+        "uuid": "550e8400-e29b-41d4-a716-446655440010"
+      },
+      "activity_id": "12",
+      "title": "Great Wall of China",
+      "tags": [
+        "beijing",
+        "china",
+        "asia"
+      ],
+      "description": "The Great Wall of China is a series of fortifications that were built across the historical northern borders of ancient Chinese states and Imperial China as protection against various nomadic groups.",
+      "location": "Huairou District, China",
+      "location_link": "https://goo.gl/maps/2BvmKwVX1APZRyhg7",
+      "rating": 4.8,
+      "price": 30,
+      "thumbnail": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Great Wall of China."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler234",
+        "uuid": "550e8400-e29b-41d4-a716-446655440011"
+      },
+      "activity_id": "13",
+      "title": "Christ the Redeemer",
+      "tags": [
+        "rio de janeiro",
+        "brazil",
+        "south america"
+      ],
+      "description": "Christ the Redeemer is an Art Deco statue of Jesus Christ in Rio de Janeiro, Brazil, created by French sculptor Paul Landowski and built by Brazilian engineer Heitor da Silva Costa.",
+      "location": "Parque Nacional da Tijuca - Alto da Boa Vista, Rio de Janeiro - RJ, Brazil",
+      "location_link": "https://goo.gl/maps/W5hYhK7Lw7JwuQ1N6",
+      "rating": 4.8,
+      "price": 22,
+      "thumbnail": "https://images.unsplash.com/photo-1544989164-22f9a9337481?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1544989164-22f9a9337481?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Christ the Redeemer."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler345",
+        "uuid": "550e8400-e29b-41d4-a716-446655440012"
+      },
+      "activity_id": "14",
+      "title": "Acropolis of Athens",
+      "tags": [
+        "athens",
+        "greece",
+        "europe"
+      ],
+      "description": "The Acropolis of Athens is an ancient citadel located on a rocky outcrop above the city of Athens and contains the remains of several ancient buildings of great architectural and historic significance.",
+      "location": "Athens 105 58, Greece",
+      "location_link": "https://goo.gl/maps/7nRnxvXWnfLsvYB38",
+      "rating": 4.8,
+      "price": 20,
+      "thumbnail": "https://images.unsplash.com/photo-1555993539-1732b0258235?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1555993539-1732b0258235?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Acropolis of Athens."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler456",
+        "uuid": "550e8400-e29b-41d4-a716-446655440013"
+      },
+      "activity_id": "15",
+      "title": "Chichen Itza",
+      "tags": [
+        "yucatan",
+        "mexico",
+        "north america"
+      ],
+      "description": "Chichen Itza was a large pre-Columbian city built by the Maya people of the Terminal Classic period. The archaeological site is located in Tinúm Municipality, Yucatán State, Mexico.",
+      "location": "Yucatan, Mexico",
+      "location_link": "https://goo.gl/maps/Nt94jFxc5UDBMWQY6",
+      "rating": 4.7,
+      "price": 25,
+      "thumbnail": "https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1518638150340-f706e86654de?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Chichen Itza."
+        }
+      ]
+    },
+    {
+      "user": {
+        "username": "traveler567",
+        "uuid": "550e8400-e29b-41d4-a716-446655440014"
+      },
+      "activity_id": "16",
+      "title": "Taj Mahal",
+      "tags": [
+        "agra",
+        "india",
+        "asia"
+      ],
+      "description": "The Taj Mahal is an ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal.",
+      "location": "Agra, Uttar Pradesh, India",
+      "location_link": "https://goo.gl/maps/jfFQNg7JxTKtdQr77",
+      "rating": 4.8,
+      "price": 14,
+      "thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1000&auto=format&fit=crop"
+        },
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=123456"
+        }
+      ],
+      "likes": 100,
+      "saved_by": ["550e8400-e29b-41d4-a716-446655440000"],
+      "comments": [
+        {
+          "user": {
+            "username": "traveler345",
+            "uuid": "550e8400-e29b-41d4-a716-446655440002"
+          },
+          "comment": "Great activity! I loved the Taj Mahal."
+        }
+      ]
+    }
+  ]
+}

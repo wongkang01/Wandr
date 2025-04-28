@@ -1,9 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Wandr</string>
+    <string name="settings">Settings</string>
+    <string name="notifications">Notifications</string>
+    <string name="language">Language</string>
+    <string name="theme">Theme</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="change_password">Change Password</string>
+    <string name="privacy">Privacy</string>
+    <string name="about">About</string>
+    <string name="help">Help &amp; Support</string>
+    <string name="help_description">Need assistance? We\'re here to help you with any questions or issues you may have.</string>
+    <string name="faq">Frequently Asked Questions</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="report_bug">Report a Bug</string>
+    <string name="terms_conditions">Terms &amp; Conditions</string>
+    <string name="terms_content">By using Wandr, you agree to these terms and conditions:\n\n1. Privacy Policy\nWe collect and process your data as described in our Privacy Policy.\n\n2. User Content\nYou retain all rights to your content. By posting content, you grant us a license to use it.\n\n3. Prohibited Activities\nYou agree not to:\n• Violate any laws or regulations\n• Post harmful or malicious content\n• Impersonate others\n• Use automated systems to access the service\n\n4. Account Security\nYou are responsible for maintaining the security of your account.\n\n5. Changes to Terms\nWe may modify these terms at any time. Continued use constitutes acceptance.\n\n6. Termination\nWe may terminate or suspend your account for violations.\n\n7. Disclaimer\nWe provide the service \"as is\" without warranties.\n\n8. Limitation of Liability\nWe are not liable for indirect or consequential damages.\n\n9. Governing Law\nThese terms are governed by applicable laws.</string>
+    <string name="terms">Terms of Service</string>
+    <string name="logout">Logout</string>
+    <string name="choose_language">Choose your preferred language</string>
+    <string name="english">English</string>
+    <string name="spanish">Spanish</string>
+    <string name="french">French</string>
+    <string name="german">German</string>
+    <string name="italian">Italian</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_add">Add</string>
-    <string name="title_notifications">Notifications</string>
     <string name="dummy_button">Dummy Button</string>
     <string name="dummy_content">DUMMY\nCONTENT</string>
     <string name="homepage">HomePage</string>
@@ -11,4 +34,47 @@
     <string name="uploadpage">UploadPage</string>
     <string name="shoppage">ShopPage</string>
     <string name="profilepage">ProfilePage</string>
+    <string name="google_maps_key">Insert_key_here</string>
+    <string name="about_description_title">About Wandr</string>
+    <string name="about_features_title">Features</string>
+    <string name="about_description">Wandr is your ultimate travel companion, designed to help you discover, plan, and share your adventures. Our app combines powerful features with an intuitive interface to make your travel experience seamless and memorable.</string>
+    <string name="about_features">• Discover amazing destinations\n• Plan your trips with ease\n• Share your travel experiences\n• Connect with fellow travelers\n• Find local recommendations\n• Track your travel memories\n• Shop for travel essentials</string>
+    <string name="version_format">Version %s</string>
+    <!-- Settings Screen -->
+    <string name="settings_description">Manage your account settings and preferences</string>
+    <string name="account">Account</string>
+    <string name="delete_account">Delete Account</string>
+    <string name="preferences">Preferences</string>
+    <string name="about_wandr">About Wandr</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="biometric_auth">Biometric Authentication</string>
+    <!-- Filter Options -->
+    <string name="price_low_to_high">Price: Low to High</string>
+    <string name="price_high_to_low">Price: High to Low</string>
+    <string name="rating_high_to_low">Rating: High to Low</string>
+    <string name="rating_low_to_high">Rating: Low to High</string>
+    <string name="all">All</string>
+    <string name="esim">eSIM</string>
+    <string name="insurance">Insurance</string>
+    <string name="transport">Transport</string>
+    <string name="hotel">Hotel</string>
+    <string name="guide">Guide</string>
+    <!-- Edit Profile -->
+    <string name="name">Name</string>
+    <string name="save">Save</string>
+    <!-- Help -->
+    <string name="contact_us">Contact Us</string>
+    <string name="report_issue">Report an Issue</string>
+    <!-- Theme -->
+    <string name="light_theme">Light Theme</string>
+    <string name="dark_theme">Dark Theme</string>
+    <string name="username">Username</string>
+    <string name="language_changed">Language changed to %s</string>
+    <string name="activities">Activities</string>
+    <string name="followers">Followers</string>
+    <string name="following">Following</string>
+    <string name="likes">Likes</string>
+    <string name="itineraries">Itineraries</string>
+    <string name="my_trips">My Trips</string>
+    <string name="saved">Saved</string>
 </resources>

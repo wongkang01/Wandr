@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/exploreFragment">
+
+    <fragment
+        android:id="@+id/exploreFragment"
+        android:name="com.example.wandr.ui.explore.ExploreFragment"
+        android:label="ExploreFragment">
+        <action
+            android:id="@+id/action_exploreFragment_to_exploreFilterFragment"
+            app:destination="@id/exploreFilterFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/exploreFilterFragment"
+        android:name="com.example.Wandr.Fragments.ExploreFilterFragment"
+        android:label="ExploreFilterFragment" />
+
+</navigation> 

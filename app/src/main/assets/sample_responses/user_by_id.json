@@ -1,0 +1,47 @@
+{
+    "data": [
+        {
+            "uuid": "550e8400-e29b-41d4-a716-446655440000",
+            "name": "Jane Doe",
+            "email": "janedoe@hotmail.com",
+            "stats": {
+                "followers": 100,
+                "following": 50,
+                "post": 20
+            },
+            "profile_picture": "https://cdn.travelapp.com/media/johndoe.jpg",
+            "bio": "Travel enthusiast, food lover, and adventure seeker.",
+            "activities": [
+                {
+                    "activity_id": "activity_1",
+                    "thumbnail": "https://cdn.travelapp.com/media/eiffel_tower.jpg"
+                },
+                {
+                    "activity_id": "activity_2",
+                    "thumbnail": "https://cdn.travelapp.com/media/louvre_museum.jpg"
+                }
+            ],
+            "itineraries": [
+                {
+                    "itinerary_id": "itinerary_123",
+                    "title": "Trip to Paris",
+                    "description": "Explore the beauty of Paris over 5 days...",
+                    "thumbnail": "https://cdn.travelapp.com/media/paris_cover.jpg"
+                }
+            ],
+            "my_trip": {
+                "itinerary_id": "itinerary_123",
+                "title": "Trip to Paris",
+                "description": "Explore the beauty of Paris over 5 days...",
+                "status": 1,
+                "thumbnail": "https://cdn.travelapp.com/media/paris_cover.jpg"
+            },
+            "bookmarks": [
+                {
+                    "activity_id": "activity_456",
+                    "thumbnail": "https://cdn.travelapp.com/media/rome_cover.jpg"
+                }
+            ]
+        }
+    ]
+}

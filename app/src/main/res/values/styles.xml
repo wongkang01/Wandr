@@ -1,7 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base text style -->
+    <style name="Text">
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
 
-    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="">
+    <!-- Secondary text style -->
+    <style name="Text.Secondary">
+        <item name="android:textColor">@color/SecondaryText</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Base card style -->
+    <style name="BaseCard" parent="Widget.MaterialComponents.CardView">
+        <item name="android:layout_width">@dimen/item_width</item>
+        <item name="android:layout_height">@dimen/item_height</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:padding">1dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Typography styles -->
+    <style name="Text.H1" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h1</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.H2" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h2</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.H3" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Body" parent="Text">
+        <item name="android:textSize">@dimen/text_size_body</item>
+    </style>
+
+    <style name="Text.Caption" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+    </style>
+
+    <style name="Text.Small" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_small</item>
+    </style>
+
+    <!-- Base text styles -->
+    <style name="BaseTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">@dimen/text_margin</item>
+    </style>
+
+    <style name="BaseDescription" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:layout_marginTop">@dimen/text_margin_small</item>
+    </style>
+
+    <!-- Base image style -->
+    <style name="BaseImage">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+
+    <style name="Widget.Theme.Wandr.ButtonBar.Fullscreen" parent="Widget.Material3.Button.TextButton">
         <item name="android:background">@color/black_overlay</item>
         <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
+    </style>
+
+    <style name="ToolbarTitleBold" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+  
+    <!-- Input field styles -->
+    <style name="InputField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/input_height</item>
+        <item name="android:padding">@dimen/input_padding</item>
+        <item name="android:layout_marginBottom">@dimen/input_margin_bottom</item>
+    </style>
+
+    <style name="InputLabel" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+        <item name="android:layout_marginBottom">@dimen/layout_margin_tiny</item>
+    </style>
+
+    <!-- Section styles -->
+    <style name="SectionHeader">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:layout_marginTop">@dimen/layout_margin_large</item>
+        <item name="android:layout_marginBottom">@dimen/layout_margin_small</item>
+    </style>
+
+    <!-- Card variations -->
+    <style name="Card.Standard" parent="BaseCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Card.Explore" parent="BaseCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Card.Horizontal" parent="BaseCard">
+        <item name="android:layout_width">@dimen/item_width</item>
+        <item name="android:layout_height">@dimen/item_height</item>
+        <item name="android:layout_margin">@dimen/item_spacing</item>
+        <item name="android:padding">0dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+
+    <!-- Explore page text styles -->
+    <style name="ExploreTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h1</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+    </style>
+
+    <style name="ExploreItemTitle" parent="Text">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="ExploreItemDescription" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="ExploreItemMetadata" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="ExploreItemPrice" parent="Text">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/PrimaryGreen</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ExploreSearchHint" parent="Text.Secondary">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="ExploreChipText" parent="Text">
+        <item name="android:textSize">@dimen/text_size_caption</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+    </style>
+
+    <!-- Tag button style -->
+    <style name="Widget.Wandr.TagButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textSize">12sp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:layout_width">32dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:layout_margin">0dp</item>
+        <item name="backgroundTint">@color/White</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <!-- rating button style -->
+   <!-- In res/values/styles.xml -->
+   <style name="PriceRatingBar" parent="Widget.AppCompat.RatingBar.Small">
+       <item name="android:progressDrawable">@drawable/price_rating_bar</item>
+       <item name="android:minHeight">24dp</item>
+       <item name="android:maxHeight">24dp</item>
+       <item name="android:numStars">3</item>
+       <item name="android:stepSize">1.0</item>
+   </style>
+
+
+
+    <!-- Toggle button style -->
+    <style name="ToggleButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconGravity">end</item>
+        <item name="iconTint">@color/PrimaryText</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="rippleColor">@android:color/transparent</item>
+        <item name="android:backgroundTint">@color/White</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="backgroundTint">@color/White</item>
+    </style>
+
+    <style name="CircleImageView">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.Material3.Corner.ExtraLarge.Top">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="AppBottomSheetDialogTheme" parent="Theme.Material3.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AppBottomSheetStyle</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <style name="AppBottomSheetStyle" parent="Widget.Material3.BottomSheet">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.ExtraLarge.Top</item>
+    </style>
+
+    <style name="ModernPopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/modern_popup_background</item>
+        <item name="android:dropDownHorizontalOffset">-8dp</item>
+        <item name="android:dropDownVerticalOffset">4dp</item>
+    </style>
+
+    <style name="ModernPopupMenuOverlay" parent="ThemeOverlay.Material3">
+        <item name="android:textColor">@color/PrimaryText</item>
+        <item name="android:itemBackground">@android:color/transparent</item>
+        <item name="popupMenuStyle">@style/ModernPopupMenu</item>
+        <item name="android:textAppearanceListItemSmall">@style/ModernPopupMenuText</item>
+        <item name="android:dropDownListViewStyle">@style/ModernDropDownListView</item>
+    </style>
+
+    <style name="ModernDropDownListView" parent="Widget.Material3.ListView.DropDown">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:listSelector">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="ModernPopupMenuText" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.Wandr.Tab" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/SecondaryText</item>
+    </style>
+
+    <style name="TextAppearance.Wandr.Tab.Selected" parent="TextAppearance.Wandr.Tab">
+        <item name="android:textColor">@color/PrimaryText</item>
+    </style>
+
+    <style name="CustomBottomSheetDialog" parent="Theme.Material3.Light.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="bottomSheetStyle">@style/CustomBottomSheet</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="CustomBottomSheet" parent="Widget.Material3.BottomSheet">
+        <item name="android:background">@color/White</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.ExtraLarge.Top</item>
+    </style>
+
+    <style name="FilterButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/SecondaryText</item>
+        <item name="strokeColor">@color/textbox_color</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="rippleColor">@android:color/transparent</item>
+        <item name="android:backgroundTint">@color/White</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="NoRippleBottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/Black</item>
+        <item name="itemRippleColor">@null</item>
+        <item name="itemActiveIndicatorStyle">@null</item>
+        <item name="android:selectableItemBackground">@null</item>
+        <item name="android:selectableItemBackgroundBorderless">@null</item>
     </style>
 </resources>
